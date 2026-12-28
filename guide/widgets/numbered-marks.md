@@ -53,9 +53,9 @@ lines out from it to the number and description".
    it a line slants out to each place's number and name, the names in a
    block to one side, above or below, where they cover the least and stay
    near their ring. A long name goes on to a second line.
-4. All names on one map are one size: where a block has no room near its
-   ring it is tried narrower, then smaller, and only then shows its
-   numbers alone.
+4. The names on one map are one size, the one at which the map loses
+   least. A spot with no room for its names at that size has them in a
+   narrower block, then smaller, and only then shows its numbers alone.
 5. Where the reader is, is a dot (`home`). A ring that falls on the dot
    stands round it, so that no number covers it.
 6. Under a frame that lies over the map, nothing stands under a bar, the
