@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zone scale",
+  "description": "Upright scales side by side, each with one reading and the ranges that are good, worth watching and bad marked beside it.",
+  "type": "object",
+  "required": ["scales"],
+  "additionalProperties": false,
+  "properties": {
+    "scales": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "description": "The scales, left to right. Each has its own unit and range.",
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "zones"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 12, "description": "What is read, on the block over the scale." },
+          "value": { "type": ["number", "null"], "minimum": -99999, "maximum": 99999, "description": "The reading, in the scale's unit. null when there is none: the scale is drawn without its column." },
+          "text": { "type": "string", "minLength": 1, "maxLength": 9, "description": "How the reading is written under the scale, only where the number and its unit are not right (a time of day, a word)." },
+          "unit": { "type": "string", "minLength": 1, "maxLength": 3, "description": "Written after the reading: \"%\", \"°\", \"V\", \"psi\"." },
+          "min": { "type": "number", "minimum": -99999, "maximum": 99999, "description": "The foot of the scale. Default 0." },
+          "max": { "type": "number", "minimum": -99999, "maximum": 99999, "description": "The top of the scale. Default 100. Greater than min." },
+          "step": { "type": "number", "minimum": 0.01, "maximum": 50000, "description": "A figure at every multiple of this. Leave it out: the widget picks the closest figures that can be read." },
+          "zones": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 7,
+            "description": "The ranges and what each means. Together they should cover the scale, with no overlap; the reading takes the state of the range it stands in.",
+            "items": {
+              "type": "object",
+              "required": ["from", "to", "state"],
+              "additionalProperties": false,
+              "properties": {
+                "from": { "type": "number", "description": "The range's lower end. A reading of exactly this is in the range." },
+                "to": { "type": "number", "description": "The range's upper end. A reading of exactly this is in the next range, if one starts here." },
+                "state": { "enum": ["normal", "concern", "warning", "serious", "crisis", "idle"], "description": "normal: good. concern or warning: worth watching. serious or crisis: bad, act. idle: the thing is off down here." },
+                "label": { "type": "string", "minLength": 1, "maxLength": 12, "description": "The range in a word or two (\"Too warm\", \"Safe\"), drawn beside it where there is room." }
+              }
+            }
+          },
+          "about": { "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"], "description": "What this reading is about, where that is not what its frame is about." }
+        }
+      }
+    }
+  }
+}

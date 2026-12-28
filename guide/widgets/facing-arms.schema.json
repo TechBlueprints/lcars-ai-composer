@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Facing arms",
+  "description": "A frame in two halves with what is shown between them. What stands between is another widget with its own data.",
+  "type": "object",
+  "required": [
+    "left"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "What is shown between the arms. Two or three words are best."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 18,
+      "description": "One line at the foot: when it was read, how old it is."
+    },
+    "left": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "The part's name or a two-digit code. Capitals."
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "How many rows it is high. Blocks of unequal height look right; all alike look like a list."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ]
+          },
+          "about": {
+            "enum": [
+              "generate",
+              "load",
+              "mission",
+              "link",
+              "talk",
+              "tell",
+              "wait"
+            ]
+          }
+        }
+      },
+      "description": "The left arm, from its head to its foot."
+    },
+    "right": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "The part's name or a two-digit code. Capitals."
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "How many rows it is high. Blocks of unequal height look right; all alike look like a list."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ]
+          },
+          "about": {
+            "enum": [
+              "generate",
+              "load",
+              "mission",
+              "link",
+              "talk",
+              "tell",
+              "wait"
+            ]
+          }
+        }
+      },
+      "description": "The right arm. Left out, it is cut as the left one, without its words."
+    }
+  }
+}

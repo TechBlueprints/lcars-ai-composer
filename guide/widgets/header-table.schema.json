@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Header table",
+  "description": "A small table under a row of header blocks: each header heads its column of figures, set on the ground with no rules.",
+  "type": "object",
+  "required": ["columns", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "about": {
+      "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"],
+      "description": "What the table is about, where that is not what its frame is about. A colour theme gives each its own colour."
+    },
+    "empty": { "type": "string", "maxLength": 16, "description": "What a table with no rows says. Default NONE." },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "The headers, left to right. The first column names the row.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 14, "description": "One or two words. Drawn in capitals." },
+          "align": { "enum": ["left", "right"], "description": "Default: the first column left, the others right. Give left for a column of words." }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "Titles in thin boxes, left to right, in place of the header blocks: each stands over the next few columns, and the columns' own words are drawn small under it. Give them only where the columns fall into sets.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "span"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 20, "description": "One to three words." },
+          "span": { "type": "integer", "minimum": 1, "maximum": 8, "description": "How many columns it stands over." }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": ["id", "cells"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "cells": {
+            "type": "array",
+            "maxItems": 8,
+            "description": "One cell a column, in the columns' order. A missing cell is blank.",
+            "items": { "type": "string", "maxLength": 24, "description": "A figure with its unit, a code, or a few words." }
+          },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "The row's level where it is not fine. idle: off or absent. await: waiting on a person." }
+        }
+      }
+    }
+  }
+}

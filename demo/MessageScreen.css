@@ -1,0 +1,17 @@
+/* The message screen (MessageScreen.tsx). Its colours are the theme's. */
+
+/* Wide enough not to move the blocks as its figures change */
+.lc-bar > .lc-seg.message-left { flex: none; width: 22vh; justify-content: center; }
+.message-left > .lc-cap { padding: 0; }
+.lc-bar > .lc-seg.message-block { flex: 1 1 0; }
+
+.message-foot { display: flex; align-items: center; justify-content: flex-end; padding: 0 2.4vh 0 1.4vh; }
+.lc-blk.message-dismiss {
+  flex: none;
+  justify-content: center;
+  height: 8vh;
+  min-width: 30vh;
+  border-radius: 999px;
+  font-size: 4.4vh;
+  letter-spacing: 0.06em;
+}

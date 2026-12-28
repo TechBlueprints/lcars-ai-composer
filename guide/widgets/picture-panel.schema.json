@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Picture panel",
+  "description": "One picture, as large as its place allows, in a thin outline, with one line of words under it.",
+  "type": "object",
+  "required": [
+    "picture"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "A name for this picture, its own on the screen. A place on a place map that gives it as its picture lights this panel for a moment when touched."
+    },
+    "picture": {
+      "type": "object",
+      "required": [
+        "src",
+        "alt"
+      ],
+      "additionalProperties": false,
+      "description": "The picture. Only an address the data holds; never one made up.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "The picture's address, or a small picture as a data address."
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "What the picture shows, for a reader who cannot see it."
+        }
+      }
+    },
+    "caption": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "One line under the picture: what it is, or what is happening in it."
+    },
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ],
+      "description": "The caption's state, where what the picture shows is in one. Leave out for a plain caption."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "A few small words at the line's other end: when it was taken, whose it is, its number."
+    },
+    "whole": {
+      "type": "boolean",
+      "description": "true where the picture's edges matter (a chart, a drawing): it is never cropped. Left out, up to a fifth may be cropped to fill the place."
+    },
+    "about": {
+      "enum": [
+        "generate",
+        "load",
+        "mission",
+        "link",
+        "talk",
+        "tell",
+        "wait"
+      ],
+      "description": "What it is about, where that is not what its frame is about."
+    }
+  }
+}

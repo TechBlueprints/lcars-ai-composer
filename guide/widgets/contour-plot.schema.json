@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contour plot",
+  "description": "One value over a piece of ground: lines through equal values, tints for what the value means, in a frame whose teeth are a ruler.",
+  "type": "object",
+  "required": [
+    "levels"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ]
+    },
+    "place": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      },
+      "description": "A position: [x, y] in the view's values, or [latitude, longitude] when the view is in degrees."
+    }
+  },
+  "properties": {
+    "view": {
+      "description": "What the positions mean. Give either plain values, x at the left and right edge and y at the top and bottom edge, or the four edges in degrees. Left out: 0 to 1 from the left and from the top.",
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              },
+              "description": "The value at the left edge, then at the right."
+            },
+            "y": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              },
+              "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "north",
+            "south",
+            "west",
+            "east"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "north": {
+              "type": "number",
+              "minimum": -85,
+              "maximum": 85
+            },
+            "south": {
+              "type": "number",
+              "minimum": -85,
+              "maximum": 85
+            },
+            "west": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "east": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            }
+          }
+        }
+      ]
+    },
+    "piece": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/place"
+        },
+        "to": {
+          "$ref": "#/$defs/place"
+        }
+      },
+      "description": "The part of the view the values lie over: two opposite corners. Left out, the whole view."
+    },
+    "values": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 40,
+        "items": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "minItems": 2,
+      "description": "The values as a grid: rows from the top, each from the left, evenly spread, the outer ones on the edges. null where it is not known. Give this or readings."
+    },
+    "readings": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "$ref": "#/$defs/place"
+          },
+          "value": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        }
+      },
+      "minItems": 2,
+      "description": "Readings taken here and there. The plot spreads them over the ground between."
+    },
+    "levels": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "type": "number",
+            "description": "The value the line runs through."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "description": "Left out, the value and the unit."
+          },
+          "state": {
+            "$ref": "#/$defs/state",
+            "description": "What the value means from this line up. Leave it out where it means nothing in particular."
+          }
+        }
+      },
+      "description": "The lines, low to high. Three to six read best."
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8
+    },
+    "marks": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "at": {
+            "$ref": "#/$defs/place"
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          },
+          "rank": {
+            "enum": [
+              "major",
+              "minor"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            }
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "across": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12
+              }
+            }
+          }
+        },
+        "down": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12
+              }
+            }
+          }
+        }
+      },
+      "description": "Hairlines over the piece."
+    },
+    "swept": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "How far a survey has come, from the left. Left out, all of it."
+    },
+    "ruler": {
+      "type": "object",
+      "required": [
+        "at",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "type": "number",
+          "minimum": 0,
+          "description": "What one tooth of the frame is, in the view's unit (kilometres when it is in degrees)."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "\"50 m\"."
+        }
+      },
+      "description": "Needs a view."
+    },
+    "state": {
+      "$ref": "#/$defs/state",
+      "description": "The state of the piece as a whole: its frame."
+    },
+    "readout": {
+      "type": "object",
+      "required": [
+        "title",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 14
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "state": {
+                "$ref": "#/$defs/state"
+              }
+            }
+          },
+          "minItems": 1
+        }
+      },
+      "description": "What was read, in a column beside the plot."
+    },
+    "ground": {
+      "type": "object",
+      "required": [
+        "src"
+      ],
+      "additionalProperties": false,
+      "description": "A picture of the ground to lie over. The plot takes its shape.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The picture's address."
+        },
+        "dim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9,
+          "description": "How far it is darkened. Default 0.45."
+        }
+      }
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    }
+  }
+}

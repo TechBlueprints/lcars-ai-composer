@@ -1,0 +1,90 @@
+/* The slate theme's two alerts that change the whole screen (limits L7 and
+   L8 in themes/slate.rules.json). Written by hand. Load it after
+   themes/slate.css. Without it a notice or a condition band in crisis
+   changes nothing but itself.
+
+   The screen is the nearest element that names the theme. A part of a page
+   that names it again, such as one stage of a gallery, changes alone.
+
+   Both set --lcars-whole-screen, so that the check of a drawn screen
+   (src/audit.ts) leaves its colours alone: in an alert they are the
+   alert's, not the rules'. */
+
+/* As filmed, while a notice on the screen states a crisis: every colour
+   goes to grey, so that red is the only one left, and a red line runs
+   round the outer edge of the frames. A warning and what is in use are
+   drawn as at rest. */
+[data-lcars-theme="slate"]:has(.lw-notice-words.t-crisis):not(:has([data-lcars-theme] .lw-notice-words.t-crisis)) {
+  --lcars-whole-screen: grey;
+  --lc-reading: var(--lc-shade-6);
+  --lc-light-salmon: var(--lc-shade-5);
+  /* The fifth grey is a warning's here, so what is off takes the fourth */
+  --off-words: var(--lc-shade-4);
+  & .t-idle { --state-words: var(--lc-shade-4); }
+  & .lc-line.t-idle { --piece-ink: var(--lc-shade-4); }
+  & .lc-bar.top > .lc-seg { box-shadow: inset 0 0.3vh var(--lc-orange-red); }
+  & .lc-bar.bottom > .lc-seg { box-shadow: inset 0 -0.3vh var(--lc-orange-red); }
+  & .arm-left > .lc-a:not(.t-await) { box-shadow: inset 0.3vh 0 var(--lc-orange-red); }
+  & .arm-right > .lc-a:not(.t-await) { box-shadow: inset -0.3vh 0 var(--lc-orange-red); }
+  & .arm-left > .lc-elbow.top { box-shadow: inset 0.3vh 0.3vh var(--lc-orange-red); }
+  & .arm-left > .lc-elbow.bottom { box-shadow: inset 0.3vh -0.3vh var(--lc-orange-red); }
+  & .arm-right > .lc-elbow.top { box-shadow: inset -0.3vh 0.3vh var(--lc-orange-red); }
+  & .arm-right > .lc-elbow.bottom { box-shadow: inset -0.3vh -0.3vh var(--lc-orange-red); }
+}
+
+/* As the lead designer drew it, while a condition band states a crisis:
+   two colours and no other, with ground and pieces swapped. The ground
+   and the panels are red, every piece is black whatever it was, lettering
+   on a piece is red and on the ground black. Ours: the empty part of a
+   scale is a deeper red, what is off has a darker red for its words, on a
+   piece and on the ground, and a piece in crisis or waiting on a person is
+   hollow, or it could not be told from the rest. */
+[data-lcars-theme="slate"]:has(.lw-cond.t-crisis):not(:has([data-lcars-theme] .lw-cond.t-crisis)) {
+  --lcars-whole-screen: red;
+  /* The theme's orange-red and its black, by their values: every name for
+     them is given a new meaning below */
+  --lc-red: #e9452a;
+  --lc-black: #000000;
+  --lc-bg: var(--lc-red);
+  --lc-surface: var(--lc-red);
+  --lc-well: color-mix(in srgb, var(--lc-red) 78%, var(--lc-black));
+  --lc-ink: var(--lc-red);
+  --lc-text: var(--lc-black);
+  --lc-white: var(--lc-black);
+  --lc-reading: var(--lc-black);
+  --lc-light-salmon: var(--lc-black);
+  --lc-orange-red: var(--lc-black);
+  --lc-label-1: var(--lc-black);
+  --lc-label-2: var(--lc-black);
+  --lc-idle-block: var(--lc-black);
+  --lc-shade-1: var(--lc-black);
+  --lc-shade-2: var(--lc-black);
+  --lc-shade-3: var(--lc-black);
+  --lc-shade-4: var(--lc-black);
+  --lc-shade-5: var(--lc-black);
+  --lc-shade-6: var(--lc-black);
+  --off-words: color-mix(in srgb, var(--lc-red) 38%, var(--lc-black));
+  background-color: var(--lc-red);
+  color: var(--lc-black);
+  /* What stands on a piece */
+  & .lc-blk { --piece-ink: var(--lc-red); }
+  & .lc-blk.t-idle { --piece-ink: color-mix(in srgb, var(--lc-red) 76%, var(--lc-black)); }
+  /* What is off, on the ground */
+  & .t-idle { --state-words: color-mix(in srgb, var(--lc-red) 38%, var(--lc-black)); }
+  & .lc-line.t-idle { --piece-ink: color-mix(in srgb, var(--lc-red) 38%, var(--lc-black)); }
+  & .lc-blk:is(.t-serious, .t-crisis, .t-await) {
+    --piece-fill: var(--lc-red);
+    --piece-ink: var(--lc-black);
+    box-shadow: inset 0 0 0 0.35vh var(--lc-black);
+  }
+  & .lc-blk.t-await { box-shadow: inset 0 0 0 0.15vh var(--lc-black); }
+  & .lc-dots > i { --piece-fill: color-mix(in srgb, var(--lc-red) 55%, var(--lc-black)); }
+  & .lc-dots > i.on { --piece-fill: var(--lc-red); }
+  /* A chart's tints at half their strength, so that black names read on them */
+  & .lw-chart-cell { --area: color-mix(in srgb, var(--lc-black) 45%, var(--lc-red)); }
+  /* Its title plate is a piece, so its words are red */
+  & .lw-chart-band { --area: var(--lc-black); color: var(--lc-red); }
+  /* The band itself is ground, with its hairlines, words and ticks black */
+  & .lc-blk.lw-cond.t-crisis { box-shadow: none; }
+  & .lc-blk.lw-cond.t-crisis .lw-cond-line { background: var(--lc-black); }
+}

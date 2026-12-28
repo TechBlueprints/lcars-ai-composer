@@ -1,0 +1,263 @@
+{
+ "about": "Whether a program can drive each widget and each piece of the framing by itself, gathered by npm run widgets:index from the pages. Do not edit.",
+ "levels": {
+  "procedural": "A program with the data in hand can fill it, and it comes out right every time. No model is needed.",
+  "recommended": "A program can fill it and it works, but it is clearly better when a model chooses, words or looks over what it shows.",
+  "required": "It says nothing sensible without a judgement that no program has: a model's, or a person's in its place."
+ },
+ "widgets": {
+  "arm-stack": {
+   "level": "procedural",
+   "why": "The blocks are the sections the frame's body already has, each as tall as its section, with names and states from the same data."
+  },
+  "band-frame": {
+   "level": "procedural",
+   "why": "It is filled as any frame is. Whether to use one is for a person to ask for, and nothing in the data decides it."
+  },
+  "bearing-plot": {
+   "level": "procedural",
+   "why": "Names, bearings and distances are in the data, or are worked out from two positions by arithmetic. Zones and states follow limits set once."
+  },
+  "big-figure": {
+   "level": "procedural",
+   "why": "It is one reading with its unit, and its level and state follow a range and limits set once. Only a figure nobody has written a rule for, such as when to leave, has to be worked out by a model first."
+  },
+  "bracket-trace": {
+   "level": "procedural",
+   "why": "It draws readings in the order they were taken, on a scale set once. The state follows from the newest value and the limits, and the peak or dip to ring is found by arithmetic."
+  },
+  "callout-plan": {
+   "level": "required",
+   "why": "Once for each object: somebody has to draw it in plain shapes so that it is recognised, and say where on it each point is, and no feed holds that. From then on a program fills in the readings and states with no model. *Our judgement:* a person can make the drawing as well, and where one is already kept a program is enough."
+  },
+  "cap-bar": {
+   "level": "procedural",
+   "why": "The title is a name set when the screen is made, and the tag is a code or a word from the data."
+  },
+  "capsule": {
+   "level": "procedural",
+   "why": "Each entry of a list is one capsule, and whether it is chosen, off or in a state is in the data. What a press does is settled when the screen is made."
+  },
+  "condition-band": {
+   "level": "procedural",
+   "why": "The conditions a screen can be under are written down beforehand, each with its words and its state, and the data says which one holds. *Our judgement:* a condition nobody foresaw needs a model to word it, but whether it is a `crisis` is safer left to a rule, since that can turn the whole screen red."
+  },
+  "contour-plot": {
+   "level": "procedural",
+   "why": "The lines run through measured values, and what a level means is set once for the thing measured. The rows of the readout, such as the worst place and here, are found by arithmetic."
+  },
+  "data-matrix": {
+   "level": "procedural",
+   "why": "There is one cell for each thing in a list, in the list's own order, and its state follows a rule set once."
+  },
+  "facing-arms": {
+   "level": "procedural",
+   "why": "The blocks name the parts of what stands between the arms and take their states from the same data. What stands there has a level of its own, on its own page."
+  },
+  "flat-scale": {
+   "level": "procedural",
+   "why": "A reading is placed on a scale whose ends and ranges are set once, and the marks are other figures from the data."
+  },
+  "flow-diagram": {
+   "level": "recommended",
+   "why": "Once for each system: a real one has more parts than five stages of three can hold, and which of them matter to the person reading is a choice. *Our judgement:* a small system that the program already has in order from its source needs no model, and the readings and states never do."
+  },
+  "globe-plot": {
+   "level": "procedural",
+   "why": "Places and tracks are latitudes and longitudes from the data, and the side the sun lights is worked out from the clock. Which things have a card is settled once, or by a rule."
+  },
+  "grid-chart": {
+   "level": "procedural",
+   "why": "Things are placed by their cell, which arithmetic gives from any map or list of positions, and their states come from the data. *Our judgement:* a place that is known only from a description in words has to be laid out by a model or a person first, once."
+  },
+  "header-table": {
+   "level": "procedural",
+   "why": "The rows and figures come straight from the data under headers set once."
+  },
+  "key-board": {
+   "level": "procedural",
+   "why": "The keys are fixed, and the window shows what has been typed."
+  },
+  "key-fan": {
+   "level": "procedural",
+   "why": "The groups and what each holds are a list, and the middle is a count or a reading. The names have to be short, and are shortened once, when the screen is made."
+  },
+  "key-tree": {
+   "level": "procedural",
+   "why": "What feeds what is a fact written down once, and which switch is on comes from the data. The names have to be short, and are shortened once, when the screen is made."
+  },
+  "lamp-keys": {
+   "level": "procedural",
+   "why": "Each key is one thing that is on or off in the data. The names have five letters or fewer, and are given once, when the screen is made."
+  },
+  "level-bank": {
+   "level": "procedural",
+   "why": "There is one slider for each reading in a list, in the list's own order, and states follow limits set once."
+  },
+  "level-plan": {
+   "level": "procedural",
+   "why": "The rooms come from a plan somebody measured, which nobody may invent, and the data gives the readings and states. The level to show follows a rule: one with trouble on it, else the one we are on. *Our judgement:* only the few words of a level's `note` would be better from a model, and they may be left out."
+  },
+  "notice": {
+   "level": "recommended",
+   "why": "Each time a message comes from outside: somebody has to pick the one thing that matters and say it in two or three words, and a whole sentence used as the title is drawn at about half the size. An event that was foreseen, or one the feed itself gives a short name, needs no model."
+  },
+  "numbered-lines": {
+   "level": "procedural",
+   "why": "It draws a list in its order, with what is done and what is next from the data. *Our judgement:* where the steps are written down nowhere, a model works them out first, and they are then a list like any other."
+  },
+  "picture-panel": {
+   "level": "procedural",
+   "why": "It shows the picture it is given, with where and when it was taken under it. A caption that says what can be seen in the picture, or the choice of one picture out of many, takes a model."
+  },
+  "place-map": {
+   "level": "procedural",
+   "why": "Names, positions and readings come from the data, and the map works out which names have room and counts the rest. Names over about 25 letters are better shortened once, or more of them stay off the map."
+  },
+  "progress-run": {
+   "level": "procedural",
+   "why": "How far a job is and what is left of it are arithmetic. The names have to be short, and are given once for each job."
+  },
+  "range-net": {
+   "level": "procedural",
+   "why": "The points, how far each reaches and what joins them come from the data, and which part of a route is within reach is worked out from those."
+  },
+  "record-sheet": {
+   "level": "recommended",
+   "why": "Each time the record is of a new kind, or its trouble is: which eight facts to give and in what order, and the one line that says what to do, are choices. *Our judgement:* a record that always has the same few fields, with a line written beforehand for each trouble, needs no model."
+  },
+  "result-list": {
+   "level": "procedural",
+   "why": "The results come from the search itself, and the large word over them is their count or a rule's word, such as \"No match\". *Our judgement:* a verdict that weighs several things against each other takes a model."
+  },
+  "ring-dial": {
+   "level": "procedural",
+   "why": "It is one reading as a share of its range, and the marks and the state follow limits set once."
+  },
+  "ring-plot": {
+   "level": "procedural",
+   "why": "It draws readings that go round, in their order, with the limit and the scale's words set once."
+  },
+  "ring-roster": {
+   "level": "procedural",
+   "why": "There is one mark and one row for each thing in a list, with one short figure from the data. Bearings and distances are in the data or are worked out from positions."
+  },
+  "round-pad": {
+   "level": "procedural",
+   "why": "What the keys move is settled when the screen is made, and which of them can do nothing now follows from where the thing stands."
+  },
+  "running-text": {
+   "level": "required",
+   "why": "Each time: its words are being written as it shows them, by a model that answers, translates or takes down speech. Words that are already known belong in a notice or in numbered lines."
+  },
+  "signal-strip": {
+   "level": "procedural",
+   "why": "It draws one reading over time as it was taken, on a range set once, with the newest value beside it."
+  },
+  "slot-rows": {
+   "level": "procedural",
+   "why": "Whether a thing is there in a slot is in the data, and the figure is counted from the squares."
+  },
+  "split-band": {
+   "level": "recommended",
+   "why": "Once for each kind of whole: small parts have to be put together, since the band shows eight at most, and each part named in a word or two. A name that does not fit its part is still said, on lines or after a number in a key under the band, but the band is then lower and the eye has to leave it. In a trial with five parts whose names had 16 to 20 letters, drawn alone and beside another frame on three displays, all 30 names were said: 18 on one line and 12 on two. With eight parts, three of them short, three names went to the key. The shares are arithmetic, and a whole that always has the same few parts with short names needs no model."
+  },
+  "step-slider": {
+   "level": "procedural",
+   "why": "The steps and the name are set when the screen is made, and where it stands is the setting itself."
+  },
+  "switch-rows": {
+   "level": "procedural",
+   "why": "There is one row for each thing in a list, and which key holds is in the data. What a press does is settled when the screen is made."
+  },
+  "tilt-dial": {
+   "level": "procedural",
+   "why": "It draws two measured angles, and its state follows from what counts as level, which is set once."
+  },
+  "track-plot": {
+   "level": "procedural",
+   "why": "The tracks, marks and patches are positions from the data, and where two tracks meet is worked out from them. A forecast track comes from whoever made the forecast, never from a model asked to guess."
+  },
+  "watch-list": {
+   "level": "procedural",
+   "why": "There is one row for each thing in a list, under its kind, with its status and whether it is in play from the data."
+  },
+  "zone-scale": {
+   "level": "procedural",
+   "why": "A reading stands on a scale whose ranges and their words are set once, and its state is read off the ranges."
+  }
+ },
+ "framing": {
+  "frame": {
+   "level": "procedural",
+   "why": "The arm, the bars and the blocks are drawn from names and from how many rows the contents take, at widths set below.",
+   "parts": [
+    "Frame",
+    "ArmBlock",
+    "Seg"
+   ],
+   "page": "rules/frames.md"
+  },
+  "facing-and-closing": {
+   "level": "procedural",
+   "why": "Which way a frame opens and which bars it has follow from where it stands and what stands beside it, by rules 1 to 7.",
+   "parts": [
+    "arm",
+    "top",
+    "bottom"
+   ],
+   "page": "rules/frames.md"
+  },
+  "bottom-bar": {
+   "level": "procedural",
+   "why": "It takes one reading of the whole area, such as the age of the data, a count or the time left, and which one is settled when the frame is made. Rule 13 says what belongs there and what does not.",
+   "parts": [
+    "foot"
+   ],
+   "page": "rules/frames.md"
+  },
+  "fixed-layout": {
+   "level": "procedural",
+   "why": "A person places every frame once, and only the readings change.",
+   "parts": [
+    "Panel",
+    "frameRows"
+   ],
+   "page": "rules/frames.md"
+  },
+  "reactive-layout": {
+   "level": "procedural",
+   "why": "Each frame says how many rows it needs, wants and can use, and arithmetic shares them out again whenever the data changes.",
+   "parts": [
+    "allocateRows"
+   ],
+   "page": "rules/frames.md"
+  },
+  "dynamic-layout": {
+   "level": "recommended",
+   "why": "A program places the frames, draws them and checks the drawing with no model. But the check finds faults and not poor screens: of 300 made-up ones it passed 290, and about half of those had left a frame out. A model that reads the drawn screen (`secondLook`) finds what is missing or not marked. How well a screen is filled it could only judge from a picture, which the kit does not send.",
+   "parts": [
+    "arrange",
+    "ComposedScreen",
+    "checkDrawn"
+   ],
+   "page": "guide/composer/README.md"
+  },
+  "brief-from-a-sentence": {
+   "level": "required",
+   "why": "What a person means, which readings answer it and which matter most are judgements: the trial's stand-in, a program that puts up true tables of everything, answers none of its 26 requests. A brief that a person wrote, or that was kept, needs no model to be drawn.",
+   "parts": [
+    "firstAnswer"
+   ],
+   "page": "guide/composer/README.md"
+  },
+  "live-values": {
+   "level": "procedural",
+   "why": "Once a brief is written, its values, states and lists follow the data by their pointers, and no model is asked again.",
+   "parts": [
+    "follow"
+   ],
+   "page": "guide/composer/README.md"
+  }
+ }
+}

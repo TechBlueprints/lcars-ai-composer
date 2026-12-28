@@ -1,0 +1,244 @@
+/* Flow diagram (FlowDiagram.tsx). Every size hangs off P, a part's
+   height, as measured on a filmed frame of the 1987 series (a tank 32 px
+   high): tank 3.7 P wide, heavy line 0.5 P thick, a rib 0.44 P, a node
+   1.3 P wide, nodes 1.7 P apart, the bus line 0.19 P. P follows the box:
+   a lane of parts is 2 P high and a stage with its gap 5.2 P wide.
+   Colour: a part is a value block, so a theme colours it; lines take the
+   greys, or a state's state. */
+
+.lw-flow {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.lw-flow-in {
+  --p: min(calc(100cqh / (var(--l) * 2 + var(--t) * 2)), calc(100cqw / (var(--n) * 5.2 - 1.6)));
+  --w: calc(var(--p) * 0.5); /* a heavy line's thickness */
+  --r: calc(var(--p) * 0.8); /* a turn, outside */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+/* A line a whole number of pixels thick: its pieces then meet exactly.
+   A browser without round() draws a step of a pixel at most. */
+@supports (width: round(down, 1.5px, 1px)) {
+  .lw-flow-in { --w: max(1px, round(down, calc(var(--p) * 0.5), 1px)); }
+}
+.lw-flow-stages {
+  flex: 0 0 auto;
+  height: calc(var(--p) * 2 * var(--l));
+  display: flex;
+}
+.lw-flow-stage {
+  flex: 1 1 0;
+  min-width: calc(var(--p) * 3.6);
+  position: relative;
+}
+.lw-flow-gap {
+  flex: 0 0 calc(var(--p) * 1.6);
+  position: relative;
+}
+
+/* ---- A part: its shape on the lane's line, its note under it ---- */
+.lw-flow-part {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--y) * 100% - var(--p) * 0.5);
+  height: var(--p);
+}
+.lw-flow .lc-blk.lw-flow-shape {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--p);
+  justify-content: center;
+  padding: 0 calc(var(--p) * 0.25) 0.08em;
+  font-size: calc(var(--p) * 0.55); /* capitals near half a part's height */
+}
+.lw-flow .lw-fit { font-size: calc(1em * var(--fit, 1)); white-space: nowrap; }
+.lw-flow .lc-blk.lw-flow-shape.tank { border-radius: 999px; padding: 0 calc(var(--p) * 0.4) 0.08em; }
+.lw-flow .lc-blk.lw-flow-shape.node {
+  width: calc(var(--p) * 1.3);
+  margin: 0 auto;
+  padding: 0 calc(var(--p) * 0.2) 0.08em;
+  font-size: calc(var(--p) * 0.42);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+/* A unit: its name in a bar, a row of ribs above and below */
+.lw-flow-unit {
+  position: relative;
+  z-index: 1;
+  height: var(--p);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lw-flow .lw-flow-unit > .lc-blk.lw-flow-shape {
+  height: calc(var(--p) * 0.5);
+  font-size: calc(var(--p) * 0.42);
+}
+.lw-flow-ribs {
+  display: flex;
+  gap: calc(var(--p) * 0.09);
+  height: calc(var(--p) * 0.21);
+}
+.lw-flow-ribs > i {
+  flex: 1 1 0;
+  background: var(--leader);
+  border-radius: calc(var(--p) * 0.12) calc(var(--p) * 0.12) 0 0;
+}
+.lw-flow-ribs.under > i { border-radius: 0 0 calc(var(--p) * 0.12) calc(var(--p) * 0.12); }
+
+.lw-flow-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--p) * 1.08);
+  height: calc(var(--p) * 0.46);
+  display: flex;
+  justify-content: center;
+  font-size: calc(var(--p) * 0.36);
+  line-height: calc(var(--p) * 0.46);
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  color: var(--reading);
+}
+.lw-flow-note:is(.t-concern, .t-warning, .t-serious, .t-crisis) { color: var(--state-words); }
+.lw-flow-note.t-idle { color: var(--state-words); }
+
+/* ---- The lines ---- */
+
+/* Every line is a border, never a filled box: a border is drawn a whole
+   number of pixels thick and a box is not, and where two pieces of one line
+   meet they must be the same thickness to the pixel. */
+.lw-flow-pipe {
+  --pipe: var(--leader);
+  position: absolute;
+  box-sizing: border-box;
+  border: 0 solid var(--pipe);
+}
+.lw-flow-pipe.t-active { --pipe: var(--reading); }
+.lw-flow-pipe:is(.t-concern, .t-warning, .t-serious, .t-crisis) { --pipe: var(--state); }
+.lw-flow-pipe.t-idle { --pipe: var(--guide); }
+.lw-flow-pipe.through,
+.lw-flow-pipe.run,
+.lw-flow-pipe.stub {
+  top: calc(var(--y) * 100% - var(--w) / 2);
+  height: 0;
+  border-top-width: var(--w);
+}
+.lw-flow-pipe.through { width: 50%; }
+.lw-flow-pipe.through.in { left: 0; }
+.lw-flow-pipe.through.out { right: 0; }
+.lw-flow-pipe.run { left: 0; right: 0; }
+/* a stub runs to the middle of the upright line, so it also fills the
+   round of a turn it meets */
+.lw-flow-pipe.stub.left { left: 0; width: 50%; }
+.lw-flow-pipe.stub.right { right: 0; width: 50%; }
+/* The upright line stands on the side its turns are drawn from */
+.lw-flow-pipe.bar {
+  width: 0;
+  top: calc(var(--y0) * 100% - var(--w) / 2 + var(--r));
+  bottom: calc((1 - var(--y1)) * 100% - var(--w) / 2 + var(--r));
+}
+.lw-flow-pipe.bar.right { left: calc(50% - var(--w) / 2); border-left-width: var(--w); }
+.lw-flow-pipe.bar.left { right: calc(50% - var(--w) / 2); border-right-width: var(--w); }
+/* A turn: two sides of a box with one round corner, so its inside is
+   round as well */
+.lw-flow-pipe.turn {
+  width: calc(50% + var(--w) / 2);
+  height: var(--r);
+}
+.lw-flow-pipe.turn.top { top: calc(var(--y) * 100% - var(--w) / 2); border-top-width: var(--w); }
+.lw-flow-pipe.turn.bottom { bottom: calc((1 - var(--y)) * 100% - var(--w) / 2); border-bottom-width: var(--w); }
+.lw-flow-pipe.turn.left { left: 0; border-right-width: var(--w); }
+.lw-flow-pipe.turn.right { right: 0; border-left-width: var(--w); }
+.lw-flow-pipe.turn.top.left { border-top-right-radius: var(--r); }
+.lw-flow-pipe.turn.top.right { border-top-left-radius: var(--r); }
+.lw-flow-pipe.turn.bottom.left { border-bottom-right-radius: var(--r); }
+.lw-flow-pipe.turn.bottom.right { border-bottom-left-radius: var(--r); }
+
+/* What runs in the lines: small words close over the gap's first line */
+.lw-flow-link {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--y) * 100% - var(--w) / 2 - var(--p) * 0.45);
+  height: calc(var(--p) * 0.42);
+  display: flex;
+  justify-content: center;
+  font-size: calc(var(--p) * 0.34);
+  line-height: calc(var(--p) * 0.42);
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  color: var(--reading);
+}
+.lw-flow-link:is(.t-concern, .t-warning, .t-serious, .t-crisis) { color: var(--state-words); }
+.lw-flow-link.t-idle { color: var(--state-words); }
+
+/* ---- The taps: six-sided nodes on stems off a thin bus line ---- */
+.lw-flow-taps {
+  flex: 0 0 auto;
+  height: calc(var(--p) * 2);
+  display: flex;
+  align-items: flex-start;
+  padding-top: calc(var(--p) * 0.25);
+  box-sizing: border-box;
+}
+.lw-flow-tapname {
+  flex: 0 0 calc(var(--p) * 2.2);
+  margin-right: calc(var(--p) * 0.2);
+  height: var(--p);
+  display: flex;
+  align-items: center;
+  font-size: calc(var(--p) * 0.42);
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  color: var(--reading);
+}
+.lw-flow-bus {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  height: calc(var(--p) * 1.55);
+}
+/* the bus line, under the nodes, from the first stem to the diagram's end */
+.lw-flow-bus::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--p) * 0.6);
+  right: 0;
+  bottom: 0;
+  height: calc(var(--p) * 0.19);
+  background: var(--leader);
+}
+.lw-flow-tap {
+  flex: 0 0 calc(var(--p) * 1.7);
+  position: relative;
+  height: 100%;
+}
+.lw-flow .lw-flow-tap > .lc-blk.lw-flow-shape.node { margin: 0; }
+.lw-flow-tap::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--p) * 0.6);
+  width: calc(var(--p) * 0.1);
+  top: var(--p);
+  bottom: 0;
+  background: var(--leader);
+}
+
+.lw-flow-empty {
+  margin: 0;
+  font-size: calc(var(--p) * 0.5);
+  line-height: var(--p);
+  letter-spacing: 0.03em;
+  color: var(--off-words);
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Data matrix",
+  "description": "A dense grid of small cells, each one thing of a set with a short code and a state.",
+  "type": "object",
+  "required": ["columns", "cells"],
+  "additionalProperties": false,
+  "properties": {
+    "columns": { "type": "integer", "minimum": 2, "maximum": 16 },
+    "lines": { "enum": [1, 2], "description": "Lines of cells in one row of the frame. 2 is dense with small codes; 1 has codes at block size." },
+    "empty": { "type": "string", "maxLength": 24 },
+    "cells": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "maxLength": 4 },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] }
+        }
+      }
+    }
+  }
+}

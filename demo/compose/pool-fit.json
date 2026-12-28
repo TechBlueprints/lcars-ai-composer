@@ -1,0 +1,207 @@
+{
+ "theme": "slate",
+ "ask": "Is the pool fit to swim in?",
+ "feeds": {
+  "now": "13:10",
+  "pool": {
+   "open": true,
+   "closes": "20:00",
+   "water_temp_c": 27.5,
+   "chlorine_ppm": 0.4,
+   "chlorine_ok": [
+    1,
+    3
+   ],
+   "ph": 7.4,
+   "ph_ok": [
+    7.2,
+    7.8
+   ],
+   "last_test": "12:45",
+   "clarity": "clear"
+  },
+  "lifeguards": {
+   "on_duty": 2,
+   "needed": 2
+  },
+  "people_by_hour": [
+   {
+    "hour": "13:00",
+    "people": 61
+   },
+   {
+    "hour": "14:00",
+    "people": 74
+   },
+   {
+    "hour": "15:00",
+    "people": 88
+   },
+   {
+    "hour": "16:00",
+    "people": 52
+   },
+   {
+    "hour": "17:00",
+    "people": 23
+   },
+   {
+    "hour": "18:00",
+    "people": 47
+   },
+   {
+    "hour": "19:00",
+    "people": 39
+   }
+  ],
+  "most_allowed": 90,
+  "lockers_broken": 3
+ },
+ "brief": {
+  "title": "Pool check",
+  "frames": [
+   {
+    "id": "water",
+    "title": "Water quality",
+    "about": "tell",
+    "matters": 1,
+    "widgets": [
+     {
+      "widget": "condition-band",
+      "label": "Verdict",
+      "data": {
+       "text": "Check chlorine",
+       "state": {
+        "feed": "pool.chlorine_ppm",
+        "below": {
+         "1": "warning"
+        }
+       },
+       "ticks": "still"
+      }
+     },
+     {
+      "widget": "zone-scale",
+      "label": "Tests",
+      "data": {
+       "scales": [
+        {
+         "name": "Chlorine",
+         "value": {
+          "feed": "pool.chlorine_ppm"
+         },
+         "unit": "ppm",
+         "min": 0,
+         "max": 4,
+         "zones": [
+          {
+           "from": 0,
+           "to": 1,
+           "state": "warning",
+           "label": "Too low"
+          },
+          {
+           "from": 1,
+           "to": 3,
+           "state": "normal",
+           "label": "Good"
+          },
+          {
+           "from": 3,
+           "to": 4,
+           "state": "crisis",
+           "label": "Too high"
+          }
+         ]
+        },
+        {
+         "name": "pH",
+         "value": {
+          "feed": "pool.ph"
+         },
+         "min": 6.6,
+         "max": 8.4,
+         "zones": [
+          {
+           "from": 6.6,
+           "to": 7.2,
+           "state": "warning",
+           "label": "Too acid"
+          },
+          {
+           "from": 7.2,
+           "to": 7.8,
+           "state": "normal",
+           "label": "Good"
+          },
+          {
+           "from": 7.8,
+           "to": 8.4,
+           "state": "warning",
+           "label": "Too basic"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "state",
+    "title": "Pool now",
+    "about": "load",
+    "matters": 2,
+    "widgets": [
+     {
+      "widget": "watch-list",
+      "label": "Status",
+      "data": {
+       "groups": [
+        {
+         "items": [
+          {
+           "id": "clarity",
+           "name": "Water",
+           "status": "{pool.clarity}",
+           "on": true
+          },
+          {
+           "id": "temp",
+           "name": "Temperature",
+           "status": "{pool.water_temp_c:1} C"
+          },
+          {
+           "id": "guards",
+           "name": "Lifeguards",
+           "status": "{lifeguards.on_duty} of {lifeguards.needed}",
+           "on": true,
+           "state": {
+            "feed": "lifeguards.on_duty",
+            "below": {
+             "2": "warning"
+            }
+           }
+          },
+          {
+           "id": "test",
+           "name": "Last test",
+           "status": "{pool.last_test}"
+          },
+          {
+           "id": "open",
+           "name": "Open until",
+           "status": "{pool.closes}",
+           "on": true
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "unmet": []
+ }
+}

@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Key fan",
+  "description": "Groups and what is in them, as slices of up to three rings round a dial that carries one reading.",
+  "type": "object",
+  "required": [
+    "groups"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "groups": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 14,
+            "description": "One word, best under 9 characters."
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 1000,
+            "description": "How much of the angle it takes, against its neighbours. Left out: each end the same."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ],
+            "description": "active: the one in use. idle: cannot be used now."
+          },
+          "about": {
+            "enum": [
+              "generate",
+              "load",
+              "mission",
+              "link",
+              "talk",
+              "tell",
+              "wait"
+            ],
+            "description": "What it is about; what it holds takes the same."
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 14,
+                  "description": "One word, best under 9 characters."
+                },
+                "share": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 1000,
+                  "description": "How much of the angle it takes, against its neighbours. Left out: each end the same."
+                },
+                "state": {
+                  "enum": [
+                    "normal",
+                    "active",
+                    "concern",
+                    "warning",
+                    "serious",
+                    "crisis",
+                    "idle",
+                    "await"
+                  ],
+                  "description": "active: the one in use. idle: cannot be used now."
+                },
+                "about": {
+                  "enum": [
+                    "generate",
+                    "load",
+                    "mission",
+                    "link",
+                    "talk",
+                    "tell",
+                    "wait"
+                  ],
+                  "description": "What it is about; what it holds takes the same."
+                },
+                "items": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "label"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 14,
+                        "description": "One word, best under 9 characters."
+                      },
+                      "share": {
+                        "type": "number",
+                        "minimum": 0.05,
+                        "maximum": 1000,
+                        "description": "How much of the angle it takes, against its neighbours. Left out: each end the same."
+                      },
+                      "state": {
+                        "enum": [
+                          "normal",
+                          "active",
+                          "concern",
+                          "warning",
+                          "serious",
+                          "crisis",
+                          "idle",
+                          "await"
+                        ],
+                        "description": "active: the one in use. idle: cannot be used now."
+                      },
+                      "about": {
+                        "enum": [
+                          "generate",
+                          "load",
+                          "mission",
+                          "link",
+                          "talk",
+                          "tell",
+                          "wait"
+                        ],
+                        "description": "What it is about; what it holds takes the same."
+                      }
+                    }
+                  },
+                  "description": "What it holds: the next ring out."
+                }
+              }
+            },
+            "description": "What it holds: the next ring out."
+          }
+        }
+      },
+      "description": "The inner ring, clockwise from the foot (or the gap at the foot). 36 ends in all at most."
+    },
+    "centre": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "The reading in the middle."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 14,
+          "description": "What it is."
+        },
+        "state": {
+          "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+          ]
+        }
+      }
+    },
+    "foot": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "on"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3,
+            "description": "One to three characters."
+          },
+          "on": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Small keys on the curve in a gap at the foot, each with a lamp."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "What it says with no groups."
+    }
+  }
+}

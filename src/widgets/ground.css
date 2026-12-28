@@ -1,0 +1,282 @@
+/* What the map widgets share (ground.tsx, names.tsx). No colour of its
+   own: the veil is the panel's colour, the names take the greys or their
+   state. */
+
+/* The bottom layer: a picture or a live map, cropped to the field, and a
+   veil over it so the lines and names above can be read */
+.lw-ground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* The veil covers the ground only, never what the widget draws on it */
+  isolation: isolate;
+}
+.lw-ground > img,
+.lw-ground > :not(i) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lw-ground.exact > img { object-fit: fill; }
+/* A live map's place in the field (LiveGround.tsx): the map itself, the
+   panel's colour before its pictures are there whatever the map library's
+   own stylesheet gives its element, or nothing where the map lies under
+   the frame. What it holds stacks with the veil over the field, as it did
+   when it stood in the field itself. */
+.lw-ground > .lw-live-room { z-index: auto; }
+.lw-live-room > .lw-live,
+.lw-live-under > .lw-live {
+  position: absolute;
+  inset: 0;
+  background: var(--panel-fill);
+}
+/* Under the frame: a grid item of the frame that spans both columns, behind
+   the bars, the arm and the corners, cut to the frame's own outer corners
+   where it reaches them. The widget's panel is not drawn, so the map shows
+   through, and the veil lies over all of the map and not over the field
+   alone. */
+.lc-frame:has(> .lw-live-under) { isolation: isolate; }
+.lc-frame > .lc-b.lw-live-under {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.lc-frame.arm-right > .lc-b.lw-live-under { border-radius: 0 var(--top, var(--ro)) var(--foot-r, var(--ro)) 0; }
+.lc-frame.arm-left > .lc-b.lw-live-under { border-radius: var(--top, var(--ro)) 0 0 var(--foot-r, var(--ro)); }
+.lc-frame > .lc-b:has(.lw-live-room.below) {
+  background: none;
+  box-shadow: none;
+}
+.lw-ground:has(> .lw-live-room.below) > i { display: none; }
+.lw-live-under > .lw-live-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  background: var(--panel-fill);
+  pointer-events: none;
+}
+/* Whose map it is, in the frame's bottom bar: at the bar's open end,
+   whatever else the bar says at the other; in a short bar the words stand
+   on two lines, never cut. */
+.lc-bar.bottom .lc-cap.lw-credit-line {
+  flex: 0 1 auto;
+  order: -1;
+  min-width: 0;
+  margin-right: auto;
+  font-size: 1.5vh;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  white-space: normal;
+  text-wrap: balance;
+  text-align: left;
+}
+/* Whose map it is, where no bar says it: quiet, but it can be read. In the map's lower left
+   corner, over the veil, and sized by the map it stands on. */
+.lw-live-room > .lw-credit {
+  position: absolute;
+  inset: 0;
+  z-index: 1001;
+  container-type: size;
+}
+.lw-credit > p {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  /* Two short lines and not one long one; more in a narrow map, where it
+     leaves the other corner free */
+  width: max-content;
+  max-width: min(64cqw, 52ch);
+  padding: 0.25em 0.6em 0.3em;
+  background: color-mix(in srgb, var(--panel-fill) 72%, transparent);
+  color: var(--aside);
+  font-size: clamp(10px, 3.4cqmin, 1.4vh);
+  line-height: 1.25;
+  text-align: left;
+}
+.lw-ground > i {
+  position: absolute;
+  inset: 0;
+  /* Over whatever a live map stacks inside itself */
+  z-index: 1000;
+  background: var(--panel-fill);
+}
+
+/* The room a map widget has, less what stands outside its field (labels
+   down a side, a scale under it): the widget sets --north, --east,
+   --south and --west. And the field in it: all of the room, or the
+   largest of its own shape. */
+.lw-room {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  padding: var(--north, 1.6vh) var(--east, 1.6vh) var(--south, 1.6vh) var(--west, 1.6vh);
+  overflow: hidden;
+}
+.lw-field {
+  position: relative;
+  width: 100cqw;
+  height: 100cqh;
+}
+.lw-field.shaped {
+  width: min(100cqw, 100cqh * var(--shape));
+  height: min(100cqh, 100cqw / var(--shape));
+}
+/* What the widget draws in lines, in the field's own pixels */
+.lw-draw {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+/* What is drawn past the field's edge is not shown */
+.lw-draw.kept { overflow: hidden; }
+
+/* The names on a map (names.tsx), each placed where it is clear */
+.lw-names {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lw-mapname {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3vh;
+  width: max-content;
+  /* Drawn smaller in a narrow field, but never too small to read */
+  font-size: max(1.5vh, 1.7vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--aside);
+  /* An edge of the panel's colour, so a line behind stops at the words */
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}
+.lw-mapname.major {
+  font-size: max(1.5vh, 2.3vh * var(--fit, 1));
+  color: var(--text);
+}
+.lw-mapname.stated { color: var(--state-words); }
+.lw-mapname.to-left { align-items: flex-end; }
+.lw-mapname.over,
+.lw-mapname.under { align-items: center; }
+.lw-mapname > b {
+  font-weight: inherit;
+  padding-bottom: 0.06em;
+}
+.lw-mapname > small {
+  font-size: 1.5vh;
+  letter-spacing: 0.04em;
+  color: var(--aside);
+}
+/* A name too long for the field on one line (names.tsx, `wraps`): on two,
+   as wide as the field lets it be */
+.lw-mapname.wraps { white-space: normal; text-wrap: balance; }
+.lw-mapname.wraps.to-left { text-align: right; }
+.lw-mapname.wraps.over,
+.lw-mapname.wraps.under { text-align: center; }
+/* No room for the lines under it, or for the name */
+.lw-mapname[data-short] > small { display: none; }
+/* How many more things in trouble the name stands for ("+2"): names.tsx */
+.lw-mapname > b > .lw-more {
+  margin-left: 0.45em;
+  font-style: normal;
+}
+.lw-mapname > b > .lw-more:empty { display: none; }
+/* The same on an area's own name */
+[data-label] .lw-more {
+  margin-left: 0.45em;
+  font-style: normal;
+}
+[data-label] .lw-more:empty { display: none; }
+.lw-mapname[data-off] { visibility: hidden; }
+
+/* How many names are missing, and how many of those are in trouble */
+.lw-unnamed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  gap: 1.2vh;
+  width: max-content;
+  padding: 0.35vh 0.7vh 0.45vh;
+  background: var(--panel-fill);
+  font-size: 1.5vh;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--note);
+}
+.lw-unnamed > b {
+  font-weight: inherit;
+  color: var(--state-words);
+}
+.lw-unnamed[data-stacked] {
+  flex-direction: column;
+  gap: 0.4vh;
+}
+.lw-unnamed[data-off] { visibility: hidden; }
+
+/* A label of the widget's own that made way for another (names.tsx) */
+[data-label][data-hid] { visibility: hidden; }
+
+/* What a map widget with nothing on it says */
+.lw-nothing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.3vh;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+
+/* A length on the ground, in the field's lower right corner */
+.lw-scale {
+  position: absolute;
+  right: 1.2vh;
+  bottom: 1.2vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4vh;
+  font-size: 1.5vh;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--note);
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+  pointer-events: none;
+}
+.lw-scale > b { font-weight: inherit; }
+.lw-scale > i {
+  width: 100%;
+  height: 0.8vh;
+  border: solid var(--leader);
+  border-width: 0 0.2vh 0.2vh;
+}
+
+/* A mark that answers a touch (rings.tsx): a ring in the colour of a touch
+   round it, as wide as a finger. It is a key like any other, so each look
+   colours and lights it as it does its keys; the middle is cut out of it
+   so that the mark and its own colour show */
+.lw-touch-ring {
+  /* A look may stand a lit block in its place to let its light spill; this one stays on its mark */
+  position: absolute !important;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  -webkit-mask: radial-gradient(circle closest-side, transparent 78%, #000 80%);
+  mask: radial-gradient(circle closest-side, transparent 78%, #000 80%);
+}

@@ -1,0 +1,72 @@
+/* The screen drawn from data (ComposedScreen.tsx): only what places things.
+   Every colour and every size of text is the theme's or the widget's. */
+
+.la-row {
+  grid-column: 1 / -1;
+  display: grid;
+  column-gap: var(--frame-gap);
+  min-width: 0;
+  min-height: 0;
+}
+/* A band is a run of its frame's rows; each widget in it stands on those
+   same rows, so that a row lines up with the arm wherever it is */
+.la-band {
+  display: grid;
+  grid-template-rows: subgrid;
+  column-gap: calc(var(--g) * 2);
+}
+.la-cell {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+/* A part with no rows of its own (a record sheet, a flow diagram) takes
+   the whole cell */
+.la-cell > :not(.lc-b) { grid-row: 1 / -1; min-width: 0; min-height: 0; }
+
+/* A part that is a frame of its own has the pane without another round it */
+.la-alone { height: 100%; grid-template-rows: minmax(0, 1fr); }
+
+/* A band's name, in the arm */
+.la-label {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  font-size: calc(1em * var(--fit, 1));
+}
+.la-label > .lw-fit { flex: 0 0 auto; white-space: nowrap; }
+/* A key in the arm: its word stands where the theme sets a key's words */
+.lc-key > .la-label { justify-content: inherit; }
+
+/* A part too dense to read answers a touch, as its key in the arm does
+   (dense.ts): the key says so by its colour, the part by nothing of its own */
+.la-opens { cursor: pointer; }
+
+/* A frame's reading in its bottom bar (ComposedScreen.tsx, FootBar): a
+   segment as wide as its words, and after it the blocks of an amount that
+   runs down or fills, which share the rest of the bar. The words are the
+   bar's own size, then the small print's, then that on two lines, then the
+   least there is: never cut. At the least there is no lead before them, and
+   they are the bar's own words in the bar's colour, since a piece of another
+   colour may not meet the corner. */
+.lc-bar.bottom > .lc-seg.la-foot-lead { flex: 0 0 auto; }
+.lc-bar.bottom > .lc-seg.la-foot { flex: 0 0 auto; justify-content: center; }
+.lc-bar.bottom > .lc-seg.la-foot.small .lc-cap,
+.lc-bar.bottom > .lc-seg.la-foot.two .lc-cap { font-size: 1.5vh; padding: 0 1vh; }
+.lc-bar.bottom > .lc-seg.la-foot.tight .lc-cap { font-size: 1.2vh; padding: 0 0.5vh; letter-spacing: 0.04em; }
+.lc-bar.bottom > .lc-seg.la-foot.two,
+.lc-bar.bottom > .lc-seg.la-foot.tight { flex: 0 1 auto; }
+.lc-bar.bottom > .lc-seg.la-foot.two .lc-cap,
+.lc-bar.bottom > .lc-seg.la-foot.tight .lc-cap {
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.05;
+  text-align: center;
+}
+.lc-bar.bottom > .lc-seg.la-run { flex: 1 1 auto; justify-content: center; }
+.lc-bar.bottom > .lc-seg.la-run .lc-cap { font-size: 1.5vh; padding: 0 0.6vh; }

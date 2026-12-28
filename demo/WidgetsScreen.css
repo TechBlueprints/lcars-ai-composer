@@ -1,0 +1,42 @@
+/* The gallery's own words are small print. */
+.demo-gallery {
+  grid-column: 1 / -1;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  color: var(--note);
+}
+.demo-gallery nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6vh 1.6vh;
+  padding-bottom: 1.2vh;
+  font-size: 1.9vh;
+  letter-spacing: 0.06em;
+}
+.demo-gallery nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.demo-gallery h2 {
+  margin: 1.6vh 0 1vh;
+  padding-bottom: 0.4vh;
+  border-bottom: 1px solid var(--grid);
+  font-size: 2.6vh;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.demo-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3vh 4vh;
+  align-items: flex-start;
+}
+.demo-stage { margin: 0; }
+.demo-stage > div { position: relative; }
+.demo-stage > figcaption {
+  margin-top: 0.8vh;
+  font-size: 1.7vh;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}

@@ -1,0 +1,100 @@
+/* The ice theme: what it draws of its own (the entries W1 to W6 in
+   themes/ice.rules.json, listed in rules/colour-ice.md). Written by hand.
+   Load it after themes/ice.css, which gives every piece its colour; this
+   file adds the shapes and the movement a rule cannot give.
+
+   Every colour here is one of the theme's, by name; the dark red a crisis
+   beats to is the colour table's, by value. Where it colours a piece past
+   the rules it sets --lcars-own on that piece, so that the check of a drawn
+   screen (src/audit.ts) leaves it alone. */
+
+/* ---- W1. A control has round ends ---- */
+
+/* Every finger in the film is on a piece with round ends, so a control has
+   them and nothing else has */
+[data-lcars-theme="ice"] :is(.lc-blk.lc-key.lc-key, .lc-bar > .lc-seg.lc-key.lc-key) { border-radius: 99vh; }
+[data-lcars-theme="ice"] .lc-a.lc-blk.lc-key.lc-key { border-radius: calc(var(--m, 4vh) * 0.55); }
+
+/* ---- W2. A bar's short end piece ---- */
+
+/* Salmon, and it says nothing. The corner is at the arm's end of a bar: its
+   first piece with the arm on the left, its last with the arm on the right.
+   That one touches the corner and is the frame's colour. */
+[data-lcars-theme="ice"] :is(
+  .arm-left > .lc-bar > .lc-seg:empty:not(:first-child, .grow, .lamp, .run, .lc-key, .lw-facing-bar),
+  .arm-right > .lc-bar > .lc-seg:empty:not(:last-child, .grow, .lamp, .run, .lc-key, .lw-facing-bar)
+) {
+  --piece-fill: var(--ic-salmon);
+  --lcars-own: end;
+}
+
+/* ---- W3. The order blocks stand in ---- */
+
+/* The names down an arm take three blues in turn, whatever shade a part gave
+   them: in the film's sidebars a block never matches the one beside it. A
+   control in the arm has a place in the turn. */
+[data-lcars-theme="ice"] .lc-a.lc-blk.label.t-normal:not(.lit) {
+  --piece-fill: var(--ic-azure);
+  --lcars-own: order;
+}
+[data-lcars-theme="ice"] .lc-a.lc-blk.label.t-normal:not(.lit):nth-child(3n + 2 of :is(.lc-a.label, .lc-a.lc-key)) { --piece-fill: var(--ic-steel); }
+[data-lcars-theme="ice"] .lc-a.lc-blk.label.t-normal:not(.lit):nth-child(3n of :is(.lc-a.label, .lc-a.lc-key)) { --piece-fill: var(--ic-pale); }
+/* A name that is not in an arm has no place in one */
+[data-lcars-theme="ice"] .lc-blk.label:not(.lc-a).t-normal:not(.lit) {
+  --piece-fill: var(--ic-azure);
+  --lcars-own: order;
+}
+
+/* ---- W4. A crisis beats ---- */
+
+/* Between its red and a dark red, with its cream edge on */
+[data-lcars-theme="ice"] .lc-blk.t-crisis {
+  box-shadow: inset 0 0 0 0.3vh var(--piece-edge, transparent);
+  animation: var(--crisis-beat, ic-beat) 1.2s steps(1, end) infinite;
+  --lcars-own: beat;
+}
+@keyframes ic-beat {
+  60% { background-color: #490812; }
+}
+
+/* ---- W5. What waits on a person breathes ---- */
+
+/* The outline fades to a third and back. The words stay. */
+[data-lcars-theme="ice"] :is(.lc-blk, .lc-readout).t-await {
+  --edge: 0.3vh;
+  --dim: color-mix(in srgb, var(--ic-cream) 35%, var(--ic-night));
+  box-shadow: inset 0 0 0 var(--edge) var(--piece-edge, transparent);
+  animation: ic-breathe 2.4s ease-in-out infinite;
+  --lcars-own: breath;
+}
+/* A boxed figure is hardly taller than its words: its own border and a hair
+   inside it, or the edge runs into the letters */
+[data-lcars-theme="ice"] .lc-readout.t-await { --edge: 0.1vh; }
+@keyframes ic-breathe {
+  50% {
+    border-color: var(--dim);
+    box-shadow: inset 0 0 0 var(--edge) var(--dim);
+  }
+}
+
+/* ---- W6. Words on the ground in a drawing ---- */
+
+/* A status line follows the rules. Words a drawing sets on the ground beside
+   what they name take that thing's colour: cyan while all is well. */
+[data-lcars-theme="ice"] .t-normal { --state-words: var(--ic-cyan); }
+/* A list's small print is steel blue */
+[data-lcars-theme="ice"] :where(.lw-watch-status, .lw-switch-code) { color: var(--ic-steel); }
+
+/* ---- W9. A name for a whole part of the frame ---- */
+
+/* A label some rows tall that names a part of the frame (`slab`) is the arm
+   itself with a name on it: the frame's blue, whatever its place in the
+   order (W3) */
+[data-lcars-theme="ice"] .lc-frame > .lc-a.lc-blk.label.slab.slab.slab.t-normal:not(.lit) {
+  --piece-fill: var(--frame);
+  --lcars-own: slab;
+}
+
+/* ---- W10. No small square in a corner ---- */
+
+[data-lcars-theme="ice"] .lc-notch { display: none; }

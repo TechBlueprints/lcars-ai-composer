@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Running text",
+  "description": "Words shown as they are written: they come in at the end, the letters get smaller as the text needs room, then the lines move up.",
+  "type": "object",
+  "required": ["text"],
+  "additionalProperties": false,
+  "properties": {
+    "text": { "type": "string", "maxLength": 2000, "description": "The words so far. A line break begins a new line." },
+    "state": { "enum": ["growing", "done", "broken"], "description": "More is coming; it is whole (the default); or it stopped before its end." }
+  }
+}

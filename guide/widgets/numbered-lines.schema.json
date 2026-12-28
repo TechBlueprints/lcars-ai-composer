@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Numbered lines",
+  "description": "A list read in order: a large numeral, a slanted tick and a line of words, one to a row.",
+  "type": "object",
+  "required": ["lines"],
+  "additionalProperties": false,
+  "properties": {
+    "start": { "type": "integer", "minimum": 0, "maximum": 99 },
+    "numbers": { "type": "boolean", "description": "False: no numeral and no tick, for lines that have no order." },
+    "empty": { "type": "string", "maxLength": 28 },
+    "lines": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "text": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Best under 26 characters." },
+          "note": { "type": "string", "maxLength": 6 },
+          "done": { "type": "boolean" },
+          "current": { "type": "boolean" },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] }
+        }
+      }
+    }
+  }
+}

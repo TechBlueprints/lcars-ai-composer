@@ -1,0 +1,301 @@
+{
+  "theme": "ziggy",
+  "status": "Draft for the owner's review, written 2026-12-24 from the rules of the owner's Ziggy screen as it stood that day, with the orb's five levels on a reading: the serious and concern steps are new. It covers every kind of piece the kit draws, and the kit's stylesheet for it, themes/ziggy.css, is written from this file.",
+  "about": {
+    "used": true,
+    "says": "A piece is the colour of what it is about, at rest and lit. Nothing else picks a piece's colour: there is no cycle of colours, no accent, and no colour picked to differ from a neighbour. A state can take a piece over: off is smoke, a crisis red, waiting on a person yellow.",
+    "basis": "decided",
+    "decided": "The owner, 2026-12-23: \"All of ziggy's colors are supposed to have a meaning\".",
+    "meanings": {
+      "generate": {
+        "means": "What is made here: power made on the spot, and what the screen picks or works out itself.",
+        "solid": "--zg-lime",
+        "deep": "--zg-lime-deep",
+        "words": "--zg-lime-words"
+      },
+      "load": {
+        "means": "What is being used: power drawn, and the level of a store.",
+        "solid": "--zg-orange",
+        "deep": "--zg-orange-deep",
+        "words": "--zg-orange-words"
+      },
+      "mission": {
+        "means": "The plan: a booking, a schedule, a job that runs unasked.",
+        "solid": "--zg-pink",
+        "deep": "--zg-pink-deep",
+        "words": "--zg-pink-words"
+      },
+      "link": {
+        "means": "What comes from outside, fetched over the network.",
+        "solid": "--zg-green",
+        "deep": "--zg-green-deep",
+        "words": "--zg-green-words"
+      },
+      "talk": {
+        "means": "What is said to the screen: a person's touch, and what a person or a device sends it.",
+        "solid": "--zg-cyan",
+        "deep": "--zg-cyan-deep",
+        "words": "--zg-cyan-words"
+      },
+      "tell": {
+        "means": "The screen telling you something: a row in crisis.",
+        "solid": "--zg-red",
+        "deep": "--zg-red-deep",
+        "words": "--zg-red-words"
+      },
+      "wait": {
+        "means": "Something waiting on a person.",
+        "solid": "--zg-yellow",
+        "deep": "--zg-yellow-deep",
+        "words": "--zg-yellow-words"
+      }
+    }
+  },
+  "control": {
+    "mark": "A control is a solid cyan block, because a touch is something said to the screen. A label that cannot be pressed is drawn down, so on an arm only a control is solid at rest.",
+    "pressed": "The control is lit for a moment.",
+    "focus": "A white outline.",
+    "ring": "--zg-white",
+    "basis": "kept"
+  },
+  "finishes": {
+    "resin": { "basis": "kept", "says": "A solid block is one piece of clear coloured resin, a little brighter along its top edge.", "image": "linear-gradient(180deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0) 42%, rgb(0 0 0 / 0.1))" },
+    "drawn-down": { "basis": "kept", "says": "A label at rest is the same resin, dark: its edge is fainter.", "image": "linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 42%)" },
+    "reading": { "basis": "kept", "says": "A block that holds a reading is not a piece of her suit. It has a light top edge and no shade at its foot.", "image": "linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 45%)" },
+    "lit": { "basis": "kept", "says": "A lit piece is its own colour, lighter in the middle, with a halo past its edges. Both grow with how strongly it is lit.", "image": "radial-gradient(ellipse 80% 130% at 50% 50%, color-mix(in srgb, var(--piece-fill) calc(90% - 40% * var(--lit, 0.85)), #fff), var(--piece-fill) 88%)", "glow": "0 0 0.5vh var(--piece-fill), 0 0 calc(2.6vh * var(--lit, 0.85)) calc(0.5vh * var(--lit, 0.85)) color-mix(in srgb, var(--piece-fill) 70%, transparent)" },
+    "spark": { "basis": "kept", "says": "A lit square of the strip is lit the same way, at one strength: it is small.", "image": "radial-gradient(ellipse 90% 90% at 50% 50%, color-mix(in srgb, var(--piece-fill) 55%, #fff), var(--piece-fill) 90%)", "glow": "0 0 0.5vh var(--piece-fill), 0 0 2vh 0.4vh color-mix(in srgb, var(--piece-fill) 70%, transparent)" }
+  },
+  "colours": {
+    "--zg-lime": { "means": "What is made here: power made on the spot, and what the screen picks or works out itself.", "pieces": ["frame", "strip", "lamp", "header", "label", "value", "gauge-head", "series", "plate", "bar-step"] },
+    "--zg-lime-deep": { "means": "A label about \"generate\" that cannot be pressed, at rest.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-lime-words": { "means": "The words on that label.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-orange": { "means": "What is being used: power drawn, and the level of a store. Also a reading that is serious.", "pieces": ["frame", "strip", "lamp", "header", "label", "value", "line", "readout", "level", "square", "gauge-head", "mark", "stroke", "scale-readout", "series", "plate", "bar-step"] },
+    "--zg-orange-deep": { "means": "A label about \"load\" that cannot be pressed, at rest.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-orange-words": { "means": "The words on that label.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-pink": { "means": "The plan: a booking, a schedule, a job that runs unasked.", "pieces": ["frame", "strip", "lamp", "header", "label", "value", "gauge-head", "series", "plate", "bar-step"] },
+    "--zg-pink-deep": { "means": "A label about \"mission\" that cannot be pressed, at rest.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-pink-words": { "means": "The words on that label.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-green": { "means": "What comes from outside, fetched over the network.", "pieces": ["frame", "strip", "lamp", "header", "label", "value", "gauge-head", "series", "plate", "bar-step"] },
+    "--zg-green-deep": { "means": "A label about \"link\" that cannot be pressed, at rest.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-green-words": { "means": "The words on that label.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-cyan": { "means": "What is said to the screen: a person's touch, and what a person or a device sends it.", "pieces": ["touch-ring", "frame", "strip", "lamp", "bar-key", "header", "label", "key", "value", "gauge-head", "open-key", "series", "plate", "bar-step"] },
+    "--zg-cyan-deep": { "means": "A label about \"talk\" that cannot be pressed, at rest.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-cyan-words": { "means": "The words on that label.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-red": { "means": "The screen telling you something: a row in crisis.", "pieces": ["frame", "strip", "lamp", "header", "label", "value", "gauge-head", "key", "series", "plate", "bar-step"] },
+    "--zg-red-deep": { "means": "A label about \"tell\" that cannot be pressed, at rest.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-red-words": { "means": "The words on that label.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-yellow": { "means": "Something waiting on a person. Also a reading with a concern, which does not blink.", "pieces": ["frame", "strip", "lamp", "header", "label", "value", "line", "readout", "level", "square", "gauge-readout", "gauge-head", "mark", "key", "stroke", "scale-readout", "series", "plate", "bar-step"] },
+    "--zg-yellow-deep": { "means": "A label about \"wait\" that cannot be pressed, at rest.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-yellow-words": { "means": "The words on that label.", "pieces": ["label"], "states": ["normal", "concern", "warning", "serious"] },
+    "--zg-blue": { "means": "A reading that is fine. Blue is the readings' alone.", "pieces": ["title", "clock", "value", "level", "bar-reading"] },
+    "--zg-ice": { "means": "A reading that is fine, as words and as the light end of a level.", "pieces": ["date", "line", "readout", "level", "square", "heading", "stroke", "scale-readout"] },
+    "--zg-white": { "means": "Words on blue and on red, and small bright marks. Also the words and lines about something that waits on a person.", "pieces": ["title", "clock", "cap", "dot", "label", "value", "readout", "gauge-head", "key", "figure", "line", "stroke", "plate", "bar-reading"] },
+    "--zg-amber": { "means": "A warning on a reading.", "pieces": ["value", "line", "readout", "level", "square", "mark", "stroke", "scale-readout"], "states": ["warning", "await"] },
+    "--zg-red-hot": { "means": "A crisis, as words, a level or a state square.", "pieces": ["line", "readout", "level", "square", "stroke", "scale-readout"], "states": ["crisis"] },
+    "--zg-void": { "means": "The ground of a panel, and words on a light block.", "pieces": ["caption", "header", "panel", "label", "key", "value", "readout", "gauge-readout", "gauge-head", "scale-readout", "plate", "bar-step"] },
+    "--zg-smoke": { "means": "A piece that is off.", "pieces": ["lamp", "label", "value", "gauge-head", "key", "plate", "bar-step"], "states": ["idle"] },
+    "--zg-grey": { "means": "Words about what is off, on a piece and on the void.", "pieces": ["label", "value", "line", "readout", "gauge-head", "key", "scale-readout", "plate", "bar-step"], "states": ["idle"] },
+    "--zg-bg": { "means": "Nothing: the ground, and every gap.", "pieces": ["screen"] },
+    "--zg-text": { "means": "Running text.", "pieces": ["text", "gauge-readout", "scale-readout"] },
+    "--zg-well": { "means": "The empty channel of a gauge.", "pieces": ["track"] },
+    "--zg-mark-red": { "means": "The mark where a scale's crisis range begins.", "pieces": ["mark"], "states": ["crisis"] },
+    "--zg-ice-1": { "means": "Structure: the place of something that is missing.", "pieces": ["vacant"] },
+    "--zg-ice-2": { "means": "Structure in a panel: an outline, a ruled line, a level with no reading.", "pieces": ["panel", "readout", "level", "square", "gauge-readout", "gauge-foot", "grid", "stroke", "scale-readout"] },
+    "--zg-ice-3": { "means": "Structure: a quiet line of a drawing.", "pieces": ["guide"] },
+    "--zg-ice-4": { "means": "Structure in a panel: ticks, a state square at rest.", "pieces": ["tick", "square"] },
+    "--zg-ice-5": { "means": "Structure in a panel: a scale's numbers.", "pieces": ["note", "scale-label", "leader"] },
+    "--zg-ice-6": { "means": "Structure in a panel: a second figure.", "pieces": ["gauge-foot", "edge"] }
+  },
+  "rules": [
+    { "id": "Z1", "piece": "screen", "state": "any", "fill": "--zg-bg", "basis": "kept", "says": "The screen and every gap are near black." },
+    { "id": "Z2", "piece": "frame", "state": "any", "fill": "@about", "basis": "decided", "says": "A frame's corners, bars and solid arm are the colour of what its contents are about.", "decided": "The owner, 2026-12-23: \"All of ziggy's colors are supposed to have a meaning\"." },
+    { "id": "Z3", "piece": "strip", "state": ["normal"], "fill": ["--zg-red", "--zg-orange", "--zg-yellow", "--zg-lime", "--zg-green", "--zg-cyan", "--zg-pink"], "basis": "kept", "says": "The strip in a bar has seven squares, one of each colour, in this order." },
+    { "id": "Z54", "piece": "strip", "state": ["active"], "fill": ["--zg-red", "--zg-orange", "--zg-yellow", "--zg-lime", "--zg-green", "--zg-cyan", "--zg-pink"], "lit": true, "finish": "spark", "basis": "kept", "says": "A square of the strip is lit while any piece of its colour is lit." },
+    { "id": "Z55", "piece": "caption", "state": "any", "ink": "--zg-void", "basis": "kept", "says": "The words in a bar are dark on the bar's colour." },
+    { "id": "Z56", "piece": "lamp", "state": ["normal"], "fill": "@about", "basis": "kept", "says": "A lamp is the colour of what its source is about: green for a source that is fetched, cyan for one that is sent." },
+    { "id": "Z57", "piece": "lamp", "state": ["active"], "fill": "@about", "lit": true, "basis": "kept", "says": "A lamp is lit for 90 seconds after its source delivers." },
+    { "id": "Z58", "piece": "lamp", "state": ["idle"], "fill": "--zg-smoke", "basis": "kept", "says": "A lamp is smoke while its source has nothing." },
+    { "id": "Z59", "piece": "bar-key", "state": ["normal"], "fill": "--zg-cyan", "basis": "kept", "says": "A piece of a bar that can be pressed is cyan." },
+    { "id": "Z60", "piece": "bar-key", "state": ["active"], "fill": "--zg-cyan", "lit": true, "basis": "kept", "says": "It is lit for a moment when pressed." },
+    { "id": "Z109", "piece": "bar-reading", "state": "any", "fill": "--zg-blue", "ink": "--zg-white", "finish": "reading", "basis": "kept", "says": "A reading in a frame's bottom bar is blue with white words, as the clock is." },
+    { "id": "Z110", "piece": "bar-step", "state": ["normal"], "fill": "@about", "ink": "--zg-void", "basis": "kept", "says": "A block the amount has come up to is the colour of what its frame is about." },
+    { "id": "Z111", "piece": "bar-step", "state": ["idle"], "fill": "--zg-smoke", "ink": "--zg-grey", "basis": "kept", "says": "A block the amount does not come up to is smoke, with grey words." },
+    { "id": "Z4", "piece": "title", "state": "any", "fill": "--zg-blue", "ink": "--zg-white", "finish": "reading", "basis": "kept", "says": "The title is a reading: a blue block in its frame's top bar, with white words." },
+    { "id": "Z5", "piece": "clock", "state": "any", "fill": "--zg-blue", "ink": "--zg-white", "finish": "reading", "basis": "kept", "says": "The time is a reading: a blue block in its frame's top bar, with white words." },
+    { "id": "Z6", "piece": "date", "state": "any", "ink": "--zg-ice", "basis": "kept", "says": "The date is ice blue, in the clock's block." },
+    { "id": "Z7", "piece": "header", "state": "any", "fill": "@about", "ink": "--zg-void", "finish": "resin", "basis": "decided", "says": "A header block is the colour of what it is about, solid, with dark words.", "decided": "The owner, 2026-12-23: \"All of ziggy's colors are supposed to have a meaning\"." },
+    { "id": "Z8", "piece": "panel", "state": "any", "fill": "--zg-void", "outline": "--zg-ice-2", "basis": "kept", "says": "A panel is the void inside a thin outline." },
+    { "id": "Z9", "piece": "text", "state": "any", "ink": "--zg-text", "basis": "kept", "says": "Running text in a panel is near white." },
+    { "id": "Z61", "piece": "note", "state": "any", "ink": "--zg-ice-5", "basis": "kept", "says": "Small print beside a line of words is ice blue, drawn down." },
+    { "id": "Z10", "piece": "track", "state": "any", "fill": "--zg-well", "basis": "kept", "says": "A gauge's empty channel is a dark blue well." },
+    { "id": "Z11", "piece": "tick", "state": "any", "fill": "--zg-ice-4", "basis": "kept", "says": "A scale's ticks are ice blue, drawn down." },
+    { "id": "Z12", "piece": "scale-label", "state": "any", "ink": "--zg-ice-5", "basis": "kept", "says": "A scale's numbers are ice blue, drawn down." },
+    { "id": "Z13", "piece": "cap", "state": "any", "fill": "--zg-white", "basis": "kept", "says": "The end of a gauge's level has a thin white cap." },
+    { "id": "Z14", "piece": "dot", "state": "any", "fill": "--zg-white", "basis": "kept", "says": "A lit dot is white. An unlit dot is the ground." },
+    { "id": "Z15", "piece": "label", "state": ["normal", "concern", "warning", "serious"], "fill": "@about-deep", "ink": "@about-words", "finish": "drawn-down", "basis": "decided", "says": "A label at rest is its colour drawn down, with words in the colour. A concern or a warning on its row does not change it: a warning lights no piece.", "decided": "The owner, 2026-12-24, shown a muted solid block and a dark block with coloured words for a label that cannot be pressed: \"A: dark, coloured words\".", "note": "A name in a widget that cannot be pressed is such a label, and is drawn down too. The owner, 2026-12-25, shown a watch list's names solid beside the same drawn down, and asked whether to take \"dimmed names\": \"yes\". Shown then a record sheet, whose own frame is made of such blocks, and a ring plot, both ways: \"the after on the right is better except for the rings\". So a record sheet's frame is drawn down as well. He has not been shown a table's headers or the groups of a key fan, which the rule also reaches." },
+    { "id": "Z16", "piece": "label", "state": ["active"], "fill": "@about", "ink": "--zg-void", "lit": true, "basis": "kept", "says": "A label is solid and lit while what it names is happening." },
+    { "id": "Z17", "piece": "label", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "kept", "says": "The label of a row that waits on a person is yellow, lit, and blinks." },
+    { "id": "Z18", "piece": "label", "state": ["crisis"], "fill": "--zg-red", "ink": "--zg-white", "lit": true, "blinks": true, "basis": "kept", "says": "The label of a row in crisis is red with white words, lit, and blinks." },
+    { "id": "Z19", "piece": "label", "state": ["idle"], "fill": "--zg-smoke", "ink": "--zg-grey", "basis": "kept", "says": "The label of a row that is off is smoke with grey words." },
+    { "id": "Z62", "piece": "key", "state": ["normal", "concern", "warning", "serious"], "fill": "--zg-cyan", "ink": "--zg-void", "finish": "resin", "basis": "kept", "says": "A block that can be pressed is solid cyan with dark words: a touch is something said to the screen." },
+    { "id": "Z63", "piece": "key", "state": ["active"], "fill": "--zg-cyan", "ink": "--zg-void", "lit": true, "basis": "kept", "says": "It is lit for a moment when pressed, and stays lit while it is the one chosen." },
+    { "id": "Z112", "piece": "touch-ring", "state": ["normal"], "fill": "--zg-cyan", "finish": "resin", "basis": "kept", "says": "The ring round a mark on a map that can be touched is cyan: a touch is something said to the screen." },
+    { "id": "Z113", "piece": "touch-ring", "state": ["active"], "fill": "--zg-cyan", "lit": true, "basis": "kept", "says": "It is lit for the moment after it is touched." },
+    { "id": "Z20", "piece": "value", "state": ["normal"], "fill": "--zg-blue", "ink": "--zg-white", "finish": "reading", "basis": "kept", "says": "A block that holds a reading is blue with white words. It is not a piece of the suit." },
+    { "id": "Z21", "piece": "value", "state": ["active"], "fill": "@about", "ink": "--zg-void", "lit": true, "basis": "kept", "says": "A value whose row is happening now is lit in the colour of what is happening." },
+    { "id": "Z22", "piece": "value", "state": ["concern"], "fill": "--zg-yellow", "ink": "--zg-void", "finish": "reading", "basis": "decided", "says": "A reading with a concern is a yellow block with dark words. It is not lit and does not blink.", "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five.", "open": "O6" },
+    { "id": "Z23", "piece": "value", "state": ["warning"], "fill": "--zg-amber", "ink": "--zg-void", "finish": "reading", "basis": "kept", "says": "A reading with a warning is an amber block with dark words. It is not lit." },
+    { "id": "Z24", "piece": "value", "state": ["serious"], "fill": "--zg-orange", "ink": "--zg-void", "finish": "reading", "basis": "decided", "says": "A reading that is serious is an orange block with dark words. It is not lit.", "decided": "The owner, 2026-12-24: \"Ok, blue,.yellow or amber, orange, red . Those are the levels to use\".", "open": "O2" },
+    { "id": "Z25", "piece": "value", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "kept", "says": "A value that waits on a person is yellow, lit, and blinks.", "open": "O6" },
+    { "id": "Z26", "piece": "value", "state": ["crisis"], "fill": "--zg-red", "ink": "--zg-white", "lit": true, "blinks": true, "basis": "kept", "says": "A reading in crisis is a red block with white words, lit, and blinks." },
+    { "id": "Z27", "piece": "value", "state": ["idle"], "fill": "--zg-smoke", "ink": "--zg-grey", "basis": "kept", "says": "A value with nothing behind it is smoke with grey words." },
+    { "id": "Z28", "piece": "line", "state": ["normal", "active"], "ink": "--zg-ice", "basis": "kept", "says": "A status line is ice blue while all is well." },
+    { "id": "Z29", "piece": "line", "state": ["concern"], "ink": "--zg-yellow", "basis": "proposed", "says": "A status line with a concern is yellow, like its reading.", "open": "O6" },
+    { "id": "Z30", "piece": "line", "state": ["warning"], "ink": "--zg-amber", "basis": "kept", "says": "A status line with a warning is amber." },
+    { "id": "Z31", "piece": "line", "state": ["serious"], "ink": "--zg-orange", "basis": "decided", "says": "A status line that is serious is orange.", "decided": "The owner, 2026-12-24: \"Ok, blue,.yellow or amber, orange, red . Those are the levels to use\".", "open": "O2" },
+    { "id": "Z32", "piece": "line", "state": ["crisis"], "ink": "--zg-red-hot", "basis": "kept", "says": "A status line in crisis is the lighter red." },
+    { "id": "Z33", "piece": "line", "state": ["idle"], "ink": "--zg-grey", "basis": "decided", "says": "A status line that is off is the same grey as the words on a piece that is off.", "decided": "The owner, 2026-12-25, told that words about what is off were too faint to read in four themes, this one among them: \"Yes, fix all four\"." },
+    { "id": "Z64", "piece": "readout", "state": ["normal", "active"], "ink": "--zg-white", "outline": "--zg-ice", "basis": "kept", "says": "A boxed figure has white words in an ice blue outline." },
+    { "id": "Z65", "piece": "readout", "state": ["concern"], "ink": "--zg-yellow", "outline": "--zg-yellow", "basis": "decided", "says": "A boxed figure with a concern is yellow, words and outline.", "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five.", "open": "O6" },
+    { "id": "Z66", "piece": "readout", "state": ["warning"], "ink": "--zg-amber", "outline": "--zg-amber", "basis": "kept", "says": "A boxed figure with a warning is amber, words and outline." },
+    { "id": "Z67", "piece": "readout", "state": ["serious"], "ink": "--zg-orange", "outline": "--zg-orange", "basis": "proposed", "says": "A boxed figure that is serious is orange, words and outline.", "note": "It follows the status line (Z31). No screen draws one yet.", "open": "O2" },
+    { "id": "Z68", "piece": "readout", "state": ["crisis"], "ink": "--zg-red-hot", "outline": "--zg-red-hot", "basis": "proposed", "says": "A boxed figure in crisis is the lighter red, words and outline.", "note": "It follows the status line (Z32). No screen draws one yet." },
+    { "id": "Z69", "piece": "readout", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "kept", "says": "A boxed figure that waits on a person is a yellow block with dark words, lit, and blinks.", "open": "O6" },
+    { "id": "Z70", "piece": "readout", "state": ["idle"], "ink": "--zg-grey", "outline": "--zg-ice-2", "basis": "proposed", "says": "A boxed figure that is off is grey in a faint outline.", "note": "It follows the status line (Z33) and the panel (Z8). No screen draws one yet." },
+    { "id": "Z34", "piece": "level", "state": ["normal", "active"], "fill": "--zg-blue", "runsTo": "--zg-ice", "basis": "kept", "says": "A gauge's level runs from blue to ice blue while it is in range." },
+    { "id": "Z35", "piece": "level", "state": ["concern"], "fill": "--zg-yellow", "basis": "decided", "says": "A gauge's level with a concern is yellow.", "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five.", "open": "O6" },
+    { "id": "Z36", "piece": "level", "state": ["warning", "await"], "fill": "--zg-amber", "basis": "kept", "says": "A gauge's level with a warning is amber." },
+    { "id": "Z37", "piece": "level", "state": ["serious"], "fill": "--zg-orange", "basis": "decided", "says": "A gauge's level that is serious is orange.", "decided": "The owner, 2026-12-24: \"Ok, blue,.yellow or amber, orange, red . Those are the levels to use\".", "open": "O2" },
+    { "id": "Z38", "piece": "level", "state": ["crisis"], "fill": "--zg-red-hot", "basis": "kept", "says": "A gauge's level in crisis is the lighter red." },
+    { "id": "Z39", "piece": "level", "state": ["idle"], "fill": "--zg-ice-2", "basis": "kept", "says": "A gauge with no reading has a dark level." },
+    { "id": "Z40", "piece": "square", "state": ["normal"], "fill": "--zg-ice-4", "basis": "kept", "says": "A readout's state square is ice blue, drawn down, while there is nothing to say." },
+    { "id": "Z41", "piece": "square", "state": ["active"], "fill": "--zg-ice", "basis": "kept", "says": "A readout's state square is ice blue for the row in use." },
+    { "id": "Z42", "piece": "square", "state": ["concern"], "fill": "--zg-yellow", "basis": "decided", "says": "A readout's state square with a concern is yellow.", "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five.", "open": "O6" },
+    { "id": "Z43", "piece": "square", "state": ["warning", "await"], "fill": "--zg-amber", "basis": "kept", "says": "A readout's state square with a warning is amber." },
+    { "id": "Z44", "piece": "square", "state": ["serious"], "fill": "--zg-orange", "basis": "decided", "says": "A readout's state square that is serious is orange.", "decided": "The owner, 2026-12-24: \"Ok, blue,.yellow or amber, orange, red . Those are the levels to use\".", "open": "O2" },
+    { "id": "Z45", "piece": "square", "state": ["crisis"], "fill": "--zg-red-hot", "basis": "kept", "says": "A readout's state square in crisis is the lighter red." },
+    { "id": "Z46", "piece": "square", "state": ["idle"], "fill": "--zg-ice-2", "basis": "kept", "says": "A readout's state square is dark when the row is off." },
+    { "id": "Z71", "piece": "gauge-readout", "state": ["normal", "active", "concern", "warning", "serious", "crisis", "idle"], "ink": "--zg-text", "outline": "--zg-ice-2", "basis": "kept", "says": "The boxed figure over a gauge keeps its near-white words and faint outline. Its square says the state." },
+    { "id": "Z72", "piece": "gauge-readout", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "kept", "says": "The boxed figure over a gauge that waits on a person is a yellow block with dark words, lit, and blinks." },
+    { "id": "Z73", "piece": "gauge-foot", "state": "any", "ink": "--zg-ice-6", "outline": "--zg-ice-2", "basis": "kept", "says": "The second figure at a gauge's foot is ice blue, a little drawn down, in a faint outline." },
+    { "id": "Z47", "piece": "gauge-head", "state": ["normal", "concern", "warning", "serious"], "fill": "@about", "ink": "--zg-void", "finish": "resin", "basis": "kept", "says": "The block that names a gauge is the colour of what the gauge is about: orange for a store's level. A concern or a warning does not change it.", "open": "O5" },
+    { "id": "Z48", "piece": "gauge-head", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "proposed", "says": "The block that names a gauge that waits on a person is yellow, lit, and blinks." },
+    { "id": "Z49", "piece": "gauge-head", "state": ["crisis"], "fill": "--zg-red", "ink": "--zg-white", "lit": true, "basis": "kept", "says": "The block that names a gauge in crisis is red with white words, lit." },
+    { "id": "Z74", "piece": "gauge-head", "state": ["active"], "fill": "@about", "ink": "--zg-void", "lit": true, "basis": "kept", "says": "The block that names a gauge is lit while what it names is happening." },
+    { "id": "Z75", "piece": "gauge-head", "state": ["idle"], "fill": "--zg-smoke", "ink": "--zg-grey", "basis": "kept", "says": "The block that names a gauge with no reading is smoke with grey words." },
+    { "id": "Z50", "piece": "mark", "state": ["concern"], "fill": "--zg-yellow", "basis": "decided", "says": "The mark where a scale's concern range begins is yellow, at all times.", "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five.", "open": "O6" },
+    { "id": "Z51", "piece": "mark", "state": ["warning"], "fill": "--zg-amber", "basis": "kept", "says": "The mark where a scale's warning range begins is amber, at all times." },
+    { "id": "Z52", "piece": "mark", "state": ["serious"], "fill": "--zg-orange", "basis": "decided", "says": "The mark where a scale's serious range begins is orange, at all times.", "decided": "The owner, 2026-12-24: \"Ok, blue,.yellow or amber, orange, red . Those are the levels to use\".", "open": "O2" },
+    { "id": "Z53", "piece": "mark", "state": ["crisis"], "fill": "--zg-mark-red", "basis": "kept", "says": "The mark where a scale's crisis range begins is dark red, at all times." },
+    { "id": "Z76", "piece": "key", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "kept", "says": "A key that waits on a person is yellow, lit, and blinks, like a label.", "open": "O6" },
+    { "id": "Z77", "piece": "key", "state": ["crisis"], "fill": "--zg-red", "ink": "--zg-white", "lit": true, "blinks": true, "basis": "kept", "says": "A key about something in crisis is red with white words, lit, and blinks, like a label." },
+    { "id": "Z78", "piece": "key", "state": ["idle"], "fill": "--zg-smoke", "ink": "--zg-grey", "basis": "kept", "says": "A key that cannot be pressed now is smoke with grey words." },
+    { "id": "Z79", "piece": "figure", "state": "any", "ink": "--zg-white", "basis": "kept", "says": "A number drawn large on the ground is white." },
+    { "id": "Z80", "piece": "heading", "state": "any", "ink": "--zg-ice", "basis": "kept", "says": "The name of a drawing or a record, on the ground, is ice blue." },
+    { "id": "Z81", "piece": "grid", "state": "any", "fill": "--zg-ice-2", "basis": "kept", "says": "A line ruled across a drawing is a faint ice blue, like a panel's outline." },
+    { "id": "Z82", "piece": "guide", "state": "any", "fill": "--zg-ice-3", "basis": "kept", "says": "A quiet line of a drawing, such as a dial's rim, is ice blue, drawn well down." },
+    { "id": "Z83", "piece": "leader", "state": "any", "fill": "--zg-ice-5", "basis": "kept", "says": "A line from a thing to its name is ice blue, drawn down, like the small print it leads to." },
+    { "id": "Z84", "piece": "edge", "state": "any", "fill": "--zg-ice-6", "basis": "kept", "says": "The outline of what is drawn, and its main line, is ice blue, a little drawn down." },
+    { "id": "Z85", "piece": "open-key", "state": "any", "ink": "--zg-cyan", "basis": "kept", "says": "The word in a key drawn as an outline is the key's own cyan." },
+    { "id": "Z86", "piece": "vacant", "state": "any", "fill": "--zg-ice-1", "basis": "kept", "says": "The place of something that is missing is the faintest ice blue." },
+    { "id": "Z87", "piece": "stroke", "state": ["normal", "active"], "fill": "--zg-ice", "basis": "kept", "says": "A line, a mark or an area that shows a reading is ice blue while all is well: her blue itself is too dark for a thin line on the void." },
+    { "id": "Z88", "piece": "stroke", "state": ["concern"], "fill": "--zg-yellow", "basis": "decided", "says": "One with a concern is yellow.", "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five.", "open": "O6" },
+    { "id": "Z89", "piece": "stroke", "state": ["warning"], "fill": "--zg-amber", "basis": "proposed", "says": "One with a warning is amber." },
+    { "id": "Z90", "piece": "stroke", "state": ["serious"], "fill": "--zg-orange", "basis": "decided", "says": "One that is serious is orange.", "decided": "The owner, 2026-12-24: \"Ok, blue,.yellow or amber, orange, red . Those are the levels to use\".", "open": "O2" },
+    { "id": "Z91", "piece": "stroke", "state": ["crisis"], "fill": "--zg-red-hot", "basis": "kept", "says": "One in crisis is the lighter red." },
+    { "id": "Z92", "piece": "stroke", "state": ["idle"], "fill": "--zg-ice-2", "basis": "kept", "says": "One that is off is dark, like a gauge's level with no reading." },
+    { "id": "Z93", "piece": "line", "state": ["await"], "ink": "--zg-white", "basis": "decided", "says": "A status line about something that waits on a person is white. In amber it could not be told from a warning beside it.", "decided": "The owner, 2026-12-25, shown a table with the words about something waiting in white beside the same in amber, and asked whether to take \"white waiting words\": \"yes\".", "note": "What was shown was a table's words. A status line in a frame follows the same rule, and so do the words of every widget." },
+    { "id": "Z94", "piece": "stroke", "state": ["await"], "fill": "--zg-white", "basis": "decided", "says": "A line, a mark or an area about something that waits on a person is white, like its words.", "decided": "The owner, 2026-12-25, shown a table with the words about something waiting in white beside the same in amber, and asked whether to take \"white waiting words\": \"yes\".", "note": "What was asked about was the words. The lines and marks follow them, as they did in amber, and as her screen draws them." },
+    { "id": "Z95", "piece": "scale-readout", "state": ["normal"], "ink": "--zg-text", "outline": "--zg-ice-2", "basis": "kept", "says": "The boxed figure under a zone scale has near-white words in a faint outline while there is nothing to say." },
+    { "id": "Z96", "piece": "scale-readout", "state": ["active"], "ink": "--zg-ice", "outline": "--zg-ice-2", "basis": "decided", "says": "For the scale in use its words are ice blue.", "decided": "The owner, 2026-12-25, shown a zone scale whose boxed figure took its state's colour beside one whose figure stayed pale, and asked whether to take \"the coloured figure\": \"yes\"." },
+    { "id": "Z97", "piece": "scale-readout", "state": ["concern"], "ink": "--zg-yellow", "outline": "--zg-ice-2", "basis": "decided", "says": "With a concern its words are yellow. The figure is what is read from across a room, so it says the state itself, as its square does.", "decided": "The owner, 2026-12-25, shown a zone scale whose boxed figure took its state's colour beside one whose figure stayed pale, and asked whether to take \"the coloured figure\": \"yes\"." },
+    { "id": "Z98", "piece": "scale-readout", "state": ["warning"], "ink": "--zg-amber", "outline": "--zg-ice-2", "basis": "decided", "says": "With a warning its words are amber.", "decided": "The owner, 2026-12-25, shown a zone scale whose boxed figure took its state's colour beside one whose figure stayed pale, and asked whether to take \"the coloured figure\": \"yes\"." },
+    { "id": "Z99", "piece": "scale-readout", "state": ["serious"], "ink": "--zg-orange", "outline": "--zg-ice-2", "basis": "decided", "says": "When it is serious its words are orange.", "decided": "The owner, 2026-12-25, shown a zone scale whose boxed figure took its state's colour beside one whose figure stayed pale, and asked whether to take \"the coloured figure\": \"yes\"." },
+    { "id": "Z100", "piece": "scale-readout", "state": ["crisis"], "ink": "--zg-red-hot", "outline": "--zg-ice-2", "basis": "decided", "says": "In crisis its words are the lighter red.", "decided": "The owner, 2026-12-25, shown a zone scale whose boxed figure took its state's colour beside one whose figure stayed pale, and asked whether to take \"the coloured figure\": \"yes\"." },
+    { "id": "Z101", "piece": "scale-readout", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "kept", "says": "One that waits on a person is a yellow block with dark words, lit, and blinks, like the figure over a gauge." },
+    { "id": "Z102", "piece": "scale-readout", "state": ["idle"], "ink": "--zg-grey", "outline": "--zg-ice-2", "basis": "kept", "says": "One that is off has grey words." },
+    { "id": "Z103", "piece": "series", "state": ["normal"], "fill": "@about", "basis": "decided", "says": "A second set of data in a drawing is the colour of what it is about, solid. It is data and not a name: drawn down like a label it could hardly be seen.", "decided": "The owner, 2026-12-25, shown a ring plot whose second set was solid beside the same drawn down like a label: \"the after on the right is better except for the rings. Those were more visible on the left\"." },
+    { "id": "Z104", "piece": "plate", "state": ["normal", "concern", "warning", "serious"], "fill": "@about", "ink": "--zg-void", "finish": "resin", "basis": "decided", "says": "A plate (the header of a table's column, a block of a widget's own frame) is the colour of what it is about, solid, like a header block: it is not the name of a row, and is not drawn down like a label.", "decided": "The owner, 2026-12-25, asked whether a table's headers, dimmed in widgets but solid on the home screens, should be solid everywhere, and whether a record sheet's frame should go back to solid as frames are elsewhere: \"yes same everywhere\" to each.", "note": "Shown a record sheet both ways earlier that day he had preferred its frame drawn down; the later answer stands. A key fan's groups were not put to him and are labels still." },
+    { "id": "Z105", "piece": "plate", "state": ["active"], "fill": "@about", "ink": "--zg-void", "lit": true, "basis": "kept", "says": "A plate is lit while what it stands for is happening, like a label." },
+    { "id": "Z106", "piece": "plate", "state": ["await"], "fill": "--zg-yellow", "ink": "--zg-void", "lit": true, "blinks": true, "basis": "kept", "says": "A plate for something that waits on a person is yellow, lit, and blinks, like a label." },
+    { "id": "Z107", "piece": "plate", "state": ["crisis"], "fill": "--zg-red", "ink": "--zg-white", "lit": true, "blinks": true, "basis": "kept", "says": "A plate for something in crisis is red with white words, lit, and blinks, like a label." },
+    { "id": "Z108", "piece": "plate", "state": ["idle"], "fill": "--zg-smoke", "ink": "--zg-grey", "basis": "kept", "says": "A plate for something that is off is smoke with grey words, like a label." }
+  ],
+  "limits": [
+    { "id": "L1", "basis": "kept", "says": "Two colours never meet without a gap. Pieces that touch are one piece in one colour." },
+    { "id": "L2", "basis": "kept", "says": "Blue is the readings' alone. No piece of a frame is blue." },
+    { "id": "L3", "basis": "kept", "says": "A piece is lit only while what it is about is happening. Nothing is lit by a timer." },
+    { "id": "L4", "basis": "kept", "says": "A warning lights no piece. It is read from the reading." },
+    { "id": "L5", "basis": "proposed", "says": "Yellow words say a concern and nothing else. Until 2026-12-24 the rule was that text is never yellow. That rule rested on her hair having no yellow, and her hair has the orb's five colours now." },
+    { "id": "L6", "basis": "kept", "says": "Red is on no piece at rest." },
+    { "id": "L7", "basis": "decided", "decided": "The owner, 2026-12-24: \"Ziggys theme is just for Ziggy. It could be informed by the other themes but not the inverse\".", "says": "No other theme takes a colour or a rule from this one." }
+  ],
+  "open": [
+    {
+      "id": "O2",
+      "question": "Serious is orange, and orange already means load. Can the two share it?",
+      "today": "The draft uses the handlink's orange for both. A reading that is serious is an orange block, line, level or square; a piece about load is an orange frame, header or label. Orange words on the void measure 6.5 to 1. The demo's sheet of pieces draws both: a serious value and a lit load block are the same orange, and only the light and the words tell them apart.",
+      "options": [
+        "Share the one orange",
+        "A second orange for serious, from her hair rather than the handlink"
+      ],
+      "recommended": "Decide it on the demo's sheet of pieces, which draws both."
+    },
+    {
+      "id": "O6",
+      "question": "Yellow now says two things: a concern, and something waiting on a person. Are they told apart well enough?",
+      "today": "A concern is a steady yellow block, level, square or mark, with a yellow status line. Waiting on a person is a yellow block that is lit and blinks, with white words and lines beside it: the owner chose white for those on 2026-12-25, since in amber they could not be told from a warning's. He was asked about the words, not about the two yellows, so this stays open. Yellow words are new: her rules said text is never yellow. Yellow words on the void measure 13.6 to 1. Her look page keeps the two apart the same way: yellow in her hair is a concern, and on her clothes it is something waiting on a person. Her screen already has both yellows: a UV pill of 3 to 5, and a booking still to book. The demo's sheet of pieces draws both.",
+      "options": [
+        "Keep both as drafted",
+        "Change how waiting on a person is drawn"
+      ],
+      "recommended": "Decide it on the demo's sheet of pieces, which draws both."
+    },
+    {
+      "id": "O5",
+      "question": "Does the block that names a gauge change when the gauge has a concern or a warning, or is serious?",
+      "today": "The rules say a warning lights no piece, and the draft leaves the block its own colour. Her own screen did the same on 2026-12-24, drawn with each step forced: the block kept its colour through a concern, a warning and serious, and turned red only for a crisis.",
+      "options": [
+        "Leave it its own colour",
+        "It takes the state's colour"
+      ],
+      "recommended": "Leave it. The level beside it already shows the state."
+    }
+  ],
+  "settled": [
+    {
+      "id": "S1",
+      "question": "How many levels does a reading have?",
+      "chose": "Five, the orb's and her hair's: blue while all is well, then yellow, amber, orange and red.",
+      "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five."
+    },
+    {
+      "id": "O1",
+      "question": "Is a warning amber or yellow?",
+      "chose": "Amber. Yellow is the step before it.",
+      "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five."
+    },
+    {
+      "id": "O3",
+      "question": "What are the steps called?",
+      "chose": "Warning, serious, crisis for amber, orange and red. The yellow step is called concern, the word her handlink notes and her look page both use. Other words for a state are mapped to these.",
+      "decided": "The owner, 2026-12-24, asked what the three steps are called: \"Warning, serious, crisis\"; then: \"and then you should map other words like alert, attention to those as well\"."
+    },
+    {
+      "id": "O4",
+      "question": "A pill on a five-step scale has yellow and amber as two steps. Does it keep five?",
+      "chose": "Yes. A reading has the same five now. The kit has no pill piece yet.",
+      "decided": "The owner, 2026-12-24, shown that her handlink notes gave the orb five colours and her look page gave her hair four: \"use the 5 colors.\"; then: \"she should have 5 levels.\" Her look page was changed that day to give her hair the same five."
+    },
+    {
+      "id": "S2",
+      "question": "How faint may words about what is off be?",
+      "chose": "Light enough to read: one grey, on a piece and on the void. A mark, a line or a level that is off stays dark.",
+      "decided": "The owner, 2026-12-25, told that words about what is off were too faint to read in four themes, this one among them: \"Yes, fix all four\"."
+    }
+  ],
+  "own": [
+    {"id": "W1", "kind": "colour", "in": "own", "what": "A picture's outline says whose picture it is", "basis": "decided", "decided": "The owner, 2026-12-25, of the strips over pictures: \"dont feel very lcars, maybe due to the solo color\"; shown the outline and the drawn-down label on two screens: \"Build it\".", "says": "The thin line round a picture is the colour of what the picture is about, seven tenths of it over the void, so that the strip above stays the brighter piece. What a strip says about its picture beside the name (who took it, what kind of place it is) is a label at rest and is drawn down as one (Z15), which gives the strip a second tone."},
+    {"id": "W2", "kind": "shape", "in": "own", "what": "No small square in a corner", "basis": "decided", "decided": "The owner, 2026-12-25: \"I thought the small square meant it was clickable? IF not, get rid of it\". Every frame had it, whatever it held, and nothing there can be pressed.", "says": "The small square of the ground set into a frame's top corner is the grey look's. It is not drawn."}
+  ]
+}

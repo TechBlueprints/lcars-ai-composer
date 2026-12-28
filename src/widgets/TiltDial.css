@@ -1,0 +1,66 @@
+/* Tilt dial (TiltDial.tsx). The part works out every place in pixels.
+   The dial and the scales are thin lines in the greys; a pointer, the bar
+   and a figure are readings, in a state's colour when there is one; the
+   stretch that counts as level is a reading's colour, drawn down.
+
+   Measured on the designers' flat sheet in the purple colours, with the
+   dial's radius as 1: the curved scale runs from 1.17 to 1.32, 45
+   degrees to each side; the pointer 0.1 high; the straight scale stands
+   1.13 to 1.36 from the middle and reaches 0.78 up and down. */
+
+.lw-tilt { min-height: 0; }
+.lw-tilt-room {
+  position: relative;
+  height: 100%;
+}
+.lw-tilt-room > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.lw-tilt-disc {
+  fill: none;
+  stroke: var(--guide);
+}
+.lw-tilt-tick {
+  fill: none;
+  stroke: var(--tick);
+}
+.lw-tilt-tick.main { stroke: var(--edge); }
+.lw-tilt-word {
+  fill: var(--aside);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lw-tilt-word.side { text-anchor: start; }
+.lw-tilt-level { fill: color-mix(in srgb, var(--reading) 60%, var(--ground)); }
+.lw-tilt-bar {
+  fill: none;
+  stroke: var(--reading);
+}
+.lw-tilt-point { fill: var(--reading); }
+:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await, .t-idle) > .lw-tilt-bar { stroke: var(--state); }
+:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await, .t-idle) > .lw-tilt-point { fill: var(--state); }
+
+.lw-tilt-middle {
+  position: absolute;
+  display: grid;
+  transform: translate(-50%, -50%);
+}
+.lw-tilt-reading {
+  display: grid;
+  justify-items: center;
+}
+.lw-tilt-value,
+.lw-tilt-way {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  line-height: 1.12;
+  white-space: nowrap;
+  color: var(--reading);
+}
+.lw-tilt-way { color: var(--text); }
+.lw-tilt-reading:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) > span { color: var(--state-words); }
+.lw-tilt-reading.t-idle > span { color: var(--state-words); }
+.lw-tilt-reading .lw-fit { flex: none; }

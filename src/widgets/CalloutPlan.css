@@ -1,0 +1,176 @@
+/* Callout plan (CalloutPlan.tsx). The part works out every place in
+   pixels; this gives the weights and the colours. The object's outline is
+   the lightest of the theme's greys and its line work a middle one; a
+   line to a label is small print's grey; a part or a point in a state
+   takes that state's colour. A second view is drawn the same way. */
+
+.lw-cp {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.lw-cp svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* One line round all the body's shapes: each is drawn with a line twice
+   the weight, then all are filled with the ground, which covers every
+   line that lies inside another shape */
+.lw-cp-edge > * {
+  fill: var(--edge);
+  stroke: var(--edge);
+  stroke-width: 1vh;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.lw-cp-fill > * { fill: var(--ground); }
+
+.lw-cp-part {
+  fill: none;
+  stroke: var(--tick);
+  stroke-width: 0.22vh;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.lw-cp-part[class*="t-"] {
+  fill: color-mix(in srgb, var(--state) 34%, transparent);
+  stroke: var(--state);
+  stroke-width: 0.3vh;
+}
+.lw-cp-part.t-idle { fill: none; }
+
+/* The brighter of two line colours */
+.lw-cp-part.strong:not([class*="t-"]) {
+  stroke: var(--edge);
+  stroke-width: 0.3vh;
+}
+
+/* A bracket along a stretch, and its name in the line */
+.lw-cp-bracket {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 0.25vh;
+}
+.lw-cp-bracket[class*="t-"] { stroke: var(--state); }
+.lw-cp-span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.3vh;
+  padding: 0 0.5vh 0.1em;
+  transform: translate(-50%, -50%);
+  font-size: calc(1.6vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: clip visible;
+  color: var(--text);
+  background: var(--ground);
+  box-shadow: inset 0 0 0 0.2vh var(--leader);
+}
+.lw-cp-span[class*="t-"] {
+  color: var(--state-words);
+  box-shadow: inset 0 0 0 0.25vh var(--state);
+}
+.lw-cp-span > .lw-fit { flex: none; }
+/* A name too long for its bracket has the whole of it, letters closed up;
+   what is still too long is cut at its far end, not at both */
+.lw-cp-span.tight {
+  justify-content: safe center;
+  padding: 0 0.2vh 0.1em;
+  letter-spacing: 0;
+}
+/* Still too long: two lines at the least size in a higher box, which is as
+   wide as its words where even that is wider than the bracket. Nothing is
+   cut. 2.9vh keeps it clear of the next row of brackets, 3vh away */
+.lw-cp-span.lines {
+  width: max-content;
+  height: 2.9vh;
+  padding-bottom: 0;
+  font-size: calc(1.6vh * 0.75);
+  line-height: 0.95;
+  text-align: center;
+  overflow: visible;
+}
+
+.lw-cp-call path {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 0.2vh;
+}
+.lw-cp-call circle { fill: var(--leader); }
+.lw-cp-call[class*="t-"] path { stroke: var(--state); }
+.lw-cp-call[class*="t-"] circle { fill: var(--state); }
+
+.lw-cp-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  font-size: calc(1.7vh * var(--big, 1) * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--text);
+}
+/* A state's class follows a space: "at-right" has "t-" in it too */
+.lw-cp-label[class*=" t-"] { color: var(--state-words); }
+.lw-cp-label.t-idle { color: var(--state-words); }
+.lw-cp-label > .lw-fit {
+  flex: none;
+  display: flex;
+  gap: 0.7em;
+  white-space: nowrap;
+}
+/* A reading stands at the label's end nearest the object, so the readings
+   of one edge line up at one upright; it is the brightest words unless
+   the point is in a state */
+.lw-cp-label b {
+  font-weight: inherit;
+  color: var(--bright);
+}
+.lw-cp-label b { text-align: right; }
+.lw-cp-label[class*=" t-"] b { color: inherit; }
+.lw-cp-label.at-right b {
+  order: -1;
+  text-align: left;
+}
+
+/* What a view is, under it or over it */
+.lw-cp-view {
+  position: absolute;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  font-size: 1.6vh;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: var(--note);
+}
+/* A line that runs behind the name is broken by it */
+.lw-cp-view > span {
+  padding: 0.3vh 0.9vh;
+  background: var(--ground);
+}
+
+.lw-cp-none.lc-line {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.3vh;
+}
+
+/* A boxed label: a reading that belongs to a part, or a notice about one.
+   The box fills its row, so its edge is thin and the words stand in the
+   middle of it: a capital sits high in its line. */
+.lw-cp-label.boxed > .lw-fit {
+  padding: 0.12em 0.45em 0.16em;
+  box-shadow: inset 0 0 0 0.1vh var(--leader);
+}
+.lw-cp-label.boxed[class*=" t-"] > .lw-fit { box-shadow: inset 0 0 0 0.1vh currentColor; }

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ring dial",
+  "description": "A reading on a ring: segments fill clockwise as it rises, the figure in the middle, marks for limits.",
+  "type": "object",
+  "required": ["level"],
+  "additionalProperties": false,
+  "properties": {
+    "level": { "type": "number", "minimum": 0, "maximum": 1, "description": "How full." },
+    "value": { "type": "string", "maxLength": 5, "description": "The figure as it is to be read, without its unit." },
+    "unit": { "type": "string", "maxLength": 4 },
+    "label": { "type": "string", "maxLength": 48, "description": "What is read. Best under 20 characters; more takes more lines, and smaller letters where those are higher than the dial." },
+    "segments": { "type": "integer", "minimum": 8, "maximum": 36 },
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] },
+    "marks": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["at"],
+        "additionalProperties": false,
+        "properties": {
+          "at": { "type": "number", "minimum": 0, "maximum": 1 },
+          "label": { "type": "string", "maxLength": 20 },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] }
+        }
+      }
+    }
+  }
+}

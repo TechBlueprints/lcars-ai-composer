@@ -1,0 +1,280 @@
+{
+ "theme": "ziggy",
+ "ask": "Anything wrong in the greenhouse?",
+ "feeds": {
+  "now": "13:05",
+  "beds": [
+   {
+    "bed": "A1",
+    "moisture_pct": 44
+   },
+   {
+    "bed": "A2",
+    "moisture_pct": 47
+   },
+   {
+    "bed": "A3",
+    "moisture_pct": 41
+   },
+   {
+    "bed": "A4",
+    "moisture_pct": 50
+   },
+   {
+    "bed": "B1",
+    "moisture_pct": 39
+   },
+   {
+    "bed": "B2",
+    "moisture_pct": 12
+   },
+   {
+    "bed": "B3",
+    "moisture_pct": 46
+   },
+   {
+    "bed": "B4",
+    "moisture_pct": 43
+   },
+   {
+    "bed": "C1",
+    "moisture_pct": 48
+   },
+   {
+    "bed": "C2",
+    "moisture_pct": 45
+   },
+   {
+    "bed": "C3",
+    "moisture_pct": 52
+   },
+   {
+    "bed": "C4",
+    "moisture_pct": 40
+   },
+   {
+    "bed": "D1",
+    "moisture_pct": 42
+   },
+   {
+    "bed": "D2",
+    "moisture_pct": 49
+   },
+   {
+    "bed": "D3",
+    "moisture_pct": 21
+   },
+   {
+    "bed": "D4",
+    "moisture_pct": 47
+   }
+  ],
+  "want_moisture_pct": {
+   "low": 30,
+   "high": 60
+  },
+  "air": {
+   "temperature_f": 94,
+   "vents": "open",
+   "fan": "stuck",
+   "max_f": 90
+  },
+  "water": {
+   "barrel_pct": 18,
+   "pump": "ready"
+  },
+  "temperature_f_by_hour": [
+   61,
+   62,
+   64,
+   68,
+   73,
+   79,
+   84,
+   88,
+   91,
+   94
+  ],
+  "jobs": [
+   {
+    "job": "Pot on the tomatoes",
+    "due": "today"
+   },
+   {
+    "job": "Thin the carrots",
+    "due": "Sunday"
+   }
+  ]
+ },
+ "brief": {
+  "title": "Greenhouse",
+  "frames": [
+   {
+    "id": "heat",
+    "title": "Too hot, fan stuck",
+    "about": "tell",
+    "matters": 1,
+    "widgets": [
+     {
+      "widget": "bracket-trace",
+      "label": "Air, hourly",
+      "data": {
+       "traces": [
+        {
+         "id": "temp",
+         "name": "Air temperature",
+         "figure": "{air.temperature_f} F",
+         "kind": "line",
+         "state": {
+          "feed": "air.temperature_f",
+          "above": {
+           "90": "crisis"
+          }
+         },
+         "values": [
+          {
+           "each": "temperature_f_by_hour",
+           "show": {
+            "feed": "."
+           }
+          }
+         ],
+         "scale": {
+          "min": 60,
+          "max": 100,
+          "steps": 4
+         },
+         "limits": [
+          {
+           "level": 90,
+           "state": "crisis",
+           "side": "above"
+          }
+         ],
+         "pointer": {
+          "feed": "air.temperature_f"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "widget": "watch-list",
+      "label": "Cooling",
+      "data": {
+       "groups": [
+        {
+         "about": "tell",
+         "items": [
+          {
+           "id": "fan",
+           "name": "Fan",
+           "status": "{air.fan}",
+           "state": {
+            "feed": "air.fan",
+            "is": {
+             "stuck": "crisis"
+            }
+           }
+          },
+          {
+           "id": "vents",
+           "name": "Vents",
+           "status": "{air.vents}",
+           "on": true
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "dry",
+    "title": "Dry beds",
+    "about": "load",
+    "matters": 2,
+    "widgets": [
+     {
+      "widget": "header-table",
+      "label": "Beds",
+      "data": {
+       "columns": [
+        {
+         "id": "bed",
+         "label": "Bed",
+         "align": "left"
+        },
+        {
+         "id": "now",
+         "label": "Moisture"
+        },
+        {
+         "id": "want",
+         "label": "Wanted"
+        }
+       ],
+       "rows": [
+        {
+         "each": "beds",
+         "where": [
+          {
+           "field": ".moisture_pct",
+           "below": 30
+          }
+         ],
+         "sort": ".moisture_pct",
+         "show": {
+          "cells": [
+           "{.bed}",
+           "{.moisture_pct} %",
+           "30 to 60 %"
+          ],
+          "state": {
+           "feed": ".moisture_pct",
+           "below": {
+            "30": "crisis"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "water",
+    "title": "Water",
+    "about": "load",
+    "matters": 2,
+    "widgets": [
+     {
+      "widget": "big-figure",
+      "label": "Water barrel",
+      "data": {
+       "value": "{water.barrel_pct}",
+       "unit": "%",
+       "label": "Barrel, pump {water.pump}",
+       "level": {
+        "feed": "water.barrel_pct",
+        "share": [
+         0,
+         100
+        ]
+       },
+       "state": {
+        "feed": "water.barrel_pct",
+        "below": {
+         "30": "warning"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "unmet": []
+ }
+}

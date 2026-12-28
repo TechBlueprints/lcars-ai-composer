@@ -1,0 +1,180 @@
+{
+ "theme": "violet",
+ "ask": "What does our day look like?",
+ "feeds": {
+  "now": "10:20",
+  "place": "Port Ellery",
+  "today": [
+   {
+    "time": "09:00",
+    "name": "Breakfast at the Quay Room",
+    "place": "Quay Street",
+    "status": "done"
+   },
+   {
+    "time": "11:15",
+    "name": "Lighthouse tour",
+    "place": "North Head",
+    "status": "booked",
+    "walk_min": 25
+   },
+   {
+    "time": "13:00",
+    "name": "Lunch at Saltbox",
+    "place": "Harbour Row",
+    "status": "booked"
+   },
+   {
+    "time": "15:30",
+    "name": "Seal boat",
+    "place": "Pier 4",
+    "status": "not booked",
+    "note": "6 seats left"
+   },
+   {
+    "time": "19:00",
+    "name": "Supper at the Net Loft",
+    "place": "Quay Street",
+    "status": "booked"
+   }
+  ],
+  "weather": {
+   "now_f": 57,
+   "rain_chance_by_hour": {
+    "11": 10,
+    "12": 15,
+    "13": 20,
+    "14": 35,
+    "15": 60,
+    "16": 75,
+    "17": 70,
+    "18": 40,
+    "19": 20
+   },
+   "wind_mph_by_hour": {
+    "11": 9,
+    "12": 11,
+    "13": 14,
+    "14": 18,
+    "15": 24,
+    "16": 28,
+    "17": 26,
+    "18": 19,
+    "19": 14
+   }
+  },
+  "seal_boat": {
+   "stops_sailing_over_wind_mph": 25,
+   "refund": "until 1 hour before"
+  },
+  "packed": [
+   "Coats",
+   "Camera",
+   "Tickets"
+  ]
+ },
+ "brief": {
+  "title": "Our day",
+  "frames": [
+   {
+    "id": "day",
+    "title": "Today in Port Ellery",
+    "about": "mission",
+    "matters": 1,
+    "widgets": [
+     {
+      "widget": "numbered-lines",
+      "label": "Plan",
+      "data": {
+       "lines": [
+        {
+         "each": "today",
+         "show": {
+          "text": "{.name}",
+          "note": "{.time}",
+          "done": {
+           "feed": ".status",
+           "is": {
+            "done": true
+           }
+          },
+          "state": {
+           "feed": ".status",
+           "is": {
+            "not booked": "warning"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "leave",
+    "title": "Next: lighthouse",
+    "about": "mission",
+    "matters": 2,
+    "widgets": [
+     {
+      "widget": "big-figure",
+      "label": "Leave by",
+      "data": {
+       "value": "10:50",
+       "label": "25 min walk",
+       "state": "warning"
+      }
+     }
+    ]
+   },
+   {
+    "id": "boat",
+    "title": "Seal boat wind",
+    "about": "tell",
+    "matters": 2,
+    "widgets": [
+     {
+      "widget": "bracket-trace",
+      "label": "Wind mph",
+      "data": {
+       "traces": [
+        {
+         "id": "wind",
+         "name": "Wind, 11:00 to 19:00",
+         "figure": "28 mph",
+         "kind": "line",
+         "state": "warning",
+         "values": [
+          9,
+          11,
+          14,
+          18,
+          24,
+          28,
+          26,
+          19,
+          14
+         ],
+         "scale": {
+          "min": 0,
+          "max": 30,
+          "steps": 3
+         },
+         "limits": [
+          {
+           "level": 25,
+           "state": "warning",
+           "side": "above"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "unmet": []
+ }
+}

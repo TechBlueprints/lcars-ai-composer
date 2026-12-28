@@ -1,0 +1,13 @@
+{
+  "fine": "normal",
+  "ok": "normal",
+  "in use": "active",
+  "caution": "warning",
+  "attention": "concern",
+  "waiting": "await",
+  "alert": "crisis",
+  "error": "crisis",
+  "danger": "crisis",
+  "extreme attention": "crisis",
+  "off": "idle"
+}

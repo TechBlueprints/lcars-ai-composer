@@ -1,0 +1,174 @@
+/* Bearing plot (BearingPlot.tsx; the field and its names: ground.css).
+   Colour comes from the theme: the net takes the greys, a zone, a thing,
+   a course and what stands in the middle their states. */
+
+.lw-bear-ground {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* The net: spokes and rings, the rim a little stronger */
+.lw-bear-net,
+.lw-bear-fine,
+.lw-bear-ring,
+.lw-bear-ticks,
+.lw-bear-rim,
+.lw-bear-orbit,
+.lw-bear-outline,
+.lw-bear-band { fill: none; }
+.lw-bear-net {
+  stroke: var(--grid);
+  stroke-width: 0.15vh;
+}
+.lw-bear-ring {
+  stroke: var(--guide);
+  stroke-width: 0.15vh;
+}
+.lw-bear-ring.rim {
+  stroke: var(--leader);
+  stroke-width: 0.25vh;
+}
+.lw-bear-ticks {
+  stroke: var(--leader);
+  stroke-width: 0.15vh;
+}
+.lw-bear-rim {
+  stroke: var(--leader);
+  stroke-width: 0.5vh;
+  stroke-linejoin: round;
+}
+.lw-bear.ahead .lw-bear-net { stroke: var(--guide); }
+.lw-bear-orbit {
+  stroke: var(--leader);
+  stroke-width: 0.2vh;
+}
+.lw-bear-orbit.stated { stroke: var(--state); }
+
+/* A zone with a state: a tint with an edge, and a thick rim where it
+   meets it. Without one it is where we are looking: a finer net. */
+.lw-bear-zone { fill: color-mix(in srgb, var(--state) 20%, transparent); }
+.lw-bear-outline {
+  stroke: var(--state);
+  stroke-width: 0.25vh;
+  stroke-linejoin: round;
+}
+.lw-bear-band {
+  stroke: var(--state);
+  stroke-width: 0.8vh;
+}
+.looking > .lw-bear-outline { stroke: var(--leader); }
+.looking > .lw-bear-band { stroke: var(--leader); }
+.lw-bear-fine {
+  stroke: var(--tick);
+  stroke-width: 0.1vh;
+}
+
+.lw-bear-course > polyline {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.5vh;
+  stroke-linecap: round;
+}
+.lw-bear-course > .behind {
+  stroke-width: 0.2vh;
+  opacity: 0.8;
+}
+
+/* What the rings and the rim say */
+.lw-bear-ring-name,
+.lw-bear-rim-name {
+  position: absolute;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}
+.lw-bear-ring-name {
+  margin: 0.5vh 0 0 0.6vh;
+  font-size: 1.5vh;
+  color: var(--note);
+}
+.lw-bear.tilted .lw-bear-ring-name { margin: 0.2vh 0 0 0.5vh; }
+.lw-bear.ahead .lw-bear-ring-name {
+  left: auto !important;
+  right: calc(100% + 1vh);
+  margin: 0;
+  transform: translateY(-50%);
+}
+.lw-bear-rim-name {
+  transform: translate(-50%, -50%);
+  font-size: 1.8vh;
+  color: var(--aside);
+}
+.lw-bear-zone-name {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 1.8vh;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  white-space: nowrap;
+  color: var(--text);
+  pointer-events: none;
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}
+.lw-bear-zone-name.stated { color: var(--state-words); }
+
+/* What stands in the middle */
+.lw-bear-middle > circle,
+.lw-bear-middle path {
+  fill: var(--state);
+  stroke: var(--panel-fill);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.lw-bear-middle > circle { stroke-width: 0.4vh; }
+.lw-bear-middle .diamond {
+  fill: var(--panel-fill);
+  stroke: var(--state);
+  stroke-width: 0.25;
+}
+
+/* A thing: a point, a body or an arrowhead, on a thin line when it
+   stands above the plane. Farther than the rim: open, on the rim. */
+.lw-bear-thing {
+  --paint: var(--edge);
+}
+.lw-bear-thing.major { --paint: var(--text); }
+.lw-bear-thing.stated { --paint: var(--state); }
+.lw-bear-thing > * {
+  fill: var(--paint);
+  stroke: var(--panel-fill);
+  stroke-width: 0.3vh;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.lw-bear-thing > .arrow { stroke-width: 0.4; }
+.lw-bear-thing > .drop {
+  fill: none;
+  stroke: var(--paint);
+  stroke-width: 0.15vh;
+}
+.lw-bear-thing.beyond > :not(.drop) {
+  fill: var(--panel-fill);
+  stroke: var(--paint);
+  stroke-width: 0.25vh;
+}
+.lw-bear-thing.beyond > .arrow { stroke-width: 0.25; }
+
+/* With nothing on it the net stays, and the words stand under us */
+.lw-bear-empty {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 4vh);
+  font-size: 2.3vh;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--note);
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}

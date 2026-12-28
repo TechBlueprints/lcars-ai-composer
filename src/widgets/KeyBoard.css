@@ -1,0 +1,119 @@
+/* Key board (KeyBoard.tsx). Shape only: a pad's keys are touch blocks, an
+   arch's keys are outlines in the colour of a touch block (blockColour),
+   and what has been keyed is a reading in a thin outlined window.
+
+   Measured on the designers' flat sheets in the purple colours. Pad, with
+   a key's width as 1: 0.88 high, 0.2 apart, six across. Arch, with the
+   outer radius as 1: a row is about 0.15 deep, an outline 0.006 thick,
+   and the rows of one wing cover one angle, so an inner key is narrower. */
+
+.lw-kb {
+  position: relative;
+  min-height: 0;
+}
+
+/* ---- The window ---- */
+.lw-kb-window {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 1.2vh;
+  min-width: 0;
+  height: var(--m);
+  padding: 0 1.2vh;
+  box-shadow: inset 0 0 0 0.25vh var(--tick);
+}
+.lw-kb-window[class*="t-"] { box-shadow: inset 0 0 0 0.3vh var(--state); }
+.lw-kb-label {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  max-width: 50%;
+  font-size: calc(1.8vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--note);
+}
+.lw-kb-value {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  font-size: calc(min(2.7vh, calc(var(--m) * 0.66)) * var(--fit, 1));
+  line-height: 1;
+  color: var(--reading);
+}
+.lw-kb-window[class*="t-"] .lw-kb-value { color: var(--state-words); }
+.lw-kb-value > .lw-fit {
+  flex: none;
+  display: flex;
+  gap: 0.28em;
+  white-space: pre;
+}
+.lw-kb-value i {
+  min-width: 0.52em;
+  font-style: normal;
+  text-align: center;
+}
+.lw-kb-value i.open { color: var(--note); }
+
+/* ---- The pad ---- */
+.lw-kb-pad {
+  display: grid;
+  grid-auto-rows: var(--m);
+  gap: var(--g);
+  align-content: start;
+}
+.lw-kb-top {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--g);
+}
+.lw-kb .lc-blk.lw-kb-key {
+  justify-content: center;
+  padding: 0 0.3vh 0.15em;
+  border: 0;
+  height: var(--m);
+  font-size: min(2.5vh, calc(var(--m) * 0.62));
+}
+.lw-kb .lc-blk.lw-kb-key.erase {
+  flex: 0 0 calc(var(--m) * 2);
+  font-size: min(2vh, calc(var(--m) * 0.55));
+}
+.lw-kb .lc-blk.lw-kb-key:disabled { cursor: default; }
+
+/* ---- The arch ---- */
+.lw-kb-arch,
+.lw-kb-room {
+  position: relative;
+  height: 100%;
+}
+.lw-kb-room > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.lw-kb-arc { cursor: pointer; }
+.lw-kb-arc[aria-disabled="true"] { cursor: default; }
+.lw-kb-arc > path {
+  fill: var(--ground);
+  stroke: var(--lw-key, var(--leader));
+  stroke-linejoin: round;
+}
+.lw-kb-arc > text {
+  fill: var(--open-words);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.lw-kb-arc:not([aria-disabled="true"]):active > path { fill: var(--lw-key, var(--leader)); }
+.lw-kb-arc:not([aria-disabled="true"]):active > text { fill: var(--dark-words); }
+.lw-kb-arc:focus { outline: none; }
+.lw-kb-arc:focus-visible > path { stroke: var(--ring); }
+.lw-kb-mid {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+}

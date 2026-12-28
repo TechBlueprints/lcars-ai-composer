@@ -1,0 +1,196 @@
+{
+ "theme": "ice",
+ "ask": "I'm cooking now, put up what I need.",
+ "feeds": {
+  "now": "17:35",
+  "tonight": {
+   "dish": "Leek and potato pie",
+   "serves": 5,
+   "eat_at": "19:00",
+   "steps": [
+    {
+     "n": 1,
+     "do": "Heat the oven to 375 F",
+     "done": true
+    },
+    {
+     "n": 2,
+     "do": "Boil the potatoes",
+     "min": 15,
+     "done": false,
+     "now": true
+    },
+    {
+     "n": 3,
+     "do": "Soften the leeks",
+     "min": 10,
+     "done": false
+    },
+    {
+     "n": 4,
+     "do": "Fill and lid the pie",
+     "min": 10,
+     "done": false
+    },
+    {
+     "n": 5,
+     "do": "Bake",
+     "min": 40,
+     "done": false
+    }
+   ]
+  },
+  "oven": {
+   "set_f": 375,
+   "now_f": 290
+  },
+  "timers": [
+   {
+    "name": "Potatoes",
+    "left_min": 9
+   }
+  ],
+  "fridge": [
+   {
+    "item": "Leeks",
+    "days_left": 1
+   },
+   {
+    "item": "Milk",
+    "days_left": 4
+   },
+   {
+    "item": "Chicken",
+    "days_left": 0
+   },
+   {
+    "item": "Yoghurt",
+    "days_left": 11
+   },
+   {
+    "item": "Spinach",
+    "days_left": 1
+   },
+   {
+    "item": "Cheddar",
+    "days_left": 24
+   },
+   {
+    "item": "Ham",
+    "days_left": -1
+   },
+   {
+    "item": "Eggs",
+    "days_left": 9
+   }
+  ],
+  "shopping": [
+   "Butter",
+   "Bay leaves",
+   "Flour"
+  ]
+ },
+ "brief": {
+  "title": "Tonight's pie",
+  "frames": [
+   {
+    "id": "steps",
+    "title": "Leek and potato pie",
+    "about": "mission",
+    "matters": 1,
+    "widgets": [
+     {
+      "widget": "numbered-lines",
+      "label": "Steps",
+      "data": {
+       "lines": [
+        {
+         "each": "tonight.steps",
+         "show": {
+          "text": "{.do}",
+          "done": {
+           "feed": ".done"
+          },
+          "state": {
+           "feed": ".now",
+           "is": {
+            "true": "active"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "timer",
+    "title": "Potatoes",
+    "about": "generate",
+    "matters": 2,
+    "widgets": [
+     {
+      "widget": "big-figure",
+      "label": "Boil",
+      "data": {
+       "value": "{timers[name=Potatoes].left_min}",
+       "unit": "MIN",
+       "label": "Left on potatoes",
+       "state": "active"
+      }
+     }
+    ]
+   },
+   {
+    "id": "oven",
+    "title": "Oven",
+    "about": "generate",
+    "matters": 2,
+    "widgets": [
+     {
+      "widget": "ring-dial",
+      "label": "Oven",
+      "data": {
+       "level": {
+        "feed": "oven.now_f",
+        "share": [
+         0,
+         375
+        ]
+       },
+       "value": "{oven.now_f:0}",
+       "unit": "F",
+       "label": "Heating to 375 F",
+       "state": "active",
+       "marks": [
+        {
+         "at": 1,
+         "label": "Set 375 F"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "time",
+    "title": "Timing",
+    "about": "mission",
+    "matters": 3,
+    "widgets": [
+     {
+      "widget": "condition-band",
+      "label": "Done by",
+      "data": {
+       "text": "Pie out 18:44",
+       "state": "normal",
+       "ticks": "still"
+      }
+     }
+    ]
+   }
+  ],
+  "unmet": []
+ }
+}

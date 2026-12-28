@@ -1,0 +1,605 @@
+/* The violet theme.
+
+   Written by `npm run colours:css` from themes/violet.rules.json and
+   tools/colours/violet.json. Change those, not this file. It sets custom
+   properties and nothing else; src/lcars.css reads them. */
+
+/* ---- The colours ---- */
+
+[data-lcars-theme="violet"] {
+  --vi-ground: #000000;
+  --vi-shell: #343a5c;
+  --vi-slot: #24283f;
+  --vi-violet-1: #a18ace;
+  --vi-rail: #6772b4;
+  --vi-blue-1: #9ed6e7;
+  --vi-pink: #e49bec;
+  --vi-teal-1: #6c9d99;
+  --vi-violet-2: #8359bb;
+  --vi-blue-2: #719dca;
+  --vi-orchid-1: #b56cbd;
+  --vi-teal-2: #3f6864;
+  --vi-ink: #000000;
+  --vi-rail-dim: #525a8a;
+  --vi-line: #ffbf3b;
+  --vi-caution: #ffbd38;
+  --vi-emergency: #f39801;
+  --vi-danger: #dc0000;
+  --vi-on-danger: #ffffff;
+  --vi-teal-pale: #a4c3be;
+  --vi-danger-words: #ff6257;
+  --vi-gold-1: #f4e280;
+  --vi-gold-2: #f7cc4a;
+  --vi-gold-3: #d9a420;
+  --ring: var(--vi-gold-1);
+}
+
+/* ---- What a piece is about ---- */
+
+[data-lcars-theme="violet"] .s-generate {
+  --about: var(--vi-teal-1);
+  --about-deep: var(--vi-teal-2);
+  --about-words: var(--vi-teal-pale);
+}
+[data-lcars-theme="violet"] .s-load {
+  --about: var(--vi-teal-1);
+  --about-deep: var(--vi-teal-2);
+  --about-words: var(--vi-teal-pale);
+}
+[data-lcars-theme="violet"] .s-mission {
+  --about: var(--vi-violet-1);
+  --about-deep: var(--vi-violet-2);
+  --about-words: var(--vi-violet-1);
+}
+[data-lcars-theme="violet"] .s-link {
+  --about: var(--vi-blue-1);
+  --about-deep: var(--vi-blue-2);
+  --about-words: var(--vi-blue-1);
+}
+[data-lcars-theme="violet"] .s-talk {
+  --about: var(--vi-pink);
+  --about-deep: var(--vi-orchid-1);
+  --about-words: var(--vi-pink);
+}
+[data-lcars-theme="violet"] .s-tell {
+  --about: var(--vi-violet-1);
+  --about-deep: var(--vi-violet-2);
+  --about-words: var(--vi-violet-1);
+}
+[data-lcars-theme="violet"] .s-wait {
+  --about: var(--vi-violet-1);
+  --about-deep: var(--vi-violet-2);
+  --about-words: var(--vi-violet-1);
+}
+
+/* ---- The rules ---- */
+
+/* V1. The screen and every gap are black. */
+[data-lcars-theme="violet"] {
+  --ground: var(--vi-ground);
+}
+/* V2. A frame is dark indigo, on every screen and whatever it holds. Frames side by side are the same indigo. */
+[data-lcars-theme="violet"] .lc-frame {
+  --frame: var(--vi-shell);
+}
+/* V3. A square of the strip is a dark slot while nothing of its kind is lit. */
+[data-lcars-theme="violet"] .lc-keys > i.t-normal {
+  --piece-fill: var(--vi-slot);
+}
+/* V4. The title is pale violet. It never takes a state colour. */
+[data-lcars-theme="violet"] .lc-rail-title {
+  --piece-ink: var(--vi-violet-1);
+}
+/* V5. The time is pale violet, like the title. */
+[data-lcars-theme="violet"] .lc-rail-clock {
+  --piece-ink: var(--vi-violet-1);
+}
+/* V6. The date is periwinkle, like the small words on the frame. */
+[data-lcars-theme="violet"] .lc-rail-date {
+  --piece-ink: var(--vi-rail);
+}
+/* V7. A block that names a column or a group takes the family of what it is about, with black words. Neighbours are one tint apart. */
+[data-lcars-theme="violet"] .lc-blk.head:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--vi-ink);
+}
+[data-lcars-theme="violet"] .lc-blk.head:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11) {
+  --piece-fill: var(--about-deep);
+  --piece-ink: var(--vi-ink);
+}
+/* V8. A panel is black with a thin periwinkle outline. */
+[data-lcars-theme="violet"] .lc-panel {
+  --piece-fill: var(--vi-ground);
+  --piece-edge: var(--vi-rail);
+}
+/* V9. Running text in a panel is pale violet. */
+[data-lcars-theme="violet"] {
+  --text: var(--vi-violet-1);
+}
+/* V10. A gauge's empty channel is black, so a gauge sits on the frame's indigo and not on a black panel. */
+[data-lcars-theme="violet"] .lc-hbar-track,
+[data-lcars-theme="violet"] .lc-scale-track {
+  --piece-fill: var(--vi-slot);
+}
+/* V11. A scale's ticks are dim periwinkle. */
+[data-lcars-theme="violet"] .lc-hbar-ticks,
+[data-lcars-theme="violet"] .lc-scale-rule {
+  --piece-fill: var(--vi-rail-dim);
+}
+/* V12. A scale's numbers are periwinkle. */
+[data-lcars-theme="violet"] .lc-hbar-end,
+[data-lcars-theme="violet"] .lc-hbar-labels,
+[data-lcars-theme="violet"] .lc-scale-labels {
+  --piece-ink: var(--vi-rail);
+}
+/* V13. The end of a gauge's level has a thin cap in the gold of a leader line. */
+[data-lcars-theme="violet"] .lc-level {
+  --piece-cap: var(--vi-line);
+}
+/* V14. A lit dot is periwinkle. An unlit dot is an outline. */
+[data-lcars-theme="violet"] .lc-dots > i.on {
+  --piece-fill: var(--vi-rail);
+}
+/* V20. A label is a block in the family of what it is about, with black words. Down a column the tint moves one step a block and turns at the end of the family (drawn, it steps through three tints, W2; a rule can name two). It does not change while its row is in use. */
+[data-lcars-theme="violet"] .lc-blk.label:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--vi-ink);
+}
+[data-lcars-theme="violet"] .lc-blk.label:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --piece-ink: var(--vi-ink);
+}
+/* V21. The label of a row with a warning is the caution yellow with black words. */
+[data-lcars-theme="violet"] .lc-blk.label:is(.t-concern, .t-warning) {
+  --piece-fill: var(--vi-caution);
+  --piece-ink: var(--vi-ink);
+}
+/* V22. The label of a row that is serious is the emergency orange with black words. */
+[data-lcars-theme="violet"] .lc-blk.label.t-serious {
+  --piece-fill: var(--vi-emergency);
+  --piece-ink: var(--vi-ink);
+}
+/* V23. The label of a row that needs attention now is red with white words. */
+[data-lcars-theme="violet"] .lc-blk.label.t-crisis {
+  --piece-fill: var(--vi-danger);
+  --piece-ink: var(--vi-on-danger);
+}
+/* V24. The label of a row that waits on a person is hollow: a yellow outline and yellow words on the ground. */
+[data-lcars-theme="violet"] .lc-blk.label.t-await {
+  --piece-fill: var(--vi-ground);
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* V25. The label of a row that is off falls back into the frame: indigo, with pale violet words. What is on has black words on a light block, so the two cannot be mistaken. */
+[data-lcars-theme="violet"] .lc-blk.label.t-idle {
+  --piece-fill: var(--vi-shell);
+  --piece-ink: var(--vi-violet-1);
+}
+/* V30. A value is a block in the family of what it is about, with black words, one tint on from its label. While its row is in use it keeps its colour and a filled half-round cap in the family's pale tint is cut into its free end. */
+[data-lcars-theme="violet"] .lc-blk.value:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--vi-ink);
+}
+[data-lcars-theme="violet"] .lc-blk.value:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --piece-ink: var(--vi-ink);
+}
+/* V31. A value with a warning is the caution yellow with black words. */
+[data-lcars-theme="violet"] .lc-blk.value:is(.t-concern, .t-warning) {
+  --piece-fill: var(--vi-caution);
+  --piece-ink: var(--vi-ink);
+}
+/* V32. A value that is serious is the emergency orange with black words. */
+[data-lcars-theme="violet"] .lc-blk.value.t-serious {
+  --piece-fill: var(--vi-emergency);
+  --piece-ink: var(--vi-ink);
+}
+/* V33. A value that needs attention now is red with white words. */
+[data-lcars-theme="violet"] .lc-blk.value.t-crisis {
+  --piece-fill: var(--vi-danger);
+  --piece-ink: var(--vi-on-danger);
+}
+/* V34. A value that waits on a person is hollow: a yellow outline and yellow words on the ground. */
+[data-lcars-theme="violet"] .lc-blk.value.t-await {
+  --piece-fill: var(--vi-ground);
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* V35. A value with nothing to show is an indigo block with pale violet words. */
+[data-lcars-theme="violet"] .lc-blk.value.t-idle {
+  --piece-fill: var(--vi-shell);
+  --piece-ink: var(--vi-violet-1);
+}
+/* V40. A line of words or a figure on the ground is the pale tint of what it is about. */
+[data-lcars-theme="violet"] .lc-line:is(.t-normal, .t-active) {
+  --piece-ink: var(--about-words);
+}
+/* V42. A status line with a warning is the caution yellow. */
+[data-lcars-theme="violet"] .lc-line:is(.t-concern, .t-warning) {
+  --piece-ink: var(--vi-caution);
+}
+/* V43. A status line that is serious is the emergency orange. */
+[data-lcars-theme="violet"] .lc-line.t-serious {
+  --piece-ink: var(--vi-emergency);
+}
+/* V44. A status line that needs attention now is red words, in a lighter red than a block: the danger red on black is 4.0 to 1 by day and 2.5 at night, this one 7.1 and 4.0. */
+[data-lcars-theme="violet"] .lc-line.t-crisis {
+  --piece-ink: var(--vi-danger-words);
+}
+/* V45. A status line about something that waits on a person is yellow. */
+[data-lcars-theme="violet"] .lc-line.t-await {
+  --piece-ink: var(--vi-caution);
+}
+/* V46. A status line that is off is periwinkle: 4.6 to 1 by day and 2.8 at night. The same line on is the pale tint of its family. */
+[data-lcars-theme="violet"] .lc-line.t-idle {
+  --piece-ink: var(--vi-rail);
+}
+/* V50. A gauge's level is the second tint of what the gauge is about. */
+[data-lcars-theme="violet"] .lc-level.t-normal {
+  --piece-fill: var(--about-deep);
+}
+/* V55. The level of a gauge in use is the lightest tint of what it is about. */
+[data-lcars-theme="violet"] .lc-level.t-active {
+  --piece-fill: var(--about);
+}
+/* V56. The level of a gauge that waits on a person is the caution yellow. */
+[data-lcars-theme="violet"] .lc-level.t-await {
+  --piece-fill: var(--vi-caution);
+}
+/* V51. A gauge's level with a warning is the caution yellow. */
+[data-lcars-theme="violet"] .lc-level:is(.t-concern, .t-warning) {
+  --piece-fill: var(--vi-caution);
+}
+/* V52. A gauge's level that is serious is the emergency orange. */
+[data-lcars-theme="violet"] .lc-level.t-serious {
+  --piece-fill: var(--vi-emergency);
+}
+/* V53. A gauge's level that needs attention now is red. */
+[data-lcars-theme="violet"] .lc-level.t-crisis {
+  --piece-fill: var(--vi-danger);
+}
+/* V54. A gauge with no reading has a dim periwinkle level. */
+[data-lcars-theme="violet"] .lc-level.t-idle {
+  --piece-fill: var(--vi-rail-dim);
+}
+/* V60. The mark beside a readout is the second tint of what it is about. */
+[data-lcars-theme="violet"] .lc-gauge-readout > i.t-normal,
+[data-lcars-theme="violet"] .lc-scale-readout > i.t-normal {
+  --piece-fill: var(--about-deep);
+}
+/* V61. The mark beside the row in use is the lightest tint of what it is about. */
+[data-lcars-theme="violet"] .lc-gauge-readout > i.t-active,
+[data-lcars-theme="violet"] .lc-scale-readout > i.t-active {
+  --piece-fill: var(--about);
+}
+/* V62. The mark beside a row with a warning is filled caution yellow. */
+[data-lcars-theme="violet"] .lc-gauge-readout > i:is(.t-concern, .t-warning),
+[data-lcars-theme="violet"] .lc-scale-readout > i:is(.t-concern, .t-warning) {
+  --piece-fill: var(--vi-caution);
+}
+/* V63. The mark beside a row that is serious is filled emergency orange. */
+[data-lcars-theme="violet"] .lc-gauge-readout > i.t-serious,
+[data-lcars-theme="violet"] .lc-scale-readout > i.t-serious {
+  --piece-fill: var(--vi-emergency);
+}
+/* V64. The mark beside a row that needs attention now is filled red. */
+[data-lcars-theme="violet"] .lc-gauge-readout > i.t-crisis,
+[data-lcars-theme="violet"] .lc-scale-readout > i.t-crisis {
+  --piece-fill: var(--vi-danger);
+}
+/* V65. The mark beside a row that waits on a person is caution yellow. */
+[data-lcars-theme="violet"] .lc-gauge-readout > i.t-await,
+[data-lcars-theme="violet"] .lc-scale-readout > i.t-await {
+  --piece-fill: var(--vi-caution);
+}
+/* V66. The mark beside a row that is off is dim periwinkle. */
+[data-lcars-theme="violet"] .lc-gauge-readout > i.t-idle,
+[data-lcars-theme="violet"] .lc-scale-readout > i.t-idle {
+  --piece-fill: var(--vi-rail-dim);
+}
+/* V70. The block that names a gauge takes the family of what the gauge is about, with dark words. */
+[data-lcars-theme="violet"] .lc-blk.gauge-head:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--vi-ink);
+}
+[data-lcars-theme="violet"] .lc-blk.gauge-head:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --piece-ink: var(--vi-ink);
+}
+/* V71. The block that names a gauge with a warning is the caution yellow. */
+[data-lcars-theme="violet"] .lc-blk.gauge-head:is(.t-concern, .t-warning) {
+  --piece-fill: var(--vi-caution);
+  --piece-ink: var(--vi-ink);
+}
+/* V72. The block that names a gauge that is serious is the emergency orange. */
+[data-lcars-theme="violet"] .lc-blk.gauge-head.t-serious {
+  --piece-fill: var(--vi-emergency);
+  --piece-ink: var(--vi-ink);
+}
+/* V73. The block that names a gauge that needs attention now is red with white words. */
+[data-lcars-theme="violet"] .lc-blk.gauge-head.t-crisis {
+  --piece-fill: var(--vi-danger);
+  --piece-ink: var(--vi-on-danger);
+}
+/* V74. The block that names a gauge that waits on a person is hollow: a yellow outline and yellow words. */
+[data-lcars-theme="violet"] .lc-blk.gauge-head.t-await {
+  --piece-fill: var(--vi-ground);
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* V80. The mark where a scale's range of trouble begins is the emergency orange, at all times. */
+[data-lcars-theme="violet"] .lc-mark {
+  --piece-fill: var(--vi-emergency);
+}
+/* K1. A lit square of the strip is the colour of its kind: red for the screen telling you something, teal for what is used and what is made, yellow for something waiting on a person (hollow, W8), blue for what comes from outside, orchid for people, violet for the plan. */
+[data-lcars-theme="violet"] .lc-keys > i.k-tell.t-active {
+  --piece-fill: var(--vi-danger);
+}
+[data-lcars-theme="violet"] .lc-keys > i.k-load.t-active {
+  --piece-fill: var(--vi-teal-1);
+}
+[data-lcars-theme="violet"] .lc-keys > i.k-wait.t-active {
+  --piece-fill: var(--vi-caution);
+}
+[data-lcars-theme="violet"] .lc-keys > i.k-generate.t-active {
+  --piece-fill: var(--vi-teal-1);
+}
+[data-lcars-theme="violet"] .lc-keys > i.k-link.t-active {
+  --piece-fill: var(--vi-blue-2);
+}
+[data-lcars-theme="violet"] .lc-keys > i.k-talk.t-active {
+  --piece-fill: var(--vi-orchid-1);
+}
+[data-lcars-theme="violet"] .lc-keys > i.k-mission.t-active {
+  --piece-fill: var(--vi-violet-2);
+}
+/* K2. A name in a bar is the pale tint of what its frame is about. The look's own words on the frame are periwinkle, which is 2.4 to 1 on the indigo; a name must be read across a room. */
+[data-lcars-theme="violet"] .lc-cap {
+  --piece-ink: var(--about-words);
+}
+/* K3. A lamp on a bar is periwinkle while its source has data. */
+[data-lcars-theme="violet"] .lc-seg.lamp.t-normal {
+  --piece-fill: var(--vi-rail);
+}
+/* K4. Just after its source delivers it is the pale tint of what the source is about. */
+[data-lcars-theme="violet"] .lc-seg.lamp.t-active {
+  --piece-fill: var(--about-words);
+}
+/* K5. It is a dark slot while its source has nothing. */
+[data-lcars-theme="violet"] .lc-seg.lamp.t-idle {
+  --piece-fill: var(--vi-slot);
+}
+/* K6. A piece of a bar that can be pressed is gold. */
+[data-lcars-theme="violet"] .lc-seg.lc-key.t-normal {
+  --piece-fill: var(--vi-gold-2);
+}
+/* K7. Pressed, or the one chosen, it is the palest gold. */
+[data-lcars-theme="violet"] .lc-seg.lc-key.t-active {
+  --piece-fill: var(--vi-gold-1);
+}
+/* K53. A reading in a frame's bottom bar is the second tint of what its frame is about, with black words. */
+[data-lcars-theme="violet"] .lc-seg.reading {
+  --piece-fill: var(--about-deep);
+  --seg-ink: var(--vi-ink);
+}
+/* K54. A block the amount has come up to is periwinkle, with black words. */
+[data-lcars-theme="violet"] .lc-seg.run.t-normal {
+  --piece-fill: var(--vi-rail);
+  --seg-ink: var(--vi-ink);
+}
+/* K55. A block the amount does not come up to is a dark slot, with periwinkle words. */
+[data-lcars-theme="violet"] .lc-seg.run.t-idle {
+  --piece-fill: var(--vi-slot);
+  --seg-ink: var(--vi-rail);
+}
+/* K8. Small print beside a line of words is periwinkle, as small words are on every console. */
+[data-lcars-theme="violet"] .lc-notes {
+  --piece-ink: var(--vi-rail);
+}
+/* K9. A control is gold with black words, and its neighbour the next gold. In use it keeps its gold and gains the cap (W4), in the palest gold. */
+[data-lcars-theme="violet"] .lc-blk.lc-key:not(.lw-touch-ring):not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--vi-gold-2);
+  --piece-ink: var(--vi-ink);
+}
+[data-lcars-theme="violet"] .lc-blk.lc-key:not(.lw-touch-ring):is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11):is(.t-normal, .t-active) {
+  --piece-fill: var(--vi-gold-3);
+  --piece-ink: var(--vi-ink);
+}
+/* K56. The ring round a mark on a map that can be touched is gold, as a control is, and keeps its gold when it is touched. */
+[data-lcars-theme="violet"] .lc-blk.lw-touch-ring {
+  --piece-fill: var(--vi-gold-2);
+}
+/* K10. A control about something with a warning is the caution yellow with black words, like any block. */
+[data-lcars-theme="violet"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-concern, .t-warning) {
+  --piece-fill: var(--vi-caution);
+  --piece-ink: var(--vi-ink);
+}
+/* K11. Serious, it is the emergency orange. */
+[data-lcars-theme="violet"] .lc-blk.lc-key:not(.lw-touch-ring).t-serious {
+  --piece-fill: var(--vi-emergency);
+  --piece-ink: var(--vi-ink);
+}
+/* K12. In a crisis it is the danger red with white words. */
+[data-lcars-theme="violet"] .lc-blk.lc-key:not(.lw-touch-ring).t-crisis {
+  --piece-fill: var(--vi-danger);
+  --piece-ink: var(--vi-on-danger);
+}
+/* K13. Waiting on a person it is a hollow yellow outline with yellow words. */
+[data-lcars-theme="violet"] .lc-blk.lc-key:not(.lw-touch-ring).t-await {
+  --piece-fill: var(--vi-ground);
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* K14. A control that cannot be used now is a block of the frame's indigo with pale violet words. */
+[data-lcars-theme="violet"] .lc-blk.lc-key:not(.lw-touch-ring).t-idle {
+  --piece-fill: var(--vi-shell);
+  --piece-ink: var(--vi-violet-1);
+}
+/* K15. A boxed figure in a row is the pale tint of what it is about, in a periwinkle outline. */
+[data-lcars-theme="violet"] .lc-readout:is(.t-normal, .t-active) {
+  --piece-ink: var(--about-words);
+  --piece-edge: var(--vi-rail);
+}
+/* K16. With a warning its words and its outline are the caution yellow. */
+[data-lcars-theme="violet"] .lc-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* K17. Serious, they are the emergency orange. */
+[data-lcars-theme="violet"] .lc-readout.t-serious {
+  --piece-ink: var(--vi-emergency);
+  --piece-edge: var(--vi-emergency);
+}
+/* K18. In a crisis they are the red of words on the ground. */
+[data-lcars-theme="violet"] .lc-readout.t-crisis {
+  --piece-ink: var(--vi-danger-words);
+  --piece-edge: var(--vi-danger-words);
+}
+/* K19. Waiting on a person it is the hollow yellow box: its outline doubled. */
+[data-lcars-theme="violet"] .lc-readout.t-await {
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* K20. Off, its words are periwinkle in the dim periwinkle outline. */
+[data-lcars-theme="violet"] .lc-readout.t-idle {
+  --piece-ink: var(--vi-rail);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K21. The block that names a gauge with no reading is the frame's indigo with pale violet words, as any block that is off. */
+[data-lcars-theme="violet"] .lc-blk.gauge-head.t-idle {
+  --piece-fill: var(--vi-shell);
+  --piece-ink: var(--vi-violet-1);
+}
+/* K22. A gauge's figure is the pale tint of what the gauge is about, in a thin dim outline, in every state but waiting: the square beside it shows the state. */
+[data-lcars-theme="violet"] .lc-gauge-readout:is(.t-normal, .t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-idle) {
+  --piece-ink: var(--about-words);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K23. Waiting on a person, its words and outline are the caution yellow. */
+[data-lcars-theme="violet"] .lc-gauge-readout.t-await {
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* K24. The boxed figure under a zone scale is drawn as a gauge's figure is. */
+[data-lcars-theme="violet"] .lc-scale-readout:is(.t-normal, .t-active) {
+  --piece-ink: var(--about-words);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K25. With a warning its words are the caution yellow. */
+[data-lcars-theme="violet"] .lc-scale-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K26. Serious, they are the emergency orange. */
+[data-lcars-theme="violet"] .lc-scale-readout.t-serious {
+  --piece-ink: var(--vi-emergency);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K27. In a crisis they are the red of words on the ground. */
+[data-lcars-theme="violet"] .lc-scale-readout.t-crisis {
+  --piece-ink: var(--vi-danger-words);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K28. Waiting on a person its words and outline are the caution yellow. */
+[data-lcars-theme="violet"] .lc-scale-readout.t-await {
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* K29. Off, its words are periwinkle. */
+[data-lcars-theme="violet"] .lc-scale-readout.t-idle {
+  --piece-ink: var(--vi-rail);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K30. The line under a gauge is periwinkle, as small words are, in the thin dim outline of the gauge's figure. */
+[data-lcars-theme="violet"] .lc-gauge-foot {
+  --piece-ink: var(--vi-rail);
+  --piece-edge: var(--vi-rail-dim);
+}
+/* K31. A second set of data in a drawing is the lighter tint of what it is about, beside the second tint of the first. */
+[data-lcars-theme="violet"] .lc-blk.series {
+  --piece-fill: var(--about);
+}
+/* K32. A plate (the header of a table's column, a block of a widget's own frame) is the second tint of what it is about, with black words. In use it keeps its colour. */
+[data-lcars-theme="violet"] .lc-blk.plate:is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --piece-ink: var(--vi-ink);
+}
+/* K33. A plate with a warning is the caution yellow with black words, like any block. */
+[data-lcars-theme="violet"] .lc-blk.plate:is(.t-concern, .t-warning) {
+  --piece-fill: var(--vi-caution);
+  --piece-ink: var(--vi-ink);
+}
+/* K34. Serious, it is the emergency orange. */
+[data-lcars-theme="violet"] .lc-blk.plate.t-serious {
+  --piece-fill: var(--vi-emergency);
+  --piece-ink: var(--vi-ink);
+}
+/* K35. In a crisis it is the danger red with white words. */
+[data-lcars-theme="violet"] .lc-blk.plate.t-crisis {
+  --piece-fill: var(--vi-danger);
+  --piece-ink: var(--vi-on-danger);
+}
+/* K36. Waiting on a person it is a hollow yellow outline with yellow words. */
+[data-lcars-theme="violet"] .lc-blk.plate.t-await {
+  --piece-fill: var(--vi-ground);
+  --piece-ink: var(--vi-caution);
+  --piece-edge: var(--vi-caution);
+}
+/* K37. Off, it is a block of the frame's indigo with pale violet words. */
+[data-lcars-theme="violet"] .lc-blk.plate.t-idle {
+  --piece-fill: var(--vi-shell);
+  --piece-ink: var(--vi-violet-1);
+}
+
+/* ---- For what is drawn with lines and words (ROLES in src/pieces.ts) ---- */
+
+[data-lcars-theme="violet"] {
+  --panel-fill: var(--vi-ground);
+  --panel-edge: var(--vi-rail);
+  --track: var(--vi-slot);
+  --grid: var(--vi-rail-dim);
+  --guide: var(--vi-shell);
+  --tick: var(--vi-rail-dim);
+  --leader: var(--vi-rail);
+  --edge: var(--vi-rail);
+  --vacant: var(--vi-slot);
+  --bright: var(--vi-rail);
+  --figure: var(--vi-violet-1);
+  --heading: var(--vi-violet-1);
+  --reading: var(--about-words);
+  --note: var(--vi-rail);
+  --aside: var(--vi-rail);
+  --open-words: var(--vi-gold-2);
+  --off-words: var(--vi-rail);
+  --dark-words: var(--about-words);
+  --state: var(--about-deep);
+  --state-words: var(--about-words);
+}
+[data-lcars-theme="violet"] .t-normal {
+  --state: var(--about-deep);
+  --state-words: var(--about-words);
+}
+[data-lcars-theme="violet"] .t-active {
+  --state: var(--about);
+  --state-words: var(--about-words);
+}
+[data-lcars-theme="violet"] :is(.t-concern, .t-warning) {
+  --state: var(--vi-caution);
+  --state-words: var(--vi-caution);
+}
+[data-lcars-theme="violet"] .t-serious {
+  --state: var(--vi-emergency);
+  --state-words: var(--vi-emergency);
+}
+[data-lcars-theme="violet"] .t-await {
+  --state: var(--vi-caution);
+  --state-words: var(--vi-caution);
+}
+[data-lcars-theme="violet"] .t-crisis {
+  --state: var(--vi-danger);
+  --state-words: var(--vi-danger-words);
+}
+[data-lcars-theme="violet"] .t-idle {
+  --state: var(--vi-rail-dim);
+  --state-words: var(--vi-rail);
+}

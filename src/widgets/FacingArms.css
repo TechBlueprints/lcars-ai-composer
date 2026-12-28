@@ -1,0 +1,48 @@
+/* Facing arms (FacingArms.tsx). Measured on one filmed frame, seen nearly
+   head on: the whole is 1.54 times as wide as high; a top bar reaches in
+   0.18 of the width, a foot bar 0.39; a cap is half as wide as its bar is
+   high, so it is exactly half round; both arms are cut alike. The bars and
+   blocks are the kit's own, so a theme colours them. */
+
+.lw-facing {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+}
+/* The second half lies over the first, and lets a finger through between */
+.lw-facing > .arm-right {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lw-facing > .arm-right > .lc-a,
+.lw-facing > .arm-right > .lc-elbow { pointer-events: auto; }
+.lw-facing > .arm-right > .lc-bar { justify-content: flex-end; }
+/* What is shown keeps clear of the right arm as it does of the left */
+.lw-facing > .arm-left > .lc-b {
+  margin-left: calc(2 * var(--g));
+  margin-right: calc(var(--arm) + 2 * var(--g));
+}
+
+/* A bar's length is a share of the whole width. A percentage here is of the
+   whole less one arm: 0.18 of the whole, less the arm and the cap. A long
+   title may take its bar further, never as far as the other one: in a
+   narrow place the other's arm, its shortest bar and both caps are left it. */
+.lw-facing > .lc-frame > .lc-bar { --cap: calc(var(--bar) / 2); }
+.lw-facing > .lc-frame > .lc-bar.bottom { --cap: calc(var(--foot) / 2); }
+.lw-facing .lw-facing-bar {
+  flex: 0 0 auto;
+  width: max-content;
+  --least: max(2vh, calc(18% - 0.82 * var(--arm) - var(--cap)));
+  min-width: var(--least);
+  max-width: min(calc(70% - 0.3 * var(--arm) - var(--cap)), calc(100% - var(--arm) - var(--least) - 2 * var(--cap) - 4vh));
+}
+.lw-facing .lc-bar.bottom > .lw-facing-bar {
+  --least: max(2vh, calc(30% - 0.7 * var(--arm) - var(--cap)));
+  min-width: var(--least);
+  max-width: min(calc(46% - 0.54 * var(--arm) - var(--cap)), calc(82% - var(--arm) - var(--least) - 2 * var(--cap) - 5vh));
+}
+.lw-facing .lw-facing-first { flex: 0 0 9%; }
+.lw-facing .lw-facing-cap { flex: 0 0 var(--cap); }
+.lw-facing > .arm-left > .lc-bar > .lw-facing-cap { border-radius: 0 999px 999px 0; }
+.lw-facing > .arm-right > .lc-bar > .lw-facing-cap { border-radius: 999px 0 0 999px; }

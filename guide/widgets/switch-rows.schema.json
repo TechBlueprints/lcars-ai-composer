@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Switch rows",
+  "description": "Things that are each on or off, one to a row: a name, a mark, and a pair of keys of which the one that holds is filled. A rail can join the rows to one key that switches them all off.",
+  "type": "object",
+  "required": ["items"],
+  "additionalProperties": false,
+  "properties": {
+    "about": {
+      "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"],
+      "description": "What the things are about, where that is not what their frame is about."
+    },
+    "words": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "string", "minLength": 1, "maxLength": 5 },
+      "description": "The two keys' words, the on one first. Default ON and OFF. Five letters at most each."
+    },
+    "all": { "type": "string", "minLength": 1, "maxLength": 12, "description": "The words on a key at the rail's end that switches every row off. Left out: no rail and no such key. It takes one row." },
+    "columns": { "type": "integer", "minimum": 1, "maximum": 3, "description": "The most columns the rows may split into when there are more than the room. Default 1." },
+    "empty": { "type": "string", "maxLength": 16, "description": "What an empty list says. Default NONE." },
+    "items": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "on"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 22, "description": "What is switched: one to three words." },
+          "code": { "type": "string", "minLength": 1, "maxLength": 3, "description": "A mark of one to three characters in a small box: its kind, number or place." },
+          "on": { "type": "boolean" },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "Its level where it is not fine. idle: it cannot be switched now, and its keys are dim." }
+        }
+      }
+    }
+  }
+}

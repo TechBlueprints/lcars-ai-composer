@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Progress run",
+  "description": "Jobs under way, one to a row: a name, a figure, a run of dots that fills, and the time left.",
+  "type": "object",
+  "required": [
+    "runs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "runs": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "level"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "The job, in one or two words."
+          },
+          "level": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "How far it is. 1 is done."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "The figure for how far: 62%, 186 MI, 3 OF 8. Best under 7 characters."
+          },
+          "left": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "The figure at the end: 0:08:34, 1 H 50, DONE."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ],
+            "description": "Only when the job is not fine; idle: it is paused."
+          },
+          "about": {
+            "enum": [
+              "generate",
+              "load",
+              "mission",
+              "link",
+              "talk",
+              "tell",
+              "wait"
+            ],
+            "description": "What the job is about, where that is not what the frame is about."
+          }
+        }
+      }
+    },
+    "leftName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "description": "What the figure at the end is. Default LEFT."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "What it says with nothing under way."
+    }
+  }
+}

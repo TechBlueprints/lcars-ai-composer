@@ -1,0 +1,116 @@
+/* Ring roster (RingRoster.tsx). The part works out every place in
+   pixels; this gives the weights and the colours. The ring is the
+   lightest of the theme's greys and the roster's words are text; a mark,
+   its caption and its row take the mark's state. A mark at rest is the
+   colour of a reading, so marks stand out from the ring and the words. */
+
+.lw-rr {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.lw-rr svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.lw-rr-ring {
+  fill: none;
+  stroke: var(--edge);
+}
+.lw-rr-range {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 0.18vh;
+}
+.lw-rr-rangeword {
+  fill: var(--note);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lw-rr-gapword {
+  fill: var(--text);
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lw-rr-mark { fill: var(--state); }
+.lw-rr-mark.t-idle { fill: var(--tick); }
+.lw-rr-mark.t-idle text { fill: var(--state-words); }
+.lw-rr-mark text {
+  text-anchor: middle;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lw-rr-roster {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.lw-rr-title {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex: none;
+  height: 3.3vh;
+  min-width: 0;
+  /* The disc that closes the title line */
+  padding-right: 1.5vh;
+  background: radial-gradient(circle at calc(100% - 0.45vh) 50%, var(--text) 0.42vh, transparent 0.47vh);
+  font-size: calc(2.4vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text);
+}
+.lw-rr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--figure);
+  column-gap: 1.2vh;
+  align-items: center;
+  flex: none;
+  height: var(--pitch, 2.5vh);
+  /* A row ends where the title's words end; the title's disc stands past them */
+  padding-right: 1.5vh;
+  color: var(--text);
+  font-size: 1.9vh;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lw-rr-row[class*="t-"] { color: var(--state-words); }
+.lw-rr-row.t-idle { color: var(--state-words); }
+.lw-rr-name {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-rr-title > .lw-fit,
+.lw-rr-name > .lw-fit {
+  flex: none;
+  white-space: nowrap;
+}
+.lw-rr-figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.lw-rr-none.lc-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--size) * var(--fit, 1));
+}

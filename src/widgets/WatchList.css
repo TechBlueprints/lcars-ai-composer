@@ -1,0 +1,95 @@
+/* Watch list (WatchList.tsx). Shape only. The name is a label block and
+   the lamp a value block, so every theme colours them and their states;
+   the status is words on the ground in the line colour; the block between
+   two kinds is the frame's own colour.
+
+   Measured on the designers' flat sheets in the purple colours, with the
+   name's pill as 1: the pill is 4 long; the rows are 1.39 apart; the
+   status starts 0.48 after the pill; the lamp is 0.82 wide; the block
+   between two kinds is 0.61 high. Here a row is one block of the frame
+   (1.25 apart), so the list keeps the frame's rhythm. */
+
+.lw-watch {
+  display: grid;
+  gap: 0 2.4vh;
+  align-content: start;
+  min-height: 0;
+}
+.lw-watch-col {
+  /* Four pills long, as measured, and never over half */
+  --lw-name: min(46%, max(calc(var(--m) * 4), 15vh));
+  /* Block capitals, smaller in a frame whose rows are short */
+  --lw-text: min(2.3vh, calc(var(--m) * 0.6));
+  /* The pill's round end: half its height, less in a very narrow list,
+     where the name needs the width */
+  --lw-end: min(calc(var(--m) * 0.5), 12cqw);
+  display: grid;
+  /* name, status, lamp. The status column is as wide as its longest
+     status, so the lamps stand in one line just after the words */
+  grid-template-columns: var(--lw-name) minmax(0, max-content) min(calc(var(--m) * 0.82), 14%);
+  justify-content: start;
+  grid-auto-rows: min-content;
+  row-gap: var(--g);
+  align-content: start;
+  min-width: 0;
+  container-type: inline-size;
+}
+/* One kind's rows: its own box only so that a theme's tints step from the
+   first row of each kind */
+.lw-watch-group { display: contents; }
+
+.lc-blk.lw-watch-name {
+  height: var(--m);
+  padding: 0 min(0.9vh, 2cqw) 0.15em 0;
+  border-radius: var(--lw-end) 0 0 var(--lw-end);
+  font-size: calc(var(--lw-text) * var(--fit, 1));
+}
+.lw-watch-name > .lw-fit {
+  flex: 0 0 auto;
+  /* Clear of the round end */
+  padding-left: calc(var(--lw-end) * 0.8);
+  white-space: nowrap;
+}
+
+.lw-watch-status {
+  align-self: center;
+  min-width: 0;
+  padding: 0 min(calc(var(--m) * 0.48), 4cqw) 0.15em;
+  font-size: calc(var(--lw-text) * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--aside);
+}
+/* A status in a state takes the state's colour */
+.lw-watch-status:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-watch-status.t-idle { color: var(--state-words); }
+
+/* The lamp: the other half of the pill, round at its outer end */
+.lc-blk.lw-watch-lamp {
+  position: relative;
+  height: var(--m);
+  padding: 0;
+  border-radius: 0 999px 999px 0;
+}
+/* Off: the same piece with its middle cut out, so it is an outline in
+   whatever colour the theme gives the block */
+.lw-watch-lamp > i {
+  position: absolute;
+  inset: 0.4vh;
+  border-radius: inherit;
+  background: var(--ground);
+}
+.lc-blk.lw-watch-lamp.off:not(.t-await) { box-shadow: none; }
+/* A lamp is too small for a mark a theme sets into a block's edge (the
+   row's name carries it): the class is repeated to outrank the theme */
+.lw-watch .lw-watch-col .lw-watch-lamp.lw-watch-lamp.lw-watch-lamp.lw-watch-lamp.lw-watch-lamp::before,
+.lw-watch .lw-watch-col .lw-watch-lamp.lw-watch-lamp.lw-watch-lamp.lw-watch-lamp.lw-watch-lamp::after { content: none; }
+
+/* Between two kinds: a short block of the frame's colour across the
+   list, as the designers' frame shows between one kind's bay and the
+   next. With the gap it takes half a row. */
+.lw-watch-gap {
+  grid-column: 1 / -1;
+  height: calc((var(--m) - var(--g)) / 2);
+  background: var(--frame);
+}

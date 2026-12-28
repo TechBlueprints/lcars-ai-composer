@@ -1,0 +1,228 @@
+/* Record sheet (RecordSheet.tsx). Every size hangs off U, the sidebar's
+   width, as measured on saved frames of the 1987 series (the straightest
+   is 1438 by 1080 with U at 125 px): the first block 0.85 U high, the
+   upper corner 1.12 U, a rail 0.145 U thick, the two rails 0.1 U apart,
+   the gap between blocks 0.04 U, the lit block 0.4 U, and the rail's
+   first run 34 to 40 hundredths of the width beside the sidebar. The
+   corners' radii are by eye. U follows the box: the whole sheet is 8 U
+   high. Colour: the pieces are blocks, so a theme colours them. */
+
+.lw-record {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.lw-rec {
+  --u: min(12.5cqh, 15cqw);
+  --rail: calc(var(--u) * 0.145);
+  --gp: max(2px, calc(var(--u) * 0.045));
+  --rgap: calc(var(--u) * 0.1);
+  --run: calc((100cqw - var(--u)) * 0.38);
+  --head: calc(var(--u) * 1.97 + var(--gp));
+  --foot: 0px;
+  --inset: calc(var(--u) * 0.5);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.lw-rec.footed { --foot: calc(var(--u) * 0.62); }
+
+/* ---- The sidebar ---- */
+.lw-rec-side {
+  position: absolute;
+  inset: 0 auto var(--foot) 0;
+  width: var(--u);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gp);
+}
+.lw-rec-side > .lc-blk {
+  flex: 0 0 auto;
+  padding: calc(var(--u) * 0.06) calc(var(--u) * 0.08);
+  font-size: calc(var(--u) * 0.15);
+  min-height: 0;
+}
+/* A block's code hugs the gap nearest the rails */
+.lw-rec-side > .lw-rec-b1 { height: calc(var(--u) * 0.85); align-items: flex-end; }
+.lw-rec-side > .lw-rec-b4 { flex: 1.34 1 0; align-items: flex-end; }
+.lw-rec-side > .lw-rec-b5 { height: calc(var(--u) * 0.4); }
+.lw-rec-side > .lw-rec-b6 { flex: 1.7 1 0; align-items: flex-start; }
+
+/* A corner is one piece: the sidebar's block, the rail's first run and
+   the round inside corner between them, cut from one box by a mask */
+.lw-rec-side > .lw-rec-elbow {
+  --ri: calc(var(--u) * 0.3);
+  width: calc(var(--u) + var(--run));
+  padding-right: calc(var(--run) + var(--u) * 0.08);
+  pointer-events: none;
+}
+.lw-rec-side > .lw-rec-elbow.up {
+  height: calc(var(--u) * 1.12);
+  align-items: flex-start;
+  border-bottom-left-radius: calc(var(--u) * 0.8);
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / var(--u) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% var(--rail) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--ri) - 0.6px), #000 var(--ri)) left var(--u) bottom var(--rail) / var(--ri) var(--ri) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) left top / var(--u) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% var(--rail) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--ri) - 0.6px), #000 var(--ri)) left var(--u) bottom var(--rail) / var(--ri) var(--ri) no-repeat;
+}
+.lw-rec-side > .lw-rec-elbow.down {
+  flex: 0.86 1 0;
+  margin-top: calc(var(--rgap) - var(--gp));
+  align-items: flex-end;
+  border-top-left-radius: calc(var(--u) * 0.8);
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / var(--u) 100% no-repeat,
+    linear-gradient(#000 0 0) left top / 100% var(--rail) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--ri) - 0.6px), #000 var(--ri)) left var(--u) top var(--rail) / var(--ri) var(--ri) no-repeat;
+  mask:
+    linear-gradient(#000 0 0) left top / var(--u) 100% no-repeat,
+    linear-gradient(#000 0 0) left top / 100% var(--rail) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--ri) - 0.6px), #000 var(--ri)) left var(--u) top var(--rail) / var(--ri) var(--ri) no-repeat;
+}
+
+/* ---- The two rails, past their corners' runs ---- */
+.lw-rec-rail {
+  position: absolute;
+  left: calc(var(--u) + var(--run) + var(--gp));
+  right: 0;
+  height: var(--rail);
+  display: flex;
+  gap: var(--gp);
+}
+.lw-rec-rail.up { top: calc(var(--head) - var(--rail)); }
+.lw-rec-rail.down { top: calc(var(--head) + var(--rgap)); }
+.lw-rec-rail > .lc-blk { padding: 0; min-width: 0; }
+.lw-rec-rail > .tick { flex: 0 0 4.9%; }
+.lw-rec-rail > .mid { flex: 0 0 22%; }
+.lw-rec-rail > .long { flex: 1 1 0; }
+.lw-rec-rail > .end { flex: 0 0 7.3%; }
+.lw-rec-rail > .thin { align-self: flex-start; height: 40%; }
+
+/* ---- Above the rails: the title and the head lines ---- */
+.lw-rec-head {
+  position: absolute;
+  left: calc(var(--u) + var(--inset));
+  right: 0;
+  top: 0;
+  height: calc(var(--head) - var(--rail) - var(--u) * 0.1);
+  overflow: hidden;
+}
+.lw-rec p { margin: 0; }
+.lw-rec .lw-fit {
+  display: block;
+  width: max-content;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-rec-title {
+  height: calc(var(--u) * 0.72);
+  font-size: calc(var(--u) * 0.7); /* capitals half a U, as filmed */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--heading);
+  white-space: nowrap;
+  /* Two lines in the height of the one stand a hair lower than the box,
+     and are not to lose their feet to it */
+  overflow: clip visible;
+}
+.lw-rec-title > .lw-fit,
+.lw-rec-name > .lw-fit,
+.lw-rec-note > .lw-fit { margin-left: auto; text-align: right; }
+/* Its one line stands in the middle of the field; so do its two */
+.lw-rec-field[data-lines] {
+  display: flex;
+  align-items: center;
+}
+.lw-rec-title:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await, .t-active) { color: var(--state-words); }
+
+.lw-rec-field {
+  height: calc(var(--u) * 0.33);
+  font-size: calc(var(--u) * 0.25);
+  line-height: calc(var(--u) * 0.33);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: clip visible;
+  color: var(--reading);
+}
+.lw-rec-field.big {
+  height: calc(var(--u) * 0.4);
+  font-size: calc(var(--u) * 0.27);
+  line-height: calc(var(--u) * 0.4);
+}
+.lw-rec-value { color: var(--text); }
+.lw-rec-field:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await, .t-active) .lw-rec-value { color: var(--state-words); }
+.lw-rec-field.t-idle,
+.lw-rec-field.t-idle .lw-rec-value { color: var(--state-words); }
+
+/* ---- Below the rails: fields, the picture window, the name ---- */
+.lw-rec-body {
+  position: absolute;
+  left: calc(var(--u) + var(--inset));
+  right: 0;
+  top: calc(var(--head) + var(--rgap) + var(--rail) + var(--u) * 0.2);
+  bottom: var(--foot);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  column-gap: calc(var(--u) * 0.3);
+}
+.lw-rec-body.pictured { grid-template-columns: minmax(0, 1fr) calc(var(--u) * 1.96); }
+.lw-rec-fields {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.lw-rec-pic {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.lw-rec-pic > .lw-rec-field { flex: 0 0 auto; }
+.lw-rec-pic > .lw-rec-field > .lw-fit { margin-left: auto; }
+.lw-rec-pic > img {
+  flex: 0 1 calc(var(--u) * 2.7);
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  border: max(1px, calc(var(--u) * 0.015)) solid var(--leader);
+  box-sizing: border-box;
+}
+.lw-rec-name,
+.lw-rec-note {
+  grid-column: 1 / -1;
+  white-space: nowrap;
+  overflow: clip visible;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+.lw-rec-name {
+  font-size: calc(var(--u) * 0.5);
+  color: var(--text);
+}
+.lw-rec-note {
+  font-size: calc(var(--u) * 0.42);
+  color: var(--state-words);
+}
+
+/* ---- The cells along the foot ---- */
+.lw-rec-foot {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--u) * 0.5);
+  display: flex;
+  gap: calc(var(--gp) * 2.5);
+}
+.lw-rec-foot > .lc-blk {
+  flex: 0 1 calc(var(--u) * 1.1);
+  align-items: flex-end;
+  padding: 0 calc(var(--u) * 0.08) calc(var(--u) * 0.04);
+  font-size: calc(var(--u) * 0.12);
+}

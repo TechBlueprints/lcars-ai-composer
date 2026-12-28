@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Record sheet",
+  "description": "One record on a sheet of its own: a title and head lines above two rails, fields, an optional picture and the record's name below them, in a frame whose pieces show the record's state.",
+  "type": "object",
+  "required": [
+    "title"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36,
+      "description": "What kind of record this is, with its number if it has one. Drawn large, in capitals, set to the right."
+    },
+    "head": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "What the line is, one to three words, with its colon if it wants one."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "What it holds."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ],
+            "description": "Only where this one line is not fine, or not as the record is."
+          }
+        }
+      },
+      "description": "What places the record: where, when, whose. Under the title."
+    },
+    "fields": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "What the line is, one to three words, with its colon if it wants one."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "What it holds."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ],
+            "description": "Only where this one line is not fine, or not as the record is."
+          }
+        }
+      },
+      "description": "The record's own lines, most important first. Beside a picture a label is 16 characters at most and a value 30."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "description": "The record's own name, drawn large at the foot."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 56,
+      "description": "One line about the state, drawn in the state's colour under the name."
+    },
+    "picture": {
+      "type": "object",
+      "required": [
+        "src",
+        "alt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "The picture's address, or a small picture as a data address. Upright pictures fit the window best; any other is cropped to it."
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "What the picture shows, for a reader who cannot see it."
+        }
+      },
+      "description": "A picture of the thing, in an upright window at the right of the body. With one, the fields are shorter (see fields)."
+    },
+    "pictureCaption": {
+      "type": "object",
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "description": "What the line is, one to three words, with its colon if it wants one."
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12,
+          "description": "What it holds."
+        },
+        "state": {
+          "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+          ],
+          "description": "Only where this one line is not fine, or not as the record is."
+        }
+      },
+      "description": "The short line over the picture window: what the picture is and its number. Label 10 characters at most."
+    },
+    "codes": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 9
+      },
+      "description": "Short codes for the six blocks of the sidebar, top to bottom. A block without one shows its number."
+    },
+    "foot": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8
+      },
+      "description": "One short word for each cell along the foot. None: no cells."
+    },
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ],
+      "description": "The record's state. It colours four pieces of the frame, the title and the note."
+    },
+    "about": {
+      "enum": [
+        "generate",
+        "load",
+        "mission",
+        "link",
+        "talk",
+        "tell",
+        "wait"
+      ],
+      "description": "What the record is about. Default link."
+    }
+  },
+  "anyOf": [
+    {
+      "title": "Without a picture",
+      "properties": {
+        "picture": {
+          "const": null
+        }
+      }
+    },
+    {
+      "title": "With a picture: the fields' column is narrower",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 30
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,743 @@
+/* The ziggy theme.
+
+   Written by `npm run colours:css` from themes/ziggy.rules.json and
+   tools/colours/ziggy.json. Change those, not this file. It sets custom
+   properties and nothing else; src/lcars.css reads them. */
+
+/* ---- The colours ---- */
+
+[data-lcars-theme="ziggy"] {
+  --zg-lime: #b6ef22;
+  --zg-lime-deep: #485a19;
+  --zg-lime-words: #c2f245;
+  --zg-orange: #f06a0e;
+  --zg-orange-deep: #5d2a12;
+  --zg-orange-words: #f28235;
+  --zg-pink: #ff3fa4;
+  --zg-pink-deep: #621b48;
+  --zg-pink-words: #ff5eb3;
+  --zg-green: #20d05a;
+  --zg-green-deep: #124f2d;
+  --zg-green-words: #44d874;
+  --zg-cyan: #19c8e6;
+  --zg-cyan-deep: #0f4c60;
+  --zg-cyan-words: #3ed1ea;
+  --zg-red: #d81a2e;
+  --zg-red-deep: #540d1d;
+  --zg-red-words: #e87682;
+  --zg-yellow: #ffd01e;
+  --zg-yellow-deep: #624f18;
+  --zg-yellow-words: #ffd842;
+  --zg-blue: #2152e0;
+  --zg-ice: #7ad8ff;
+  --zg-white: #fffbea;
+  --zg-amber: #ffa63a;
+  --zg-red-hot: #ff5a64;
+  --zg-void: #0a0614;
+  --zg-smoke: #2a2546;
+  --zg-grey: #9a92b4;
+  --zg-bg: #07071a;
+  --zg-text: #eaf6ff;
+  --zg-well: #141a3c;
+  --zg-mark-red: #7d1326;
+  --zg-ice-1: #1c283a;
+  --zg-ice-2: #294156;
+  --zg-ice-3: #375a72;
+  --zg-ice-4: #44738e;
+  --zg-ice-5: #5491af;
+  --zg-ice-6: #66b2d5;
+  --ring: var(--zg-white);
+}
+
+/* ---- What a piece is about ---- */
+
+[data-lcars-theme="ziggy"] .s-generate {
+  --about: var(--zg-lime);
+  --about-deep: var(--zg-lime-deep);
+  --about-words: var(--zg-lime-words);
+}
+[data-lcars-theme="ziggy"] .s-load {
+  --about: var(--zg-orange);
+  --about-deep: var(--zg-orange-deep);
+  --about-words: var(--zg-orange-words);
+}
+[data-lcars-theme="ziggy"] .s-mission {
+  --about: var(--zg-pink);
+  --about-deep: var(--zg-pink-deep);
+  --about-words: var(--zg-pink-words);
+}
+[data-lcars-theme="ziggy"] .s-link {
+  --about: var(--zg-green);
+  --about-deep: var(--zg-green-deep);
+  --about-words: var(--zg-green-words);
+}
+[data-lcars-theme="ziggy"] .s-talk {
+  --about: var(--zg-cyan);
+  --about-deep: var(--zg-cyan-deep);
+  --about-words: var(--zg-cyan-words);
+}
+[data-lcars-theme="ziggy"] .s-tell {
+  --about: var(--zg-red);
+  --about-deep: var(--zg-red-deep);
+  --about-words: var(--zg-red-words);
+}
+[data-lcars-theme="ziggy"] .s-wait {
+  --about: var(--zg-yellow);
+  --about-deep: var(--zg-yellow-deep);
+  --about-words: var(--zg-yellow-words);
+}
+
+/* ---- The rules ---- */
+
+/* Z1. The screen and every gap are near black. */
+[data-lcars-theme="ziggy"] {
+  --ground: var(--zg-bg);
+}
+/* Z2. A frame's corners, bars and solid arm are the colour of what its contents are about. */
+[data-lcars-theme="ziggy"] .lc-frame {
+  --frame: var(--about);
+}
+/* Z3. The strip in a bar has seven squares, one of each colour, in this order. */
+[data-lcars-theme="ziggy"] .lc-keys > i.k-tell.t-normal {
+  --piece-fill: var(--zg-red);
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-load.t-normal {
+  --piece-fill: var(--zg-orange);
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-wait.t-normal {
+  --piece-fill: var(--zg-yellow);
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-generate.t-normal {
+  --piece-fill: var(--zg-lime);
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-link.t-normal {
+  --piece-fill: var(--zg-green);
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-talk.t-normal {
+  --piece-fill: var(--zg-cyan);
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-mission.t-normal {
+  --piece-fill: var(--zg-pink);
+}
+/* Z54. A square of the strip is lit while any piece of its colour is lit. */
+[data-lcars-theme="ziggy"] .lc-keys > i.k-tell.t-active {
+  --piece-fill: var(--zg-red);
+  --piece-lift: 1;
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-load.t-active {
+  --piece-fill: var(--zg-orange);
+  --piece-lift: 1;
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-wait.t-active {
+  --piece-fill: var(--zg-yellow);
+  --piece-lift: 1;
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-generate.t-active {
+  --piece-fill: var(--zg-lime);
+  --piece-lift: 1;
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-link.t-active {
+  --piece-fill: var(--zg-green);
+  --piece-lift: 1;
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-talk.t-active {
+  --piece-fill: var(--zg-cyan);
+  --piece-lift: 1;
+}
+[data-lcars-theme="ziggy"] .lc-keys > i.k-mission.t-active {
+  --piece-fill: var(--zg-pink);
+  --piece-lift: 1;
+}
+/* Z55. The words in a bar are dark on the bar's colour. */
+[data-lcars-theme="ziggy"] .lc-cap {
+  --piece-ink: var(--zg-void);
+}
+/* Z56. A lamp is the colour of what its source is about: green for a source that is fetched, cyan for one that is sent. */
+[data-lcars-theme="ziggy"] .lc-seg.lamp.t-normal {
+  --piece-fill: var(--about);
+}
+/* Z57. A lamp is lit for 90 seconds after its source delivers. */
+[data-lcars-theme="ziggy"] .lc-seg.lamp.t-active {
+  --piece-fill: var(--about);
+  --piece-lift: 1;
+}
+/* Z58. A lamp is smoke while its source has nothing. */
+[data-lcars-theme="ziggy"] .lc-seg.lamp.t-idle {
+  --piece-fill: var(--zg-smoke);
+}
+/* Z59. A piece of a bar that can be pressed is cyan. */
+[data-lcars-theme="ziggy"] .lc-seg.lc-key.t-normal {
+  --piece-fill: var(--zg-cyan);
+}
+/* Z60. It is lit for a moment when pressed. */
+[data-lcars-theme="ziggy"] .lc-seg.lc-key.t-active {
+  --piece-fill: var(--zg-cyan);
+  --piece-lift: 1;
+}
+/* Z109. A reading in a frame's bottom bar is blue with white words, as the clock is. */
+[data-lcars-theme="ziggy"] .lc-seg.reading {
+  --piece-fill: var(--zg-blue);
+  --seg-ink: var(--zg-white);
+}
+/* Z110. A block the amount has come up to is the colour of what its frame is about. */
+[data-lcars-theme="ziggy"] .lc-seg.run.t-normal {
+  --piece-fill: var(--about);
+  --seg-ink: var(--zg-void);
+}
+/* Z111. A block the amount does not come up to is smoke, with grey words. */
+[data-lcars-theme="ziggy"] .lc-seg.run.t-idle {
+  --piece-fill: var(--zg-smoke);
+  --seg-ink: var(--zg-grey);
+}
+/* Z4. The title is a reading: a blue block in its frame's top bar, with white words. */
+[data-lcars-theme="ziggy"] .lc-rail-title {
+  --piece-fill: var(--zg-blue);
+  --piece-ink: var(--zg-white);
+  --rail-pad: 1.4vh;
+  --rail-size: 0.82;
+}
+/* Z5. The time is a reading: a blue block in its frame's top bar, with white words. */
+[data-lcars-theme="ziggy"] .lc-rail-clock {
+  --piece-fill: var(--zg-blue);
+  --piece-ink: var(--zg-white);
+  --rail-pad: 1.4vh;
+  --rail-size: 0.82;
+  --rail-weight: 400;
+  --rail-align: center;
+  --rail-date-size: 2.2vh;
+}
+/* Z6. The date is ice blue, in the clock's block. */
+[data-lcars-theme="ziggy"] .lc-rail-date {
+  --piece-ink: var(--zg-ice);
+}
+/* Z7. A header block is the colour of what it is about, solid, with dark words. */
+[data-lcars-theme="ziggy"] .lc-blk.head {
+  --piece-fill: var(--about);
+  --piece-ink: var(--zg-void);
+}
+/* Z8. A panel is the void inside a thin outline. */
+[data-lcars-theme="ziggy"] .lc-panel {
+  --piece-fill: var(--zg-void);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z9. Running text in a panel is near white. */
+[data-lcars-theme="ziggy"] {
+  --text: var(--zg-text);
+}
+/* Z61. Small print beside a line of words is ice blue, drawn down. */
+[data-lcars-theme="ziggy"] .lc-notes {
+  --piece-ink: var(--zg-ice-5);
+}
+/* Z10. A gauge's empty channel is a dark blue well. */
+[data-lcars-theme="ziggy"] .lc-hbar-track,
+[data-lcars-theme="ziggy"] .lc-scale-track {
+  --piece-fill: var(--zg-well);
+}
+/* Z11. A scale's ticks are ice blue, drawn down. */
+[data-lcars-theme="ziggy"] .lc-hbar-ticks,
+[data-lcars-theme="ziggy"] .lc-scale-rule {
+  --piece-fill: var(--zg-ice-4);
+}
+/* Z12. A scale's numbers are ice blue, drawn down. */
+[data-lcars-theme="ziggy"] .lc-hbar-end,
+[data-lcars-theme="ziggy"] .lc-hbar-labels,
+[data-lcars-theme="ziggy"] .lc-scale-labels {
+  --piece-ink: var(--zg-ice-5);
+}
+/* Z13. The end of a gauge's level has a thin white cap. */
+[data-lcars-theme="ziggy"] .lc-level {
+  --piece-cap: var(--zg-white);
+}
+/* Z14. A lit dot is white. An unlit dot is the ground. */
+[data-lcars-theme="ziggy"] .lc-dots > i.on {
+  --piece-fill: var(--zg-white);
+}
+/* Z15. A label at rest is its colour drawn down, with words in the colour. A concern or a warning on its row does not change it: a warning lights no piece. */
+[data-lcars-theme="ziggy"] .lc-blk.label:is(.t-normal, .t-concern, .t-warning, .t-serious):not(.lit) {
+  --piece-fill: var(--about-deep);
+  --piece-ink: var(--about-words);
+}
+/* Z16. A label is solid and lit while what it names is happening. */
+[data-lcars-theme="ziggy"] .lc-blk.label:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+}
+/* Z17. The label of a row that waits on a person is yellow, lit, and blinks. */
+[data-lcars-theme="ziggy"] .lc-blk.label.t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z18. The label of a row in crisis is red with white words, lit, and blinks. */
+[data-lcars-theme="ziggy"] .lc-blk.label.t-crisis {
+  --piece-fill: var(--zg-red);
+  --piece-ink: var(--zg-white);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z19. The label of a row that is off is smoke with grey words. */
+[data-lcars-theme="ziggy"] .lc-blk.label.t-idle {
+  --piece-fill: var(--zg-smoke);
+  --piece-ink: var(--zg-grey);
+}
+/* Z62. A block that can be pressed is solid cyan with dark words: a touch is something said to the screen. */
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-normal, .t-concern, .t-warning, .t-serious):not(.lit) {
+  --piece-fill: var(--zg-cyan);
+  --piece-ink: var(--zg-void);
+}
+/* Z63. It is lit for a moment when pressed, and stays lit while it is the one chosen. */
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)) {
+  --piece-fill: var(--zg-cyan);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+}
+/* Z112. The ring round a mark on a map that can be touched is cyan: a touch is something said to the screen. */
+[data-lcars-theme="ziggy"] .lc-blk.lw-touch-ring.t-normal:not(.lit) {
+  --piece-fill: var(--zg-cyan);
+}
+/* Z113. It is lit for the moment after it is touched. */
+[data-lcars-theme="ziggy"] .lc-blk.lw-touch-ring:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)) {
+  --piece-fill: var(--zg-cyan);
+  --piece-lift: 1;
+}
+/* Z20. A block that holds a reading is blue with white words. It is not a piece of the suit. */
+[data-lcars-theme="ziggy"] .lc-blk.value.t-normal:not(.lit) {
+  --piece-fill: var(--zg-blue);
+  --piece-ink: var(--zg-white);
+}
+/* Z21. A value whose row is happening now is lit in the colour of what is happening. */
+[data-lcars-theme="ziggy"] .lc-blk.value:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+}
+/* Z22. A reading with a concern is a yellow block with dark words. It is not lit and does not blink. */
+[data-lcars-theme="ziggy"] .lc-blk.value.t-concern:not(.lit) {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+}
+/* Z23. A reading with a warning is an amber block with dark words. It is not lit. */
+[data-lcars-theme="ziggy"] .lc-blk.value.t-warning:not(.lit) {
+  --piece-fill: var(--zg-amber);
+  --piece-ink: var(--zg-void);
+}
+/* Z24. A reading that is serious is an orange block with dark words. It is not lit. */
+[data-lcars-theme="ziggy"] .lc-blk.value.t-serious:not(.lit) {
+  --piece-fill: var(--zg-orange);
+  --piece-ink: var(--zg-void);
+}
+/* Z25. A value that waits on a person is yellow, lit, and blinks. */
+[data-lcars-theme="ziggy"] .lc-blk.value.t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z26. A reading in crisis is a red block with white words, lit, and blinks. */
+[data-lcars-theme="ziggy"] .lc-blk.value.t-crisis {
+  --piece-fill: var(--zg-red);
+  --piece-ink: var(--zg-white);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z27. A value with nothing behind it is smoke with grey words. */
+[data-lcars-theme="ziggy"] .lc-blk.value.t-idle {
+  --piece-fill: var(--zg-smoke);
+  --piece-ink: var(--zg-grey);
+}
+/* Z28. A status line is ice blue while all is well. */
+[data-lcars-theme="ziggy"] .lc-line:is(.t-normal, .t-active) {
+  --piece-ink: var(--zg-ice);
+}
+/* Z29. A status line with a concern is yellow, like its reading. */
+[data-lcars-theme="ziggy"] .lc-line.t-concern {
+  --piece-ink: var(--zg-yellow);
+}
+/* Z30. A status line with a warning is amber. */
+[data-lcars-theme="ziggy"] .lc-line.t-warning {
+  --piece-ink: var(--zg-amber);
+}
+/* Z31. A status line that is serious is orange. */
+[data-lcars-theme="ziggy"] .lc-line.t-serious {
+  --piece-ink: var(--zg-orange);
+}
+/* Z32. A status line in crisis is the lighter red. */
+[data-lcars-theme="ziggy"] .lc-line.t-crisis {
+  --piece-ink: var(--zg-red-hot);
+}
+/* Z33. A status line that is off is the same grey as the words on a piece that is off. */
+[data-lcars-theme="ziggy"] .lc-line.t-idle {
+  --piece-ink: var(--zg-grey);
+}
+/* Z64. A boxed figure has white words in an ice blue outline. */
+[data-lcars-theme="ziggy"] .lc-readout:is(.t-normal, .t-active) {
+  --piece-ink: var(--zg-white);
+  --piece-edge: var(--zg-ice);
+}
+/* Z65. A boxed figure with a concern is yellow, words and outline. */
+[data-lcars-theme="ziggy"] .lc-readout.t-concern {
+  --piece-ink: var(--zg-yellow);
+  --piece-edge: var(--zg-yellow);
+}
+/* Z66. A boxed figure with a warning is amber, words and outline. */
+[data-lcars-theme="ziggy"] .lc-readout.t-warning {
+  --piece-ink: var(--zg-amber);
+  --piece-edge: var(--zg-amber);
+}
+/* Z67. A boxed figure that is serious is orange, words and outline. */
+[data-lcars-theme="ziggy"] .lc-readout.t-serious {
+  --piece-ink: var(--zg-orange);
+  --piece-edge: var(--zg-orange);
+}
+/* Z68. A boxed figure in crisis is the lighter red, words and outline. */
+[data-lcars-theme="ziggy"] .lc-readout.t-crisis {
+  --piece-ink: var(--zg-red-hot);
+  --piece-edge: var(--zg-red-hot);
+}
+/* Z69. A boxed figure that waits on a person is a yellow block with dark words, lit, and blinks. */
+[data-lcars-theme="ziggy"] .lc-readout.t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z70. A boxed figure that is off is grey in a faint outline. */
+[data-lcars-theme="ziggy"] .lc-readout.t-idle {
+  --piece-ink: var(--zg-grey);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z34. A gauge's level runs from blue to ice blue while it is in range. */
+[data-lcars-theme="ziggy"] .lc-level:is(.t-normal, .t-active) {
+  --piece-fill: var(--zg-blue);
+  --piece-image: linear-gradient(var(--run), var(--zg-blue), var(--zg-ice));
+}
+/* Z35. A gauge's level with a concern is yellow. */
+[data-lcars-theme="ziggy"] .lc-level.t-concern {
+  --piece-fill: var(--zg-yellow);
+}
+/* Z36. A gauge's level with a warning is amber. */
+[data-lcars-theme="ziggy"] .lc-level:is(.t-warning, .t-await) {
+  --piece-fill: var(--zg-amber);
+}
+/* Z37. A gauge's level that is serious is orange. */
+[data-lcars-theme="ziggy"] .lc-level.t-serious {
+  --piece-fill: var(--zg-orange);
+}
+/* Z38. A gauge's level in crisis is the lighter red. */
+[data-lcars-theme="ziggy"] .lc-level.t-crisis {
+  --piece-fill: var(--zg-red-hot);
+}
+/* Z39. A gauge with no reading has a dark level. */
+[data-lcars-theme="ziggy"] .lc-level.t-idle {
+  --piece-fill: var(--zg-ice-2);
+}
+/* Z40. A readout's state square is ice blue, drawn down, while there is nothing to say. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout > i.t-normal,
+[data-lcars-theme="ziggy"] .lc-scale-readout > i.t-normal {
+  --piece-fill: var(--zg-ice-4);
+}
+/* Z41. A readout's state square is ice blue for the row in use. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout > i.t-active,
+[data-lcars-theme="ziggy"] .lc-scale-readout > i.t-active {
+  --piece-fill: var(--zg-ice);
+}
+/* Z42. A readout's state square with a concern is yellow. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout > i.t-concern,
+[data-lcars-theme="ziggy"] .lc-scale-readout > i.t-concern {
+  --piece-fill: var(--zg-yellow);
+}
+/* Z43. A readout's state square with a warning is amber. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout > i:is(.t-warning, .t-await),
+[data-lcars-theme="ziggy"] .lc-scale-readout > i:is(.t-warning, .t-await) {
+  --piece-fill: var(--zg-amber);
+}
+/* Z44. A readout's state square that is serious is orange. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout > i.t-serious,
+[data-lcars-theme="ziggy"] .lc-scale-readout > i.t-serious {
+  --piece-fill: var(--zg-orange);
+}
+/* Z45. A readout's state square in crisis is the lighter red. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout > i.t-crisis,
+[data-lcars-theme="ziggy"] .lc-scale-readout > i.t-crisis {
+  --piece-fill: var(--zg-red-hot);
+}
+/* Z46. A readout's state square is dark when the row is off. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout > i.t-idle,
+[data-lcars-theme="ziggy"] .lc-scale-readout > i.t-idle {
+  --piece-fill: var(--zg-ice-2);
+}
+/* Z71. The boxed figure over a gauge keeps its near-white words and faint outline. Its square says the state. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout:is(.t-normal, .t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-idle) {
+  --piece-ink: var(--zg-text);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z72. The boxed figure over a gauge that waits on a person is a yellow block with dark words, lit, and blinks. */
+[data-lcars-theme="ziggy"] .lc-gauge-readout.t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z73. The second figure at a gauge's foot is ice blue, a little drawn down, in a faint outline. */
+[data-lcars-theme="ziggy"] .lc-gauge-foot {
+  --piece-ink: var(--zg-ice-6);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z47. The block that names a gauge is the colour of what the gauge is about: orange for a store's level. A concern or a warning does not change it. */
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head:is(.t-normal, .t-concern, .t-warning, .t-serious) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--zg-void);
+}
+/* Z48. The block that names a gauge that waits on a person is yellow, lit, and blinks. */
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head.t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z49. The block that names a gauge in crisis is red with white words, lit. */
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head.t-crisis {
+  --piece-fill: var(--zg-red);
+  --piece-ink: var(--zg-white);
+  --piece-lift: 1;
+}
+/* Z74. The block that names a gauge is lit while what it names is happening. */
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head.t-active {
+  --piece-fill: var(--about);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+}
+/* Z75. The block that names a gauge with no reading is smoke with grey words. */
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head.t-idle {
+  --piece-fill: var(--zg-smoke);
+  --piece-ink: var(--zg-grey);
+}
+/* Z50. The mark where a scale's concern range begins is yellow, at all times. */
+[data-lcars-theme="ziggy"] .lc-mark.t-concern {
+  --piece-fill: var(--zg-yellow);
+}
+/* Z51. The mark where a scale's warning range begins is amber, at all times. */
+[data-lcars-theme="ziggy"] .lc-mark.t-warning {
+  --piece-fill: var(--zg-amber);
+}
+/* Z52. The mark where a scale's serious range begins is orange, at all times. */
+[data-lcars-theme="ziggy"] .lc-mark.t-serious {
+  --piece-fill: var(--zg-orange);
+}
+/* Z53. The mark where a scale's crisis range begins is dark red, at all times. */
+[data-lcars-theme="ziggy"] .lc-mark.t-crisis {
+  --piece-fill: var(--zg-mark-red);
+}
+/* Z76. A key that waits on a person is yellow, lit, and blinks, like a label. */
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring).t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z77. A key about something in crisis is red with white words, lit, and blinks, like a label. */
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring).t-crisis {
+  --piece-fill: var(--zg-red);
+  --piece-ink: var(--zg-white);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z78. A key that cannot be pressed now is smoke with grey words. */
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring).t-idle {
+  --piece-fill: var(--zg-smoke);
+  --piece-ink: var(--zg-grey);
+}
+/* Z93. A status line about something that waits on a person is white. In amber it could not be told from a warning beside it. */
+[data-lcars-theme="ziggy"] .lc-line.t-await {
+  --piece-ink: var(--zg-white);
+}
+/* Z95. The boxed figure under a zone scale has near-white words in a faint outline while there is nothing to say. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-normal {
+  --piece-ink: var(--zg-text);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z96. For the scale in use its words are ice blue. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-active {
+  --piece-ink: var(--zg-ice);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z97. With a concern its words are yellow. The figure is what is read from across a room, so it says the state itself, as its square does. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-concern {
+  --piece-ink: var(--zg-yellow);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z98. With a warning its words are amber. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-warning {
+  --piece-ink: var(--zg-amber);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z99. When it is serious its words are orange. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-serious {
+  --piece-ink: var(--zg-orange);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z100. In crisis its words are the lighter red. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-crisis {
+  --piece-ink: var(--zg-red-hot);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z101. One that waits on a person is a yellow block with dark words, lit, and blinks, like the figure over a gauge. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z102. One that is off has grey words. */
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-idle {
+  --piece-ink: var(--zg-grey);
+  --piece-edge: var(--zg-ice-2);
+}
+/* Z103. A second set of data in a drawing is the colour of what it is about, solid. It is data and not a name: drawn down like a label it could hardly be seen. */
+[data-lcars-theme="ziggy"] .lc-blk.series {
+  --piece-fill: var(--about);
+}
+/* Z104. A plate (the header of a table's column, a block of a widget's own frame) is the colour of what it is about, solid, like a header block: it is not the name of a row, and is not drawn down like a label. */
+[data-lcars-theme="ziggy"] .lc-blk.plate:is(.t-normal, .t-concern, .t-warning, .t-serious):not(.lit) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--zg-void);
+}
+/* Z105. A plate is lit while what it stands for is happening, like a label. */
+[data-lcars-theme="ziggy"] .lc-blk.plate:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)) {
+  --piece-fill: var(--about);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+}
+/* Z106. A plate for something that waits on a person is yellow, lit, and blinks, like a label. */
+[data-lcars-theme="ziggy"] .lc-blk.plate.t-await {
+  --piece-fill: var(--zg-yellow);
+  --piece-ink: var(--zg-void);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z107. A plate for something in crisis is red with white words, lit, and blinks, like a label. */
+[data-lcars-theme="ziggy"] .lc-blk.plate.t-crisis {
+  --piece-fill: var(--zg-red);
+  --piece-ink: var(--zg-white);
+  --piece-lift: 1;
+  --piece-blink: lc-blink;
+}
+/* Z108. A plate for something that is off is smoke with grey words, like a label. */
+[data-lcars-theme="ziggy"] .lc-blk.plate.t-idle {
+  --piece-fill: var(--zg-smoke);
+  --piece-ink: var(--zg-grey);
+}
+
+/* ---- For what is drawn with lines and words (ROLES in src/pieces.ts) ---- */
+
+[data-lcars-theme="ziggy"] {
+  --panel-fill: var(--zg-void);
+  --panel-edge: var(--zg-ice-2);
+  --track: var(--zg-well);
+  --grid: var(--zg-ice-2);
+  --guide: var(--zg-ice-3);
+  --tick: var(--zg-ice-4);
+  --leader: var(--zg-ice-5);
+  --edge: var(--zg-ice-6);
+  --vacant: var(--zg-ice-1);
+  --bright: var(--zg-white);
+  --figure: var(--zg-white);
+  --heading: var(--zg-ice);
+  --reading: var(--zg-ice);
+  --note: var(--zg-ice-5);
+  --aside: var(--zg-ice-6);
+  --open-words: var(--zg-cyan);
+  --off-words: var(--zg-grey);
+  --dark-words: var(--zg-void);
+  --state: var(--zg-ice);
+  --state-words: var(--zg-ice);
+}
+[data-lcars-theme="ziggy"] .t-normal {
+  --state: var(--zg-ice);
+  --state-words: var(--zg-ice);
+}
+[data-lcars-theme="ziggy"] .t-active {
+  --state: var(--zg-ice);
+  --state-words: var(--zg-ice);
+}
+[data-lcars-theme="ziggy"] .t-concern {
+  --state: var(--zg-yellow);
+  --state-words: var(--zg-yellow);
+}
+[data-lcars-theme="ziggy"] .t-warning {
+  --state: var(--zg-amber);
+  --state-words: var(--zg-amber);
+}
+[data-lcars-theme="ziggy"] .t-serious {
+  --state: var(--zg-orange);
+  --state-words: var(--zg-orange);
+}
+[data-lcars-theme="ziggy"] .t-await {
+  --state: var(--zg-white);
+  --state-words: var(--zg-white);
+}
+[data-lcars-theme="ziggy"] .t-crisis {
+  --state: var(--zg-red-hot);
+  --state-words: var(--zg-red-hot);
+}
+[data-lcars-theme="ziggy"] .t-idle {
+  --state: var(--zg-ice-2);
+  --state-words: var(--zg-grey);
+}
+
+/* ---- Surfaces that are not flat ---- */
+
+/* resin: A solid block is one piece of clear coloured resin, a little brighter along its top edge. */
+[data-lcars-theme="ziggy"] .lc-blk.head,
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-normal, .t-concern, .t-warning, .t-serious):not(.lit),
+[data-lcars-theme="ziggy"] .lc-blk.lw-touch-ring.t-normal:not(.lit),
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head:is(.t-normal, .t-concern, .t-warning, .t-serious),
+[data-lcars-theme="ziggy"] .lc-blk.plate:is(.t-normal, .t-concern, .t-warning, .t-serious):not(.lit) {
+  --piece-image: linear-gradient(180deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0) 42%, rgb(0 0 0 / 0.1));
+}
+/* drawn-down: A label at rest is the same resin, dark: its edge is fainter. */
+[data-lcars-theme="ziggy"] .lc-blk.label:is(.t-normal, .t-concern, .t-warning, .t-serious):not(.lit) {
+  --piece-image: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 42%);
+}
+/* reading: A block that holds a reading is not a piece of her suit. It has a light top edge and no shade at its foot. */
+[data-lcars-theme="ziggy"] .lc-seg.reading,
+[data-lcars-theme="ziggy"] .lc-rail-title,
+[data-lcars-theme="ziggy"] .lc-rail-clock,
+[data-lcars-theme="ziggy"] .lc-blk.value.t-normal:not(.lit),
+[data-lcars-theme="ziggy"] .lc-blk.value.t-concern:not(.lit),
+[data-lcars-theme="ziggy"] .lc-blk.value.t-warning:not(.lit),
+[data-lcars-theme="ziggy"] .lc-blk.value.t-serious:not(.lit) {
+  --piece-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 45%);
+}
+/* lit: A lit piece is its own colour, lighter in the middle, with a halo past its edges. Both grow with how strongly it is lit. */
+[data-lcars-theme="ziggy"] .lc-seg.lamp.t-active,
+[data-lcars-theme="ziggy"] .lc-seg.lc-key.t-active,
+[data-lcars-theme="ziggy"] .lc-blk.label:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)),
+[data-lcars-theme="ziggy"] .lc-blk.label.t-await,
+[data-lcars-theme="ziggy"] .lc-blk.label.t-crisis,
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)),
+[data-lcars-theme="ziggy"] .lc-blk.lw-touch-ring:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)),
+[data-lcars-theme="ziggy"] .lc-blk.value:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)),
+[data-lcars-theme="ziggy"] .lc-blk.value.t-await,
+[data-lcars-theme="ziggy"] .lc-blk.value.t-crisis,
+[data-lcars-theme="ziggy"] .lc-readout.t-await,
+[data-lcars-theme="ziggy"] .lc-gauge-readout.t-await,
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head.t-await,
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head.t-crisis,
+[data-lcars-theme="ziggy"] .lc-blk.gauge-head.t-active,
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring).t-await,
+[data-lcars-theme="ziggy"] .lc-blk.lc-key:not(.lw-touch-ring).t-crisis,
+[data-lcars-theme="ziggy"] .lc-scale-readout.t-await,
+[data-lcars-theme="ziggy"] .lc-blk.plate:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle)),
+[data-lcars-theme="ziggy"] .lc-blk.plate.t-await,
+[data-lcars-theme="ziggy"] .lc-blk.plate.t-crisis {
+  --piece-image: radial-gradient(ellipse 80% 130% at 50% 50%, color-mix(in srgb, var(--piece-fill) calc(90% - 40% * var(--lit, 0.85)), #fff), var(--piece-fill) 88%);
+  --piece-glow: 0 0 0.5vh var(--piece-fill), 0 0 calc(2.6vh * var(--lit, 0.85)) calc(0.5vh * var(--lit, 0.85)) color-mix(in srgb, var(--piece-fill) 70%, transparent);
+}
+/* spark: A lit square of the strip is lit the same way, at one strength: it is small. */
+[data-lcars-theme="ziggy"] .lc-keys > i.t-active {
+  --piece-image: radial-gradient(ellipse 90% 90% at 50% 50%, color-mix(in srgb, var(--piece-fill) 55%, #fff), var(--piece-fill) 90%);
+  --piece-glow: 0 0 0.5vh var(--piece-fill), 0 0 2vh 0.4vh color-mix(in srgb, var(--piece-fill) 70%, transparent);
+}

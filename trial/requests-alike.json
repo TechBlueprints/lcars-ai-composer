@@ -1,0 +1,69 @@
+{
+ "about": "Ten requests with entries that are easily taken for one another, written on 2026-12-25 before a model could point at an entry by what is in it: two trains minutes apart, two people of one first name, Tank 1 beside Tank 10. Same scoring.",
+ "requests": [
+  {"id": "train", "ask": "Just the next train I can still catch to Brackley, nothing else.", "main": ["18:04"], "must": [["18:04"], ["11"]], "hide": ["West", "18:19"],
+   "feeds": {"now": "17:52", "walk_to_station_min": 9, "trains": [
+    {"to": "Brackley", "leaves": "17:58", "platform": 4, "state": "on time"},
+    {"to": "Oldmoor", "leaves": "18:01", "platform": 2, "state": "on time"},
+    {"to": "Brackley West", "leaves": "18:03", "platform": 9, "state": "on time"},
+    {"to": "Brackley", "leaves": "18:04", "platform": 11, "state": "on time"},
+    {"to": "Brackley", "leaves": "18:19", "platform": 4, "state": "on time"}], "ticket": "valid today", "kiosk": "closed"}},
+  {"id": "camp-anna", "ask": "Where is Anna Lund?", "main": ["Kitchen"], "must": [["Kitchen"]], "hide": ["Boathouse", "Reed"],
+   "feeds": {"now": "15:20", "people": [
+    {"first": "Ben", "last": "Hale", "where": "Archery", "since": "14:30"},
+    {"first": "Anna", "last": "Reed", "where": "Boathouse", "since": "14:05"},
+    {"first": "Oskar", "last": "Lund", "where": "Climbing wall", "since": "14:45"},
+    {"first": "Anna", "last": "Lund", "where": "Kitchen", "since": "15:00"},
+    {"first": "Mia", "last": "Hale", "where": "Archery", "since": "14:30"}], "supper": "18:30", "lake_c": 19}},
+  {"id": "room-12a", "ask": "Is room 12A free this afternoon?", "main": ["12A"], "must": [["12A"], ["13:30"], ["15:00"]], "hide": ["Chess", "17:00"],
+   "feeds": {"now": "12:40", "bookings": [
+    {"room": "11", "by": "First aid", "from": "12:00", "until": "13:00"},
+    {"room": "12", "by": "Staff", "from": "13:00", "until": "13:45"},
+    {"room": "12A", "by": "Choir", "from": "13:30", "until": "15:00"},
+    {"room": "12B", "by": "Chess club", "from": "14:00", "until": "17:00"}], "closes": "18:00", "heating": "on"}},
+  {"id": "horse-star", "ask": "How is Star doing?", "must": [["North"], ["South"], ["39.6"]], "state": [["39.6", "South"]], "hide": ["Bramble"],
+   "feeds": {"now": "07:10", "horses": [
+    {"name": "Bramble", "yard": "North", "temp_c": 37.9, "eating": "well", "last_seen_by_vet": "October"},
+    {"name": "Star", "yard": "North", "temp_c": 37.8, "eating": "well", "last_seen_by_vet": "June"},
+    {"name": "Juno", "yard": "South", "temp_c": 38.1, "eating": "well", "last_seen_by_vet": "October"},
+    {"name": "Star", "yard": "South", "temp_c": 39.6, "eating": "nothing since last night", "last_seen_by_vet": "March"}], "normal_temp_c": [37.5, 38.5], "hay_bales": 40}},
+  {"id": "parcel-hollis", "ask": "Has my parcel from Hollis come?", "must": [["09:15"], ["15:40"]],
+   "feeds": {"now": "11:30", "parcels": [
+    {"from": "Marlow", "what": "lamp", "state": "arrived", "time": "yesterday"},
+    {"from": "Hollis", "what": "boots", "state": "arrived", "time": "09:15"},
+    {"from": "Hollis and Son", "what": "seed", "state": "delayed", "time": "tomorrow"},
+    {"from": "Hollis", "what": "tent poles", "state": "on the van", "time": "15:40"}], "locker": "B4", "locker_code_sent": true}},
+  {"id": "bus-seven", "ask": "When does the 7 to the harbour go?", "main": ["08:21"], "must": [["08:21"]], "hide": ["Hillside", "08:24"],
+   "feeds": {"now": "08:12", "buses": [
+    {"line": 7, "to": "Hillside", "due": "08:19", "stop": "A"},
+    {"line": 7, "to": "Harbour", "due": "08:21", "stop": "C"},
+    {"line": 17, "to": "Harbour", "due": "08:24", "stop": "C"},
+    {"line": 7, "to": "Hillside", "due": "08:34", "stop": "A"},
+    {"line": 7, "to": "Harbour", "due": "08:41", "stop": "C"}], "fare": 2.2, "roadworks": "Mill Street"}},
+  {"id": "tank-one", "ask": "Is Tank 1 ready to bottle?", "main": ["Saturday"], "must": [["Tank 1"], ["Saturday"]], "hide": ["Tank 10", "Tank 11", "Tuesday"],
+   "feeds": {"today": "Wednesday", "tanks": [
+    {"tank": "Tank 10", "cider": "Dry", "ready": "today", "temp_c": 11.5},
+    {"tank": "Tank 11", "cider": "Perry", "ready": "Tuesday", "temp_c": 12.0},
+    {"tank": "Tank 1", "cider": "Dry", "ready": "Saturday", "temp_c": 13.5},
+    {"tank": "Tank 2", "cider": "Rose", "ready": "today", "temp_c": 11.0}], "empty_bottles": 900, "labels": "printed"}},
+  {"id": "doctor", "ask": "I am Oram. When am I on, and where?", "main": ["10:10"], "must": [["10:10"], ["Room 3", "3"]], "hide": ["Orum", "10:20"],
+   "feeds": {"now": "09:55", "appointments": [
+    {"time": "10:00", "who": "Pell", "with": "Dr Vale", "room": 3},
+    {"time": "10:10", "who": "Oram", "with": "Dr Vale", "room": 3},
+    {"time": "10:10", "who": "Tibbs", "with": "Nurse Ames", "room": 6},
+    {"time": "10:20", "who": "Orum", "with": "Dr Vale", "room": 5}], "running_late": "nobody", "flu_jabs_left": 14}},
+  {"id": "bike-lights", "ask": "Which lights do I have to charge before tonight?", "must": [["Road"], ["12"], ["Town"], ["9"]], "state": [["12", "Road"], ["9", "Town"]], "hide": ["80"],
+   "feeds": {"now": "16:15", "dark_from": "17:05", "charge_below_pct": 20, "lights": [
+    {"light": "Front", "bike": "Town", "battery_pct": 80},
+    {"light": "Front", "bike": "Road", "battery_pct": 12},
+    {"light": "Rear", "bike": "Road", "battery_pct": 55},
+    {"light": "Rear", "bike": "Town", "battery_pct": 9}], "tyre_pump": "in the shed", "helmet": "blue"}},
+  {"id": "six-tonight", "ask": "What is it like outside at six tonight? Just that.", "must": [["4"], ["22"], ["18:00", "6 pm", "six", "6:00", "18"]], "hide": ["17:00", "19:00"],
+   "feeds": {"now": "13:25", "hours": [
+    {"hour": "16:00", "temp_c": 8, "wind_kmh": 12, "sky": "cloud"},
+    {"hour": "17:00", "temp_c": 6, "wind_kmh": 17, "sky": "cloud"},
+    {"hour": "18:00", "temp_c": 4, "wind_kmh": 22, "sky": "sleet"},
+    {"hour": "19:00", "temp_c": 3, "wind_kmh": 31, "sky": "rain"},
+    {"hour": "20:00", "temp_c": 3, "wind_kmh": 28, "sky": "rain"}], "sunset": "16:21", "inside_c": 20.5}}
+ ]
+}

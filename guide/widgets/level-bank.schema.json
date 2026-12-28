@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Level bank",
+  "description": "A bank of thin upright sliders side by side in one frame, one for each of many readings of one kind.",
+  "type": "object",
+  "required": ["levels"],
+  "additionalProperties": false,
+  "properties": {
+    "levels": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 32,
+      "description": "The readings, in their own order (cell 1 to cell 16, hour 0 to hour 23). All of one kind and one unit.",
+      "items": {
+        "type": "object",
+        "required": ["value"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": ["number", "null"], "description": "The reading, between min and max. null when there is no reading: the slider is drawn without its cap." },
+          "label": { "type": "string", "minLength": 1, "maxLength": 3, "description": "One to three characters under the slider: a number or a code. Label all, or every second or third, or none." },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "The reading's state; the lamp takes its colour. Leave out for a reading with nothing wrong." }
+        }
+      }
+    },
+    "min": { "type": "number", "description": "The reading at the foot of a slider. Default 0." },
+    "max": { "type": "number", "description": "The reading at the top of a slider. Default 100. Must be greater than min." },
+    "chosen": { "type": "integer", "minimum": 0, "maximum": 31, "description": "Which slider is the chosen one, counted from 0: the one a readout beside the bank is showing." },
+    "about": { "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"], "description": "What the readings are about, where that is not what their frame is about." }
+  }
+}

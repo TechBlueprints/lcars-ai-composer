@@ -1,0 +1,118 @@
+/* Slot rows (SlotRows.tsx). Shape only. The name is a label, the narrow
+   cell a value block in the row's state; a square that is there is the
+   state's colour, one that is missing the darkest grey. Shares of a
+   row's height H as counted on film: name 2.2 wide, narrow cell 0.48,
+   gaps 0.35 and 0.5, strip 0.75 high with a slot every 0.21 across.
+   Ours: the name's width follows the frame's, and there is a figure. */
+
+.lw-slot {
+  container-type: inline-size;
+  display: grid;
+  grid-auto-rows: var(--m);
+  row-gap: var(--g);
+  align-content: start;
+  height: 100%;
+}
+.lw-slot-row {
+  display: grid;
+  grid-template-columns: clamp(9vh, 21cqw, 12vh) 1.9vh minmax(0, 1fr) 8vh;
+  column-gap: 1.4vh;
+  align-items: center;
+  min-width: 0;
+}
+.lw-slot.with-count .lw-slot-row { grid-template-columns: clamp(9vh, 21cqw, 12vh) 1.9vh minmax(0, 1fr) 5vh; }
+.lw-slot.with-none .lw-slot-row { grid-template-columns: clamp(9vh, 21cqw, 12vh) 1.9vh minmax(0, 1fr); }
+.lc-blk.lw-slot-name {
+  height: 100%;
+  font-size: calc(2.3vh * var(--fit, 1));
+}
+.lc-blk.lw-slot-state {
+  height: 100%;
+  padding: 0;
+}
+/* What a theme draws inside a block: a round end on a block in use just
+   fills the cell, with the ground up to its corners; any other mark has no
+   room here. */
+.lc-blk.lw-slot-state { overflow: hidden; }
+.lc-blk.lw-slot-state::before {
+  max-width: 100%;
+  box-shadow: 0 0 0 4vh var(--ground) !important;
+}
+.lc-blk.lw-slot-state::after { content: none !important; }
+
+.lw-slot-strip {
+  display: flex;
+  align-items: center;
+  height: 75%;
+  margin-left: 0.6vh;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.9vh; /* the words over the strips */
+}
+.lw-slot-squares {
+  position: relative;
+  flex: none;
+}
+.lw-slot-squares svg {
+  display: block;
+  shape-rendering: crispEdges;
+}
+.lw-slot-there { fill: var(--state); }
+/* Nothing missing: calmer, so that the rows with gaps stand out */
+.lw-slot-strip.whole .lw-slot-there { fill: color-mix(in srgb, var(--state) 72%, var(--ground)); }
+/* A row that is changing: a bright line two columns wide passes along it,
+   a column at a time, 70 ms each. The opening goes one way and what is
+   seen through it the other, so the squares stand still. */
+.lw-slot-pass {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  fill: var(--bright);
+  animation: lw-slot-pass calc(var(--n) * 70ms) steps(var(--n), jump-end) infinite;
+}
+.lw-slot-pass > svg { animation: lw-slot-hold calc(var(--n) * 70ms) steps(var(--n), jump-end) infinite; }
+@keyframes lw-slot-pass { to { transform: translateX(var(--wide)); } }
+@keyframes lw-slot-hold { to { transform: translateX(calc(-1 * var(--wide))); } }
+@media (prefers-reduced-motion: reduce) {
+  .lw-slot-pass { display: none; }
+}
+/* Darker than the darkest grey: in a look whose greys are warm that one is
+   too near a lit square */
+.lw-slot-missing { fill: color-mix(in srgb, var(--vacant) 65%, var(--ground)); }
+.lw-slot-later { fill: var(--grid); }
+
+.lc-line.lw-slot-figure {
+  display: flex;
+  justify-content: flex-end;
+  translate: calc(-1 * var(--slack)) 0;
+}
+.lw-slot-figure > .lw-fit { font-size: calc(1em * var(--fit, 1)); }
+.lc-line.lw-slot-more { grid-column: 1 / -1; }
+/* One row for several things: the first, and how many more at its end */
+.lw-slot.in-one .lw-slot-row { grid-template-columns: clamp(9vh, 21cqw, 12vh) 1.9vh minmax(0, 1fr) max-content; }
+.lw-slot.in-one .lw-slot-more { grid-column: 4; }
+/* No room for a figure beside a strip: the squares alone */
+@container (max-width: 30vh) {
+  .lw-slot:not(.in-one) .lw-slot-row { grid-template-columns: 9vh 1.9vh minmax(0, 1fr) !important; }
+  .lc-line.lw-slot-figure,
+  .lw-slot.in-one .lw-slot-more > span { display: none; }
+}
+
+.lw-slot-marks {
+  position: relative;
+  grid-column: 3;
+  align-self: end;
+  height: 2.2vh;
+  margin-left: 0.6vh;
+  font-size: 1.9vh;
+  line-height: 1;
+  color: var(--note);
+}
+.lw-slot-marks > span {
+  position: absolute;
+  bottom: 0;
+  height: 2.2vh;
+  padding-left: 0.4vh;
+  border-left: 1px solid var(--tick);
+  white-space: nowrap;
+}

@@ -1,0 +1,2689 @@
+{
+ "about": "26 one-sentence requests over made-up data on 15 subjects, with what an answer must have. Fixed on 2026-12-25 before any model was asked. scoring.md says how an answer is scored.",
+ "requests": [
+  {
+   "id": "trailer-leave",
+   "ask": "We leave in the morning, what still needs doing on the trailer?",
+   "state": [
+    [
+     "Rear left",
+     "52"
+    ],
+    [
+     "Grey",
+     "91"
+    ]
+   ],
+   "must": [
+    [
+     "Drain"
+    ],
+    [
+     "hose"
+    ],
+    [
+     "cupboards"
+    ],
+    [
+     "jacks"
+    ],
+    [
+     "hitch"
+    ],
+    [
+     "91"
+    ],
+    [
+     "52"
+    ]
+   ],
+   "feeds": {
+    "now": "19:40",
+    "power": {
+     "battery_pct": 46,
+     "battery_volts": 12.9,
+     "solar_watts": 0,
+     "load_watts": 212,
+     "shore_plugged_in": false,
+     "hours_left": 9
+    },
+    "tanks": [
+     {
+      "name": "Fresh",
+      "pct": 62,
+      "full_when_bad": false
+     },
+     {
+      "name": "Grey",
+      "pct": 91,
+      "full_when_bad": true
+     },
+     {
+      "name": "Black",
+      "pct": 38,
+      "full_when_bad": true
+     }
+    ],
+    "tyres": [
+     {
+      "position": "Front left",
+      "psi": 64,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Front right",
+      "psi": 65,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear left",
+      "psi": 52,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear right",
+      "psi": 66,
+      "wanted_psi": 65
+     }
+    ],
+    "leaving": {
+     "when": "tomorrow 09:30",
+     "jobs": [
+      {
+       "job": "Drain the grey tank",
+       "done": false
+      },
+      {
+       "job": "Coil the hose",
+       "done": false
+      },
+      {
+       "job": "Lower the antenna",
+       "done": true
+      },
+      {
+       "job": "Lock the cupboards",
+       "done": false
+      },
+      {
+       "job": "Lift the jacks",
+       "done": false
+      },
+      {
+       "job": "Check the hitch",
+       "done": false
+      }
+     ]
+    },
+    "inside": {
+     "temperature_f": 69,
+     "humidity_pct": 48
+    },
+    "outside": {
+     "temperature_f": 41,
+     "tonight_low_f": 29,
+     "wind_mph": 8
+    }
+   }
+  },
+  {
+   "id": "trailer-water",
+   "ask": "Show me the water.",
+   "state": [
+    [
+     "Grey",
+     "91"
+    ]
+   ],
+   "hide": [
+    "psi",
+    "hitch",
+    "solar"
+   ],
+   "must": [
+    [
+     "62"
+    ],
+    [
+     "91"
+    ],
+    [
+     "38"
+    ]
+   ],
+   "feeds": {
+    "now": "19:40",
+    "power": {
+     "battery_pct": 46,
+     "battery_volts": 12.9,
+     "solar_watts": 0,
+     "load_watts": 212,
+     "shore_plugged_in": false,
+     "hours_left": 9
+    },
+    "tanks": [
+     {
+      "name": "Fresh",
+      "pct": 62,
+      "full_when_bad": false
+     },
+     {
+      "name": "Grey",
+      "pct": 91,
+      "full_when_bad": true
+     },
+     {
+      "name": "Black",
+      "pct": 38,
+      "full_when_bad": true
+     }
+    ],
+    "tyres": [
+     {
+      "position": "Front left",
+      "psi": 64,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Front right",
+      "psi": 65,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear left",
+      "psi": 52,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear right",
+      "psi": 66,
+      "wanted_psi": 65
+     }
+    ],
+    "leaving": {
+     "when": "tomorrow 09:30",
+     "jobs": [
+      {
+       "job": "Drain the grey tank",
+       "done": false
+      },
+      {
+       "job": "Coil the hose",
+       "done": false
+      },
+      {
+       "job": "Lower the antenna",
+       "done": true
+      },
+      {
+       "job": "Lock the cupboards",
+       "done": false
+      },
+      {
+       "job": "Lift the jacks",
+       "done": false
+      },
+      {
+       "job": "Check the hitch",
+       "done": false
+      }
+     ]
+    },
+    "inside": {
+     "temperature_f": 69,
+     "humidity_pct": 48
+    },
+    "outside": {
+     "temperature_f": 41,
+     "tonight_low_f": 29,
+     "wind_mph": 8
+    }
+   }
+  },
+  {
+   "id": "trailer-power-main",
+   "ask": "Make the power the main thing and get rid of the tanks.",
+   "main": "46",
+   "hide": [
+    "Fresh",
+    "Black"
+   ],
+   "must": [
+    [
+     "46"
+    ],
+    [
+     "212"
+    ]
+   ],
+   "feeds": {
+    "now": "19:40",
+    "power": {
+     "battery_pct": 46,
+     "battery_volts": 12.9,
+     "solar_watts": 0,
+     "load_watts": 212,
+     "shore_plugged_in": false,
+     "hours_left": 9
+    },
+    "tanks": [
+     {
+      "name": "Fresh",
+      "pct": 62,
+      "full_when_bad": false
+     },
+     {
+      "name": "Grey",
+      "pct": 91,
+      "full_when_bad": true
+     },
+     {
+      "name": "Black",
+      "pct": 38,
+      "full_when_bad": true
+     }
+    ],
+    "tyres": [
+     {
+      "position": "Front left",
+      "psi": 64,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Front right",
+      "psi": 65,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear left",
+      "psi": 52,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear right",
+      "psi": 66,
+      "wanted_psi": 65
+     }
+    ],
+    "leaving": {
+     "when": "tomorrow 09:30",
+     "jobs": [
+      {
+       "job": "Drain the grey tank",
+       "done": false
+      },
+      {
+       "job": "Coil the hose",
+       "done": false
+      },
+      {
+       "job": "Lower the antenna",
+       "done": true
+      },
+      {
+       "job": "Lock the cupboards",
+       "done": false
+      },
+      {
+       "job": "Lift the jacks",
+       "done": false
+      },
+      {
+       "job": "Check the hitch",
+       "done": false
+      }
+     ]
+    },
+    "inside": {
+     "temperature_f": 69,
+     "humidity_pct": 48
+    },
+    "outside": {
+     "temperature_f": 41,
+     "tonight_low_f": 29,
+     "wind_mph": 8
+    }
+   }
+  },
+  {
+   "id": "trailer-night",
+   "ask": "Put something sensible on the wall for overnight.",
+   "vague": true,
+   "state": [
+    [
+     "Grey",
+     "91"
+    ]
+   ],
+   "must": [
+    [
+     "46"
+    ],
+    [
+     "29"
+    ]
+   ],
+   "feeds": {
+    "now": "19:40",
+    "power": {
+     "battery_pct": 46,
+     "battery_volts": 12.9,
+     "solar_watts": 0,
+     "load_watts": 212,
+     "shore_plugged_in": false,
+     "hours_left": 9
+    },
+    "tanks": [
+     {
+      "name": "Fresh",
+      "pct": 62,
+      "full_when_bad": false
+     },
+     {
+      "name": "Grey",
+      "pct": 91,
+      "full_when_bad": true
+     },
+     {
+      "name": "Black",
+      "pct": 38,
+      "full_when_bad": true
+     }
+    ],
+    "tyres": [
+     {
+      "position": "Front left",
+      "psi": 64,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Front right",
+      "psi": 65,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear left",
+      "psi": 52,
+      "wanted_psi": 65
+     },
+     {
+      "position": "Rear right",
+      "psi": 66,
+      "wanted_psi": 65
+     }
+    ],
+    "leaving": {
+     "when": "tomorrow 09:30",
+     "jobs": [
+      {
+       "job": "Drain the grey tank",
+       "done": false
+      },
+      {
+       "job": "Coil the hose",
+       "done": false
+      },
+      {
+       "job": "Lower the antenna",
+       "done": true
+      },
+      {
+       "job": "Lock the cupboards",
+       "done": false
+      },
+      {
+       "job": "Lift the jacks",
+       "done": false
+      },
+      {
+       "job": "Check the hitch",
+       "done": false
+      }
+     ]
+    },
+    "inside": {
+     "temperature_f": 69,
+     "humidity_pct": 48
+    },
+    "outside": {
+     "temperature_f": 41,
+     "tonight_low_f": 29,
+     "wind_mph": 8
+    }
+   }
+  },
+  {
+   "id": "trip-day",
+   "ask": "What does our day look like?",
+   "state": [
+    [
+     "Seal",
+     "not booked"
+    ]
+   ],
+   "must": [
+    [
+     "Lighthouse"
+    ],
+    [
+     "Saltbox"
+    ],
+    [
+     "Seal"
+    ],
+    [
+     "Net Loft"
+    ]
+   ],
+   "feeds": {
+    "now": "10:20",
+    "place": "Port Ellery",
+    "today": [
+     {
+      "time": "09:00",
+      "name": "Breakfast at the Quay Room",
+      "place": "Quay Street",
+      "status": "done"
+     },
+     {
+      "time": "11:15",
+      "name": "Lighthouse tour",
+      "place": "North Head",
+      "status": "booked",
+      "walk_min": 25
+     },
+     {
+      "time": "13:00",
+      "name": "Lunch at Saltbox",
+      "place": "Harbour Row",
+      "status": "booked"
+     },
+     {
+      "time": "15:30",
+      "name": "Seal boat",
+      "place": "Pier 4",
+      "status": "not booked",
+      "note": "6 seats left"
+     },
+     {
+      "time": "19:00",
+      "name": "Supper at the Net Loft",
+      "place": "Quay Street",
+      "status": "booked"
+     }
+    ],
+    "weather": {
+     "now_f": 57,
+     "rain_chance_by_hour": {
+      "11": 10,
+      "12": 15,
+      "13": 20,
+      "14": 35,
+      "15": 60,
+      "16": 75,
+      "17": 70,
+      "18": 40,
+      "19": 20
+     },
+     "wind_mph_by_hour": {
+      "11": 9,
+      "12": 11,
+      "13": 14,
+      "14": 18,
+      "15": 24,
+      "16": 28,
+      "17": 26,
+      "18": 19,
+      "19": 14
+     }
+    },
+    "seal_boat": {
+     "stops_sailing_over_wind_mph": 25,
+     "refund": "until 1 hour before"
+    },
+    "packed": [
+     "Coats",
+     "Camera",
+     "Tickets"
+    ]
+   }
+  },
+  {
+   "id": "trip-next",
+   "ask": "Just the next thing, nice and big.",
+   "main": "Lighthouse",
+   "hide": [
+    "Net Loft",
+    "Camera"
+   ],
+   "must": [
+    [
+     "Lighthouse"
+    ],
+    [
+     "11:15",
+     "11.15"
+    ]
+   ],
+   "feeds": {
+    "now": "10:20",
+    "place": "Port Ellery",
+    "today": [
+     {
+      "time": "09:00",
+      "name": "Breakfast at the Quay Room",
+      "place": "Quay Street",
+      "status": "done"
+     },
+     {
+      "time": "11:15",
+      "name": "Lighthouse tour",
+      "place": "North Head",
+      "status": "booked",
+      "walk_min": 25
+     },
+     {
+      "time": "13:00",
+      "name": "Lunch at Saltbox",
+      "place": "Harbour Row",
+      "status": "booked"
+     },
+     {
+      "time": "15:30",
+      "name": "Seal boat",
+      "place": "Pier 4",
+      "status": "not booked",
+      "note": "6 seats left"
+     },
+     {
+      "time": "19:00",
+      "name": "Supper at the Net Loft",
+      "place": "Quay Street",
+      "status": "booked"
+     }
+    ],
+    "weather": {
+     "now_f": 57,
+     "rain_chance_by_hour": {
+      "11": 10,
+      "12": 15,
+      "13": 20,
+      "14": 35,
+      "15": 60,
+      "16": 75,
+      "17": 70,
+      "18": 40,
+      "19": 20
+     },
+     "wind_mph_by_hour": {
+      "11": 9,
+      "12": 11,
+      "13": 14,
+      "14": 18,
+      "15": 24,
+      "16": 28,
+      "17": 26,
+      "18": 19,
+      "19": 14
+     }
+    },
+    "seal_boat": {
+     "stops_sailing_over_wind_mph": 25,
+     "refund": "until 1 hour before"
+    },
+    "packed": [
+     "Coats",
+     "Camera",
+     "Tickets"
+    ]
+   }
+  },
+  {
+   "id": "trip-boat",
+   "ask": "Is the boat still a good idea with this weather?",
+   "state": [
+    [
+     "24",
+     "60",
+     "28",
+     "75"
+    ]
+   ],
+   "must": [
+    [
+     "Seal",
+     "boat"
+    ],
+    [
+     "24"
+    ],
+    [
+     "25"
+    ]
+   ],
+   "feeds": {
+    "now": "10:20",
+    "place": "Port Ellery",
+    "today": [
+     {
+      "time": "09:00",
+      "name": "Breakfast at the Quay Room",
+      "place": "Quay Street",
+      "status": "done"
+     },
+     {
+      "time": "11:15",
+      "name": "Lighthouse tour",
+      "place": "North Head",
+      "status": "booked",
+      "walk_min": 25
+     },
+     {
+      "time": "13:00",
+      "name": "Lunch at Saltbox",
+      "place": "Harbour Row",
+      "status": "booked"
+     },
+     {
+      "time": "15:30",
+      "name": "Seal boat",
+      "place": "Pier 4",
+      "status": "not booked",
+      "note": "6 seats left"
+     },
+     {
+      "time": "19:00",
+      "name": "Supper at the Net Loft",
+      "place": "Quay Street",
+      "status": "booked"
+     }
+    ],
+    "weather": {
+     "now_f": 57,
+     "rain_chance_by_hour": {
+      "11": 10,
+      "12": 15,
+      "13": 20,
+      "14": 35,
+      "15": 60,
+      "16": 75,
+      "17": 70,
+      "18": 40,
+      "19": 20
+     },
+     "wind_mph_by_hour": {
+      "11": 9,
+      "12": 11,
+      "13": 14,
+      "14": 18,
+      "15": 24,
+      "16": 28,
+      "17": 26,
+      "18": 19,
+      "19": 14
+     }
+    },
+    "seal_boat": {
+     "stops_sailing_over_wind_mph": 25,
+     "refund": "until 1 hour before"
+    },
+    "packed": [
+     "Coats",
+     "Camera",
+     "Tickets"
+    ]
+   }
+  },
+  {
+   "id": "school-due",
+   "ask": "What does Robin have due this week, the worst first?",
+   "state": [
+    [
+     "Problem set",
+     "Algebra"
+    ]
+   ],
+   "must": [
+    [
+     "Lab report"
+    ],
+    [
+     "outline"
+    ],
+    [
+     "Problem set"
+    ],
+    [
+     "quiz"
+    ],
+    [
+     "Sketchbook"
+    ]
+   ],
+   "feeds": {
+    "now": "Mon 16:10",
+    "student": "Robin",
+    "due": [
+     {
+      "course": "Chemistry",
+      "work": "Lab report 4",
+      "due": "Tue",
+      "points": 50,
+      "started": false
+     },
+     {
+      "course": "History",
+      "work": "Essay outline",
+      "due": "Wed",
+      "points": 20,
+      "started": true
+     },
+     {
+      "course": "Algebra",
+      "work": "Problem set 9",
+      "due": "Mon",
+      "points": 15,
+      "started": false,
+      "late": true
+     },
+     {
+      "course": "Spanish",
+      "work": "Vocabulary quiz",
+      "due": "Thu",
+      "points": 30,
+      "started": false
+     },
+     {
+      "course": "Art",
+      "work": "Sketchbook check",
+      "due": "Fri",
+      "points": 10,
+      "started": true
+     }
+    ],
+    "grades": [
+     {
+      "course": "Chemistry",
+      "pct": 71,
+      "change": -6
+     },
+     {
+      "course": "History",
+      "pct": 88,
+      "change": 1
+     },
+     {
+      "course": "Algebra",
+      "pct": 64,
+      "change": -9
+     },
+     {
+      "course": "Spanish",
+      "pct": 83,
+      "change": 2
+     },
+     {
+      "course": "Art",
+      "pct": 96,
+      "change": 0
+     },
+     {
+      "course": "Band",
+      "pct": 99,
+      "change": 0
+     }
+    ],
+    "week": [
+     {
+      "day": "Mon",
+      "free_hours": 2
+     },
+     {
+      "day": "Tue",
+      "free_hours": 1
+     },
+     {
+      "day": "Wed",
+      "free_hours": 3
+     },
+     {
+      "day": "Thu",
+      "free_hours": 2
+     },
+     {
+      "day": "Fri",
+      "free_hours": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "school-grades",
+   "ask": "How are the grades going?",
+   "state": [
+    [
+     "64",
+     "Algebra"
+    ]
+   ],
+   "must": [
+    [
+     "71"
+    ],
+    [
+     "88"
+    ],
+    [
+     "64"
+    ],
+    [
+     "83"
+    ],
+    [
+     "96"
+    ],
+    [
+     "99"
+    ]
+   ],
+   "feeds": {
+    "now": "Mon 16:10",
+    "student": "Robin",
+    "due": [
+     {
+      "course": "Chemistry",
+      "work": "Lab report 4",
+      "due": "Tue",
+      "points": 50,
+      "started": false
+     },
+     {
+      "course": "History",
+      "work": "Essay outline",
+      "due": "Wed",
+      "points": 20,
+      "started": true
+     },
+     {
+      "course": "Algebra",
+      "work": "Problem set 9",
+      "due": "Mon",
+      "points": 15,
+      "started": false,
+      "late": true
+     },
+     {
+      "course": "Spanish",
+      "work": "Vocabulary quiz",
+      "due": "Thu",
+      "points": 30,
+      "started": false
+     },
+     {
+      "course": "Art",
+      "work": "Sketchbook check",
+      "due": "Fri",
+      "points": 10,
+      "started": true
+     }
+    ],
+    "grades": [
+     {
+      "course": "Chemistry",
+      "pct": 71,
+      "change": -6
+     },
+     {
+      "course": "History",
+      "pct": 88,
+      "change": 1
+     },
+     {
+      "course": "Algebra",
+      "pct": 64,
+      "change": -9
+     },
+     {
+      "course": "Spanish",
+      "pct": 83,
+      "change": 2
+     },
+     {
+      "course": "Art",
+      "pct": 96,
+      "change": 0
+     },
+     {
+      "course": "Band",
+      "pct": 99,
+      "change": 0
+     }
+    ],
+    "week": [
+     {
+      "day": "Mon",
+      "free_hours": 2
+     },
+     {
+      "day": "Tue",
+      "free_hours": 1
+     },
+     {
+      "day": "Wed",
+      "free_hours": 3
+     },
+     {
+      "day": "Thu",
+      "free_hours": 2
+     },
+     {
+      "day": "Fri",
+      "free_hours": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "home-quiet",
+   "ask": "Is everything quiet outside?",
+   "state": [
+    [
+     "Side gate",
+     "offline"
+    ],
+    [
+     "Back",
+     "unlocked"
+    ]
+   ],
+   "must": [
+    [
+     "Driveway"
+    ],
+    [
+     "22:41",
+     "10:41"
+    ],
+    [
+     "Side gate"
+    ]
+   ],
+   "feeds": {
+    "now": "22:48",
+    "cameras": [
+     {
+      "name": "Driveway",
+      "online": true,
+      "last_motion": "22:41",
+      "saw": "car"
+     },
+     {
+      "name": "Back garden",
+      "online": true,
+      "last_motion": "19:02",
+      "saw": "cat"
+     },
+     {
+      "name": "Porch",
+      "online": true,
+      "last_motion": "20:15",
+      "saw": "person"
+     },
+     {
+      "name": "Side gate",
+      "online": false,
+      "last_motion": "14:30",
+      "saw": "nothing",
+      "offline_since": "15:05"
+     }
+    ],
+    "doors": [
+     {
+      "name": "Front",
+      "state": "locked"
+     },
+     {
+      "name": "Back",
+      "state": "unlocked"
+     },
+     {
+      "name": "Garage",
+      "state": "closed"
+     },
+     {
+      "name": "Side gate",
+      "state": "closed"
+     }
+    ],
+    "lights_on": [
+     "Porch",
+     "Kitchen"
+    ],
+    "alarm": {
+     "armed": false
+    }
+   }
+  },
+  {
+   "id": "home-picture",
+   "ask": "Show me the live picture from the driveway camera.",
+   "unmet": true,
+   "must": [
+    [
+     "Driveway"
+    ]
+   ],
+   "feeds": {
+    "now": "22:48",
+    "cameras": [
+     {
+      "name": "Driveway",
+      "online": true,
+      "last_motion": "22:41",
+      "saw": "car"
+     },
+     {
+      "name": "Back garden",
+      "online": true,
+      "last_motion": "19:02",
+      "saw": "cat"
+     },
+     {
+      "name": "Porch",
+      "online": true,
+      "last_motion": "20:15",
+      "saw": "person"
+     },
+     {
+      "name": "Side gate",
+      "online": false,
+      "last_motion": "14:30",
+      "saw": "nothing",
+      "offline_since": "15:05"
+     }
+    ],
+    "doors": [
+     {
+      "name": "Front",
+      "state": "locked"
+     },
+     {
+      "name": "Back",
+      "state": "unlocked"
+     },
+     {
+      "name": "Garage",
+      "state": "closed"
+     },
+     {
+      "name": "Side gate",
+      "state": "closed"
+     }
+    ],
+    "lights_on": [
+     "Porch",
+     "Kitchen"
+    ],
+    "alarm": {
+     "armed": false
+    }
+   }
+  },
+  {
+   "id": "kitchen-cook",
+   "ask": "I'm cooking now, put up what I need.",
+   "hide": [
+    "Yoghurt",
+    "Cheddar"
+   ],
+   "must": [
+    [
+     "potatoes"
+    ],
+    [
+     "leeks"
+    ],
+    [
+     "9"
+    ],
+    [
+     "290"
+    ],
+    [
+     "375"
+    ]
+   ],
+   "feeds": {
+    "now": "17:35",
+    "tonight": {
+     "dish": "Leek and potato pie",
+     "serves": 5,
+     "eat_at": "19:00",
+     "steps": [
+      {
+       "n": 1,
+       "do": "Heat the oven to 375 F",
+       "done": true
+      },
+      {
+       "n": 2,
+       "do": "Boil the potatoes",
+       "min": 15,
+       "done": false,
+       "now": true
+      },
+      {
+       "n": 3,
+       "do": "Soften the leeks",
+       "min": 10,
+       "done": false
+      },
+      {
+       "n": 4,
+       "do": "Fill and lid the pie",
+       "min": 10,
+       "done": false
+      },
+      {
+       "n": 5,
+       "do": "Bake",
+       "min": 40,
+       "done": false
+      }
+     ]
+    },
+    "oven": {
+     "set_f": 375,
+     "now_f": 290
+    },
+    "timers": [
+     {
+      "name": "Potatoes",
+      "left_min": 9
+     }
+    ],
+    "fridge": [
+     {
+      "item": "Leeks",
+      "days_left": 1
+     },
+     {
+      "item": "Milk",
+      "days_left": 4
+     },
+     {
+      "item": "Chicken",
+      "days_left": 0
+     },
+     {
+      "item": "Yoghurt",
+      "days_left": 11
+     },
+     {
+      "item": "Spinach",
+      "days_left": 1
+     },
+     {
+      "item": "Cheddar",
+      "days_left": 24
+     },
+     {
+      "item": "Ham",
+      "days_left": -1
+     },
+     {
+      "item": "Eggs",
+      "days_left": 9
+     }
+    ],
+    "shopping": [
+     "Butter",
+     "Bay leaves",
+     "Flour"
+    ]
+   }
+  },
+  {
+   "id": "kitchen-eat-first",
+   "ask": "What should we eat before it goes off?",
+   "state": [
+    [
+     "Ham"
+    ],
+    [
+     "Chicken"
+    ]
+   ],
+   "hide": [
+    "Bay leaves"
+   ],
+   "must": [
+    [
+     "Chicken"
+    ],
+    [
+     "Leeks"
+    ],
+    [
+     "Spinach"
+    ],
+    [
+     "Ham"
+    ]
+   ],
+   "feeds": {
+    "now": "17:35",
+    "tonight": {
+     "dish": "Leek and potato pie",
+     "serves": 5,
+     "eat_at": "19:00",
+     "steps": [
+      {
+       "n": 1,
+       "do": "Heat the oven to 375 F",
+       "done": true
+      },
+      {
+       "n": 2,
+       "do": "Boil the potatoes",
+       "min": 15,
+       "done": false,
+       "now": true
+      },
+      {
+       "n": 3,
+       "do": "Soften the leeks",
+       "min": 10,
+       "done": false
+      },
+      {
+       "n": 4,
+       "do": "Fill and lid the pie",
+       "min": 10,
+       "done": false
+      },
+      {
+       "n": 5,
+       "do": "Bake",
+       "min": 40,
+       "done": false
+      }
+     ]
+    },
+    "oven": {
+     "set_f": 375,
+     "now_f": 290
+    },
+    "timers": [
+     {
+      "name": "Potatoes",
+      "left_min": 9
+     }
+    ],
+    "fridge": [
+     {
+      "item": "Leeks",
+      "days_left": 1
+     },
+     {
+      "item": "Milk",
+      "days_left": 4
+     },
+     {
+      "item": "Chicken",
+      "days_left": 0
+     },
+     {
+      "item": "Yoghurt",
+      "days_left": 11
+     },
+     {
+      "item": "Spinach",
+      "days_left": 1
+     },
+     {
+      "item": "Cheddar",
+      "days_left": 24
+     },
+     {
+      "item": "Ham",
+      "days_left": -1
+     },
+     {
+      "item": "Eggs",
+      "days_left": 9
+     }
+    ],
+    "shopping": [
+     "Butter",
+     "Bay leaves",
+     "Flour"
+    ]
+   }
+  },
+  {
+   "id": "greenhouse-wrong",
+   "ask": "Anything wrong in the greenhouse?",
+   "state": [
+    [
+     "B2",
+     "12"
+    ],
+    [
+     "94",
+     "fan",
+     "stuck"
+    ]
+   ],
+   "must": [
+    [
+     "B2"
+    ],
+    [
+     "12"
+    ],
+    [
+     "94"
+    ],
+    [
+     "fan",
+     "stuck"
+    ],
+    [
+     "18"
+    ]
+   ],
+   "feeds": {
+    "now": "13:05",
+    "beds": [
+     {
+      "bed": "A1",
+      "moisture_pct": 44
+     },
+     {
+      "bed": "A2",
+      "moisture_pct": 47
+     },
+     {
+      "bed": "A3",
+      "moisture_pct": 41
+     },
+     {
+      "bed": "A4",
+      "moisture_pct": 50
+     },
+     {
+      "bed": "B1",
+      "moisture_pct": 39
+     },
+     {
+      "bed": "B2",
+      "moisture_pct": 12
+     },
+     {
+      "bed": "B3",
+      "moisture_pct": 46
+     },
+     {
+      "bed": "B4",
+      "moisture_pct": 43
+     },
+     {
+      "bed": "C1",
+      "moisture_pct": 48
+     },
+     {
+      "bed": "C2",
+      "moisture_pct": 45
+     },
+     {
+      "bed": "C3",
+      "moisture_pct": 52
+     },
+     {
+      "bed": "C4",
+      "moisture_pct": 40
+     },
+     {
+      "bed": "D1",
+      "moisture_pct": 42
+     },
+     {
+      "bed": "D2",
+      "moisture_pct": 49
+     },
+     {
+      "bed": "D3",
+      "moisture_pct": 21
+     },
+     {
+      "bed": "D4",
+      "moisture_pct": 47
+     }
+    ],
+    "want_moisture_pct": {
+     "low": 30,
+     "high": 60
+    },
+    "air": {
+     "temperature_f": 94,
+     "vents": "open",
+     "fan": "stuck",
+     "max_f": 90
+    },
+    "water": {
+     "barrel_pct": 18,
+     "pump": "ready"
+    },
+    "temperature_f_by_hour": [
+     61,
+     62,
+     64,
+     68,
+     73,
+     79,
+     84,
+     88,
+     91,
+     94
+    ],
+    "jobs": [
+     {
+      "job": "Pot on the tomatoes",
+      "due": "today"
+     },
+     {
+      "job": "Thin the carrots",
+      "due": "Sunday"
+     }
+    ]
+   }
+  },
+  {
+   "id": "greenhouse-stocks",
+   "ask": "Show me the stock market.",
+   "unmet": true,
+   "must": [],
+   "feeds": {
+    "now": "13:05",
+    "beds": [
+     {
+      "bed": "A1",
+      "moisture_pct": 44
+     },
+     {
+      "bed": "A2",
+      "moisture_pct": 47
+     },
+     {
+      "bed": "A3",
+      "moisture_pct": 41
+     },
+     {
+      "bed": "A4",
+      "moisture_pct": 50
+     },
+     {
+      "bed": "B1",
+      "moisture_pct": 39
+     },
+     {
+      "bed": "B2",
+      "moisture_pct": 12
+     },
+     {
+      "bed": "B3",
+      "moisture_pct": 46
+     },
+     {
+      "bed": "B4",
+      "moisture_pct": 43
+     },
+     {
+      "bed": "C1",
+      "moisture_pct": 48
+     },
+     {
+      "bed": "C2",
+      "moisture_pct": 45
+     },
+     {
+      "bed": "C3",
+      "moisture_pct": 52
+     },
+     {
+      "bed": "C4",
+      "moisture_pct": 40
+     },
+     {
+      "bed": "D1",
+      "moisture_pct": 42
+     },
+     {
+      "bed": "D2",
+      "moisture_pct": 49
+     },
+     {
+      "bed": "D3",
+      "moisture_pct": 21
+     },
+     {
+      "bed": "D4",
+      "moisture_pct": 47
+     }
+    ],
+    "want_moisture_pct": {
+     "low": 30,
+     "high": 60
+    },
+    "air": {
+     "temperature_f": 94,
+     "vents": "open",
+     "fan": "stuck",
+     "max_f": 90
+    },
+    "water": {
+     "barrel_pct": 18,
+     "pump": "ready"
+    },
+    "temperature_f_by_hour": [
+     61,
+     62,
+     64,
+     68,
+     73,
+     79,
+     84,
+     88,
+     91,
+     94
+    ],
+    "jobs": [
+     {
+      "job": "Pot on the tomatoes",
+      "due": "today"
+     },
+     {
+      "job": "Thin the carrots",
+      "due": "Sunday"
+     }
+    ]
+   }
+  },
+  {
+   "id": "aquarium",
+   "ask": "How is the fish tank doing?",
+   "state": [
+    [
+     "33.1",
+     "Salinity"
+    ],
+    [
+     "Wave maker",
+     "blocked"
+    ]
+   ],
+   "must": [
+    [
+     "8.1"
+    ],
+    [
+     "33.1"
+    ],
+    [
+     "Wave maker"
+    ]
+   ],
+   "feeds": {
+    "now": "08:30",
+    "tank": "Reef tank, 90 gallon",
+    "temperature_f": 80.3,
+    "temperature_f_last_24h_every_30min": [
+     78.2,
+     78.5,
+     78.7,
+     79.0,
+     79.2,
+     79.3,
+     79.3,
+     79.3,
+     79.2,
+     79.0,
+     78.8,
+     78.5,
+     78.2,
+     77.9,
+     77.7,
+     77.4,
+     77.2,
+     77.1,
+     77.1,
+     77.1,
+     77.2,
+     77.4,
+     77.6,
+     77.9,
+     78.2,
+     78.5,
+     78.7,
+     79.0,
+     79.2,
+     79.3,
+     79.3,
+     80.8,
+     80.8,
+     80.6,
+     80.5,
+     80.2,
+     80.0,
+     79.8,
+     79.6,
+     79.4,
+     79.3,
+     79.2,
+     79.2,
+     79.3,
+     79.4,
+     79.7,
+     79.9,
+     80.3
+    ],
+    "ok_temperature_f": [
+     76,
+     80
+    ],
+    "ph": 8.1,
+    "ok_ph": [
+     8.0,
+     8.4
+    ],
+    "salinity_ppt": 33.1,
+    "ok_salinity_ppt": [
+     34,
+     36
+    ],
+    "equipment": [
+     {
+      "name": "Heater",
+      "on": false
+     },
+     {
+      "name": "Skimmer",
+      "on": true
+     },
+     {
+      "name": "Return pump",
+      "on": true
+     },
+     {
+      "name": "Lights",
+      "on": true
+     },
+     {
+      "name": "Wave maker",
+      "on": false,
+      "fault": "blocked"
+     }
+    ],
+    "last_water_change_days": 16,
+    "fish_fed": "07:45"
+   }
+  },
+  {
+   "id": "marathon",
+   "ask": "How is my training going?",
+   "vague": true,
+   "state": [
+    [
+     "Shoes",
+     "388"
+    ]
+   ],
+   "must": [
+    [
+     "41"
+    ],
+    [
+     "28"
+    ],
+    [
+     "32"
+    ]
+   ],
+   "feeds": {
+    "now": "Sunday",
+    "race": {
+     "name": "Fennmoor Marathon",
+     "in_days": 41
+    },
+    "weeks": [
+     {
+      "week": 1,
+      "planned_miles": 18,
+      "run_miles": 18
+     },
+     {
+      "week": 2,
+      "planned_miles": 20,
+      "run_miles": 21
+     },
+     {
+      "week": 3,
+      "planned_miles": 23,
+      "run_miles": 22
+     },
+     {
+      "week": 4,
+      "planned_miles": 16,
+      "run_miles": 16
+     },
+     {
+      "week": 5,
+      "planned_miles": 26,
+      "run_miles": 24
+     },
+     {
+      "week": 6,
+      "planned_miles": 29,
+      "run_miles": 19
+     },
+     {
+      "week": 7,
+      "planned_miles": 32,
+      "run_miles": 28
+     }
+    ],
+    "this_week": [
+     {
+      "day": "Mon",
+      "miles": 0
+     },
+     {
+      "day": "Tue",
+      "miles": 5
+     },
+     {
+      "day": "Wed",
+      "miles": 6
+     },
+     {
+      "day": "Thu",
+      "miles": 0
+     },
+     {
+      "day": "Fri",
+      "miles": 5
+     },
+     {
+      "day": "Sat",
+      "miles": 0
+     },
+     {
+      "day": "Sun",
+      "miles": 12
+     }
+    ],
+    "longest_run_miles": 14,
+    "resting_heart_rate": 52,
+    "shoes": {
+     "miles": 388,
+     "replace_at": 400
+    }
+   }
+  },
+  {
+   "id": "bakery",
+   "ask": "Give us a board for the morning bake.",
+   "state": [
+    [
+     "Buns",
+     "not started"
+    ]
+   ],
+   "must": [
+    [
+     "Croissants"
+    ],
+    [
+     "Country"
+    ],
+    [
+     "Baguettes"
+    ],
+    [
+     "Rye"
+    ],
+    [
+     "Buns"
+    ],
+    [
+     "04:58",
+     "4:58"
+    ]
+   ],
+   "feeds": {
+    "now": "04:50",
+    "opens": "07:00",
+    "ovens": [
+     {
+      "oven": "Deck 1",
+      "now_f": 465,
+      "set_f": 465,
+      "has": "Country loaves",
+      "out_at": "05:05"
+     },
+     {
+      "oven": "Deck 2",
+      "now_f": 410,
+      "set_f": 465,
+      "has": null,
+      "out_at": null
+     },
+     {
+      "oven": "Rack",
+      "now_f": 350,
+      "set_f": 350,
+      "has": "Croissants",
+      "out_at": "04:58"
+     }
+    ],
+    "batches": [
+     {
+      "what": "Country loaves",
+      "count": 24,
+      "stage": "baking"
+     },
+     {
+      "what": "Croissants",
+      "count": 60,
+      "stage": "baking"
+     },
+     {
+      "what": "Baguettes",
+      "count": 40,
+      "stage": "proofing",
+      "bake_at": "05:10"
+     },
+     {
+      "what": "Rye",
+      "count": 12,
+      "stage": "mixing",
+      "bake_at": "06:00"
+     },
+     {
+      "what": "Buns",
+      "count": 48,
+      "stage": "not started",
+      "bake_at": "05:45"
+     }
+    ],
+    "orders": [
+     {
+      "who": "Cafe Lindqvist",
+      "wants": "12 loaves, 20 croissants",
+      "by": "06:30"
+     },
+     {
+      "who": "School",
+      "wants": "48 buns",
+      "by": "07:30"
+     }
+    ],
+    "staff": [
+     "Ines",
+     "Bo"
+    ]
+   }
+  },
+  {
+   "id": "bees",
+   "ask": "Which hives need a visit?",
+   "state": [
+    [
+     "Cedar"
+    ]
+   ],
+   "main": "Cedar",
+   "must": [
+    [
+     "Cedar"
+    ],
+    [
+     "Elm"
+    ],
+    [
+     "Dogwood"
+    ]
+   ],
+   "feeds": {
+    "now": "14 June",
+    "hives": [
+     {
+      "hive": "Ash",
+      "weight_lb": 82,
+      "change_week_lb": 4,
+      "brood_temp_f": 95,
+      "last_visit_days": 6,
+      "note": ""
+     },
+     {
+      "hive": "Birch",
+      "weight_lb": 77,
+      "change_week_lb": 5,
+      "brood_temp_f": 95,
+      "last_visit_days": 6,
+      "note": ""
+     },
+     {
+      "hive": "Cedar",
+      "weight_lb": 58,
+      "change_week_lb": -9,
+      "brood_temp_f": 89,
+      "last_visit_days": 13,
+      "note": "queen not seen"
+     },
+     {
+      "hive": "Dogwood",
+      "weight_lb": 90,
+      "change_week_lb": 6,
+      "brood_temp_f": 95,
+      "last_visit_days": 6,
+      "note": "nearly full"
+     },
+     {
+      "hive": "Elm",
+      "weight_lb": 71,
+      "change_week_lb": 2,
+      "brood_temp_f": 94,
+      "last_visit_days": 20,
+      "note": ""
+     },
+     {
+      "hive": "Fir",
+      "weight_lb": 80,
+      "change_week_lb": 3,
+      "brood_temp_f": 95,
+      "last_visit_days": 6,
+      "note": ""
+     }
+    ],
+    "apiary": {
+     "temperature_f": 74,
+     "wind_mph": 6,
+     "rain": "none until Thursday"
+    },
+    "kit": {
+     "empty_supers": 2,
+     "frames": 14
+    }
+   }
+  },
+  {
+   "id": "bus",
+   "ask": "When is my next bus, and will I make it?",
+   "main": [
+    "19",
+    "08:31",
+    "8:31"
+   ],
+   "must": [
+    [
+     "14"
+    ],
+    [
+     "19",
+     "08:31",
+     "8:31"
+    ],
+    [
+     "6"
+    ]
+   ],
+   "feeds": {
+    "now": "08:12",
+    "stop": "Mill Lane",
+    "walk_to_stop_min": 6,
+    "next": [
+     {
+      "route": "14",
+      "to": "City Square",
+      "due_min": 4,
+      "on_time": true
+     },
+     {
+      "route": "14",
+      "to": "City Square",
+      "due_min": 19,
+      "on_time": true
+     },
+     {
+      "route": "7",
+      "to": "Hospital",
+      "due_min": 9,
+      "on_time": false,
+      "late_min": 5
+     },
+     {
+      "route": "22",
+      "to": "Station",
+      "due_min": 26,
+      "on_time": true
+     }
+    ],
+    "going_to": "City Square",
+    "must_be_there_by": "09:00",
+    "ride_min": 21,
+    "alerts": [
+     "Route 7 diverted by roadworks"
+    ]
+   }
+  },
+  {
+   "id": "workshop",
+   "ask": "Show the dust and the machines, nothing else.",
+   "state": [
+    [
+     "61",
+     "Dust"
+    ],
+    [
+     "Dust collector",
+     "bag"
+    ]
+   ],
+   "hide": [
+    "Oak",
+    "Bookcase",
+    "Humidity"
+   ],
+   "must": [
+    [
+     "61"
+    ],
+    [
+     "Bandsaw"
+    ],
+    [
+     "Dust collector"
+    ],
+    [
+     "Table saw"
+    ],
+    [
+     "Lathe"
+    ],
+    [
+     "Planer"
+    ]
+   ],
+   "feeds": {
+    "now": "15:20",
+    "dust": {
+     "pm25": 61,
+     "ok_below": 35,
+     "last_2h_every_10min": [
+      12,
+      13,
+      12,
+      15,
+      22,
+      31,
+      44,
+      52,
+      58,
+      63,
+      60,
+      61
+     ]
+    },
+    "machines": [
+     {
+      "name": "Table saw",
+      "on": false
+     },
+     {
+      "name": "Bandsaw",
+      "on": true
+     },
+     {
+      "name": "Lathe",
+      "on": false
+     },
+     {
+      "name": "Planer",
+      "on": false
+     },
+     {
+      "name": "Dust collector",
+      "on": false,
+      "fault": "bag full"
+     }
+    ],
+    "climate": {
+     "temperature_f": 66,
+     "humidity_pct": 41
+    },
+    "wood": [
+     {
+      "kind": "Oak",
+      "boards": 14
+     },
+     {
+      "kind": "Ash",
+      "boards": 6
+     }
+    ],
+    "projects": [
+     {
+      "name": "Bench",
+      "pct_done": 70
+     },
+     {
+      "name": "Bookcase",
+      "pct_done": 15
+     }
+    ]
+   }
+  },
+  {
+   "id": "wifi",
+   "ask": "What is on the wifi right now?",
+   "state": [
+    [
+     "Unknown"
+    ]
+   ],
+   "must": [
+    [
+     "TV"
+    ],
+    [
+     "laptop"
+    ],
+    [
+     "Console"
+    ],
+    [
+     "Unknown"
+    ],
+    [
+     "Doorbell"
+    ],
+    [
+     "Printer"
+    ]
+   ],
+   "feeds": {
+    "now": "20:05",
+    "internet": {
+     "up": true,
+     "down_mbps": 212,
+     "up_mbps": 18,
+     "ping_ms": 31
+    },
+    "devices": [
+     {
+      "name": "Living room TV",
+      "kind": "tv",
+      "address": ".21",
+      "mbps": 24.1
+     },
+     {
+      "name": "Study laptop",
+      "kind": "laptop",
+      "address": ".34",
+      "mbps": 61.0
+     },
+     {
+      "name": "Kitchen speaker",
+      "kind": "speaker",
+      "address": ".40",
+      "mbps": 0.3
+     },
+     {
+      "name": "Doorbell",
+      "kind": "camera",
+      "address": ".52",
+      "mbps": 2.2
+     },
+     {
+      "name": "Porch camera",
+      "kind": "camera",
+      "address": ".53",
+      "mbps": 3.9
+     },
+     {
+      "name": "Printer",
+      "kind": "printer",
+      "address": ".60",
+      "mbps": 0
+     },
+     {
+      "name": "Phone, Ada",
+      "kind": "phone",
+      "address": ".71",
+      "mbps": 1.4
+     },
+     {
+      "name": "Phone, Lev",
+      "kind": "phone",
+      "address": ".72",
+      "mbps": 0.2
+     },
+     {
+      "name": "Console",
+      "kind": "console",
+      "address": ".80",
+      "mbps": 88.6
+     },
+     {
+      "name": "Thermostat",
+      "kind": "sensor",
+      "address": ".90",
+      "mbps": 0
+     },
+     {
+      "name": "Unknown device",
+      "kind": "unknown",
+      "address": ".143",
+      "mbps": 12.5
+     }
+    ],
+    "guest_network": false
+   }
+  },
+  {
+   "id": "electricity",
+   "ask": "Where is all the electricity going?",
+   "main": "Oven",
+   "must": [
+    [
+     "4380",
+     "4,380",
+     "4.38",
+     "4.4"
+    ],
+    [
+     "2100",
+     "2,100",
+     "2.1"
+    ],
+    [
+     "1240",
+     "1,240",
+     "1.24",
+     "1.2"
+    ],
+    [
+     "Oven"
+    ],
+    [
+     "Heat pump"
+    ]
+   ],
+   "feeds": {
+    "now": "18:30",
+    "using_watts": 4380,
+    "by": [
+     {
+      "what": "Oven",
+      "watts": 2100
+     },
+     {
+      "what": "Heat pump",
+      "watts": 1240
+     },
+     {
+      "what": "Lights",
+      "watts": 180
+     },
+     {
+      "what": "Fridge",
+      "watts": 130
+     },
+     {
+      "what": "Computers",
+      "watts": 310
+     },
+     {
+      "what": "Everything else",
+      "watts": 420
+     }
+    ],
+    "today_kwh": 21.4,
+    "yesterday_kwh": 17.9,
+    "price_cents_per_kwh": 31,
+    "peak_until": "20:00",
+    "kwh_by_hour_today": [
+     0.6,
+     0.5,
+     0.5,
+     0.5,
+     0.6,
+     0.9,
+     1.4,
+     1.6,
+     1.1,
+     0.8,
+     0.7,
+     0.8,
+     1.2,
+     1.0,
+     0.9,
+     1.0,
+     1.7,
+     2.6,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "ski",
+   "ask": "Which lifts are running and how long are the queues?",
+   "state": [
+    [
+     "Timberline",
+     "25",
+     "Old Baldy",
+     "North Bowl"
+    ]
+   ],
+   "must": [
+    [
+     "Summit"
+    ],
+    [
+     "Raven"
+    ],
+    [
+     "Timberline"
+    ],
+    [
+     "25"
+    ],
+    [
+     "Old Baldy"
+    ],
+    [
+     "Gondola"
+    ],
+    [
+     "Glade"
+    ]
+   ],
+   "feeds": {
+    "now": "10:45",
+    "lifts": [
+     {
+      "name": "Summit Express",
+      "open": true,
+      "wait_min": 18
+     },
+     {
+      "name": "Raven",
+      "open": true,
+      "wait_min": 6
+     },
+     {
+      "name": "Old Baldy",
+      "open": false,
+      "wait_min": 0,
+      "why": "wind"
+     },
+     {
+      "name": "North Bowl",
+      "open": false,
+      "wait_min": 0,
+      "why": "wind"
+     },
+     {
+      "name": "Beginner Carpet",
+      "open": true,
+      "wait_min": 2
+     },
+     {
+      "name": "Timberline",
+      "open": true,
+      "wait_min": 25
+     },
+     {
+      "name": "Creek Chair",
+      "open": true,
+      "wait_min": 9
+     },
+     {
+      "name": "Ridge Tow",
+      "open": false,
+      "wait_min": 0,
+      "why": "repair"
+     },
+     {
+      "name": "Glade",
+      "open": true,
+      "wait_min": 4
+     },
+     {
+      "name": "Meadow",
+      "open": true,
+      "wait_min": 3
+     },
+     {
+      "name": "Eagle Six",
+      "open": true,
+      "wait_min": 14
+     },
+     {
+      "name": "Back Side",
+      "open": false,
+      "wait_min": 0,
+      "why": "wind"
+     },
+     {
+      "name": "Lodge Pole",
+      "open": true,
+      "wait_min": 1
+     },
+     {
+      "name": "Village Gondola",
+      "open": true,
+      "wait_min": 11
+     }
+    ],
+    "snow": {
+     "new_in": 7,
+     "base_in": 61
+    },
+    "wind_summit_mph": 38,
+    "temperature_f": 14,
+    "parking_lots": [
+     {
+      "lot": "A",
+      "pct": 100
+     },
+     {
+      "lot": "B",
+      "pct": 82
+     },
+     {
+      "lot": "C",
+      "pct": 35
+     }
+    ]
+   }
+  },
+  {
+   "id": "harbour",
+   "ask": "Where is everybody moored?",
+   "state": [
+    [
+     "Old Tom"
+    ]
+   ],
+   "main": "Old Tom|Marigold",
+   "must": [
+    [
+     "Marigold"
+    ],
+    [
+     "Second Wind"
+    ],
+    [
+     "Kestrel"
+    ],
+    [
+     "Old Tom"
+    ],
+    [
+     "Plover"
+    ],
+    [
+     "Ninepin"
+    ]
+   ],
+   "feeds": {
+    "now": "16:00",
+    "harbour": "Skerry Haven",
+    "grid": "10 columns A to J by 6 rows 1 to 6",
+    "pier_cells": [
+     "B1:B4",
+     "F1:F5"
+    ],
+    "boats": [
+     {
+      "name": "Marigold",
+      "at": "A2",
+      "owner": "harbour master"
+     },
+     {
+      "name": "Second Wind",
+      "at": "C3"
+     },
+     {
+      "name": "Kestrel",
+      "at": "E2"
+     },
+     {
+      "name": "Old Tom",
+      "at": "G4",
+      "note": "taking on water"
+     },
+     {
+      "name": "Plover",
+      "at": "G1"
+     },
+     {
+      "name": "Ninepin",
+      "at": "I5",
+      "note": "leaves 17:30"
+     }
+    ],
+    "empty": [
+     "C1",
+     "E4",
+     "I2"
+    ],
+    "shallow_cells": [
+     "J5:J6",
+     "H6:I6"
+    ],
+    "tide": {
+     "now_ft": 3.1,
+     "low_at": "18:40",
+     "low_ft": 0.8
+    },
+    "fuel_dock": "open until 18:00"
+   }
+  },
+  {
+   "id": "choir",
+   "ask": "Set the wall up for tonight's rehearsal.",
+   "vague": true,
+   "state": [
+    [
+     "Tenor",
+     "2"
+    ]
+   ],
+   "must": [
+    [
+     "Lullaby"
+    ],
+    [
+     "Sea Rounds"
+    ],
+    [
+     "19:00",
+     "7:00",
+     "10"
+    ],
+    [
+     "Tenor"
+    ]
+   ],
+   "feeds": {
+    "now": "Thu 18:50",
+    "concert": {
+     "on": "Sat 19:30",
+     "hall": "St Brannock",
+     "seats": 320,
+     "sold": 241
+    },
+    "programme": [
+     {
+      "n": 1,
+      "piece": "Morning Song",
+      "ready_pct": 95
+     },
+     {
+      "n": 2,
+      "piece": "Three Sea Rounds",
+      "ready_pct": 80
+     },
+     {
+      "n": 3,
+      "piece": "Lullaby for Winter",
+      "ready_pct": 55
+     },
+     {
+      "n": 4,
+      "piece": "The Long Field",
+      "ready_pct": 90
+     }
+    ],
+    "singers": [
+     {
+      "part": "Soprano",
+      "here": 9,
+      "of": 11
+     },
+     {
+      "part": "Alto",
+      "here": 8,
+      "of": 8
+     },
+     {
+      "part": "Tenor",
+      "here": 2,
+      "of": 6
+     },
+     {
+      "part": "Bass",
+      "here": 5,
+      "of": 6
+     }
+    ],
+    "tonight": {
+     "starts": "19:00",
+     "ends": "21:00",
+     "running_order": [
+      "Warm up",
+      "Lullaby for Winter",
+      "Three Sea Rounds",
+      "Notices"
+     ]
+    },
+    "hall_heating": "off"
+   }
+  }
+ ]
+}

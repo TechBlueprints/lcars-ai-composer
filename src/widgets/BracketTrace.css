@@ -1,0 +1,251 @@
+/* Bracket trace (BracketTrace.tsx). Every size of a bracket hangs off the
+   window's height (--bh), in the shares measured on the designer's flat
+   art and on the film's frames: stroke 0.07, cap 0.135 wide by 0.15 high.
+   Colour: the caps are the frame's; segments, hairlines and numerals take
+   the theme's greys; the trace takes the state of its window, and of each
+   range of the scale it enters. */
+
+.lw-bts {
+  display: grid;
+  column-gap: 1.8vh;
+  min-height: 0;
+}
+.lw-bt {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--m);
+  row-gap: var(--g);
+  min-width: 0;
+  min-height: 0;
+}
+.lw-bt-field {
+  container-type: size;
+  position: relative;
+  min-height: 0;
+}
+.lw-bt-in {
+  position: absolute;
+  inset: 0;
+  --bh: 100cqh;
+  /* What a bracket's sizes hang off: the window's height, but in a window
+     much taller than it is wide its width, or the two brackets would be
+     wider than the window and leave the trace no room */
+  --bs: min(var(--bh), (100cqw - var(--gut)) * 1.43);
+  --c: var(--frame, var(--guide));
+  --st: max(0.7vh, var(--bs) * 0.07); /* a bracket's stroke */
+  --cw: calc(var(--st) * 1.93); /* a cap's width, 0.135 of the height */
+  /* A cap's height: 0.15 of the window's, more where the figure needs it,
+     never over 0.28 */
+  --ch: max(min(2.6vh, var(--bs) * 0.28), var(--bs) * 0.15);
+  --arm: calc(var(--st) * 0.83); /* the cap's arm, 0.058 of the height */
+  --fi: calc(var(--st) * 0.5); /* the round inside the cap's corner */
+  --sg: max(1px, 0.25vh); /* between two segments */
+  --air: max(0.6vh, var(--bs) * 0.045); /* between a bracket and the trace */
+  --gut: 3.6vh; /* the numerals' room */
+  --pad: calc(var(--st) + var(--air));
+  --x0: calc(var(--gut) + var(--pad));
+  --pw: calc(100cqw - var(--gut) - 2 * var(--pad)); /* the trace's length */
+  --ph: calc(var(--bh) - 2 * var(--ch) - 2 * var(--sg)); /* the plot's height */
+}
+/* A window too narrow for them loses its numerals and its figure */
+@container (max-width: 15vh) {
+  .lw-bt-in { --gut: 0vh; }
+  .lw-bt-nums,
+  .lw-bt .lw-bt-figure { display: none; }
+}
+/* A low window keeps the numerals at the scale's two ends */
+@container (max-height: 11vh) {
+  .lw-bt-nums span:not(:first-child):not(:last-child) { display: none; }
+}
+
+/* ---- the plot: hairlines, the trace, rings, the pointer ---- */
+
+.lw-bt-plot {
+  position: absolute;
+  left: var(--x0);
+  width: var(--pw);
+  top: calc(var(--ch) + var(--sg));
+  height: var(--ph);
+  /* Upright hairlines at 0.44 of the plot's height, as the designer's grids are */
+  background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px calc(var(--ph) * 0.44));
+}
+/* Nothing to draw: no grid behind the words that say so */
+.lw-bt-plot.none { background: none; }
+.lw-bt-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lw-bt-plot .rule,
+.lw-bt-plot .axis {
+  stroke: var(--grid);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.lw-bt-plot .axis { stroke: var(--edge); }
+.lw-bt-plot rect {
+  fill: var(--state);
+  shape-rendering: crispEdges;
+}
+.lw-bt-plot clipPath rect { fill: none; }
+.lw-bt-line {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.4vh;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.lw-bt-ring {
+  position: absolute;
+  /* Never wider than half the trace is long */
+  width: min(var(--ph) * 0.4, var(--pw) * 0.5);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: max(1px, 0.2vh) solid var(--edge);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--state) 32%, transparent), transparent);
+}
+.lw-bt-pointer {
+  position: absolute;
+  left: calc(var(--from) * 100% - var(--air));
+  width: calc(var(--air) * 0.85);
+  height: calc(var(--air) * 1.6);
+  transform: translateY(-50%);
+  background: var(--bright);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+.lw-bt-none.lc-line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: auto;
+  font-size: calc(min(2.3vh, var(--ph) * 0.8) * var(--fit, 1));
+}
+
+/* ---- numerals, outside the left bracket ---- */
+
+.lw-bt-nums {
+  position: absolute;
+  top: calc(var(--ch) + var(--sg));
+  height: var(--ph);
+  left: calc(var(--from) * var(--pw));
+  width: calc(var(--x0) - var(--pad) - 0.5vh);
+}
+.lw-bt-nums span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+  padding: 0 0.2vh;
+  font-size: 1.6vh;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--note);
+  background: var(--ground);
+}
+
+/* ---- a bracket: cap, strip, cap ---- */
+
+.lw-bt-br {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x0) + var(--from) * var(--pw) - var(--pad));
+  width: var(--cw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg);
+}
+.lw-bt-br.right {
+  left: calc(var(--x0) + var(--to) * var(--pw) + var(--pad) - var(--cw));
+  transform: scaleX(-1);
+}
+.lw-bt-br .cap {
+  flex: 0 0 var(--ch);
+  border-radius: var(--st) 0 0 0;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 100% var(--arm) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--st) 100% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--fi) - 0.6px), var(--c) var(--fi)) var(--st) var(--arm) / var(--fi) var(--fi) no-repeat;
+}
+.lw-bt-br .cap.foot { transform: scaleY(-1); }
+.lw-bt-br .strip {
+  flex: 1 1 0;
+  min-height: 0;
+  width: var(--st);
+  display: flex;
+  gap: var(--sg);
+}
+.lw-bt-br .outer {
+  flex: 1 1 0;
+  position: relative;
+}
+.lw-bt-br .outer i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: var(--sg) solid transparent;
+  background: var(--leader) padding-box;
+}
+.lw-bt-br .outer i:last-child { border-bottom: 0; }
+.lw-bt-br .outer i.odd { background-color: var(--guide); }
+.lw-bt-br .outer i[class*="t-"] { background-color: var(--state); }
+.lw-bt-br .inner {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg);
+  margin: calc(var(--bh) * 0.04) 0;
+}
+.lw-bt-br .inner i {
+  flex: 1 1 0;
+  background: var(--tick);
+}
+.lw-bt-br .inner i:nth-child(2) {
+  flex-grow: 1.5;
+  background: var(--grid);
+}
+
+/* ---- the figure, in the band beside the top caps ---- */
+
+.lw-bt-figure {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x0) + var(--from) * var(--pw) - var(--pad) + var(--cw) + 0.5vh);
+  right: calc(100cqw - var(--x0) - var(--to) * var(--pw) - var(--pad) + var(--cw) + 0.5vh);
+  height: var(--ch);
+  font-size: calc(min(2vh, var(--ch) * 0.8) * var(--fit, 1));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+/* Brackets round a small part of the trace leave the figure no room
+   between their caps: it stands in the same band outside them, at the
+   window's top right, or left of them where they stand at the right end.
+   Outside them the band is empty as far as the window's edge, or the
+   numerals' room on the left: the figure has all of it */
+.lw-bt-figure.after {
+  left: calc(var(--x0) + var(--to) * var(--pw) + var(--pad) + 0.5vh);
+  right: 0;
+}
+.lw-bt-figure.before {
+  left: var(--gut);
+  right: calc(100cqw - var(--x0) - var(--from) * var(--pw) + var(--pad) + 0.5vh);
+}
+.lw-bt:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) .lw-bt-figure { color: var(--state-words); }
+.lw-bt.t-idle .lw-bt-figure { color: var(--state-words); }
+
+/* ---- the block that names the window ---- */
+
+/* The name's words are in a child (lw-fit): what runs out of a block on
+   its left cannot be seen by the fit (fit.ts) or by the audit */
+.lw-bt-name.lc-blk { font-size: calc(2.3vh * var(--fit, 1)); }
+.lw-bt-name > .lw-fit {
+  flex: none;
+  white-space: nowrap;
+}

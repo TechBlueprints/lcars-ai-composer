@@ -1,0 +1,313 @@
+{
+  "theme": "violet",
+  "about": "The colours of the violet theme. Each was read from a flat sheet published by the look's designers (WLS; designer DR, as the title blocks say), saved at its largest size, about 3840 pixels wide. Three are chosen, and say so. No value comes from a palette page, a stylesheet, a wiki's list or another theme of this screen.",
+  "measured": "From the saved files, 2026-12-25: a sheet's exact colours are counted and grouped (within 6 of 255 on every channel), and a value is the commonest exact colour of its group. Twenty-six of the twenty-eight values first read in a browser are the same to the digit; the periwinkle moved by 2 and the deepest teal by 1. The files are kept out of every repository: the table of frames gives each one's name, size and checksum, and where each is found is not recorded here. The point given with each value is a flat spot of that colour on its sheet, found afterwards with this repository's own reader, which may read a level off the first one. Two values are on thin strokes only and have no such spot: they are recorded as chosen, with how they were read.",
+  "frames": {
+    "wall": {
+      "what": "picture 1, the bridge wall display, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/OG1kaK", "image": "https://cdna.artstation.com/p/assets/images/images/077/667/622/4k/wardenlight-studio-wls-startrekprodigy-dauntless-cut-ship-1.jpg" },
+      "file": "cut-ship-1.jpg",
+      "size": [
+        3694,
+        2298
+      ],
+      "bytes": 1309718,
+      "sha256": "85a5b1873b8e733635257cb21e49f4041658576ef3d0a1a32b92ebd942e5f8fb"
+    },
+    "corr": {
+      "what": "picture 2, the corridor panel, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/OG1kaK", "image": "https://cdnb.artstation.com/p/assets/images/images/077/667/643/4k/wardenlight-studio-wls-startrekprodigy-dauntless-cut-ship-2.jpg" },
+      "file": "cut-ship-2.jpg",
+      "size": [
+        3840,
+        1328
+      ],
+      "bytes": 882079,
+      "sha256": "2d9137690e0647f2ff9e02687f9245d3513310d636530f1a2e5da8684beedd78"
+    },
+    "scene-corridor-1": {
+      "what": "picture 3, finished scene: the corridor panel behind two figures",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/OG1kaK", "image": "https://cdna.artstation.com/p/assets/images/images/077/667/652/4k/wardenlight-studio-wls-startrekprodigy-dauntless-corridor1.jpg" },
+      "file": "corridor1.jpg",
+      "size": [
+        2000,
+        852
+      ],
+      "bytes": 330092,
+      "sha256": "48a940a6f69ffb42bf4b5dbd420ab6843ec332b57bf25557ee16170dd9b128b3"
+    },
+    "scene-corridor-2": {
+      "what": "picture 4, finished scene: the corridor from behind a walking figure",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/OG1kaK", "image": "https://cdna.artstation.com/p/assets/images/images/077/667/656/4k/wardenlight-studio-wls-startrekprodigy-dauntless-corridor2.jpg" },
+      "file": "corridor2.jpg",
+      "size": [
+        2000,
+        848
+      ],
+      "bytes": 284220,
+      "sha256": "2f928b91056ee699ae9d0d1c7771531d9486950b07a45ff3fd85ab27712344c9"
+    },
+    "scene-corridor-3": {
+      "what": "picture 5, finished scene: the corridor panel close",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/OG1kaK", "image": "https://cdnb.artstation.com/p/assets/images/images/077/667/661/4k/wardenlight-studio-wls-startrekprodigy-dauntless-corridor3.jpg" },
+      "file": "corridor3.jpg",
+      "size": [
+        2000,
+        848
+      ],
+      "bytes": 283914,
+      "sha256": "0f5c6c6cb7e186a05d794886951a3b1757995b86d75af7c149590afadc20186e"
+    },
+    "scene-corridor-4": {
+      "what": "picture 6, finished scene: the wall display small on a wall",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/OG1kaK", "image": "https://cdnb.artstation.com/p/assets/images/images/077/667/669/4k/wardenlight-studio-wls-startrekprodigy-dauntless-corridor4.jpg" },
+      "file": "corridor4.jpg",
+      "size": [
+        2000,
+        848
+      ],
+      "bytes": 225405,
+      "sha256": "a91edb92bd829bdb8e1ceb0bcae94a5c7428c15eb120ae0e31cbafe677ecfa28"
+    },
+    "clay": {
+      "what": "picture 7, clay render of a corridor",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/OG1kaK", "image": "https://cdnb.artstation.com/p/assets/images/images/077/667/685/4k/wardenlight-studio-wls-startrekprodigy-dauntless-corridor5.jpg" },
+      "file": "corridor5.jpg",
+      "size": [
+        3826,
+        2107
+      ],
+      "bytes": 1259076,
+      "sha256": "f3fc017960111a007dfc6359f59a7bd656a7ceaf659ebc816580c6d845e5d562"
+    },
+    "sec2": {
+      "what": "picture 8, the security console's second sheet, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdnb.artstation.com/p/assets/images/images/047/848/689/4k/wardenlight-studio-dauntless-ui-security-panel-2.jpg" },
+      "file": "security-panel-2.jpg",
+      "size": [
+        3840,
+        4928
+      ],
+      "bytes": 2080867,
+      "sha256": "2d6cd7661723f5e4ad430d3dca757a8b6a798442b32a22633462439e05f728f8"
+    },
+    "eng1": {
+      "what": "picture 9, the engineering console's first sheet, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdnb.artstation.com/p/assets/images/images/047/848/583/4k/wardenlight-studio-dauntless-ui-engineering-panel-1.jpg" },
+      "file": "engineering-panel-1.jpg",
+      "size": [
+        3840,
+        4938
+      ],
+      "bytes": 2326552,
+      "sha256": "480d8a07037c301b4773a84254f7f5baaf57e0e9245020b836eab4142179a0f0"
+    },
+    "eng2": {
+      "what": "picture 10, the engineering console's second sheet, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdna.artstation.com/p/assets/images/images/047/848/616/4k/wardenlight-studio-dauntless-ui-engineering-panel-2.jpg" },
+      "file": "engineering-panel-2.jpg",
+      "size": [
+        3840,
+        4938
+      ],
+      "bytes": 2683618,
+      "sha256": "c847a8db3cdad28c63472a12360919b1cdb14c3af552ffa4e3a279f560a909dc"
+    },
+    "sec1": {
+      "what": "picture 11, the security console's first sheet, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdnb.artstation.com/p/assets/images/images/047/848/879/4k/wardenlight-studio-dauntless-ui-security-panel-1.jpg" },
+      "file": "security-panel-1.jpg",
+      "size": [
+        3840,
+        4926
+      ],
+      "bytes": 1986113,
+      "sha256": "8b0951b45a3d39cb9076c1a39ea8b4c69babf1f8d07e3ddcb08d55e769437bfc"
+    },
+    "helm": {
+      "what": "picture 12, the helm console's first sheet, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdna.artstation.com/p/assets/images/images/047/848/630/4k/wardenlight-studio-dauntless-ui-navigation-panel-1.jpg" },
+      "file": "navigation-panel-1.jpg",
+      "size": [
+        3840,
+        1954
+      ],
+      "bytes": 1306274,
+      "sha256": "0c92821b90f8ce5208bb1bbd8e9912f191906bcb8dbe44c7fcfc0fde7bc55e97"
+    },
+    "helm2": {
+      "what": "picture 13, the helm console's second sheet, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdnb.artstation.com/p/assets/images/images/047/848/637/4k/wardenlight-studio-dauntless-ui-navigation-panel-2.jpg" },
+      "file": "navigation-panel-2.jpg",
+      "size": [
+        3840,
+        3336
+      ],
+      "bytes": 1131919,
+      "sha256": "9f875759a019f9efdfe238120b40d8b84f0c4aeafc89b5f0730b62f46456424a"
+    },
+    "comms": {
+      "what": "picture 14, the communications console, flat art",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdna.artstation.com/p/assets/images/images/047/848/564/4k/wardenlight-studio-dauntless-ui-communication-panel.jpg" },
+      "file": "communication-panel.jpg",
+      "size": [
+        3840,
+        1522
+      ],
+      "bytes": 1341602,
+      "sha256": "b05afb0620cbcf87c5e596794f75d038f70f7504a02a742f4b90f5f128db57e9"
+    },
+    "scene-bridge-1": {
+      "what": "picture 15, finished scene: the helm console behind a head",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdna.artstation.com/p/assets/images/images/047/848/706/4k/wardenlight-studio-star-trek-prodigy-s1e10-1.jpg" },
+      "file": "bridge-scene-1.jpg",
+      "size": [
+        3840,
+        1623
+      ],
+      "bytes": 831994,
+      "sha256": "6f445f1b9fcc7522416e3a2623e7efc3ee25c2e3b90610b505410115e8ae3bc5"
+    },
+    "scene-bridge-2": {
+      "what": "picture 16, finished scene: a figure at a console with three screens",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdnb.artstation.com/p/assets/images/images/047/848/911/4k/wardenlight-studio-star-trek-prodigy-s1e10-2.jpg" },
+      "file": "bridge-scene-2.jpg",
+      "size": [
+        3840,
+        1624
+      ],
+      "bytes": 632241,
+      "sha256": "2f265fe1c4d26deae019a8a568022d12c11478ace3d8c1fc89138cd90c63f812"
+    },
+    "scene-bridge-3": {
+      "what": "picture 17, finished scene: a console out of focus behind a face",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdna.artstation.com/p/assets/images/images/047/848/734/4k/wardenlight-studio-star-trek-prodigy-s1e10-3.jpg" },
+      "file": "bridge-scene-3.jpg",
+      "size": [
+        3840,
+        1620
+      ],
+      "bytes": 626892,
+      "sha256": "a634859f2414c635a38ed9f2f8c9bdcec89f9edf81ab37b26834a364d2d53687"
+    },
+    "scene-bridge-4": {
+      "what": "picture 18, finished scene: the bridge with four wall panels lit",
+      "published": { "by": "WLS", "page": "https://www.artstation.com/artwork/klON9n", "image": "https://cdna.artstation.com/p/assets/images/images/047/848/926/4k/wardenlight-studio-star-trek-prodigy-s1e10-4.jpg" },
+      "file": "bridge-scene-4.jpg",
+      "size": [
+        3840,
+        1625
+      ],
+      "bytes": 603489,
+      "sha256": "ddc947b00566421ea645786202fd09ecf7e65ac8727938c944cd069f990d7b0a"
+    },
+    "alert-1": {
+      "what": "picture 19, filmed frame under an alert: wall panels in shot",
+      "cite": { "work": "PRO", "episode": "S01E19" },
+      "file": "frame-594.jpg",
+      "size": [
+        1920,
+        800
+      ],
+      "bytes": 116259,
+      "sha256": "587ab95d332c08ee29f47f18e0ef5bbdc95854ef93e6a15bc13330e0692cf4b0"
+    },
+    "alert-2": {
+      "what": "picture 20, filmed frame under an alert: two consoles in shot",
+      "cite": { "work": "PRO", "episode": "S01E19" },
+      "file": "frame-597.jpg",
+      "size": [
+        1920,
+        800
+      ],
+      "bytes": 155988,
+      "sha256": "37cd4ec73dc16d1c200cb2f36cbe1350560973f226e656f9f39062994e8122ee"
+    },
+    "alert-3": {
+      "what": "picture 21, filmed frame under an alert: from the front",
+      "cite": { "work": "PRO", "episode": "S01E19" },
+      "file": "frame-602.jpg",
+      "size": [
+        1920,
+        800
+      ],
+      "bytes": 153172,
+      "sha256": "94d252c1c03b57f9d13baba86cb76f7da868e8ff7ab07a8b5135cb0afbda33cf"
+    }
+  },
+  "colours": [
+    { "name": "--vi-ground", "value": "#000000", "role": "the screen, every gap, a window in the frame", "source": "frame", "frame": "wall", "at": [12, 12], "what": "the ground of every sheet; one pixel" },
+    { "name": "--vi-shell", "value": "#343a5c", "role": "the frame: title bar, sweeps, base rail, filler blocks; a block that is off", "source": "frame", "frame": "wall", "at": [180, 174], "what": "the commonest colour after black on the sheet, and on every one of the nine sheets" },
+    { "name": "--vi-rail", "value": "#6772b4", "role": "periwinkle: small words and marks on the frame and the ground, an outline, a lit dot", "source": "frame", "frame": "helm", "at": [2724, 324], "what": "the commonest exact periwinkle on the helm console and on both security sheets; small words run lighter, #6b77b8 to #757ec6" },
+    { "name": "--vi-rail-dim", "value": "#525a8a", "role": "periwinkle, dim: ticks, and the level and mark of what is off", "source": "chosen", "why": "chosen: the periwinkle at about two thirds of its lightness. The look's own unlit outlines measure as the frame's indigo, 1.9 to 1 on black, too faint for a word" },
+    { "name": "--vi-slot", "value": "#24283f", "role": "a slot cut in the frame: a gauge's empty channel, an unlit square of the strip", "source": "chosen", "why": "chosen: the frame's indigo at about two thirds of its lightness. The look's own slots are black; black would vanish on this screen's black ground" },
+    { "name": "--vi-ink", "value": "#000000", "role": "words on any coloured block", "source": "frame", "frame": "sec2", "at": [366, 270], "what": "the darkest pixels of the lettering on eighteen pills: #000000 to #020102" },
+    { "name": "--vi-violet-1", "value": "#a18ace", "role": "violet, lightest", "source": "frame", "frame": "wall", "at": [342, 348], "what": "flat run in the top row of blocks" },
+    { "name": "--vi-violet-2", "value": "#8359bb", "role": "violet, second", "source": "frame", "frame": "wall", "at": [660, 348], "what": "flat run in the top row of blocks; the arm's long band; found as a flat colour on the designers' first page only" },
+    { "name": "--vi-violet-3", "value": "#643cac", "role": "violet, third (not on a worded block)", "source": "frame", "frame": "wall", "at": [774, 348], "what": "flat run in the top row of blocks" },
+    { "name": "--vi-violet-4", "value": "#462282", "role": "violet, deepest (the family's deep; not drawn yet)", "source": "frame", "frame": "wall", "at": [972, 348], "what": "the second frame inside the first; found as a flat colour on the designers' first page only" },
+    { "name": "--vi-blue-1", "value": "#9ed6e7", "role": "blue, lightest", "source": "frame", "frame": "sec2", "at": [564, 852], "what": "the fourth pill of the list's first group" },
+    { "name": "--vi-blue-2", "value": "#719dca", "role": "blue, second", "source": "frame", "frame": "sec2", "at": [990, 588], "what": "the third and fifth pills of the list's first group, and a filled lamp" },
+    { "name": "--vi-blue-3", "value": "#3774ad", "role": "blue, third", "source": "frame", "frame": "sec2", "at": [576, 678], "what": "the second pill of the list's first group" },
+    { "name": "--vi-blue-4", "value": "#1a53a4", "role": "blue, deepest on a pill (not on a worded block here)", "source": "frame", "frame": "sec2", "at": [576, 588], "what": "the first pill of the list's first group" },
+    { "name": "--vi-pink", "value": "#e49bec", "role": "orchid, lightest: a block, and figures on the ground", "source": "frame", "frame": "eng1", "at": [576, 600], "what": "the first pill of the list's first group; the wall display's outline reads #ea9ded" },
+    { "name": "--vi-orchid-1", "value": "#b56cbd", "role": "orchid, second", "source": "frame", "frame": "sec2", "at": [1134, 894], "what": "a pill of the list's fifth group and a header cell" },
+    { "name": "--vi-orchid-2", "value": "#963f9e", "role": "orchid, third", "source": "frame", "frame": "sec2", "at": [1248, 894], "what": "a pill of the list's fifth group and a header cell" },
+    { "name": "--vi-orchid-3", "value": "#6e1d6c", "role": "orchid, deepest (not drawn yet)", "source": "frame", "frame": "sec2", "at": [1338, 894], "what": "the last pill of the list's fifth group" },
+    { "name": "--vi-teal-1", "value": "#6c9d99", "role": "teal, lightest", "source": "frame", "frame": "sec2", "at": [576, 1806], "what": "a pill of the list's fourth group" },
+    { "name": "--vi-teal-2", "value": "#3f6864", "role": "teal, second", "source": "frame", "frame": "sec2", "at": [1524, 624], "what": "a pill of the list's fourth group and two header cells" },
+    { "name": "--vi-teal-3", "value": "#124943", "role": "teal, deepest (not drawn yet)", "source": "frame", "frame": "sec2", "at": [1272, 582], "what": "the deepest header cell of the teal table" },
+    { "name": "--vi-teal-pale", "value": "#a4c3be", "role": "figures under a teal header, on the ground", "source": "chosen", "why": "Read on the security console's lower sheet: the commonest exact colour of the strokes of the figures under the teal table. The strokes are too thin to hold a flat spot, so the value cannot be measured again at a point, and is recorded as chosen." },
+    { "name": "--vi-gold-1", "value": "#f4e280", "role": "gold, palest: a key that is lit, the focus outline", "source": "frame", "frame": "wall", "at": [372, 1638], "what": "the first cell of the key row; found as a flat colour on the designers' first page only" },
+    { "name": "--vi-gold-2", "value": "#f7cc4a", "role": "gold: a key", "source": "frame", "frame": "sec2", "at": [3006, 540], "what": "the first pill of the list's third group" },
+    { "name": "--vi-gold-3", "value": "#d9a420", "role": "gold, second: every other key", "source": "frame", "frame": "sec2", "at": [2892, 546], "what": "the second pill of the list's third group" },
+    { "name": "--vi-gold-4", "value": "#ae7a15", "role": "gold, third (not drawn yet)", "source": "frame", "frame": "sec2", "at": [1974, 1248], "what": "the third pill of the list's third group" },
+    { "name": "--vi-line", "value": "#ffbf3b", "role": "gold line work: a leader line, a level's cap", "source": "chosen", "why": "Read on the bridge wall display: the lightest pixels of a leader line 2 pixels thick. A line that thin holds no flat spot, so the value cannot be measured again at a point, and is recorded as chosen." },
+    { "name": "--vi-caution", "value": "#ffbd38", "role": "the caution key", "source": "frame", "frame": "sec2", "at": [564, 1176], "what": "the key that reads caution" },
+    { "name": "--vi-emergency", "value": "#f39801", "role": "the emergency key", "source": "frame", "frame": "sec2", "at": [564, 1086], "what": "the key that reads emergency" },
+    { "name": "--vi-danger", "value": "#dc0000", "role": "the danger key", "source": "frame", "frame": "sec2", "at": [2112, 4284], "what": "the key that reads danger; the engine safety blocks read the same" },
+    { "name": "--vi-danger-words", "value": "#ff6257", "role": "red words on the ground", "source": "chosen", "why": "chosen, and the owner's decision of 2026-12-25: a lighter red of nearly the danger red's hue. The danger red as words on black is 4.0 to 1, and 2.5 when the screen dims at night; this is 7.1 and 4.0" },
+    { "name": "--vi-on-danger", "value": "#ffffff", "role": "lettering on a red block", "source": "frame", "frame": "eng1", "at": [12, 12], "what": "the lettering on the engine safety blocks reads #fcfefc; drawn as full white" }
+  ],
+  "not used": {
+    "says": "Read from the same sheets and kept for the record; no rule gives them to a piece.",
+    "colours": [
+      {
+        "value": "#143e78",
+        "what": "blue, deepest: the corridor panel's arm"
+      },
+      {
+        "value": "#a00000",
+        "what": "red, second tint: every other engine safety block"
+      },
+      {
+        "value": "#5da51f",
+        "what": "the green of the key that reads normal"
+      },
+      {
+        "value": "#ffd54b",
+        "what": "the consoles' title, light gold: a gradient, and this is its commonest value"
+      },
+      {
+        "value": "#ffe085",
+        "what": "the warm ramp's palest step"
+      },
+      {
+        "value": "#d47410",
+        "what": "the warm ramp, fourth step"
+      },
+      {
+        "value": "#a74c15",
+        "what": "the warm ramp, deepest"
+      },
+      {
+        "value": "#8c580f",
+        "what": "gold, fifth step"
+      },
+      {
+        "value": "#52310e",
+        "what": "gold, deepest"
+      }
+    ]
+  }
+}

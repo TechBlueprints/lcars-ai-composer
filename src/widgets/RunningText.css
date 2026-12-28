@@ -1,0 +1,38 @@
+/* Running text (RunningText.tsx). No picture of one: the proportions are
+   ours. The letters' size, the line's height and the area's height are set
+   by the part, in whole lines. */
+
+.lw-runtext {
+  padding: 0 1.4vh;
+  overflow: hidden;
+}
+.lw-runtext-area {
+  overflow: hidden auto; /* a finger can go back to what has moved up */
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  white-space: pre-line;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.lw-runtext-last { white-space: nowrap; }
+/* A last word longer than the line, at the smallest size, may break */
+.lw-runtext-area[style*="anywhere"] .lw-runtext-last { white-space: normal; }
+/* The block after the last word: as high as the capitals, half as wide */
+.lw-runtext-more {
+  display: inline-block;
+  width: 0.43em;
+  height: 0.86em;
+  margin-left: 0.24em;
+  vertical-align: baseline;
+  background: var(--reading);
+  animation: lw-runtext-more 1.2s ease-in-out infinite;
+}
+@keyframes lw-runtext-more {
+  50% { opacity: 0.3; }
+}
+.lw-runtext-broken {
+  display: block;
+  font-weight: 700;
+  color: var(--state-words);
+}

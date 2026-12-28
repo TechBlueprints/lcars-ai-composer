@@ -1,0 +1,19 @@
+/* The ziggy theme: what it draws of its own (the entries W1 and W2 in
+   themes/ziggy.rules.json, listed in rules/colour-ziggy.md). Written by
+   hand. Load it after themes/ziggy.css, which gives every piece its colour;
+   this file adds what a rule cannot give: the colour of a line round
+   something that is no piece, and a shape left out.
+
+   Every colour here is one of the theme's, by name. It colours no piece of
+   the kit's past the rules. */
+
+/* ---- W1. A picture's outline says whose picture it is ---- */
+
+/* The colour of what the picture is about, drawn down a little so that the
+   strip above it stays the brighter piece */
+[data-lcars-theme="ziggy"] .lc-pic { --pic-line: color-mix(in srgb, var(--about) 70%, var(--zg-void)); }
+
+/* ---- W2. No small square in a corner ---- */
+
+/* It is the grey look's, and here it said nothing */
+[data-lcars-theme="ziggy"] .lc-notch { display: none; }

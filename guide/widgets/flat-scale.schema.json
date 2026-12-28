@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flat scale",
+  "description": "A reading along a wide scale that lies on its side, with the ranges that are good, worth watching and bad under it and pointers to other places on it. One, or up to four, one under another.",
+  "type": "object",
+  "required": [
+    "scales"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scales": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "The scales, top to bottom. Each has its own unit and range.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "What is read, over the scale: two to four words."
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": -99999,
+            "maximum": 99999,
+            "description": "The reading, in the scale's unit. null when there is none: the scale is drawn without its bar."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 9,
+            "description": "How the reading is written at the scale's right, only where the number and its unit are not right (a time of day, a word)."
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3,
+            "description": "Written after the reading: \"%\", \"\u00b0\", \"V\", \"psi\"."
+          },
+          "min": {
+            "type": "number",
+            "minimum": -99999,
+            "maximum": 99999,
+            "description": "The left end of the scale. Default 0."
+          },
+          "max": {
+            "type": "number",
+            "minimum": -99999,
+            "maximum": 99999,
+            "description": "The right end of the scale. Default 100. Greater than min."
+          },
+          "step": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 50000,
+            "description": "A figure at every multiple of this. Leave it out: the widget picks the closest figures that can be read."
+          },
+          "zones": {
+            "type": "array",
+            "maxItems": 7,
+            "description": "The ranges and what each means, for a reading that can be good or bad. Together they should cover the scale, with no overlap; the reading takes the state of the range it stands in. Leave them out where no place on the scale is bad.",
+            "items": {
+              "type": "object",
+              "required": [
+                "from",
+                "to",
+                "state"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "type": "number",
+                  "description": "The range's lower end. A reading of exactly this is in the range."
+                },
+                "to": {
+                  "type": "number",
+                  "description": "The range's upper end. A reading of exactly this is in the next range, if one starts here."
+                },
+                "state": {
+                  "enum": [
+                    "normal",
+                    "concern",
+                    "warning",
+                    "serious",
+                    "crisis",
+                    "idle"
+                  ],
+                  "description": "normal: good. concern or warning: worth watching. serious or crisis: bad, act. idle: the thing is off down here."
+                }
+              }
+            }
+          },
+          "marks": {
+            "type": "array",
+            "maxItems": 4,
+            "description": "Other places on the same scale: a limit, where it was, where it should be, a stop on the way. Most important first.",
+            "items": {
+              "type": "object",
+              "required": [
+                "at"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "type": "number",
+                  "minimum": -99999,
+                  "maximum": 99999,
+                  "description": "Where, in the scale's unit."
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 14,
+                  "description": "What it is, in a word or two, under its pointer. Left out of the drawing where it would touch another."
+                },
+                "state": {
+                  "enum": [
+                    "normal",
+                    "active",
+                    "concern",
+                    "warning",
+                    "serious",
+                    "crisis",
+                    "idle",
+                    "await"
+                  ],
+                  "description": "Its state. Leave out for a plain mark."
+                }
+              }
+            }
+          },
+          "about": {
+            "enum": [
+              "generate",
+              "load",
+              "mission",
+              "link",
+              "talk",
+              "tell",
+              "wait"
+            ],
+            "description": "What this reading is about, where that is not what its frame is about."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+/* Level plan (LevelPlan.tsx; names of points and the scale: ground.css).
+   Colour comes from the theme: walls and lines take the greys, a room's
+   tint its state, a tab is a label block. */
+
+.lw-levels {
+  display: grid;
+  grid-template-columns: clamp(27vh, 30%, 40vh) minmax(0, 1fr);
+  gap: 2.4vh;
+  min-width: 0;
+  min-height: 0;
+}
+.lw-levels.alone { grid-template-columns: minmax(0, 1fr); }
+
+/* The levels, from the top one down: a tab with a round end, a cap that is
+   filled for the chosen one, and the band the level lies in */
+.lw-level-stack {
+  display: grid;
+  grid-auto-rows: minmax(0, var(--m));
+  gap: var(--g);
+  align-content: start;
+  min-height: 0;
+}
+.lw-level {
+  display: grid;
+  grid-template-columns: 15vh calc(var(--m) * 0.5) minmax(0, 1fr);
+  gap: calc(var(--m) * 0.14);
+  min-height: 0;
+}
+.lc-blk.lw-level-tab {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 1vh 0.12em 1.8vh;
+  border-radius: 999px 0 0 999px;
+  justify-content: flex-end;
+}
+.lw-level-name {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  white-space: nowrap;
+}
+.lw-level-name > .lw-fit {
+  flex: 0 0 auto;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-level-cap {
+  border: 0.2vh solid var(--tick);
+  border-radius: 0 999px 999px 0;
+}
+.lw-level.chosen > .lw-level-cap {
+  border: none;
+  background: var(--state);
+}
+.lw-level-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--vacant);
+}
+.lw-level-band > i {
+  position: absolute;
+  top: 28%;
+  bottom: 28%;
+}
+.lw-level-band > .reach { background: var(--guide); }
+.lw-level.chosen > .lw-level-band > .reach { background: var(--leader); }
+.lw-level-band > .state { background: var(--state); }
+/* We are on this level: a small square at the band's end */
+.lw-level-band > b {
+  position: absolute;
+  right: 0.6vh;
+  top: 50%;
+  width: 0.9vh;
+  height: 0.9vh;
+  background: var(--reading);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* The chosen level */
+.lw-level-side {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1vh;
+  min-width: 0;
+  min-height: 0;
+}
+.lw-level-head {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 2vh;
+  min-width: 0;
+  white-space: nowrap;
+}
+.lw-level-head[data-rows] {
+  flex-wrap: wrap;
+  row-gap: 0.5vh;
+}
+.lw-level-head[data-rows] > h4 { order: 1; }
+.lw-level-head[data-rows] > :is(.note, .missed) { order: 2; }
+/* The scale stands at the head's near end, out of the plan's way */
+.lw-level-head > .lw-scale {
+  position: static;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  margin-right: auto;
+  /* As wide as its words, the line as long as it stands for */
+  min-width: max-content;
+}
+.lw-level-head > .lw-scale > i { width: var(--long); }
+.lw-level-head > h4 {
+  flex: 0 0 auto;
+  margin: 0;
+  font-weight: 400;
+  font-size: calc(3.4vh * var(--fit, 1));
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.lw-level-head > .note {
+  flex: 0 0 auto;
+  font-size: calc(1.9vh * var(--fit, 1));
+  letter-spacing: 0.05em;
+  color: var(--note);
+}
+/* Rooms whose names there was no place for */
+.lw-level-head > .missed {
+  flex: 0 0 auto;
+  font-size: calc(1.6vh * var(--fit, 1));
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+.lw-level-plan {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.lw-level-plan > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lw-level-shell {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 1.1vh;
+  stroke-linejoin: round;
+}
+.lw-level-inside { fill: var(--ground); }
+.lw-level-room {
+  fill: var(--leader);
+  fill-opacity: 0.08;
+  stroke: var(--tick);
+  stroke-width: 0.3vh;
+  stroke-linejoin: round;
+}
+.lw-level-room.stated {
+  fill: var(--state);
+  fill-opacity: 0.26;
+}
+.lw-level-steps {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 0.2vh;
+}
+.lw-level-lead {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 0.15vh;
+}
+.lw-level-dot { fill: var(--edge); }
+.lw-level-way {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 0.2;
+  stroke-linejoin: round;
+}
+.lw-level-way.stated { stroke: var(--state); }
+.lw-level-point {
+  fill: var(--edge);
+  stroke: var(--ground);
+  stroke-width: 0.35vh;
+  paint-order: stroke;
+}
+.lw-level-point.major { fill: var(--text); }
+.lw-level-point.stated { fill: var(--state); }
+.lw-level-here > .ring {
+  fill: var(--ground);
+  stroke: var(--reading);
+  stroke-width: 0.16;
+}
+.lw-level-here > .arrow { fill: var(--reading); }
+
+/* A room's name, in the room or at the side */
+.lw-level-said,
+.lw-level-led {
+  position: absolute;
+  line-height: 1.12;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--text);
+}
+.lw-level-said {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+.lw-level-said > b,
+.lw-level-led > b { font-weight: inherit; }
+.lw-level-said > em,
+.lw-level-led > em {
+  font-style: normal;
+  font-size: 1.8vh;
+  color: var(--reading);
+}
+.lw-level-led {
+  display: flex;
+  gap: 1vh;
+  transform: translateY(-54%);
+}
+.lw-level-led > em { font-size: inherit; }
+/* The reading under the name: the line still meets the name */
+.lw-level-led.under {
+  flex-direction: column;
+  gap: 0;
+  transform: translateY(-0.6em);
+}
+.lw-level-led.under.left { align-items: flex-end; }
+/* On steps the name stands on the ground's colour, or it could not be read */
+.lw-level-said.steps {
+  padding: 0 0.6vh;
+  background: var(--ground);
+}
+.lw-level-said.stated > em,
+.lw-level-led.stated > em { color: var(--state-words); }

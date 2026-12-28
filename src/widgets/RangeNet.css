@@ -1,0 +1,85 @@
+/* Range net (RangeNet.tsx; the field and its names: ground.css). Colour
+   comes from the theme: a reach, its rings and its point take the state of
+   the thing, the lines and links the greys, the route its own state. */
+
+/* Two reaches that lie over each other add up, as light does */
+.lw-net-reaches { isolation: isolate; }
+.lw-net-reach { mix-blend-mode: screen; }
+.lw-net-reach > .band { fill: var(--state); }
+/* One distance: dark inside, bright at its rim */
+.lw-net-reach .in {
+  stop-color: var(--state);
+  stop-opacity: 0.04;
+}
+.lw-net-reach .out {
+  stop-color: var(--state);
+  stop-opacity: 0.38;
+}
+.lw-net-reach > .beam {
+  fill: var(--state);
+  fill-opacity: 0.22;
+}
+.lw-net-rings > circle {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.18vh;
+}
+/* Off: the place its reach would cover */
+.lw-net-off {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.2vh;
+  stroke-dasharray: 0.8vh 0.8vh;
+}
+
+.lw-net-lines {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 0.15vh;
+}
+.lw-net-code {
+  position: absolute;
+  transform: translateY(-100%);
+  font-size: 1.5vh;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--note);
+  pointer-events: none;
+}
+
+.lw-net-link {
+  stroke: var(--leader);
+  stroke-width: 0.2vh;
+}
+.lw-net-link.stated { stroke: var(--state); }
+.lw-net-link.broken { stroke-dasharray: 0.7vh 0.7vh; }
+
+/* The way through: heavy within reach, a dot where it comes in or goes out */
+.lw-net-route {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.2vh;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lw-net-route.inside { stroke-width: 0.6vh; }
+.lw-net-edge {
+  fill: var(--panel-fill);
+  stroke: var(--state);
+  stroke-width: 0.25vh;
+}
+
+.lw-net-node {
+  fill: var(--edge);
+  stroke: var(--panel-fill);
+  stroke-width: 0.3vh;
+  paint-order: stroke;
+}
+.lw-net-node.major { fill: var(--text); }
+.lw-net-node.stated { fill: var(--state); }
+.lw-net-node.off {
+  fill: var(--panel-fill);
+  stroke: var(--state);
+  stroke-width: 0.25vh;
+}

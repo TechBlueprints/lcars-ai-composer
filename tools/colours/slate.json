@@ -1,0 +1,50 @@
+{
+  "theme": "slate",
+  "about": "The grey look of the 2020 series' screens (PIC), as its own designers published it. Every value is measured on the credits designer's still, or chosen here for a stated reason. The lead designer's printed palette is recorded beside them.",
+  "frames": {
+    "credits": {
+      "what": "The credit screen titled Communications, in the 25th-century style, as its designer ST published it. The screen is the top 690 rows.",
+      "published": { "by": "ST", "page": "https://www.artstation.com/artwork/bl060m", "which": "image 1 of 3" },
+      "file": "slate-credits-communications.jpeg",
+      "size": [
+        1920,
+        1242
+      ],
+      "sha256": "24f78b3d4e1ad87f4864650bc3ea4f953d6498b17effc1ea19a2d1f339e6f95c"
+    }
+  },
+  "colours": [
+    { "name": "--lc-bg", "value": "#000000", "role": "the screen, and every gap", "source": "frame", "frame": "credits", "at": [2, 2] },
+    { "name": "--lc-shade-1", "value": "#31384a", "role": "frame grey 1, the darkest", "source": "frame", "frame": "credits", "at": [1060, 454] },
+    { "name": "--lc-shade-2", "value": "#4d5266", "role": "frame grey 2", "source": "frame", "frame": "credits", "at": [109, 300] },
+    { "name": "--lc-shade-3", "value": "#575d73", "role": "frame grey 3", "source": "frame", "frame": "credits", "at": [50, 40] },
+    { "name": "--lc-shade-4", "value": "#656b81", "role": "frame grey 4", "source": "frame", "frame": "credits", "at": [1060, 291] },
+    { "name": "--lc-shade-5", "value": "#70748d", "role": "frame grey 5", "source": "frame", "frame": "credits", "at": [1250, 333] },
+    { "name": "--lc-shade-6", "value": "#909ebb", "role": "frame grey 6, the lightest", "source": "frame", "frame": "credits", "at": [1500, 37] },
+    { "name": "--lc-label-1", "value": "#2a3040", "role": "a label at rest", "source": "frame", "frame": "credits", "at": [284, 343] },
+    { "name": "--lc-reading", "value": "#57b6e6", "role": "data blue: a fine reading, the row in use", "source": "frame", "frame": "credits", "at": [375, 520] },
+    { "name": "--lc-second-blue", "value": "#2f678a", "role": "the second blue of the still's controls (a pad's ring, a pill); no rule draws it yet", "source": "frame", "frame": "credits", "at": [1339, 114] },
+    { "name": "--lc-orange-red", "value": "#e9452a", "role": "a crisis", "source": "frame", "frame": "credits", "at": [382, 432] },
+    { "name": "--lc-light-salmon", "value": "#f7957c", "role": "a warning", "source": "frame", "frame": "credits", "at": [1392, 295] },
+    { "name": "--lc-idle-block", "value": "#231f20", "role": "a block that is off: an unlit cell", "source": "frame", "frame": "credits", "at": [1387, 138] },
+    { "name": "--lc-surface", "value": "#08090b", "role": "panel fill", "source": "frame", "frame": "credits", "at": [840, 450] },
+    { "name": "--lc-white", "value": "#ffffff", "role": "lettering, a level's cap, a lit dot; as a state, what waits on a person", "source": "frame", "frame": "credits", "method": "lightest", "rows": 690, "minPixels": 50 },
+    { "name": "--lc-label-2", "value": "#3a4155", "role": "second label shade", "source": "chosen", "why": "Not on the still. A slate between the two darkest greys, so that labels next to each other can differ. The still's own second label shade, #676884, was measured and is not used: pale words on it measure 3.7 to 1." },
+    { "name": "--lc-text", "value": "#cfd5e4", "role": "running text, and words on a slate label", "source": "chosen", "why": "Not on the still as a flat colour. A pale grey that reads on the panel (14.3 to 1 on black) and on a slate label (9.0 to 1)." },
+    { "name": "--lc-well", "value": "#121720", "role": "a gauge's empty channel", "source": "chosen", "why": "Not on the still. A dark slate a little lighter than the panel, so an empty gauge can be seen. The lead designer's darkest printed swatch, 111419, is next to it." },
+    { "name": "--lc-ink", "value": "#000000", "role": "words on a grey or coloured block", "source": "chosen", "why": "Black. The still's lettering on its coloured blocks is near-black. On orange-red it measures 5.35 to 1, on salmon 9.54, on blue 9.24." }
+  ],
+  "designer": {
+    "who": "AJ, lead designer of the series' screens in its first two seasons",
+    "page": "https://ion.studio/25th-century-lcars", "image": "https://images.squarespace-cdn.com/content/v1/56e6caba4d088e291429724c/1163b6b3-e35e-428c-88be-cd23bb3ca773/PIC_Se1_LCARS_Palette.png", "what": "His season 1 palette: five swatches, each with its value printed on it",
+    "read": "2026-12-24, at the image's full size. The printed values and the swatches' own pixels agree.",
+    "note": "On record for comparison, and used by no rule. The owner chose them for the theme on 2026-12-24 and decided on 2026-12-25 to keep the values measured on the credits designer's still (see D5 in themes/slate.rules.json).",
+    "values": [
+      { "printed": "E7442A", "value": "#e7442a", "nearest": ["--lc-orange-red"] },
+      { "printed": "9EA5BA", "value": "#9ea5ba", "nearest": ["--lc-shade-6"] },
+      { "printed": "6D748C", "value": "#6d748c", "nearest": ["--lc-shade-5", "--lc-shade-4"] },
+      { "printed": "2F3749", "value": "#2f3749", "nearest": ["--lc-shade-1", "--lc-label-1"] },
+      { "printed": "111419", "value": "#111419", "nearest": ["--lc-well", "--lc-surface"] }
+    ]
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Level plan",
+  "description": "The levels of one building or vehicle, and the chosen one seen from above with every room named.",
+  "type": "object",
+  "required": [
+    "levels"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ]
+    },
+    "xy": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      },
+      "description": "[from the left, from the top], in the plan's unit."
+    }
+  },
+  "properties": {
+    "levels": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "rooms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 18
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 44,
+            "description": "A few words on the level as a whole."
+          },
+          "rooms": {
+            "type": "array",
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20,
+                  "description": "Best under 12 characters."
+                },
+                "box": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "Left, top, width, height, in the plan's unit."
+                },
+                "outline": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 16,
+                  "items": {
+                    "$ref": "#/$defs/xy"
+                  },
+                  "description": "Corner after corner, for a room that is no box."
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "description": "One short reading: \"21 °C\", \"Window open\"."
+                },
+                "state": {
+                  "$ref": "#/$defs/state"
+                },
+                "stairs": {
+                  "type": "boolean",
+                  "description": "Drawn as steps."
+                }
+              }
+            },
+            "description": "No two overlap."
+          },
+          "ways": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "required": [
+                "at",
+                "heading"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "at": {
+                  "$ref": "#/$defs/xy"
+                },
+                "heading": {
+                  "type": "number",
+                  "description": "The way one goes in, degrees clockwise from the top of the plan."
+                },
+                "state": {
+                  "$ref": "#/$defs/state"
+                }
+              }
+            },
+            "description": "Ways in: the place on the wall. A small triangle is drawn just outside it."
+          },
+          "points": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "at"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "at": {
+                  "$ref": "#/$defs/xy"
+                },
+                "state": {
+                  "$ref": "#/$defs/state"
+                },
+                "rank": {
+                  "enum": [
+                    "major",
+                    "minor"
+                  ]
+                }
+              }
+            },
+            "description": "Things in the rooms."
+          }
+        }
+      },
+      "description": "From the top one down, all on one grid: a place lies over the place below it."
+    },
+    "chosen": {
+      "type": "string",
+      "description": "The id of the level shown. Left out, the first."
+    },
+    "here": {
+      "type": "object",
+      "required": [
+        "level",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "at": {
+          "$ref": "#/$defs/xy"
+        },
+        "heading": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+        }
+      },
+      "description": "Where we are."
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6,
+      "description": "What one unit is: \"m\". Left out, no scale is drawn."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    }
+  }
+}

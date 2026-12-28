@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Globe plot",
+  "description": "A round world with a net of lines on it: places, tracks over the ground or above it, patches, the night side, and up to three things read out beside it.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ]
+    },
+    "latlon": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        }
+      ],
+      "items": {
+        "type": "number"
+      },
+      "description": "Latitude, then longitude, in degrees. South and west are minus."
+    }
+  },
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "What world it is."
+    },
+    "view": {
+      "$ref": "#/$defs/latlon",
+      "description": "The place in the middle, which turns the world. Left out, the middle of what is read out, or of what is on it."
+    },
+    "net": {
+      "type": "integer",
+      "enum": [
+        10,
+        15,
+        20,
+        30,
+        45
+      ],
+      "description": "Degrees from one line of the net to the next. Leave it out."
+    },
+    "degrees": {
+      "type": "boolean",
+      "description": "Say the degrees at the globe's edge. For a screen where someone reads positions."
+    },
+    "sun": {
+      "$ref": "#/$defs/latlon",
+      "description": "Where the sun stands overhead: the other side is night. From the clock (sunOver), never guessed. Left out, no night side."
+    },
+    "land": {
+      "description": "\"earth\" for the Earth's own land. For another world, its outlines from a measured source. Never made up. Without either one sees through the world.",
+      "anyOf": [
+        {
+          "const": "earth"
+        },
+        {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 1200,
+            "items": {
+              "$ref": "#/$defs/latlon"
+            }
+          }
+        }
+      ]
+    },
+    "areas": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "outline": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 200,
+            "items": {
+              "$ref": "#/$defs/latlon"
+            },
+            "description": "Its edge."
+          },
+          "at": {
+            "$ref": "#/$defs/latlon"
+          },
+          "reach": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 170,
+            "description": "How far round `at` it reaches, in degrees: 1 degree is 111 km on the Earth."
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "outline"
+            ]
+          },
+          {
+            "required": [
+              "at",
+              "reach"
+            ]
+          }
+        ]
+      },
+      "description": "A patch of ground: an outline, or a place and how far round it."
+    },
+    "tracks": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "points"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 60,
+            "items": {
+              "$ref": "#/$defs/latlon"
+            },
+            "description": "Places on it, in order. Between two of them it takes the shortest way round the world."
+          },
+          "up": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Its height over the ground as a share of the world's radius: 0.06 for 400 km over the Earth. Left out, on the ground."
+          },
+          "here": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "How far along it the thing is. Left out, a track with nothing on it."
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          }
+        }
+      }
+    },
+    "places": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "at": {
+            "$ref": "#/$defs/latlon"
+          },
+          "up": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Its height over the ground as a share of the world's radius: 0.06 for 400 km over the Earth. Left out, on the ground."
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          },
+          "rank": {
+            "enum": [
+              "major",
+              "minor"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 28
+            }
+          },
+          "picture": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "The id of a picture panel on the same screen that shows it. On a screen that is touched the mark has a ring to touch, and a touch lights that picture for a moment."
+          }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "of"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "of": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "The id of the place, track or area it reads out."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36,
+            "description": "Left out, that thing's own name."
+          },
+          "rows": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "value"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 14
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 26
+                }
+              }
+            }
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          }
+        }
+      },
+      "description": "What is read out beside the globe, each with a line to its thing."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "What it says with nothing on it."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+/* Capsule (Capsule.tsx). Shape only: its colours are the block's, which
+   every theme already gives a label, a value, a key and each state.
+   Measured on the designer's still in the classic colours: a key is 0.73
+   of a block high in a pitch of 1.16, about 2.2 times as wide as high. */
+
+.lc-blk.lw-capsule {
+  align-self: center;
+  width: 100%;
+  /* The same share of the row's pitch as measured: 0.73 / 1.16 of M + gap */
+  height: calc((var(--m) + var(--g)) * 0.63);
+  min-height: 2.7vh;
+  max-height: var(--m);
+  /* The words keep clear of the round ends by their own padding (.lw-fit
+     below), whatever a theme does with a key's */
+  padding: 0 0.4vh 0.15em;
+  border: 0;
+  border-radius: 999px;
+  font-size: calc(2.3vh * var(--fit, 1));
+}
+.lc-blk.lw-capsule.flat-right { border-radius: 999px 0 0 999px; }
+.lc-blk.lw-capsule.flat-left { border-radius: 0 999px 999px 0; }
+/* A key that is off cannot be pressed */
+.lw-capsule.lc-key:disabled { cursor: default; }
+.lw-capsule.lc-key:disabled:active { filter: none; }
+
+.lw-capsules {
+  display: grid;
+  grid-auto-rows: var(--m);
+  gap: var(--g) 1.2vh;
+  align-content: start;
+}
+.lw-fit {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.lw-capsule > .lw-fit { padding: 0 1.1vh; }

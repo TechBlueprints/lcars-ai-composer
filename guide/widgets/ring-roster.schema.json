@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ring roster",
+  "description": "A ring with a mark inside it for each thing in a group, and a roster of their names and figures beside it.",
+  "type": "object",
+  "required": ["marks"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The group's name, over the roster. Drawn in capitals; best under 24 characters." },
+    "marks": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "The things in the group, the ones that matter first. A room 4 rows high lists 3 and counts the rest; 7 rows list all 12. None: the ring says so.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The thing's name in its row. Best under 18 characters." },
+          "figure": { "type": "string", "minLength": 1, "maxLength": 8, "description": "A short figure or code, written in the row's second column and under the mark: 3.2, .101, A4. Left out, the row's number is used." },
+          "bearing": { "type": "number", "minimum": 0, "maximum": 360, "description": "Degrees clockwise from straight up. Needs range and distance." },
+          "distance": { "type": "number", "minimum": 0, "description": "How far from the centre, in the range's units. Past range.max, the mark is drawn at the edge." },
+          "kind": { "enum": ["disc", "square", "diamond", "triangle"], "description": "The mark's shape, to tell kinds of thing apart. Default disc." },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "A thing in a state has its mark, its caption and its row in that state's colour." }
+        }
+      }
+    },
+    "range": {
+      "type": "object",
+      "required": ["max"],
+      "additionalProperties": false,
+      "description": "Give it when where a mark is means something: marks are then placed by bearing and distance and range rings are drawn. A mark with no bearing or distance is in the roster and not in the ring. Leave it out and the marks are spread evenly.",
+      "properties": {
+        "max": { "type": "number", "exclusiveMinimum": 0, "description": "The distance at the outermost place a mark can be." },
+        "rings": { "type": "array", "maxItems": 4, "items": { "type": "number", "exclusiveMinimum": 0 }, "description": "Distances to draw a thin ring at. Default: half of max, and max." },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 4, "description": "Written after the outermost ring's figure: MI, KM, M." }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "type": "string", "maxLength": 2 },
+      "description": "Short words written in the ring's four gaps, in the order top, right, foot, left: N, E, S, W."
+    },
+    "ring": { "enum": ["broken", "whole"], "description": "Broken (the default) has four gaps; whole has none. Words in the gaps keep it broken." },
+    "empty": { "type": "string", "minLength": 1, "maxLength": 20, "description": "What it says inside the ring when marks is empty. Default NONE." }
+  }
+}

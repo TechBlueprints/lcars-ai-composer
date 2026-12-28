@@ -1,0 +1,672 @@
+{
+  "theme": "ice",
+  "status": "2026-12-25. What the owner decided that day is in the rules file, under settled. Every value is measured on a saved picture at the place named, or chosen here for a stated reason and listed beside the measured blocks it was set against. The pictures are in a folder git ignores; where each was found is kept out of this repository.",
+  "about": "The mostly blue look of the monitors in the 2002 film (NEM), on the classic look's parts. Sources, in order: the published page of the designer who redrew the look in 2020 (his redrawing, and the film still he worked from); then the film itself in two transfers, the 2023 remaster and the 2009 disc, which disagree. No flat art for this look was found.",
+  "reading": "A measured colour is the middle value of a 3 by 3 pixel square at \"at\" whose pixels are no more than 2 levels apart, to within 1 level on a capture (JPEG decoders round differently) and exactly on the designer's pictures. \"beside\" lists other measured places: \"block\" is the middle value of all the pixels joined to the point and within 26 levels of it; \"strokes\" that of the lightest part of the lettering in a box; \"spot\" that of a square \"radius\" pixels each way. \"measured\" sums up every block read on the thirty captures: for each colour the theme's value, and per transfer the number of blocks, their median, and the spread of hue (degrees) and lightness (0 to 1).",
+  "frames": {
+    "designer-redrawing": {
+      "what": "AJ's own redrawing of this look for a desk display in the 2020 series, on his page about designing that series' screens: an animation of 106 frames seen through a lamplit room, so every colour is mixed with what is behind it. This is its last frame, seen from the front, written out without loss.",
+      "published": { "by": "AJ", "page": "https://ion.studio/25th-century-lcars", "image": "https://images.squarespace-cdn.com/content/v1/56e6caba4d088e291429724c/7f901f1e-dc66-4c62-b91c-7e50da9721df/Picard_Desk_Holo_Se1_1.gif" },
+      "file": "d-redrawing-f105.png",
+      "size": [
+        800,
+        335
+      ],
+      "bytes": 346045,
+      "sha256": "a7c067b147e26b1223dccb14b45f0420c7636e2d7bc3a18b316db55ca5d4270e",
+      "from": {
+        "file": "d-redrawing.gif",
+        "bytes": 11687181,
+        "sha256": "c197aafbfd809c889c4577a9b24d31ef3ccdbb1f660b4a41d558fa3c18f5ffa2",
+        "frame": 106
+      }
+    },
+    "designer-redrawing-first": {
+      "what": "The first frame of the same animation, seen from behind, written out without loss.",
+      "published": { "by": "AJ", "page": "https://ion.studio/25th-century-lcars", "image": "https://images.squarespace-cdn.com/content/v1/56e6caba4d088e291429724c/7f901f1e-dc66-4c62-b91c-7e50da9721df/Picard_Desk_Holo_Se1_1.gif" },
+      "file": "d-redrawing-f000.png",
+      "size": [
+        800,
+        335
+      ],
+      "bytes": 249079,
+      "sha256": "4bda34bdf877efa73632fad4ce0eae5775c08feaa29e00a763f1afdb72193e66",
+      "from": {
+        "file": "d-redrawing.gif",
+        "bytes": 11687181,
+        "sha256": "c197aafbfd809c889c4577a9b24d31ef3ccdbb1f660b4a41d558fa3c18f5ffa2",
+        "frame": 1
+      }
+    },
+    "designer-still": {
+      "what": "The still from the 2002 film that the same page shows as his reference for the blue: an engineering station, its monitors red, its consoles pale blue, steel blue, tan and orange. Darker and flatter than the film's own copy of the station (r2152, r2186, r2201 and r2206).",
+      "published": { "by": "AJ", "page": "https://ion.studio/25th-century-lcars", "image": "https://images.squarespace-cdn.com/content/v1/56e6caba4d088e291429724c/853268a2-fad0-4446-b454-f5300b1b7c51/LCARS+star+trek+nemisis.jpg?format=original" },
+      "file": "d-still.png",
+      "size": [
+        1400,
+        596
+      ],
+      "bytes": 1020566,
+      "sha256": "7ddd310ba477188c5a006bc2e09590d2b403ec2dc600afe05afbfe26f0a980f9"
+    },
+    "r0164": {
+      "what": "2023 remaster, chapter 3. A monitor fills the picture: a star chart, two columns of sidebar blocks, one block lit near white.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 3 },
+      "file": "r0164.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 451114,
+      "sha256": "cbd2f8fc3b78c318a3d41d867c58ad604dbffbb4774b79b489767cc7bbdfc6c7"
+    },
+    "r0166": {
+      "what": "2023 remaster, chapter 3. The same monitor a moment later: the lit block is blue again; a line of red words; a planet.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 3 },
+      "file": "r0166.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 391042,
+      "sha256": "bd52d9d2b5d71f616643cf23bcade599ba47170fb5e38c35823ebb7eb99ec952"
+    },
+    "r0175": {
+      "what": "2023 remaster, chapter 3. A chart with one region tinted, and a sidebar of eight blocks.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 3 },
+      "file": "r0175.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 362083,
+      "sha256": "5a072bf29a22e8df81748181bf396f17c9a1f2aacca2d2c2d33f0fa949fe8c2d"
+    },
+    "r0421": {
+      "what": "2023 remaster, chapter 5. A scan of an arm between two cyan brackets with scale strips.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 5 },
+      "file": "r0421.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 203940,
+      "sha256": "c0702e78a2adafe2a59999f5301e1861dfd6831cbe3b5820761c8c339e9ea077"
+    },
+    "r0442": {
+      "what": "2023 remaster, chapter 5. Lab monitors out of focus behind a figure: tall cyan and blue pictures, some between brackets.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 5 },
+      "file": "r0442.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 274621,
+      "sha256": "bd4f0dda9abacc47ec26bcfb7e6a7b7d19596ce0f9303460574959bcb36b9c4f"
+    },
+    "r0493": {
+      "what": "2023 remaster, chapter 5. A monitor beside the console's backlit keys, a hand on the keys.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 5 },
+      "file": "r0493.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 254179,
+      "sha256": "2fd36a8ffe51e6e5f914b6cbedbcfb65daa446f95d9c321f8367f2565f2385d5"
+    },
+    "r0506": {
+      "what": "2023 remaster, chapter 6. A whole wall station: a large monitor with a sidebar, small monitors, the consoles below.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 6 },
+      "file": "r0506.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 347496,
+      "sha256": "33df68db745f8bf1c783393ee5927e9352977cd3bf3ea96dae06bd4a04b99154"
+    },
+    "r0589": {
+      "what": "2023 remaster, chapter 7. A tilted console display: line drawings of craft between gold brackets, blue bars and a large blue title; tan bars at its edges.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 7 },
+      "file": "r0589.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 270786,
+      "sha256": "705667372d67df145cf11983868829b55435937705db317b9e0e2d7de2cb97c8"
+    },
+    "r0718": {
+      "what": "2023 remaster, chapter 9. A double helix inside thin tan brackets, with deep blue corner pieces and a sidebar.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 9 },
+      "file": "r0718.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 323974,
+      "sha256": "f52646c9cd26f85bffbba16865d0b14ccef45590754c000df0b7d7baf5acbe44"
+    },
+    "r0790": {
+      "what": "2023 remaster, chapter 10. Hands on a console of pills: pale, blue, gold and grey.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 10 },
+      "file": "r0790.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 264544,
+      "sha256": "1db8f3fe848821af52d2f7ef292eb29a9ed8b88a574e5dee6dee6ba21dd3ddf9"
+    },
+    "r0884": {
+      "what": "2023 remaster, chapter 11. A waveform between gold brackets; a sidebar with three white blocks and a gold one.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 11 },
+      "file": "r0884.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 357753,
+      "sha256": "b4e28150856cd115a788d4edc868071d3e0cde7365fb10d41f54e1fd841e2f52"
+    },
+    "r0896": {
+      "what": "2023 remaster, chapter 11. A screen's title in large blue words over three bracketed waveforms.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 11 },
+      "file": "r0896.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 318106,
+      "sha256": "8f90e3968e10a6cabc912979c65787c8afa2bb434de98ca77e4109dd4823534a"
+    },
+    "r1366": {
+      "what": "2023 remaster, chapter 15. A ship drawn in red and magenta on black, beside a peach corner piece and blue strips.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 15 },
+      "file": "r1366.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 394693,
+      "sha256": "686a01ce491e33c3c71b33e94d23d4acdcd2cfca5cfb4a616e70732d399dffd7"
+    },
+    "r1368": {
+      "what": "2023 remaster, chapter 15. A ship's cutaway inside large corner pieces that are pale grey and brushed, with thin orange line work.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 15 },
+      "file": "r1368.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 358824,
+      "sha256": "fefbc538e4d032d6f98a627b34eca7ea8dec71536ebeb4e334719a0a824dbdb4"
+    },
+    "r1401": {
+      "what": "2023 remaster, chapter 16. A list of names in pale words beside orange markers in a pale ring.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 16 },
+      "file": "r1401.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 300931,
+      "sha256": "82c4a8bcece7fa0d69d1c1f49ad45860abebb674f0163dc83975974dcb013605"
+    },
+    "r1471": {
+      "what": "2023 remaster, chapter 16. Red alert: fingers at a touch panel of red, white and blue pieces, beside tan panels.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 16 },
+      "file": "r1471.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 179130,
+      "sha256": "189914966175499713174612f742279adbd51862dd8c5bbfe6b56631ec9c971e"
+    },
+    "r1501": {
+      "what": "2023 remaster, chapter 16. Red alert: red bars over a ship's outline.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 16 },
+      "file": "r1501.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 329122,
+      "sha256": "dc965a4de2a08946f595166998b6af1e01dab58bd0cb3732da80b3f6d94f575c"
+    },
+    "r1509": {
+      "what": "2023 remaster, chapter 16. Red alert: a finger on a touch panel of red, white and blue pieces, beside tan panels.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 16 },
+      "file": "r1509.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 285114,
+      "sha256": "9074cb06b2a959fdb127027125a91148f7b7151d0cec8bdd224f843c0e8a226b"
+    },
+    "r1753": {
+      "what": "2023 remaster, chapter 18. Red alert: the alert's headline in cream words, a red frame and sidebar, one block cream.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 18 },
+      "file": "r1753.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 350620,
+      "sha256": "f34e24c167e6d73aed87c07165f8a4f940a026fed9c986e6381494a7f2308620"
+    },
+    "r1973": {
+      "what": "2023 remaster, chapter 19. Red alert: a tactical screen with pills, a gauge and lines of cream words.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 19 },
+      "file": "r1973.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 247603,
+      "sha256": "b8d14376fa415b11c9d4ffeb5093d4319104b9b041917f50ad116936ea7db8f1"
+    },
+    "r2152": {
+      "what": "2023 remaster, chapter 20. The station of the designer's still: its monitors red, and its console bright and sharp, light blue and mid blue corner pieces with deep blue joints and one orange end piece.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 20 },
+      "file": "r2152.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 291330,
+      "sha256": "f06434cae1825dc69dd4490893797fe98d93487cf34b0aa6e3399b4260428d8d"
+    },
+    "r2186": {
+      "what": "2023 remaster, chapter 21. The same station in another shot, a hand at one of its monitors.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 21 },
+      "file": "r2186.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 297618,
+      "sha256": "31f01ca98d73e89881d77a662cc24a1944bd0cd105189857b4e5fd6ba2392102"
+    },
+    "r2201": {
+      "what": "2023 remaster, chapter 21. The same station, wider: its consoles and three monitors, dim.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 21 },
+      "file": "r2201.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 301960,
+      "sha256": "a2481922e04ebe63925d54e5e9129bb559f0c8645afbc62fb2b41516e171d172"
+    },
+    "r2206": {
+      "what": "2023 remaster, chapter 21. The same station, nearer, sparks at its right, dim.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 21 },
+      "file": "r2206.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "bytes": 287984,
+      "sha256": "47c2c85092bf2629855c19c16e94bcc8a297cdf5ede3a922b1fed032d8c8a049"
+    },
+    "o0226": {
+      "what": "2009 disc, chapter 3. The same moment as r0164 in the older transfer.",
+      "cite": { "work": "NEM", "release": "2009 disc", "chapter": 3 },
+      "file": "o0226.jpg",
+      "size": [
+        1920,
+        820
+      ],
+      "bytes": 407707,
+      "sha256": "13f7b194b5a1e2052f8b743d8629224a872ea7a2c8368e03f83eb229bedc8507"
+    },
+    "o0228": {
+      "what": "2009 disc, chapter 3. The same shot as r0166 in the older transfer.",
+      "cite": { "work": "NEM", "release": "2009 disc", "chapter": 3 },
+      "file": "o0228.jpg",
+      "size": [
+        1920,
+        820
+      ],
+      "bytes": 381631,
+      "sha256": "6967b882a7e948980b9309a0eaf926dffaafa95b0b904492b70bd0ebbdf0d5f3"
+    },
+    "o0233": {
+      "what": "2009 disc, chapter 3. A console monitor set in a tan frame, hands beside it.",
+      "cite": { "work": "NEM", "release": "2009 disc", "chapter": 3 },
+      "file": "o0233.jpg",
+      "size": [
+        1920,
+        820
+      ],
+      "bytes": 288133,
+      "sha256": "ff654d91bde6c68c6983d3c2878dd045c26af2bda6d763e6a6491ec6ccd36e45"
+    },
+    "o0241": {
+      "what": "2009 disc, chapter 3. The same shot as r0175 in the older transfer.",
+      "cite": { "work": "NEM", "release": "2009 disc", "chapter": 3 },
+      "file": "o0241.jpg",
+      "size": [
+        1920,
+        820
+      ],
+      "bytes": 349223,
+      "sha256": "3d89e15f5b6c19946f9c10eadf54ad0e7a11623096f4d3414322e7ef6a9b7f5b"
+    },
+    "o1890": {
+      "what": "2009 disc, chapter 17. Red alert: a finger on a row of pills under a screen's title.",
+      "cite": { "work": "NEM", "release": "2009 disc", "chapter": 17 },
+      "file": "o1890.jpg",
+      "size": [
+        1920,
+        820
+      ],
+      "bytes": 242706,
+      "sha256": "4b81a7b0daa59de6430b0c80547d1dae073b7dc0c595df63019db40bf5112305"
+    },
+    "o1942": {
+      "what": "2009 disc, chapter 18. The same screen as r1753 in the older transfer, with the pale blocks at other places.",
+      "cite": { "work": "NEM", "release": "2009 disc", "chapter": 18 },
+      "file": "o1942.jpg",
+      "size": [
+        1920,
+        820
+      ],
+      "bytes": 303983,
+      "sha256": "47cf307bba71c9d689cbd929cb34df17441b65629825a96ef6c365c15de7dca7"
+    }
+  },
+  "colours": [
+    { "name": "--ic-night", "value": "#02030a", "role": "the screen, and every gap", "source": "frame", "frame": "r0175", "at": [1690, 361], "what": "the black right of the tinted part of a chart", "beside": [{ "frame": "r0884", "at": [1397, 711], "what": "the black under a waveform", "block": "#000105", "pixels": 17159 }, { "frame": "o0241", "at": [1651, 317], "what": "the same chart, on the 2009 disc", "block": "#06040b", "pixels": 31748 }] },
+    { "name": "--ic-panel", "value": "#03050e", "role": "a display panel", "source": "chosen", "why": "A step off the ground, so a panel's outline has something to enclose. The film's panels are the ground itself." },
+    { "name": "--ic-well", "value": "#0a1458", "role": "a gauge's empty channel", "source": "chosen", "why": "The film's darkest blue, lifted a little from its blocks (#010a5f and #010363) so an empty channel can be told from the ground: 1.2 to 1 on it.", "beside": [{ "frame": "r0896", "at": [1524, 521], "what": "the dark bar under the third waveform", "block": "#010a5f", "pixels": 22632 }, { "frame": "r0175", "at": [571, 317], "what": "the tinted part of the chart", "block": "#010363", "pixels": 6749 }, { "frame": "o0241", "at": [953, 337], "what": "the same, on the 2009 disc", "block": "#0e0d53", "pixels": 8984 }] },
+    { "name": "--ic-ink", "value": "#010538", "role": "words on any block but a red one", "source": "frame", "frame": "r0175", "at": [171, 76], "what": "inside the lettering on the first block of the sidebar", "note": "Filmed lettering is soft, so what it holds is the ground with some of the block's colour in it: navy on a blue block, near black on a cream or a white one. One navy serves every block here.", "beside": [{ "frame": "o0241", "at": [169, 85], "radius": 1, "what": "the same lettering, on the 2009 disc", "spot": "#07072d" }, { "frame": "r1753", "at": [137, 489], "radius": 1, "what": "lettering on the cream block of a screen that has turned red", "spot": "#0f030b" }, { "frame": "r0884", "at": [30, 124], "radius": 1, "what": "lettering on a white block", "spot": "#010001" }] },
+    { "name": "--ic-sky", "value": "#47bae1", "role": "the frame: corners, bars, the solid arm", "source": "chosen", "why": "The designer's one light blue, without the lamplit room his redrawing is mixed with, where it measures greener and darker. It was chosen from his two pictures and the film's own cyan, and then found in the film: the bright inner frame of the console in his still measures #47bbe3 in the 2023 remaster, 2 levels away. No spot of that piece is flat enough to give the value by itself. Dark words are 8.7 to 1 on it.", "note": "The frames on the film's monitors are deeper blues (see --ic-deep and --ic-azure); its consoles have this one. Where a designer's page and a filmed frame disagree the designer's page wins; both are recorded.", "beside": [{ "frame": "r2152", "at": [1350, 712], "what": "the bright inner frame of the console in the designer's still, in the film's own copy", "block": "#47bbe3", "pixels": 5368 }, { "frame": "r2186", "at": [1480, 715], "what": "the same piece in another shot", "block": "#37b1e5", "pixels": 4676 }, { "frame": "r2152", "at": [1150, 600], "what": "a large corner piece of the same console", "block": "#40a6ca", "pixels": 15027 }, { "frame": "designer-still", "at": [640, 272], "what": "a large pale blue piece of that console in his still", "block": "#4e818b", "pixels": 4011 }, { "frame": "designer-redrawing-first", "at": [225, 58], "what": "the thick upright of his frame, seen from behind", "block": "#4b919a", "pixels": 2637 }, { "frame": "designer-redrawing", "at": [660, 46], "what": "the same upright, seen from the front", "block": "#56aaa8", "pixels": 4531 }] },
+    { "name": "--ic-azure", "value": "#3a86f6", "role": "a label; what names a gauge", "source": "chosen", "why": "The film's mid blue, lightened from its median (#0963f4 over 13 blocks) until dark words reach 5.5 to 1 on it. On the median itself they are 3.8 to 1.", "beside": [{ "frame": "r0175", "at": [76, 273], "what": "the third block of the sidebar", "block": "#074af6", "pixels": 20727 }, { "frame": "r0164", "at": [280, 650], "what": "the tall block at the foot of the right column", "block": "#0c6eef", "pixels": 38375 }, { "frame": "o0241", "at": [76, 273], "what": "the third block, on the 2009 disc", "block": "#5b4ad7", "pixels": 20737 }, { "frame": "o0226", "at": [286, 635], "what": "the tall block, on the 2009 disc", "block": "#5a6efa", "pixels": 46860 }] },
+    { "name": "--ic-steel", "value": "#5590c8", "role": "the label beside it; small print", "source": "chosen", "why": "The film's greyer blue, 7 levels from its median (#568ccf over 12 blocks, this blue and the paler one together). Its blocks are too grainy for one spot to give a value. Dark words are 5.7 to 1 on it and small print on the ground 6.1 to 1.", "beside": [{ "frame": "r0896", "at": [317, 555], "what": "the bar under the first waveform", "block": "#3e7bb0", "pixels": 16009 }, { "frame": "r0175", "at": [76, 489], "what": "the fifth block of the sidebar", "block": "#3b9ce8", "pixels": 14395 }, { "frame": "o0241", "at": [76, 495], "what": "the same block, on the 2009 disc", "block": "#7e84a9", "pixels": 19288 }] },
+    { "name": "--ic-pale", "value": "#6aa6e6", "role": "the third label; a place's mark on the map", "source": "chosen", "why": "The same greyer blue, a step lighter than the tall block that heads a sidebar (#5c96d8), so that a third label can be told from the other two. Too grainy for one spot to give a value.", "beside": [{ "frame": "r0164", "at": [130, 150], "what": "the tall block at the head of the left column", "block": "#5c96d8", "pixels": 56115 }, { "frame": "o0226", "at": [127, 190], "what": "the same block, on the 2009 disc", "block": "#7695e9", "pixels": 55142 }] },
+    { "name": "--ic-frost", "value": "#8ed2ed", "role": "a value at rest, a header, a control", "source": "frame", "frame": "r0175", "at": [85, 150], "what": "the second block of the sidebar", "note": "The lightest of the film's block blues. The 2009 disc shows the same block a grey green.", "beside": [{ "frame": "r0175", "at": [76, 152], "what": "the whole of that block", "block": "#8fd4f0", "pixels": 18867 }, { "frame": "o0241", "at": [76, 159], "what": "the same block, on the 2009 disc", "block": "#9bc6bc", "pixels": 19091 }] },
+    { "name": "--ic-deep", "value": "#0325d3", "role": "one square of a bar's strip, and nothing else", "source": "frame", "frame": "r0896", "at": [1546, 619], "what": "a thin bar under the third waveform", "note": "The film sets dark words on it, 2.0 to 1 by these values. Here it carries none.", "beside": [{ "frame": "r0175", "at": [76, 381], "what": "the fourth block of the sidebar", "block": "#0418f3", "pixels": 20623 }, { "frame": "r0164", "at": [320, 275], "what": "the fourth block of the right column", "block": "#052bae", "pixels": 8771 }, { "frame": "r0718", "at": [216, 292], "what": "a large corner piece", "block": "#0208c5", "pixels": 30649 }, { "frame": "o0241", "at": [76, 387], "what": "the fourth block, on the 2009 disc", "block": "#1d1fb3", "pixels": 20695 }, { "frame": "o0226", "at": [318, 286], "what": "the fourth block of the right column, on the 2009 disc", "block": "#2331c7", "pixels": 8976 }] },
+    { "name": "--ic-salmon", "value": "#e09268", "role": "the warm colour that says nothing: a strip's last square, a bar's short end piece", "source": "frame", "frame": "designer-redrawing", "at": [714, 199], "what": "the tall salmon block right of the picture window", "note": "The film's own warm blocks run from a pink peach to tan, gold and orange. The designer's redrawing has one warm colour, and it is this one.", "beside": [{ "frame": "designer-redrawing", "at": [707, 210], "what": "the whole of that block", "block": "#dd8e64", "pixels": 1859 }, { "frame": "designer-redrawing-first", "at": [190, 185], "what": "the same block, seen from behind", "block": "#d0795a", "pixels": 1128 }, { "frame": "r0164", "at": [100, 415], "what": "a warm block of the film's, second of a sidebar", "block": "#d29c8e", "pixels": 6521 }, { "frame": "r2152", "at": [1760, 610], "what": "the orange piece that ends a console's row", "block": "#9b5b2e", "pixels": 2559 }] },
+    { "name": "--ic-text", "value": "#d2ecf4", "role": "words on the ground; the time", "source": "chosen", "why": "Near white with some of the frame's blue in it. Filmed words are too thin to hold a flat spot, and the core of their strokes is a near white that leans green in one shot and violet in the next.", "beside": [{ "frame": "r1401", "box": [640, 400, 1200, 600], "lightest": 0.04, "what": "a list of names", "strokes": "#d9fee8", "pixels": 1653 }, { "frame": "r0164", "box": [560, 100, 900, 360], "lightest": 0.02, "what": "lines of words left of a chart", "strokes": "#e3d5f7", "pixels": 740 }, { "frame": "o0241", "box": [640, 250, 1300, 560], "lightest": 0.02, "what": "a chart's lettering, on the 2009 disc", "strokes": "#cde4e3", "pixels": 3411 }] },
+    { "name": "--ic-title", "value": "#5a96cc", "role": "the screen's title", "source": "chosen", "why": "The film's title blue, a step lighter than the core of its strokes (#457caf), so that it is 6.5 to 1 on the ground and not 4.7.", "beside": [{ "frame": "r0896", "box": [1100, 20, 1900, 150], "hue": [195, 235], "lightest": 0.4, "what": "the title over the waveforms", "strokes": "#457caf", "pixels": 17637 }, { "frame": "o1890", "box": [760, 30, 1750, 270], "hue": [195, 235], "lightest": 0.4, "what": "a title over a touch panel, on the 2009 disc", "strokes": "#18578a", "pixels": 31458 }] },
+    { "name": "--ic-cyan", "value": "#12b4f2", "role": "a level in range; a state square at rest", "source": "frame", "frame": "r0442", "at": [1414, 285], "what": "a tall cyan picture on a lab monitor", "beside": [{ "frame": "r0493", "at": [660, 50], "what": "the small square that closes two bars", "block": "#0fbcf9", "pixels": 1412 }, { "frame": "r0421", "at": [1585, 75], "what": "the right bracket of a window", "block": "#0c9abd", "pixels": 6780 }, { "frame": "r0790", "at": [1560, 655], "what": "a block on the console", "block": "#259fcd", "pixels": 2995 }] },
+    { "name": "--ic-white", "value": "#e4f6fb", "role": "lit: in use", "source": "chosen", "why": "The film's lit block is a photograph of a monitor and never reaches white (#a8e2f5). Lifted toward white so that a lit piece stands off the lightest block blue: 1.5 to 1 against it.", "beside": [{ "frame": "r0164", "at": [330, 200], "what": "the lit block, third of the right column", "block": "#a8e2f5", "pixels": 8096 }, { "frame": "o0226", "at": [324, 210], "what": "the same block, on the 2009 disc", "block": "#bfd9fc", "pixels": 9029 }, { "frame": "r0790", "at": [765, 432], "what": "a pale pill", "block": "#b7e8f3", "pixels": 2218 }, { "frame": "r0884", "at": [127, 95], "what": "a white block at rest", "block": "#abc4cb", "pixels": 22899 }] },
+    { "name": "--ic-gold", "value": "#e3ac2e", "role": "a warning", "source": "chosen", "why": "The film's gold, a step lighter than its median (#d69828 over 7 blocks), so that a warning stands further from the salmon piece that says nothing: 37 apart and not 31, as distance in Lab. Its blocks are too grainy for one spot to give a value.", "note": "In the film gold is brackets, one sidebar block and pills, with no meaning. That it is a warning is ours.", "beside": [{ "frame": "r0884", "at": [1251, 114], "what": "the right bracket of a window", "block": "#d89d2f", "pixels": 4724 }, { "frame": "r0790", "at": [1425, 585], "what": "a block on the console", "block": "#f1bb75", "pixels": 2408 }, { "frame": "r0884", "at": [127, 762], "what": "the block at the foot of the sidebar, in shadow", "block": "#a3780e", "pixels": 29980 }] },
+    { "name": "--ic-red", "value": "#b80c1a", "role": "serious, and a crisis: a block", "source": "chosen", "why": "The film's red, a step lighter than its median (#a80002 over 15 blocks), so that a red block stands off the ground: 3.0 to 1 and not 2.6. Cream words are 6.1 to 1 on it; on the median they would be 7.1.", "beside": [{ "frame": "r1753", "at": [230, 280], "what": "the first red block of the sidebar", "block": "#a10001", "pixels": 12461 }, { "frame": "r1501", "at": [1000, 44], "what": "a red bar", "block": "#a70001", "pixels": 44473 }, { "frame": "r1973", "at": [950, 195], "what": "a red block of a sidebar", "block": "#a70018", "pixels": 4116 }, { "frame": "o1942", "at": [241, 362], "what": "a red block of a sidebar, on the 2009 disc", "block": "#800d15", "pixels": 13185 }] },
+    { "name": "--ic-red-deep", "value": "#490812", "role": "the second red a crisis beats to", "source": "frame", "frame": "r1509", "at": [85, 277], "what": "a dark red block at the edge of the touch panel", "beside": [{ "frame": "r1509", "at": [502, 305], "what": "a dark red pill on it", "block": "#530717", "pixels": 11922 }, { "frame": "r1501", "at": [1016, 349], "what": "the dark red field behind a drawing", "block": "#4d000b", "pixels": 136215 }] },
+    { "name": "--ic-red-words", "value": "#ee5548", "role": "serious and a crisis on the ground: words, a level, a mark", "source": "chosen", "why": "The core of the film's red words measures #ae1f18, 2.9 to 1 on the ground. Lightened until they reach 5.9 to 1.", "beside": [{ "frame": "r0166", "box": [780, 0, 1270, 60], "hue": [-20, 25], "lightest": 0.3, "what": "the line of red words at the head of a blue screen", "strokes": "#ae1f18", "pixels": 3234 }] },
+    { "name": "--ic-cream", "value": "#f2f8c4", "role": "words on red; what waits on a person", "source": "frame", "frame": "r1753", "at": [185, 429], "what": "the cream block of the sidebar", "note": "In the film cream is the block in use and the words on a screen that has turned red. That it marks what waits on a person is ours. The 2009 disc shows the same blocks pale green.", "beside": [{ "frame": "r1753", "at": [230, 455], "what": "the whole of that block", "block": "#f6fccb", "pixels": 11484 }, { "frame": "r1973", "at": [1650, 155], "what": "a cream pill", "block": "#ebf6b3", "pixels": 3316 }, { "frame": "o1942", "at": [241, 273], "what": "the same kind of block, on the 2009 disc", "block": "#95e89c", "pixels": 11508 }] },
+    { "name": "--ic-off", "value": "#1a212c", "role": "a piece that is off", "source": "chosen", "why": "A near-black piece, as the one unlit pill of four on a touch panel (#040e1b on a ground of #010101), lifted so that its shape shows: 1.3 to 1 on the ground.", "beside": [{ "frame": "o1890", "at": [1500, 320], "radius": 10, "what": "the one unlit pill of four, on the 2009 disc", "spot": "#040e1b" }, { "frame": "o1890", "at": [1390, 250], "radius": 10, "what": "the ground beside it", "spot": "#010101" }] },
+    { "name": "--ic-off-words", "value": "#8492a0", "role": "the words on a piece that is off", "source": "chosen", "why": "A grey with a little blue, 5.1 to 1 on the piece and 6.5 to 1 on the ground." },
+    { "name": "--lc-shade-2", "value": "#1c3a6e", "role": "a panel's outline; a level with nothing to read", "source": "chosen", "why": "A blue drawn down toward the ground. The designer's redrawing outlines its panels in the frame's blue; a thin line of that would shout on this screen's many panels." },
+    { "name": "--lc-shade-4", "value": "#3a6ea8", "role": "a scale's ticks", "source": "chosen", "why": "A blue drawn down toward the ground, two steps above the outline." },
+    { "name": "--lc-shade-1", "value": "#12274c", "role": "not used by a rule: the darkest step of the blues drawn down", "source": "chosen", "why": "Kept so that every step the structure can ask for is a blue." },
+    { "name": "--lc-shade-3", "value": "#2b5488", "role": "not used by a rule: the step between the outline and the ticks", "source": "chosen", "why": "Kept so that every step the structure can ask for is a blue." },
+    { "name": "--ic-tan", "value": "#b8976a", "role": "not drawn: the console's backlit bars around a monitor", "source": "frame", "frame": "r1509", "at": [1509, 372], "what": "a tan panel right of the monitor", "beside": [{ "frame": "r1509", "at": [1480, 254], "what": "the whole of that panel", "block": "#b8976c", "pixels": 50466 }, { "frame": "r1509", "at": [1829, 229], "what": "the panel beside it", "block": "#ba996f", "pixels": 20834 }, { "frame": "o0233", "at": [540, 555], "what": "a tan bar left of a monitor, on the 2009 disc", "block": "#988f75", "pixels": 4273 }] },
+    { "name": "--ic-key", "value": "#686e36", "role": "not drawn: a backlit key of that console", "source": "frame", "frame": "r0493", "at": [1804, 645], "what": "the lowest key right of the hand", "beside": [{ "frame": "r0493", "at": [1780, 280], "what": "a key above it", "block": "#5d642f", "pixels": 16537 }] },
+    { "name": "--ic-blush", "value": "#cfa694", "role": "on a screen that has turned red: a control, a level in range, a scale, small print", "source": "frame", "frame": "r1753", "at": [269, 795], "what": "the pale block at the foot of the sidebar", "beside": [{ "frame": "r1973", "at": [955, 115], "what": "the pale block at the head of a sidebar", "block": "#bf9d87", "pixels": 8806 }] }
+  ],
+  "measured": {
+    "Azure (mid blue)": {
+      "theme": "3a86f6",
+      "remaster": {
+        "n": 13,
+        "median": "#0963f4",
+        "hue": [
+          213,
+          224
+        ],
+        "light": [
+          0.44,
+          0.5
+        ]
+      },
+      "disc2009": {
+        "n": 10,
+        "median": "#596ff8",
+        "hue": [
+          231,
+          246
+        ],
+        "light": [
+          0.55,
+          0.68
+        ]
+      }
+    },
+    "Steel and pale": {
+      "theme": "5590c8 / 6aa6e6",
+      "remaster": {
+        "n": 12,
+        "median": "#568ccf",
+        "hue": [
+          209,
+          216
+        ],
+        "light": [
+          0.47,
+          0.62
+        ]
+      },
+      "disc2009": {
+        "n": 8,
+        "median": "#7798ea",
+        "hue": [
+          223,
+          230
+        ],
+        "light": [
+          0.63,
+          0.71
+        ]
+      }
+    },
+    "Frost": {
+      "theme": "8ed2ed",
+      "remaster": {
+        "n": 5,
+        "median": "#8ec5ee",
+        "hue": [
+          198,
+          206
+        ],
+        "light": [
+          0.73,
+          0.76
+        ]
+      },
+      "disc2009": null
+    },
+    "White (lit)": {
+      "theme": "e4f6fb",
+      "remaster": {
+        "n": 6,
+        "median": "#accad1",
+        "hue": [
+          160,
+          236
+        ],
+        "light": [
+          0.71,
+          0.89
+        ]
+      },
+      "disc2009": {
+        "n": 2,
+        "median": "#abcfda",
+        "hue": [
+          165,
+          213
+        ],
+        "light": [
+          0.68,
+          0.87
+        ]
+      }
+    },
+    "Deep": {
+      "theme": "0325d3",
+      "remaster": {
+        "n": 17,
+        "median": "#0426cd",
+        "hue": [
+          224,
+          238
+        ],
+        "light": [
+          0.33,
+          0.48
+        ]
+      },
+      "disc2009": {
+        "n": 8,
+        "median": "#202cbb",
+        "hue": [
+          235,
+          240
+        ],
+        "light": [
+          0.33,
+          0.48
+        ]
+      }
+    },
+    "Salmon (warm end piece)": {
+      "theme": "e09268",
+      "remaster": {
+        "n": 8,
+        "median": "#b16239",
+        "hue": [
+          9,
+          31
+        ],
+        "light": [
+          0.34,
+          0.67
+        ]
+      },
+      "disc2009": {
+        "n": 5,
+        "median": "#bc7838",
+        "hue": [
+          -20,
+          31
+        ],
+        "light": [
+          0.35,
+          0.71
+        ]
+      }
+    },
+    "Gold": {
+      "theme": "e3ac2e",
+      "remaster": {
+        "n": 7,
+        "median": "#d69828",
+        "hue": [
+          32,
+          41
+        ],
+        "light": [
+          0.44,
+          0.64
+        ]
+      },
+      "disc2009": null
+    },
+    "Red": {
+      "theme": "b80c1a",
+      "remaster": {
+        "n": 15,
+        "median": "#a80002",
+        "hue": [
+          -12,
+          0
+        ],
+        "light": [
+          0.28,
+          0.35
+        ]
+      },
+      "disc2009": {
+        "n": 8,
+        "median": "#810b15",
+        "hue": [
+          -5,
+          -4
+        ],
+        "light": [
+          0.26,
+          0.31
+        ]
+      }
+    },
+    "Second red": {
+      "theme": "490812",
+      "remaster": {
+        "n": 6,
+        "median": "#50010a",
+        "hue": [
+          -14,
+          -2
+        ],
+        "light": [
+          0.13,
+          0.19
+        ]
+      },
+      "disc2009": null
+    },
+    "Cream": {
+      "theme": "f2f8c4",
+      "remaster": {
+        "n": 7,
+        "median": "#f3f7bc",
+        "hue": [
+          50,
+          70
+        ],
+        "light": [
+          0.84,
+          0.89
+        ]
+      },
+      "disc2009": {
+        "n": 5,
+        "median": "#94e89c",
+        "hue": [
+          122,
+          132
+        ],
+        "light": [
+          0.69,
+          0.78
+        ]
+      }
+    },
+    "Tan surround": {
+      "theme": "none drawn",
+      "remaster": {
+        "n": 7,
+        "median": "#ba9970",
+        "hue": [
+          31,
+          35
+        ],
+        "light": [
+          0.56,
+          0.67
+        ]
+      },
+      "disc2009": null
+    }
+  },
+  "others": {
+    "notUsed": "A flat blue screen on classic parts published by a designer of the 2021 animated series (a corridor panel) was looked at and not used. It is a different production and a different blue: slate-indigo frames, a mid blue spine and gold line work."
+  }
+}

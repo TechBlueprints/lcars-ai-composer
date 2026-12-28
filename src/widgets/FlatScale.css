@@ -1,0 +1,158 @@
+/* Flat scale (FlatScale.tsx). H is one scale's height between its end
+   posts, as measured on the film's shield scale: the bar 0.24 H, the
+   ranges 0.27 H, a post 0.2 H thick, the pointer's cap 0.3 H wide, the
+   figure 0.8 H high. The ticks and pointers from below are from the second
+   film scale. Shape only: the bar is a value block, so a theme colours it,
+   the ranges take their state's colour, the rest are greys. */
+
+.lw-flat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.6vh;
+  height: 100%;
+}
+.lw-flat-one {
+  container-type: size;
+  flex: 0 1 12vh;
+  display: block;
+  position: relative;
+  min-height: 0;
+}
+/* A container's own size cannot be read on itself: its parts read it */
+.lw-flat-one > * {
+  --H: min(6vh, 100cqh - 4.4vh);
+  --side: min(26cqw, 20vh);
+  position: absolute;
+}
+.lw-flat-one.bare > * { --H: min(3vh, 100cqh - 2.3vh); }
+.lw-flat-name {
+  left: 0;
+  top: 0;
+  width: calc(100% - var(--side) - 2vh);
+  height: 2.3vh; /* what is free over the scale: two small lines, where one would be smaller still */
+  display: flex;
+  overflow: clip visible;
+  font-size: calc(2vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--text);
+}
+.lw-flat-draw {
+  left: 0;
+  right: calc(var(--side) + 2vh);
+  top: 2.5vh;
+  height: var(--H);
+}
+.lw-flat-draw i { position: absolute; }
+.lw-flat-post {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: max(3px, 0.5vh);
+  background: var(--tick);
+}
+.lw-flat-post.end { left: auto; right: 0; }
+/* Everything on the scale stands between the posts, the ground between
+   it and them; and between two pieces of two colours */
+.lw-flat-field {
+  position: absolute;
+  inset: 0 max(4px, 0.7vh);
+}
+.lw-flat-track,
+.lw-flat-zones {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.lw-flat-track {
+  top: calc(var(--H) * 0.2);
+  height: calc(var(--H) * 0.3);
+  background: linear-gradient(var(--grid), var(--grid)) left center / 100% max(1px, 0.15vh) no-repeat;
+}
+.lc-blk.lw-flat-level {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+}
+.lc-blk.lw-flat-level::before,
+.lc-blk.lw-flat-level::after { content: none; }
+.lw-flat-zones {
+  top: calc(var(--H) * 0.58);
+  height: calc(var(--H) * 0.2);
+}
+.lw-flat-zones > i {
+  top: 0;
+  bottom: 0;
+  background: var(--state) content-box;
+  padding: 0 1px;
+}
+.lw-flat-zones > .plain { background: var(--guide) content-box; }
+/* Ticks hang from the ranges; what they are of is written under them */
+.lw-flat-tick {
+  top: calc(var(--H) * 0.84);
+  height: calc(var(--H) * 0.12);
+  width: 1px;
+  translate: -50% 0;
+  background: var(--tick);
+}
+.lw-flat-tick.long {
+  height: calc(var(--H) * 0.2);
+  width: max(1px, 0.2vh);
+  background: var(--leader);
+}
+/* Where it is now: a cap on a stem, standing on the bar's end */
+.lw-flat-here {
+  top: 0;
+  height: calc(var(--H) * 0.5);
+  width: max(7px, 1.5vh);
+  translate: -50% 0;
+  background:
+    linear-gradient(var(--bright), var(--bright)) center top / 100% 30% no-repeat,
+    linear-gradient(var(--bright), var(--bright)) center top / max(3px, 0.5vh) 100% no-repeat;
+}
+/* Another place on the scale: a point from below */
+.lw-flat-mark {
+  bottom: calc(var(--H) * -0.06);
+  width: 1.3vh;
+  height: calc(var(--H) * 0.26);
+  translate: -50% 0;
+  background: var(--edge);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.lw-flat-mark:is(.t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { background: var(--state); }
+.lw-flat-words {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--H) + 0.35vh);
+  height: 1.6vh;
+  font-size: 1.5vh;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--note);
+}
+.lw-flat-words > span { position: absolute; }
+.lw-flat-words > .mark { color: var(--text); }
+.lw-flat-words > .mark:is(.t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-flat-read {
+  right: 0;
+  top: 2.5vh;
+  width: var(--side);
+  height: var(--H);
+  display: flex;
+  align-items: center;
+  overflow: clip visible;
+  font-size: calc(max(2.2vh, var(--H) * 0.95) * var(--fit, 1));
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--figure);
+}
+.lw-flat-read:is(.t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-flat-read.t-idle { color: var(--state-words); }
+.lw-flat-rest { flex: 0 0 auto; }

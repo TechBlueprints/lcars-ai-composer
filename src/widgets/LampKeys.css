@@ -1,0 +1,86 @@
+/* Lamp keys (LampKeys.tsx). Shape only: a key and its lamp are blocks, so
+   every theme colours them, and the bar they are set in is the frame's.
+
+   Measured on the designers' flat sheet in the purple colours, with a
+   key's width as 1: a key is square; the keys are 0.3 apart; the lamp
+   starts 0.3 under the key, is as wide, 0.72 high, flat side up; an
+   unlit lamp is an outline 0.06 thick. */
+
+.lw-lamp {
+  --lw-line: 0.3vh;
+  display: flex;
+  gap: 1vh;
+  min-height: 0;
+}
+.lw-lamp-one {
+  flex: 0 1 calc(var(--m) * 1.15);
+  display: grid;
+  grid-template-rows: var(--m) minmax(0, 1fr);
+  row-gap: var(--g);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.lw-lamp-one:disabled { cursor: default; }
+.lw-lamp-one:not(:disabled):active { filter: brightness(1.45); }
+.lw-lamp-one:focus { outline: none; }
+.lw-lamp-one:focus-visible { outline: 0.3vh solid var(--ring); outline-offset: 0.3vh; }
+.lw-lamp .lc-blk.lw-lamp-key {
+  justify-content: center;
+  padding: 0 0.3vh 0.15em;
+  border: 0;
+  font-size: calc(min(2.2vh, calc(var(--m) * 0.55)) * var(--fit, 1));
+}
+.lw-lamp .lc-blk.lw-lamp-lamp {
+  position: relative;
+  height: calc(var(--m) * 0.75);
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 999px 999px;
+}
+/* Off: the lamp with its middle cut out */
+.lw-lamp-lamp > i {
+  position: absolute;
+  inset: var(--lw-line);
+  border-radius: inherit;
+  background: var(--ground);
+}
+/* The bar the keys are set into: a piece of the frame, shared between the
+   two ends. A word is never cut (BarWords.tsx), and its end keeps room
+   for it: the keys give way first. */
+.lw-lamp-rail {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--m);
+  overflow: hidden;
+  background: var(--frame);
+}
+.lw-lamp-rail.said { min-width: 8vh; }
+.lw-lamp-rail > .lc-cap {
+  font-size: 2vh;
+  padding: 0 1.2vh 0.15em;
+}
+.lw-lamp-rail.end { justify-content: flex-end; }
+.lw-lamp-more {
+  flex: 0 0 calc(var(--m) * 0.95);
+  display: grid;
+  place-items: center;
+  height: var(--m);
+  font-size: 2vh;
+  line-height: 1;
+  color: var(--note);
+}
+.lw-lamp-more.none { flex-basis: auto; padding: 0 1vh; }
+
+/* Too small for a mark a theme sets into a block's edge */
+.lw-lamp .lw-lamp-one .lc-blk.lw-lamp-key.lw-lamp-key.lw-lamp-key.lw-lamp-key::before,
+.lw-lamp .lw-lamp-one .lc-blk.lw-lamp-key.lw-lamp-key.lw-lamp-key.lw-lamp-key::after,
+.lw-lamp .lw-lamp-one .lc-blk.lw-lamp-lamp.lw-lamp-lamp.lw-lamp-lamp.lw-lamp-lamp::before,
+.lw-lamp .lw-lamp-one .lc-blk.lw-lamp-lamp.lw-lamp-lamp.lw-lamp-lamp.lw-lamp-lamp::after { content: none; }

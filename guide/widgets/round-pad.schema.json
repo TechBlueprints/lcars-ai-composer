@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Round pad",
+  "description": "Four direction keys round a centre key on a disc, for moving something a step at a time.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "label": { "type": "string", "maxLength": 48, "description": "What the pad moves. Best under 20 characters; more takes more lines, and smaller letters where those are higher than the room." },
+    "centre": { "type": "string", "maxLength": 3 },
+    "off": { "type": "array", "maxItems": 5, "uniqueItems": true, "items": { "enum": ["up", "right", "down", "left", "centre"] } },
+    "position": {
+      "type": "object",
+      "required": ["at", "of"],
+      "additionalProperties": false,
+      "properties": {
+        "at": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "of": { "type": "integer", "minimum": 2, "maximum": 12 }
+      }
+    },
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] }
+  }
+}

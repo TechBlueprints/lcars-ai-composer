@@ -1,0 +1,201 @@
+{
+ "theme": "ziggy",
+ "ask": "Show me the water.",
+ "feeds": {
+  "now": "19:40",
+  "power": {
+   "battery_pct": 46,
+   "battery_volts": 12.9,
+   "solar_watts": 0,
+   "load_watts": 212,
+   "shore_plugged_in": false,
+   "hours_left": 9
+  },
+  "tanks": [
+   {
+    "name": "Fresh",
+    "pct": 62,
+    "full_when_bad": false
+   },
+   {
+    "name": "Grey",
+    "pct": 91,
+    "full_when_bad": true
+   },
+   {
+    "name": "Black",
+    "pct": 38,
+    "full_when_bad": true
+   }
+  ],
+  "tyres": [
+   {
+    "position": "Front left",
+    "psi": 64,
+    "wanted_psi": 65
+   },
+   {
+    "position": "Front right",
+    "psi": 65,
+    "wanted_psi": 65
+   },
+   {
+    "position": "Rear left",
+    "psi": 52,
+    "wanted_psi": 65
+   },
+   {
+    "position": "Rear right",
+    "psi": 66,
+    "wanted_psi": 65
+   }
+  ],
+  "leaving": {
+   "when": "tomorrow 09:30",
+   "jobs": [
+    {
+     "job": "Drain the grey tank",
+     "done": false
+    },
+    {
+     "job": "Coil the hose",
+     "done": false
+    },
+    {
+     "job": "Lower the antenna",
+     "done": true
+    },
+    {
+     "job": "Lock the cupboards",
+     "done": false
+    },
+    {
+     "job": "Lift the jacks",
+     "done": false
+    },
+    {
+     "job": "Check the hitch",
+     "done": false
+    }
+   ]
+  },
+  "inside": {
+   "temperature_f": 69,
+   "humidity_pct": 48
+  },
+  "outside": {
+   "temperature_f": 41,
+   "tonight_low_f": 29,
+   "wind_mph": 8
+  }
+ },
+ "brief": {
+  "title": "Water",
+  "frames": [
+   {
+    "id": "tanks",
+    "title": "Water tanks",
+    "about": "load",
+    "matters": 1,
+    "widgets": [
+     {
+      "widget": "zone-scale",
+      "label": "Tanks",
+      "data": {
+       "scales": [
+        {
+         "name": "Grey",
+         "value": {
+          "feed": "tanks[name=Grey].pct"
+         },
+         "unit": "%",
+         "min": 0,
+         "max": 100,
+         "zones": [
+          {
+           "from": 0,
+           "to": 70,
+           "state": "normal",
+           "label": "Room"
+          },
+          {
+           "from": 70,
+           "to": 90,
+           "state": "warning",
+           "label": "Filling"
+          },
+          {
+           "from": 90,
+           "to": 100,
+           "state": "crisis",
+           "label": "Nearly full"
+          }
+         ]
+        },
+        {
+         "name": "Fresh",
+         "value": {
+          "feed": "tanks[name=Fresh].pct"
+         },
+         "unit": "%",
+         "min": 0,
+         "max": 100,
+         "zones": [
+          {
+           "from": 0,
+           "to": 15,
+           "state": "crisis",
+           "label": "Nearly empty"
+          },
+          {
+           "from": 15,
+           "to": 30,
+           "state": "warning",
+           "label": "Low"
+          },
+          {
+           "from": 30,
+           "to": 100,
+           "state": "normal",
+           "label": "Plenty"
+          }
+         ]
+        },
+        {
+         "name": "Black",
+         "value": {
+          "feed": "tanks[name=Black].pct"
+         },
+         "unit": "%",
+         "min": 0,
+         "max": 100,
+         "zones": [
+          {
+           "from": 0,
+           "to": 70,
+           "state": "normal",
+           "label": "Room"
+          },
+          {
+           "from": 70,
+           "to": 90,
+           "state": "warning",
+           "label": "Filling"
+          },
+          {
+           "from": 90,
+           "to": 100,
+           "state": "crisis",
+           "label": "Nearly full"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "unmet": []
+ }
+}

@@ -1,0 +1,45 @@
+/* Numbered lines (NumberedLines.tsx). Seen only filmed, so the
+   proportions are ours: the numeral's capitals four fifths of the row,
+   the tick as tall as they are and leaning forward, the words at the
+   size of any line on the screen. */
+
+.lw-numline {
+  display: flex;
+  align-items: center;
+  gap: 1.1vh;
+  min-width: 0;
+}
+.lw-numline-n {
+  flex: 0 0 auto;
+  /* The face's capitals are 0.86 em */
+  font-size: calc(var(--m) * 0.8 / 0.86);
+  font-weight: 300;
+  line-height: 1;
+  text-align: right;
+  color: var(--figure);
+  transform: translateY(-0.04em);
+}
+.lw-numline.t-idle > .lw-numline-n { color: var(--state-words); }
+.lw-numline:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) > .lw-numline-n { color: var(--state-words); }
+.lw-numline-tick {
+  flex: 0 0 auto;
+  width: 0.45vh;
+  height: calc(var(--m) * 0.8);
+  background: var(--tick);
+  transform: skewX(-18deg);
+}
+.lw-numline.t-active > .lw-numline-tick { background: var(--state); }
+.lw-numline > .lc-line {
+  flex: 1 1 0;
+  text-overflow: clip;
+}
+.lw-numline > .lc-line > .lw-fit { display: inline-block; }
+.lw-numline-note {
+  flex: 0 0 auto;
+  max-width: 34%;
+  font-size: calc(2.3vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--note);
+}

@@ -1,0 +1,84 @@
+/* Result list (ResultList.tsx). Seen filmed and at a slant, so by eye:
+   the status word stands about 1.6 result rows high; the code cell is as
+   wide as a row is high; the punched dot is a third of the row's height,
+   one row's height in from the plate's round end. */
+
+.lw-result-status {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  /* One row: capitals four fifths of the row. The face's capitals are 0.86 em */
+  font-size: calc(var(--m) * 0.8 / 0.86);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--figure);
+}
+.lw-result-status.two { font-size: calc(var(--m) * 1.6 / 0.86); }
+.lw-result-status:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-result-status.t-idle { color: var(--state-words); }
+.lw-result-word {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.lw-result-word > .lw-fit {
+  display: block;
+  width: max-content;
+  font-size: calc(1em * var(--fit, 1));
+  transform: translateY(-0.04em);
+}
+.lw-result {
+  display: flex;
+  gap: calc(var(--g) * 0.5);
+  min-width: 0;
+}
+.lc-blk.lw-result-code {
+  flex: 0 0 var(--m);
+  justify-content: center;
+  padding: 0 0.2vh 0.1em;
+  font-size: calc(min(1.8vh, var(--m) * 0.42) * var(--fit, 1));
+}
+.lc-blk.lw-result-plate {
+  flex: 1 1 0;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0 999px 999px 0;
+  text-align: left;
+}
+.lw-result-in {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: min(1vh, 5%);
+  min-width: 0;
+  height: 100%;
+  /* The dot's middle is one row's height in from the round end; nearer on
+     a very short plate, where the name needs the width */
+  padding: 0 min(calc(var(--m) * 0.83), 20%) 0.1em min(1.1vh, 6%);
+}
+.lw-result-label {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+.lw-result-label > .lw-fit {
+  display: inline-block;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-result-note {
+  flex: 0 0 auto;
+  max-width: 40%;
+  font-size: calc(0.82em * var(--fit, 1));
+  white-space: nowrap;
+}
+.lw-result-dot {
+  flex: 0 0 auto;
+  width: calc(var(--m) * 0.33);
+  height: calc(var(--m) * 0.33);
+  border-radius: 50%;
+  background: var(--ground);
+}
+.lw-result-dot.done { background: transparent; }

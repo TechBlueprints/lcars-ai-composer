@@ -1,0 +1,235 @@
+/* Split band (SplitBand.tsx). Shape only: a part is a value block, so
+   every theme gives it each state's colour and its lettering colour, and
+   every line on it is that lettering colour thinned. Every size is a
+   share of one band's height H, as measured on the designer's element
+   sheet: a band 1 H, 0.2 H of ground above, between and below, a
+   hairline along the outer edge, cuts the full height.
+   Ours, so that they can be read: the outer strip, the tabs and all the
+   lettering are larger than his. */
+
+.lw-split {
+  container-type: size;
+  height: 100%;
+}
+.lw-split-in {
+  /* As high as its rows give it, less the key under it where there is one;
+     but always a band: seven times as long, and no more than three rows */
+  --h: max(2.2vh, min(calc((100cqh - var(--key, 0px)) / (1.2 * var(--n) + 0.2)), calc(100cqw / 7), 15vh));
+  --hair: max(1px, calc(var(--h) * 0.022));
+  --line: color-mix(in srgb, currentColor 45%, transparent);
+  --strip: calc(var(--h) * 0.16);
+  --r: calc(var(--h) * 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--h) * 0.2);
+  height: 100%;
+}
+.lw-split-band {
+  position: relative;
+  flex: 0 0 var(--h);
+  height: var(--h);
+}
+.lw-split-parts {
+  display: flex;
+  height: 100%;
+}
+
+/* A cell is a part's share of the band; the part fills it. Its name runs
+   along the inner edge, clear of what rides the outer one */
+.lw-split-cell {
+  flex: 1 1 0;
+  min-width: calc(var(--h) * 0.27); /* its part's padding and hairline: less, and it would run over its gap */
+  display: flex;
+}
+.lc-blk.lw-split-part {
+  position: relative;
+  flex: 1 1 0;
+  overflow: visible;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 calc(var(--h) * 0.12) calc(var(--h) * 0.09) calc(var(--h) * 0.12 + var(--start, 0px));
+}
+.edge-bottom .lc-blk.lw-split-part {
+  align-items: flex-start;
+  padding: calc(var(--h) * 0.09) calc(var(--h) * 0.12) 0 calc(var(--h) * 0.12 + var(--start, 0px));
+}
+/* What a theme draws at the start of a block in use, a round cap, stands
+   inside the outer strip, where no tab covers it; the ground round it
+   shows on its free side only. The name begins after it (SplitBand.tsx) */
+.lc-blk.lw-split-part::before {
+  top: calc(var(--strip) + var(--hair)) !important;
+  max-width: 100%;
+  clip-path: inset(0 -1vh 0 0);
+}
+/* A mark a theme sets along its top edge stays on it, however short it is */
+.lc-blk.lw-split-part::after { max-width: calc(100% - 0.9vh); }
+.edge-bottom .lc-blk.lw-split-part::before {
+  top: 0 !important;
+  bottom: calc(var(--strip) + var(--hair)) !important;
+}
+.lw-split-cell:first-child > .lw-split-part { border-radius: var(--r) 0 0 var(--r); }
+.lw-split-cell:last-child > .lw-split-part { border-radius: 0 var(--r) var(--r) 0; }
+.lw-split-cell:only-child > .lw-split-part { border-radius: var(--r); }
+/* Between two parts in one state, a hairline; between two states, the
+   ground: two colours never share an edge */
+.lw-split-cell.cut > .lw-split-part { border-left: var(--hair) solid var(--line); }
+.lw-split-cell.gap { margin-left: calc(var(--h) * 0.09); }
+/* The hairline along the outer edge */
+.lw-split-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--strip);
+  height: var(--hair);
+  background: var(--line);
+}
+.edge-bottom .lw-split-rule { top: auto; bottom: var(--strip); }
+
+.lw-split-name {
+  flex: 0 0 auto;
+  font-size: max(1.25vh, calc(var(--h) * 0.26 * var(--fit, 1)));
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+/* A name too long for one line of its part, on as many as it needs */
+.lw-split-name.lines {
+  white-space: normal;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+/* A part with no room for its name at all: its number in the key, in the
+   middle of what the part has, without the padding a name keeps */
+.lc-blk.lw-split-part.keyed {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+/* What a theme draws at the start of a block would leave such a part no
+   room for its number either */
+.lc-blk.lw-split-part.keyed::before { content: none !important; }
+.lw-split-name.num { font-size: calc(max(1.25vh, var(--h) * 0.26) * var(--fit, 1)); }
+
+/* The key: under the bands, on the ground, each name after its number.
+   Its letters are one size whatever the band's height, so that the band's
+   height can follow the key's and not the other way round */
+.lw-split-key {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35vh 1.6vh;
+  font-size: 1.4vh;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.lw-split-keyed {
+  display: flex;
+  gap: 0.6vh;
+  min-width: 0;
+}
+.lw-split-keyed > b {
+  flex: 0 0 auto;
+  font-weight: inherit;
+  color: var(--note);
+}
+.lw-split-keyed > span { overflow-wrap: anywhere; }
+.lw-split-keyed.stated > span { color: var(--state-words); }
+
+/* A tab: a piece of its part, in the part's colour: the outer strip,
+   standing out of the band by as much again */
+.lw-split-tab {
+  position: absolute;
+  top: calc(var(--strip) * -1);
+  height: calc(var(--strip) * 2);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--h) * 0.1) 0.1em;
+  border-left: var(--hair) solid var(--line);
+  border-right: var(--hair) solid var(--line);
+  border-radius: calc(var(--r) * 0.5) calc(var(--r) * 0.5) 0 0;
+  background: inherit;
+  font-size: max(1.25vh, calc(var(--h) * 0.2));
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.edge-bottom .lw-split-tab {
+  top: auto;
+  bottom: calc(var(--strip) * -1);
+  border-radius: 0 0 calc(var(--r) * 0.5) calc(var(--r) * 0.5);
+}
+.lw-split-tab.joined { border-left-width: 0; }
+
+/* The callout: a dark box set into the band from its outer edge, under a
+   pale cap that stands out as far as a tab. The cap keeps clear of the
+   band, so that it may lie over parts in any state */
+.lw-split-callout {
+  --clear: max(2px, calc(var(--h) * 0.07));
+  position: absolute;
+  /* Over a lit block beside its own, whose light lies on its neighbours */
+  z-index: 2;
+  top: calc(var(--strip) * -1);
+  height: calc(var(--h) * 0.78);
+  display: flex;
+  flex-direction: column;
+}
+.edge-bottom .lw-split-callout {
+  top: auto;
+  bottom: calc(var(--strip) * -1);
+  flex-direction: column-reverse;
+}
+.lw-split-cap {
+  flex: 0 0 calc(var(--strip) - var(--clear));
+  border-radius: calc(var(--r) * 0.5) calc(var(--r) * 0.5) 0 0;
+  background: var(--edge);
+}
+.edge-bottom .lw-split-cap { border-radius: 0 0 calc(var(--r) * 0.5) calc(var(--r) * 0.5); }
+.lw-split-box {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--h) * 0.3);
+  padding: 0 calc(var(--h) * 0.18);
+  border-radius: 0 0 var(--r) var(--r);
+  background: var(--ground);
+  color: var(--text);
+}
+.edge-bottom .lw-split-box { border-radius: var(--r) var(--r) 0 0; }
+.lw-split-title {
+  flex: 0 0 auto;
+  font-size: max(1.25vh, calc(var(--h) * 0.36 * var(--fit, 1)));
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.lw-split-box.stated .lw-split-title { color: var(--state-words); }
+.lw-split-lines {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--h) * 0.03);
+  color: var(--note);
+  font-size: max(1.25vh, calc(var(--h) * 0.17));
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.lw-split-twins {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  display: flex;
+}
+.lw-split-twins > * { --fit: 1; }
+.lw-split-twins > .lw-split-tab {
+  position: static;
+  flex: 0 0 auto;
+}

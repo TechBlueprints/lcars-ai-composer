@@ -1,0 +1,103 @@
+/* The amber theme's alert that changes the whole screen (W14 in
+   themes/amber.rules.json). Written by hand. Load it after themes/amber.css
+   and themes/amber.own.css. Without it a condition band in crisis changes
+   nothing but itself.
+
+   The screen is the nearest element that names the theme. A part of a page
+   that names it again, such as one stage of a gallery, changes alone.
+
+   It sets --lcars-whole-screen, so that the check of a drawn screen
+   (src/audit.ts) leaves its colours alone: in an alert they are the alert's,
+   not the rules'.
+
+   As filmed, on four alert screens of the 1995 series and the later films:
+   the pieces at rest are one red, all frames alike, told apart by the gaps
+   alone; a few blocks are pale, and on three screens there is a second,
+   dimmer pale; the title is pale; a picture keeps its own colours. What the
+   pale blocks mean there is not known. Here they mean "read this": on a red
+   screen a red piece would be the last thing seen, so a crisis is white, and
+   what is in use is the dimmer pale. A warning, a piece that is off, a
+   control and the clock stay as they are.
+
+   Almost every name of the theme is given a new meaning here, so the five
+   colours the alert is drawn in are named again, by value. */
+[data-lcars-theme="amber"]:has(.lw-cond.t-crisis):not(:has([data-lcars-theme] .lw-cond.t-crisis)) {
+  --lcars-whole-screen: red;
+  --alert-red: #e2242a;
+  --alert-words: #db5f5a;
+  --alert-read: #f5f6ef;
+  --alert-second: #d8c58f;
+  --alert-press: #fcf09a;
+  --alert-off: color-mix(in srgb, var(--alert-words) 75%, var(--am-ground));
+
+  /* Every colour a piece wears at rest is the red */
+  --am-tan: var(--alert-red);
+  --am-tan-deep: var(--alert-red);
+  --am-tan-grey: var(--alert-red);
+  --am-gold: var(--alert-red);
+  --am-gold-deep: var(--alert-red);
+  --am-cream: var(--alert-red);
+  --am-peri: var(--alert-red);
+  --am-blue: var(--alert-red);
+  --am-sky: var(--alert-red);
+  --am-rule: color-mix(in srgb, var(--alert-red) 55%, var(--am-ground));
+  --am-well: color-mix(in srgb, var(--alert-red) 22%, var(--am-ground));
+  /* Words on the ground are the paler red, and what is off three quarters of it */
+  --am-words: var(--alert-words);
+  --am-olive: var(--alert-off);
+  /* What is to be read is pale: a crisis white, what is in use the dimmer
+     pale, and so are the title and the name of a drawing */
+  --am-red: var(--alert-read);
+  --am-red-words: var(--alert-read);
+  --am-white: var(--alert-second);
+  --am-title: var(--alert-second);
+
+  /* What a drawing asks for by its use */
+  --text: var(--alert-words);
+  --figure: var(--alert-words);
+  --note: var(--alert-words);
+  --aside: var(--alert-words);
+  --leader: var(--alert-words);
+  --edge: var(--alert-words);
+  --guide: var(--alert-red);
+  --tick: var(--alert-second);
+  --off-words: var(--alert-off);
+  /* These stay as they are */
+  --bright: var(--alert-read);
+  --ring: var(--alert-read);
+  --open-words: var(--alert-press);
+
+  & :is(.t-normal, .t-await) { --state-words: var(--alert-words); }
+  & .t-idle { --state-words: var(--alert-off); }
+  & :where(.lw-watch-status, .lw-switch-code) { color: var(--alert-words); }
+
+  /* Small print, a scale's figures and a boxed figure at rest are words on the ground */
+  & :is(.lc-notes, .lc-gauge-foot, .lc-hbar-end, .lc-hbar-labels, .lc-scale-labels, .lc-gauge-readout),
+  & .lc-scale-readout:is(.t-normal, .t-await) { --piece-ink: var(--alert-words); }
+  /* A scale's ticks, the date and a lamp whose feed has data are the dimmer pale */
+  & :is(.lc-hbar-ticks, .lc-scale-rule),
+  & .lc-seg:is(.lamp, .run).t-normal { --piece-fill: var(--alert-second); }
+  & .lc-rail-date { --piece-ink: var(--alert-second); }
+
+  /* A control keeps its pale yellow, and is white while pressed; the clock
+     keeps its own; a level's end, a lit dot and a lamp that has just
+     delivered stay white */
+  & :is(.lc-blk.lc-key, .lc-seg.lc-key):is(.t-normal, .t-await) { --piece-fill: var(--alert-press); }
+  & .lc-key:active { --piece-fill: var(--alert-read); }
+  & .lc-rail-clock { --piece-ink: var(--alert-press); }
+  & .lc-level { --piece-cap: var(--alert-read); }
+  & .lc-dots > i.on,
+  & .lc-seg.lamp.t-active { --piece-fill: var(--alert-read); }
+
+  /* A frame with a crisis in it has red corners here too (W4) */
+  & .lc-frame.lc-frame:has(.lc-blk.t-crisis) { --frame: var(--alert-red); }
+
+  /* A chart's title plate is a piece: the red, with black words */
+  & .lw-chart-band:not(.toned) { --area: var(--alert-red); color: var(--am-ink); }
+}
+
+/* Dimmed for the night, the red is the lighter one, as everywhere (W13) */
+.night [data-lcars-theme="amber"]:has(.lw-cond.t-crisis):not(:has([data-lcars-theme] .lw-cond.t-crisis)),
+[data-lcars-theme="amber"].night:has(.lw-cond.t-crisis):not(:has([data-lcars-theme] .lw-cond.t-crisis)) {
+  --alert-red: #fe4542;
+}

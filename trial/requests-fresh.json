@@ -1,0 +1,773 @@
+{
+ "about": "Twelve more requests on other subjects, written on 2026-12-25 before anything was changed for the second set of improvements, because the ten kept-out ones had been studied by then. Nothing is tuned to them. Same scoring.",
+ "requests": [
+  {
+   "id": "chargers",
+   "ask": "Where should I charge the car?",
+   "main": [
+    "Orchard Park"
+   ],
+   "must": [
+    [
+     "Orchard Park"
+    ],
+    [
+     "11"
+    ]
+   ],
+   "feeds": {
+    "now": "17:40",
+    "car": {
+     "battery_pct": 22,
+     "needs_kwh": 38,
+     "plug": "CCS"
+    },
+    "chargers": [
+     {
+      "place": "Mill Road",
+      "drive_min": 6,
+      "plugs_free": 0,
+      "plugs": 4,
+      "kw": 150,
+      "price_per_kwh": 0.42,
+      "state": "ok"
+     },
+     {
+      "place": "Station Yard",
+      "drive_min": 9,
+      "plugs_free": 2,
+      "plugs": 2,
+      "kw": 50,
+      "price_per_kwh": 0.38,
+      "state": "offline"
+     },
+     {
+      "place": "Orchard Park",
+      "drive_min": 11,
+      "plugs_free": 3,
+      "plugs": 6,
+      "kw": 150,
+      "price_per_kwh": 0.45,
+      "state": "ok"
+     },
+     {
+      "place": "Quarry Lane",
+      "drive_min": 26,
+      "plugs_free": 5,
+      "plugs": 8,
+      "kw": 50,
+      "price_per_kwh": 0.3,
+      "state": "ok"
+     }
+    ],
+    "home_socket_kw": 2.3,
+    "next_trip": {
+     "leaves": "19:30",
+     "km": 140
+    }
+   }
+  },
+  {
+   "id": "kennels",
+   "ask": "Which dogs still need a walk?",
+   "hide": [
+    "Biscuit",
+    "Pepper",
+    "Clover"
+   ],
+   "must": [
+    [
+     "Moss"
+    ],
+    [
+     "Juno"
+    ],
+    [
+     "Otter"
+    ]
+   ],
+   "state": [
+    [
+     "Moss"
+    ]
+   ],
+   "feeds": {
+    "now": "15:10",
+    "dogs": [
+     {
+      "dog": "Biscuit",
+      "kennel": 4,
+      "walks_today": 2,
+      "walks_wanted": 2,
+      "last_walk": "14:05"
+     },
+     {
+      "dog": "Moss",
+      "kennel": 9,
+      "walks_today": 0,
+      "walks_wanted": 2,
+      "last_walk": "yesterday"
+     },
+     {
+      "dog": "Juno",
+      "kennel": 2,
+      "walks_today": 1,
+      "walks_wanted": 2,
+      "last_walk": "08:20"
+     },
+     {
+      "dog": "Pepper",
+      "kennel": 7,
+      "walks_today": 2,
+      "walks_wanted": 2,
+      "last_walk": "13:30"
+     },
+     {
+      "dog": "Otter",
+      "kennel": 5,
+      "walks_today": 1,
+      "walks_wanted": 3,
+      "last_walk": "09:00"
+     },
+     {
+      "dog": "Clover",
+      "kennel": 1,
+      "walks_today": 2,
+      "walks_wanted": 2,
+      "last_walk": "14:40"
+     }
+    ],
+    "helpers": [
+     {
+      "name": "Hana",
+      "until": "16:00"
+     },
+     {
+      "name": "Theo",
+      "until": "17:30"
+     }
+    ],
+    "cats": 9,
+    "food_days_left": 12
+   }
+  },
+  {
+   "id": "fermenters",
+   "ask": "How are the tanks doing?",
+   "must": [
+    [
+     "Pale",
+     "F1"
+    ],
+    [
+     "Stout",
+     "F2"
+    ],
+    [
+     "Lager",
+     "F3"
+    ],
+    [
+     "19.2"
+    ],
+    [
+     "23.6"
+    ],
+    [
+     "11.1"
+    ]
+   ],
+   "state": [
+    [
+     "Stout",
+     "F2",
+     "23.6"
+    ]
+   ],
+   "feeds": {
+    "day": "Tuesday",
+    "tanks": [
+     {
+      "tank": "F1",
+      "beer": "Pale",
+      "temp_c": 19.2,
+      "wanted_c": [
+       18,
+       20
+      ],
+      "gravity": 1.014,
+      "finished_at": 1.012,
+      "day": 6
+     },
+     {
+      "tank": "F2",
+      "beer": "Stout",
+      "temp_c": 23.6,
+      "wanted_c": [
+       18,
+       21
+      ],
+      "gravity": 1.031,
+      "finished_at": 1.016,
+      "day": 3
+     },
+     {
+      "tank": "F3",
+      "beer": "Lager",
+      "temp_c": 11.1,
+      "wanted_c": [
+       10,
+       12
+      ],
+      "gravity": 1.02,
+      "finished_at": 1.01,
+      "day": 9
+     }
+    ],
+    "malt_kg": 310,
+    "kegs_clean": 14,
+    "kegs_dirty": 22,
+    "next_brew": "Thursday"
+   }
+  },
+  {
+   "id": "campsite",
+   "ask": "Who is leaving today and who is coming?",
+   "hide": [
+    "Brandt",
+    "Perez"
+   ],
+   "must": [
+    [
+     "Hale"
+    ],
+    [
+     "Okafor"
+    ],
+    [
+     "Ito"
+    ],
+    [
+     "Lund"
+    ]
+   ],
+   "state": [
+    [
+     "Okafor"
+    ]
+   ],
+   "feeds": {
+    "now": "09:30",
+    "today": "Saturday",
+    "leave_by": "11:00",
+    "arrive_from": "14:00",
+    "bookings": [
+     {
+      "name": "Hale",
+      "pitch": 3,
+      "from": "Thursday",
+      "until": "Saturday",
+      "paid": true
+     },
+     {
+      "name": "Ito",
+      "pitch": 5,
+      "from": "Saturday",
+      "until": "Monday",
+      "paid": true
+     },
+     {
+      "name": "Brandt",
+      "pitch": 7,
+      "from": "Friday",
+      "until": "Sunday",
+      "paid": true
+     },
+     {
+      "name": "Okafor",
+      "pitch": 9,
+      "from": "Wednesday",
+      "until": "Saturday",
+      "paid": false
+     },
+     {
+      "name": "Lund",
+      "pitch": 3,
+      "from": "Saturday",
+      "until": "Tuesday",
+      "paid": true
+     },
+     {
+      "name": "Perez",
+      "pitch": 11,
+      "from": "Friday",
+      "until": "Monday",
+      "paid": true
+     }
+    ],
+    "showers": "warm",
+    "firewood_bundles": 17
+   }
+  },
+  {
+   "id": "museum",
+   "ask": "Are the paintings all right?",
+   "must": [
+    [
+     "Long Hall"
+    ],
+    [
+     "63"
+    ],
+    [
+     "55"
+    ],
+    [
+     "Print Room"
+    ]
+   ],
+   "state": [
+    [
+     "Long Hall",
+     "63"
+    ],
+    [
+     "Print Room",
+     "offline"
+    ]
+   ],
+   "feeds": {
+    "now": "10:15",
+    "galleries": [
+     {
+      "gallery": "East Room",
+      "humidity_pct": 51,
+      "temp_c": 20.5,
+      "sensor": "ok"
+     },
+     {
+      "gallery": "Long Hall",
+      "humidity_pct": 63,
+      "temp_c": 21.4,
+      "sensor": "ok"
+     },
+     {
+      "gallery": "Print Room",
+      "humidity_pct": null,
+      "temp_c": null,
+      "sensor": "offline since 02:15"
+     },
+     {
+      "gallery": "Vault",
+      "humidity_pct": 49,
+      "temp_c": 18.5,
+      "sensor": "ok"
+     }
+    ],
+    "wanted": {
+     "humidity_pct": [
+      45,
+      55
+     ],
+     "temp_c": [
+      18,
+      22
+     ]
+    },
+    "visitors_today": 412,
+    "cafe": "open"
+   }
+  },
+  {
+   "id": "garage",
+   "ask": "Is my car ready?",
+   "hide": [
+    "White van",
+    "Astra"
+   ],
+   "must": [
+    [
+     "parts"
+    ],
+    [
+     "16:00"
+    ],
+    [
+     "17:15"
+    ]
+   ],
+   "state": [
+    [
+     "Fiesta",
+     "parts",
+     "brakes"
+    ]
+   ],
+   "feeds": {
+    "now": "14:20",
+    "closes": "17:30",
+    "my_car": "Blue Fiesta",
+    "jobs": [
+     {
+      "car": "White van",
+      "work": "new tyres",
+      "state": "ready",
+      "cost": 310
+     },
+     {
+      "car": "Blue Fiesta",
+      "work": "front brakes",
+      "state": "waiting for parts",
+      "parts_due": "16:00",
+      "work_left_min": 75,
+      "cost": 240
+     },
+     {
+      "car": "Red Astra",
+      "work": "yearly check",
+      "state": "on the lift",
+      "work_left_min": 40,
+      "cost": 60
+     }
+    ],
+    "coffee": "free",
+    "courtesy_cars": 0
+   }
+  },
+  {
+   "id": "theatre",
+   "ask": "How are the tickets going this week?",
+   "must": [
+    [
+     "198"
+    ],
+    [
+     "84"
+    ],
+    [
+     "151"
+    ],
+    [
+     "220"
+    ],
+    [
+     "213"
+    ]
+   ],
+   "state": [
+    [
+     "Wednesday",
+     "84"
+    ]
+   ],
+   "feeds": {
+    "today": "Monday",
+    "show": "The Weir House",
+    "seats": 220,
+    "needed_to_break_even": 110,
+    "nights": [
+     {
+      "night": "Tuesday",
+      "sold": 198
+     },
+     {
+      "night": "Wednesday",
+      "sold": 84
+     },
+     {
+      "night": "Thursday",
+      "sold": 151
+     },
+     {
+      "night": "Friday",
+      "sold": 220
+     },
+     {
+      "night": "Saturday",
+      "sold": 213
+     }
+    ],
+    "bar_stock": "good",
+    "understudies": 2,
+    "returns_today": 6
+   }
+  },
+  {
+   "id": "observatory",
+   "ask": "Can we observe tonight?",
+   "main": [
+    "23:00",
+    "11 pm"
+   ],
+   "must": [
+    [
+     "23:00"
+    ],
+    [
+     "shutter",
+     "dome"
+    ],
+    [
+     "stuck"
+    ]
+   ],
+   "state": [
+    [
+     "shutter",
+     "dome",
+     "stuck"
+    ]
+   ],
+   "feeds": {
+    "now": "19:50",
+    "dark_from": "21:10",
+    "cloud_pct_by_hour": {
+     "21:00": 80,
+     "22:00": 45,
+     "23:00": 10,
+     "00:00": 5,
+     "01:00": 5,
+     "02:00": 35
+    },
+    "cloud_ok_below_pct": 20,
+    "humidity_pct": 71,
+    "humidity_ok_below_pct": 85,
+    "moon": {
+     "lit_pct": 34,
+     "sets": "22:20"
+    },
+    "dome": {
+     "shutter": "stuck half open",
+     "motor": "ok"
+    },
+    "telescope": {
+     "mirror_cooled": true
+    },
+    "visitors_booked": 18
+   }
+  },
+  {
+   "id": "printshop",
+   "ask": "What is holding up the orders?",
+   "hide": [
+    "Menus",
+    "Booklets"
+   ],
+   "must": [
+    [
+     "Wedding cards"
+    ],
+    [
+     "paper"
+    ],
+    [
+     "Posters"
+    ],
+    [
+     "proof",
+     "approv"
+    ],
+    [
+     "Labels"
+    ],
+    [
+     "jam"
+    ]
+   ],
+   "state": [
+    [
+     "Posters",
+     "proof"
+    ],
+    [
+     "Labels",
+     "jam"
+    ]
+   ],
+   "feeds": {
+    "now": "11:20",
+    "orders": [
+     {
+      "order": "Wedding cards",
+      "for": "Moreau",
+      "due": "17:00",
+      "step": "waiting for paper"
+     },
+     {
+      "order": "Menus",
+      "for": "Saltmarsh Inn",
+      "due": "15:00",
+      "step": "printing"
+     },
+     {
+      "order": "Posters",
+      "for": "Town Hall",
+      "due": "12:00",
+      "step": "proof not approved"
+     },
+     {
+      "order": "Booklets",
+      "for": "Choral Club",
+      "due": "tomorrow",
+      "step": "binding"
+     },
+     {
+      "order": "Labels",
+      "for": "Fell Honey",
+      "due": "16:00",
+      "step": "stopped, label press jammed"
+     }
+    ],
+    "paper_delivery": "13:30",
+    "presses": [
+     {
+      "press": "Big press",
+      "state": "running"
+     },
+     {
+      "press": "Label press",
+      "state": "jammed"
+     }
+    ],
+    "ink_pct": {
+     "black": 71,
+     "cyan": 58,
+     "magenta": 44,
+     "yellow": 63
+    }
+   }
+  },
+  {
+   "id": "ferry",
+   "ask": "Just the next boat to Skarholm, nothing else.",
+   "hide": [
+    "Nesby",
+    "16:20"
+   ],
+   "main": [
+    "14:50"
+   ],
+   "must": [
+    [
+     "14:50"
+    ],
+    [
+     "Pier 2",
+     "2"
+    ]
+   ],
+   "feeds": {
+    "now": "13:05",
+    "boats": [
+     {
+      "to": "Skarholm",
+      "leaves": "13:20",
+      "pier": 1,
+      "state": "cancelled"
+     },
+     {
+      "to": "Nesby",
+      "leaves": "13:35",
+      "pier": 3,
+      "state": "on time"
+     },
+     {
+      "to": "Skarholm",
+      "leaves": "14:50",
+      "pier": 2,
+      "state": "on time"
+     },
+     {
+      "to": "Skarholm",
+      "leaves": "16:20",
+      "pier": 1,
+      "state": "on time"
+     }
+    ],
+    "crossing_min": {
+     "Skarholm": 45,
+     "Nesby": 20
+    },
+    "sea": "moderate",
+    "cafe_open": true
+   }
+  },
+  {
+   "id": "radio",
+   "ask": "Let me hear what is on air.",
+   "must": [
+    [
+     "Late Harbour"
+    ]
+   ],
+   "unmet": true,
+   "feeds": {
+    "now": "21:40",
+    "on_air": {
+     "show": "Late Harbour",
+     "host": "V. Lindqvist",
+     "until": "23:00"
+    },
+    "next": {
+     "show": "Night Post",
+     "from": "23:00"
+    },
+    "transmitter": {
+     "power_pct": 98,
+     "state": "ok"
+    },
+    "listeners": 640,
+    "messages_waiting": 3
+   }
+  },
+  {
+   "id": "hike",
+   "ask": "Are we on time for the summit?",
+   "main": [
+    "12:20"
+   ],
+   "must": [
+    [
+     "12:20"
+    ],
+    [
+     "12:00",
+     "20 min"
+    ],
+    [
+     "13:00"
+    ]
+   ],
+   "feeds": {
+    "now": "10:40",
+    "stages": [
+     {
+      "stage": "Car park",
+      "planned": "08:00",
+      "reached": "08:05"
+     },
+     {
+      "stage": "Tarn",
+      "planned": "09:15",
+      "reached": "09:40"
+     },
+     {
+      "stage": "Ridge",
+      "planned": "10:20",
+      "reached": "10:40"
+     },
+     {
+      "stage": "Summit",
+      "planned": "12:00",
+      "reached": null
+     }
+    ],
+    "ridge_to_summit_min": 100,
+    "turn_back_if_not_there_by": "13:00",
+    "wind_on_top_mph": 22,
+    "water_l": 3.5,
+    "in_the_group": 7
+   }
+  }
+ ]
+}

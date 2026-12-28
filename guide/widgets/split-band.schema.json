@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Split band",
+  "description": "A long band that stands for one whole thing, cut into parts as long as their share of it, with tabs at points along it and one callout. One band, or two stacked.",
+  "type": "object",
+  "required": ["bands"],
+  "additionalProperties": false,
+  "properties": {
+    "bands": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/band" },
+      "description": "One band, or two of the same whole to compare (planned and actual, yesterday and today). The second is drawn under the first, mirrored."
+    },
+    "about": { "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"], "description": "What the band is about, where that is not what its frame is about." }
+  },
+  "$defs": {
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] },
+    "band": {
+      "type": "object",
+      "required": ["parts"],
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "The parts of the whole, in order. They must add up to the whole: give what is left over as a part too.",
+          "items": {
+            "type": "object",
+            "required": ["size"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 20, "description": "One or two words. Never left out: where the part is too short for it, it goes on lines, and past that the part shows a number and the name stands in a key under the band, which makes the band lower." },
+              "size": { "type": "number", "exclusiveMinimum": 0, "description": "How big the part is, in any one unit (minutes, miles, gallons). Its length is its share of the sum." },
+              "state": { "$ref": "#/$defs/state", "description": "The part's state. Leave out for a plain part." }
+            }
+          }
+        },
+        "tabs": {
+          "type": "array",
+          "maxItems": 6,
+          "description": "Marks at points along the band: a time, a mile, a level.",
+          "items": {
+            "type": "object",
+            "required": ["at", "code"],
+            "additionalProperties": false,
+            "properties": {
+              "at": { "type": "number", "minimum": 0, "maximum": 1, "description": "Where along the band, as a share from 0 to 1." },
+              "code": { "type": "string", "minLength": 1, "maxLength": 8, "description": "A figure or a code." }
+            }
+          }
+        },
+        "callout": {
+          "type": "object",
+          "required": ["at", "title"],
+          "additionalProperties": false,
+          "description": "The one point that matters now.",
+          "properties": {
+            "at": { "type": "number", "minimum": 0, "maximum": 1, "description": "Where along the band the callout starts, as a share from 0 to 1." },
+            "title": { "type": "string", "minLength": 1, "maxLength": 14, "description": "One to three words." },
+            "lines": { "type": "array", "maxItems": 3, "items": { "type": "string", "minLength": 1, "maxLength": 20 }, "description": "Up to three short lines of figures. Left out when the band is too short for them." },
+            "state": { "$ref": "#/$defs/state", "description": "Colours the title. Leave out unless the point is in a state." }
+          }
+        }
+      }
+    }
+  }
+}

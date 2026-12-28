@@ -1,0 +1,662 @@
+{
+ "about": "Ten more requests on other subjects, written before the guide was changed after the first round and never used to change it. They say whether what was learned holds elsewhere. Same scoring.",
+ "requests": [
+  {
+   "id": "pool-fit",
+   "ask": "Is the pool fit to swim in?",
+   "state": [
+    [
+     "Chlorine",
+     "0.4"
+    ]
+   ],
+   "must": [
+    [
+     "0.4"
+    ],
+    [
+     "7.4"
+    ],
+    [
+     "27.5",
+     "28",
+     "27"
+    ]
+   ],
+   "feeds": {
+    "now": "13:10",
+    "pool": {
+     "open": true,
+     "closes": "20:00",
+     "water_temp_c": 27.5,
+     "chlorine_ppm": 0.4,
+     "chlorine_ok": [
+      1.0,
+      3.0
+     ],
+     "ph": 7.4,
+     "ph_ok": [
+      7.2,
+      7.8
+     ],
+     "last_test": "12:45",
+     "clarity": "clear"
+    },
+    "lifeguards": {
+     "on_duty": 2,
+     "needed": 2
+    },
+    "people_by_hour": [
+     {
+      "hour": "13:00",
+      "people": 61
+     },
+     {
+      "hour": "14:00",
+      "people": 74
+     },
+     {
+      "hour": "15:00",
+      "people": 88
+     },
+     {
+      "hour": "16:00",
+      "people": 52
+     },
+     {
+      "hour": "17:00",
+      "people": 23
+     },
+     {
+      "hour": "18:00",
+      "people": 47
+     },
+     {
+      "hour": "19:00",
+      "people": 39
+     }
+    ],
+    "most_allowed": 90,
+    "lockers_broken": 3
+   }
+  },
+  {
+   "id": "pool-quiet",
+   "ask": "When will it be quiet this afternoon?",
+   "main": [
+    "17:00"
+   ],
+   "must": [
+    [
+     "17:00"
+    ],
+    [
+     "23"
+    ]
+   ],
+   "feeds": {
+    "now": "13:10",
+    "pool": {
+     "open": true,
+     "closes": "20:00",
+     "water_temp_c": 27.5,
+     "chlorine_ppm": 0.4,
+     "chlorine_ok": [
+      1.0,
+      3.0
+     ],
+     "ph": 7.4,
+     "ph_ok": [
+      7.2,
+      7.8
+     ],
+     "last_test": "12:45",
+     "clarity": "clear"
+    },
+    "lifeguards": {
+     "on_duty": 2,
+     "needed": 2
+    },
+    "people_by_hour": [
+     {
+      "hour": "13:00",
+      "people": 61
+     },
+     {
+      "hour": "14:00",
+      "people": 74
+     },
+     {
+      "hour": "15:00",
+      "people": 88
+     },
+     {
+      "hour": "16:00",
+      "people": 52
+     },
+     {
+      "hour": "17:00",
+      "people": 23
+     },
+     {
+      "hour": "18:00",
+      "people": 47
+     },
+     {
+      "hour": "19:00",
+      "people": 39
+     }
+    ],
+    "most_allowed": 90,
+    "lockers_broken": 3
+   }
+  },
+  {
+   "id": "library",
+   "ask": "Who should I ring first about late books?",
+   "hide": [
+    "Sato",
+    "Webb"
+   ],
+   "main": [
+    "Ortiz"
+   ],
+   "must": [
+    [
+     "Ortiz"
+    ],
+    [
+     "34"
+    ],
+    [
+     "Abara"
+    ],
+    [
+     "Novak"
+    ],
+    [
+     "Lind"
+    ]
+   ],
+   "feeds": {
+    "today": "Thursday",
+    "loans": [
+     {
+      "book": "The Salt Road",
+      "borrower": "M. Ortiz",
+      "days_late": 34,
+      "asked_for_by_others": 3
+     },
+     {
+      "book": "Bread at Home",
+      "borrower": "P. Lind",
+      "days_late": 6,
+      "asked_for_by_others": 0
+     },
+     {
+      "book": "Tide Tables",
+      "borrower": "J. Abara",
+      "days_late": 21,
+      "asked_for_by_others": 0
+     },
+     {
+      "book": "Clouds",
+      "borrower": "R. Sato",
+      "days_late": -4,
+      "asked_for_by_others": 1
+     },
+     {
+      "book": "Knots",
+      "borrower": "E. Novak",
+      "days_late": 12,
+      "asked_for_by_others": 2
+     },
+     {
+      "book": "Night Trains",
+      "borrower": "S. Webb",
+      "days_late": -9,
+      "asked_for_by_others": 0
+     }
+    ],
+    "returned_today": 27,
+    "holds_ready": 8,
+    "opening_hours": "09:00 to 18:00"
+   }
+  },
+  {
+   "id": "festival",
+   "ask": "What can we still catch tonight?",
+   "hide": [
+    "Morning Shift"
+   ],
+   "must": [
+    [
+     "Low Water"
+    ],
+    [
+     "Paper Boats"
+    ],
+    [
+     "Nine Bells"
+    ],
+    [
+     "19:45"
+    ],
+    [
+     "20:15"
+    ]
+   ],
+   "feeds": {
+    "now": "19:20",
+    "films": [
+     {
+      "film": "Harvest Moon",
+      "screen": 1,
+      "starts": "18:30",
+      "length_min": 95,
+      "seats_left": 12
+     },
+     {
+      "film": "Low Water",
+      "screen": 2,
+      "starts": "19:45",
+      "length_min": 88,
+      "seats_left": 4
+     },
+     {
+      "film": "The Glassmaker",
+      "screen": 1,
+      "starts": "20:30",
+      "length_min": 121,
+      "seats_left": 0
+     },
+     {
+      "film": "Paper Boats",
+      "screen": 3,
+      "starts": "20:15",
+      "length_min": 74,
+      "seats_left": 56
+     },
+     {
+      "film": "Nine Bells",
+      "screen": 2,
+      "starts": "21:40",
+      "length_min": 102,
+      "seats_left": 31
+     },
+     {
+      "film": "Morning Shift",
+      "screen": 3,
+      "starts": "17:00",
+      "length_min": 110,
+      "seats_left": 9
+     }
+    ],
+    "bar_open_until": "23:30",
+    "last_tram": "23:55"
+   }
+  },
+  {
+   "id": "food-bank",
+   "ask": "What are we about to run out of?",
+   "state": [
+    [
+     "Pasta"
+    ],
+    [
+     "oil"
+    ]
+   ],
+   "must": [
+    [
+     "Pasta"
+    ],
+    [
+     "oil"
+    ]
+   ],
+   "feeds": {
+    "day": "Friday",
+    "shelves": [
+     {
+      "item": "Rice",
+      "on_hand_kg": 140,
+      "used_per_day_kg": 10
+     },
+     {
+      "item": "Pasta",
+      "on_hand_kg": 18,
+      "used_per_day_kg": 9
+     },
+     {
+      "item": "Tinned beans",
+      "on_hand_kg": 210,
+      "used_per_day_kg": 14
+     },
+     {
+      "item": "Cooking oil",
+      "on_hand_kg": 6,
+      "used_per_day_kg": 4
+     },
+     {
+      "item": "Milk powder",
+      "on_hand_kg": 55,
+      "used_per_day_kg": 5
+     },
+     {
+      "item": "Nappies",
+      "on_hand_kg": 24,
+      "used_per_day_kg": 2
+     }
+    ],
+    "next_delivery": "Tuesday",
+    "days_to_delivery": 4,
+    "families_today": 63,
+    "volunteers": {
+     "today": 7,
+     "tomorrow": 3,
+     "wanted": 6
+    }
+   }
+  },
+  {
+   "id": "flight",
+   "ask": "Just my flight, nothing else.",
+   "hide": [
+    "Morrow",
+    "Skerry",
+    "KX 220",
+    "LN 91"
+   ],
+   "state": [
+    [
+     "B14",
+     "gate"
+    ]
+   ],
+   "must": [
+    [
+     "B14"
+    ],
+    [
+     "16:40"
+    ],
+    [
+     "17"
+    ]
+   ],
+   "feeds": {
+    "now": "16:05",
+    "my_flight": "KX 418",
+    "flights": [
+     {
+      "flight": "KX 418",
+      "to": "Halden",
+      "gate": "B14",
+      "was_gate": "A3",
+      "boards": "16:40",
+      "leaves": "17:10",
+      "state": "gate changed"
+     },
+     {
+      "flight": "KX 220",
+      "to": "Morrow",
+      "gate": "A7",
+      "boards": "16:20",
+      "leaves": "16:50",
+      "state": "on time"
+     },
+     {
+      "flight": "LN 91",
+      "to": "Skerry",
+      "gate": "C2",
+      "boards": "18:05",
+      "leaves": "18:35",
+      "state": "delayed 45 min"
+     }
+    ],
+    "walk_to_gate_min": {
+     "A7": 6,
+     "B14": 17,
+     "C2": 11
+    },
+    "security_wait_min": 12,
+    "my_seat": "22C",
+    "bag_belt": null
+   }
+  },
+  {
+   "id": "flight-queue",
+   "ask": "Show me the camera on the security queue.",
+   "unmet": true,
+   "must": [
+    [
+     "12"
+    ]
+   ],
+   "feeds": {
+    "now": "16:05",
+    "my_flight": "KX 418",
+    "flights": [
+     {
+      "flight": "KX 418",
+      "to": "Halden",
+      "gate": "B14",
+      "was_gate": "A3",
+      "boards": "16:40",
+      "leaves": "17:10",
+      "state": "gate changed"
+     },
+     {
+      "flight": "KX 220",
+      "to": "Morrow",
+      "gate": "A7",
+      "boards": "16:20",
+      "leaves": "16:50",
+      "state": "on time"
+     },
+     {
+      "flight": "LN 91",
+      "to": "Skerry",
+      "gate": "C2",
+      "boards": "18:05",
+      "leaves": "18:35",
+      "state": "delayed 45 min"
+     }
+    ],
+    "walk_to_gate_min": {
+     "A7": 6,
+     "B14": 17,
+     "C2": 11
+    },
+    "security_wait_min": 12,
+    "my_seat": "22C",
+    "bag_belt": null
+   }
+  },
+  {
+   "id": "vineyard",
+   "ask": "What needs doing before the frost?",
+   "state": [
+    [
+     "Hollow"
+    ],
+    [
+     "wind machine",
+     "belt"
+    ]
+   ],
+   "must": [
+    [
+     "Hollow"
+    ],
+    [
+     "03:00",
+     "3:00"
+    ],
+    [
+     "belt",
+     "broken"
+    ],
+    [
+     "7",
+     "5"
+    ]
+   ],
+   "feeds": {
+    "now": "21:30",
+    "frost": {
+     "coming": true,
+     "from": "03:00",
+     "lowest_c": -3,
+     "lowest_at": "05:30"
+    },
+    "blocks": [
+     {
+      "block": "North slope",
+      "temp_c": 2.1,
+      "heaters": 8,
+      "heaters_fuelled": 8,
+      "buds_open": false
+     },
+     {
+      "block": "Hollow",
+      "temp_c": 0.4,
+      "heaters": 12,
+      "heaters_fuelled": 5,
+      "buds_open": true
+     },
+     {
+      "block": "River",
+      "temp_c": 1.2,
+      "heaters": 10,
+      "heaters_fuelled": 10,
+      "buds_open": true
+     },
+     {
+      "block": "Old vines",
+      "temp_c": 2.8,
+      "heaters": 0,
+      "heaters_fuelled": 0,
+      "buds_open": false
+     }
+    ],
+    "wind_machine": {
+     "works": false,
+     "reason": "belt broken"
+    },
+    "fuel_left_l": 180,
+    "fuel_per_heater_l": 20,
+    "people_on_call": [
+     "Dov",
+     "Ines"
+    ]
+   }
+  },
+  {
+   "id": "laundry",
+   "ask": "Which washing machine can I use?",
+   "main": [
+    "Washer 3"
+   ],
+   "must": [
+    [
+     "Washer 3"
+    ]
+   ],
+   "feeds": {
+    "now": "10:20",
+    "machines": [
+     {
+      "name": "Washer 1",
+      "state": "running",
+      "done_at": "10:48"
+     },
+     {
+      "name": "Washer 2",
+      "state": "finished, not emptied",
+      "done_at": "09:35"
+     },
+     {
+      "name": "Washer 3",
+      "state": "free"
+     },
+     {
+      "name": "Washer 4",
+      "state": "out of order"
+     },
+     {
+      "name": "Dryer 1",
+      "state": "running",
+      "done_at": "10:26"
+     },
+     {
+      "name": "Dryer 2",
+      "state": "running",
+      "done_at": "11:05"
+     }
+    ],
+    "coin_price": 2.5
+   }
+  },
+  {
+   "id": "clinic",
+   "ask": "How's the waiting room?",
+   "state": [
+    [
+     "Amin"
+    ]
+   ],
+   "must": [
+    [
+     "52"
+    ],
+    [
+     "Amin"
+    ],
+    [
+     "13"
+    ]
+   ],
+   "feeds": {
+    "now": "11:40",
+    "waiting": [
+     {
+      "doctor": "Dr Amin",
+      "waiting": 5,
+      "longest_wait_min": 52,
+      "running_late_min": 35
+     },
+     {
+      "doctor": "Dr Kovac",
+      "waiting": 2,
+      "longest_wait_min": 14,
+      "running_late_min": 5
+     },
+     {
+      "doctor": "Dr Osei",
+      "waiting": 0,
+      "longest_wait_min": 0,
+      "running_late_min": 0
+     },
+     {
+      "doctor": "Nurse Bell",
+      "waiting": 3,
+      "longest_wait_min": 21,
+      "running_late_min": 10
+     }
+    ],
+    "seats": {
+     "total": 16,
+     "taken": 13
+    },
+    "phones": {
+     "queue": 6,
+     "longest_wait_min": 9
+    },
+    "next_free_slot": "14:20",
+    "card_reader_ok": true
+   }
+  }
+ ]
+}

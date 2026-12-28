@@ -1,0 +1,104 @@
+/* Picture panel (PicturePanel.tsx). The outline is the kit's for every
+   picture (.lc-pic in lcars.css): thin, round the picture itself,
+   with nothing between the two. The caption is 0.05 and 0.09 of the
+   picture's height on the two classic screens that have one, against the
+   picture's right edge; here it is 2.7vh, so that it can be read. */
+
+.lw-picture {
+  --line: 3.4vh;
+  height: 100%;
+  min-height: 0;
+}
+.lw-picture-place {
+  width: 100%;
+  height: 100%;
+}
+.lw-picture.said > .lw-picture-place { height: calc(100% - var(--line)); }
+.lw-picture-fit {
+  width: 100%;
+  margin: 0 auto;
+}
+.lw-picture-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 6vh;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 0.3vh solid var(--pic-line, var(--grid));
+}
+.lw-picture-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.lw-picture-frame.in > img { opacity: 1; }
+.lw-picture-none {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2vh;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+.lw-picture-words {
+  height: var(--line);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2vh;
+  white-space: nowrap;
+  line-height: 1;
+}
+.lw-picture-caption,
+.lw-picture-note {
+  display: flex;
+  min-width: 0;
+  overflow: clip visible;
+}
+.lw-picture-words.middle { justify-content: center; }
+.lw-picture-words.middle > .lw-picture-caption { justify-content: center; }
+/* The caption stands against the right edge, a note before it at the left */
+.lw-picture-caption {
+  order: 2;
+  flex: 1 1 0;
+  justify-content: flex-end;
+  font-size: calc(2.7vh * var(--fit, 1));
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+.lw-picture-caption:is(.t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-picture-caption.t-idle { color: var(--state-words); }
+.lw-picture-note {
+  order: 1;
+  flex: 0 1 auto;
+  max-width: 40%;
+  font-size: calc(1.7vh * var(--fit, 1));
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+
+/* Lit for a moment: the place on a map that this is the picture of was
+   touched (link.ts). Inside the outline stands an edge that is a pressed
+   key, so every look draws it in its own colour of a touch, the same that
+   the touched ring on the map has at that moment; and the picture is a
+   little brighter, which goes slowly */
+.lw-picture-frame > img { transition: filter 0.6s ease-out; }
+.lw-picture.lit .lw-picture-frame > img {
+  filter: brightness(1.25);
+  transition: none;
+}
+.lw-picture-lit {
+  /* A look may stand a lit block in its place to let its light spill; this one lies over the picture */
+  position: absolute !important;
+  inset: 0;
+  min-height: 0;
+  padding: 0.8vh;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}

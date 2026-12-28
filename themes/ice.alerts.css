@@ -1,0 +1,79 @@
+/* The ice theme's alert that changes the whole screen (W7 in
+   themes/ice.rules.json). Written by hand. Load it after themes/ice.css and
+   themes/ice.own.css. Without it a condition band in crisis changes nothing
+   but itself.
+
+   The screen is the nearest element that names the theme. A part of a page
+   that names it again, such as one stage of a gallery, changes alone.
+
+   It sets --lcars-whole-screen, so that the check of a drawn screen
+   (src/audit.ts) leaves its colours alone: in an alert they are the alert's,
+   not the rules'.
+
+   As filmed: the frame and every block at rest are red; a darker red beside
+   it; the block in use is cream; words on the ground, the title too, are
+   cream; a few pieces are a pinkish white. The ground stays black, and a
+   picture keeps its colours. This theme's own, on trial: how trouble shows
+   on a screen that is red already. A serious piece has the cream edge, or it
+   would look like one at rest; a crisis beats between red and cream. A
+   warning, a piece that is off and one that waits on a person stay as they
+   are.
+
+   Almost every name of the theme is given a new meaning here, so the
+   colours the alert is drawn in are named again, by value. */
+[data-lcars-theme="ice"]:has(.lw-cond.t-crisis):not(:has([data-lcars-theme] .lw-cond.t-crisis)) {
+  --lcars-whole-screen: red;
+  --alert-red: #b80c1a;
+  --alert-deep: #490812;
+  --alert-cream: #f2f8c4;
+  --alert-blush: #cfa694;
+  --alert-dark: #010538;
+  --alert-off: color-mix(in srgb, #8492a0 55%, var(--ic-night));
+
+  /* The frame and the blocks at rest */
+  --ic-sky: var(--alert-red);
+  --ic-azure: var(--alert-red);
+  --ic-steel: var(--alert-red);
+  --ic-pale: var(--alert-red);
+  --ic-frost: var(--alert-red);
+  --ic-deep: var(--alert-deep);
+  --ic-salmon: var(--alert-blush);
+  --ic-well: var(--alert-deep);
+  /* Words, and what is in use */
+  --ic-ink: var(--alert-cream);
+  --ic-text: var(--alert-cream);
+  --ic-title: var(--alert-cream);
+  --ic-white: var(--alert-cream);
+  --ic-cyan: var(--alert-blush);
+  /* Outlines, ticks and small print */
+  --lc-shade-2: var(--alert-red);
+  --lc-shade-3: var(--alert-red);
+  --lc-shade-4: var(--alert-blush);
+
+  /* For words that take the colour of what they stand in */
+  color: var(--alert-cream);
+  & .lc-frame { color: var(--alert-cream); }
+
+  /* What a drawing asks for by its use */
+  --ring: var(--alert-cream);
+  --bright: var(--alert-cream);
+
+  /* Small print is the pinkish white */
+  & :is(.lc-notes, .lc-gauge-foot, .lc-hbar-end, .lc-hbar-labels, .lc-scale-labels, .lc-rail-date) { --piece-ink: var(--alert-blush); }
+  /* Words on a piece that is in use, on gold, and on a control stay dark */
+  & :is(.lc-blk, .lc-seg):is(.t-active, .lit, .t-concern, .t-warning) { --piece-ink: var(--alert-dark); }
+  & :is(.lc-blk.lc-key, .lc-seg.lc-key):is(.t-normal, .t-active) {
+    --piece-fill: var(--alert-blush);
+    --piece-ink: var(--alert-dark);
+  }
+  /* A serious piece has the cream edge, or it would look like one at rest */
+  & .lc-blk.t-serious { box-shadow: inset 0 0 0 0.3vh var(--alert-cream); }
+  /* A crisis beats between red and cream */
+  & .lc-blk.t-crisis { --crisis-beat: ic-beat-cream; }
+  /* A mark or a drawn part that is off is grey: the dark blue it has on a
+     blue screen is red here */
+  & .t-idle { --state: var(--alert-off); }
+}
+@keyframes ic-beat-cream {
+  60% { background-color: #f2f8c4; color: #010538; }
+}

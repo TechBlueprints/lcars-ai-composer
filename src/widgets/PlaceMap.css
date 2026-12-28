@@ -1,0 +1,138 @@
+/* Place map (PlaceMap.tsx; the field: ground.css). No colour of its own:
+   the net and the land take the greys, a place, an area and a link their
+   state. */
+
+/* The net. A wide one's cells stand apart by a hair, so two edges run side
+   by side; of a fine one's, one line between two cells, whose width is set
+   in whole dots (PlaceMap.tsx) */
+.lw-place-net {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 0.18vh;
+  /* Always well under the names that lie on it, whatever a look's dark is */
+  stroke-opacity: 0.5;
+}
+.lw-place-land {
+  fill: var(--guide);
+  fill-opacity: 0.8;
+}
+.lw-place-land.night { fill-opacity: 0.44; }
+
+/* An area: tinted cells, stronger on land, so the coast still shows */
+.lw-place-tint > path {
+  fill: var(--leader);
+  fill-opacity: 0.5;
+}
+.lw-place-tint.stated > path { fill: var(--state); }
+.lw-place-tint > .sea { fill-opacity: 0.22; }
+/* Over a picture or a live map the ground has to stay readable */
+.on-ground .lw-place-net { stroke-opacity: 0.45; }
+.on-ground .lw-place-tint > path { fill-opacity: 0.32; }
+/* Said over the land, so in the words' own colour */
+.lw-place .lw-nothing { color: var(--text); text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill); }
+
+.lw-place-link {
+  stroke: var(--leader);
+  stroke-width: 0.2vh;
+}
+.lw-place-link.stated { stroke: var(--state); }
+.lw-place-link.broken { stroke-dasharray: 0.8vh 0.8vh; }
+
+.lw-place-mark > .ring {
+  fill: var(--panel-fill);
+  stroke: var(--leader);
+  stroke-width: 0.24vh;
+}
+.lw-place-mark.major > .ring { stroke: var(--text); }
+.lw-place-mark.stated > .ring { stroke: var(--state); }
+.lw-place-mark > .dot { fill: var(--edge); }
+.lw-place-mark.major > .dot { fill: var(--text); }
+.lw-place-mark.stated > .dot { fill: var(--state); }
+
+/* The chosen place: a thin dial round it, a quarter of it heavy */
+.lw-place-dial {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 0.12vh;
+}
+.lw-place-dial > .heavy { stroke-width: 0.4vh; }
+.lw-place-dial.stated { stroke: var(--state); }
+
+/* Something happens at a place: a disc, and rings going out */
+.lw-place-event {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.16vh;
+}
+.lw-place-event > .disc {
+  fill: var(--state);
+  fill-opacity: 0.32;
+}
+
+/* A name on its lead: the rule runs from the ring under the name, and the
+   second line hangs from it. Words end where the rule ends. */
+.lw-place-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35vh;
+  width: max-content;
+  font-size: 1.8vh;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--aside);
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}
+.lw-place-tag.to-left { align-items: flex-start; }
+.lw-place-tag.major {
+  font-size: 2.25vh;
+  color: var(--text);
+}
+.lw-place-tag.stated { color: var(--state-words); }
+.lw-place-tag > b { font-weight: inherit; }
+.lw-place-tag > small {
+  font-size: 1.5vh;
+  letter-spacing: 0.04em;
+}
+.lw-place-tag.major > small { font-size: 1.7vh; }
+.lw-place-tag > i {
+  align-self: stretch;
+  height: 0.16vh;
+  margin: 0 0 0 calc(-1 * var(--lead, 0px));
+  background: currentColor;
+}
+.lw-place-tag.to-left > i { margin: 0 calc(-1 * var(--lead, 0px)) 0 0; }
+.lw-place-tag[data-short] > small { display: none; }
+.lw-place-tag[data-off],
+.lw-place-area[data-off] { visibility: hidden; }
+
+.lw-place-area {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  font-size: 1.7vh;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--text);
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}
+
+.lw-place-title {
+  position: absolute;
+  left: 0.6vh;
+  bottom: 0.6vh;
+  display: flex;
+  max-width: calc(100% - 1.2vh);
+  font-size: calc(2.5vh * var(--fit, 1));
+  line-height: 2.5vh;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--text);
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}

@@ -1,0 +1,18 @@
+{
+ "about": "What is changed under a screen that is already up, with no model asked again (tools/trial/react.mjs). worse: a reading crosses its line; 'shows' must be drawn and one of 'state' be in a trouble state. grow: the list is filled up to 12 entries (or twice its length) like its last, or like entry 'like'; every new name is drawn or counted. gone: the feed is taken away. long: a name becomes 58 characters long.",
+ "cases": [
+  {"id": "trailer-water", "worse": {"set": {"tanks.2.pct": 96}, "shows": "96", "state": ["96", "Black"]}, "grow": "tanks.name", "gone": "tanks", "long": "tanks.1.name", "like": 1},
+  {"id": "trailer-leave", "worse": {"set": {"tyres.0.psi": 41}, "shows": "41", "state": ["41", "Front left"]}, "grow": "leaving.jobs.job", "gone": "tyres", "long": "leaving.jobs.1.job"},
+  {"id": "trip-day", "worse": {"set": {"today.2.status": "cancelled"}, "shows": "cancelled", "state": ["cancelled", "Saltbox"]}, "grow": "today.name", "gone": "weather", "long": "today.1.name"},
+  {"id": "home-quiet", "worse": {"set": {"doors.0.state": "unlocked"}, "shows": "Front", "state": ["Front"]}, "grow": "cameras.name", "gone": "doors", "long": "cameras.0.name"},
+  {"id": "kitchen-eat-first", "worse": {"set": {"fridge.1.days_left": 0}, "shows": "Milk", "state": ["Milk"]}, "grow": "fridge.item", "gone": "fridge", "long": "fridge.0.item", "like": 0},
+  {"id": "greenhouse-wrong", "worse": {"set": {"beds.0.moisture_pct": 9}, "shows": "9", "state": ["A1"]}, "grow": "jobs.job", "gone": "air", "long": "jobs.0.job"},
+  {"id": "aquarium", "worse": {"set": {"ph": 7.4}, "shows": "7.4", "state": ["7.4"]}, "grow": "equipment.name", "gone": "temperature_f_last_24h_every_30min", "long": "equipment.1.name"},
+  {"id": "wifi", "worse": {"set": {"internet.ping_ms": 940, "internet.down_mbps": 0.4}, "shows": "0.4", "state": ["0.4", "940"]}, "grow": "devices.name", "gone": "internet", "long": "devices.0.name", "like": 0},
+  {"id": "bus", "worse": {"set": {"next.1.due_min": 34, "next.1.on_time": false}, "shows": "34", "state": ["34"]}, "grow": "next.to", "gone": "alerts", "long": "next.2.to"},
+  {"id": "ski", "worse": {"set": {"lifts.1.wait_min": 45}, "shows": "45", "state": ["Raven"]}, "grow": "lifts.name", "gone": "lifts", "long": "lifts.0.name", "like": 4},
+  {"id": "bees", "worse": {"set": {"hives.0.change_week_lb": -12, "hives.0.brood_temp_f": 84}, "shows": "Ash", "state": ["Ash"]}, "grow": "hives.hive", "gone": "hives", "long": "hives.2.note", "like": 2},
+  {"id": "workshop", "worse": {"set": {"dust.pm25": 180}, "shows": "180", "state": ["180"]}, "grow": "machines.name", "gone": "dust", "long": "machines.0.name"},
+  {"id": "choir", "worse": {"set": {"singers.1.here": 1}, "shows": "Alto", "state": ["Alto"]}, "grow": "singers.part", "gone": "singers", "long": "programme.2.piece", "like": 2}
+ ]
+}

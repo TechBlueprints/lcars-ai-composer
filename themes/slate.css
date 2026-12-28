@@ -1,0 +1,511 @@
+/* The slate theme.
+
+   Written by `npm run colours:css` from themes/slate.rules.json and
+   tools/colours/slate.json. Change those, not this file. It sets custom
+   properties and nothing else; src/lcars.css reads them. */
+
+/* ---- The colours ---- */
+
+[data-lcars-theme="slate"] {
+  --lc-bg: #000000;
+  --lc-shade-2: #4d5266;
+  --lc-shade-3: #575d73;
+  --lc-shade-4: #656b81;
+  --lc-shade-5: #70748d;
+  --lc-shade-6: #909ebb;
+  --lc-label-1: #2a3040;
+  --lc-label-2: #3a4155;
+  --lc-reading: #57b6e6;
+  --lc-light-salmon: #f7957c;
+  --lc-orange-red: #e9452a;
+  --lc-white: #ffffff;
+  --lc-idle-block: #231f20;
+  --lc-surface: #08090b;
+  --lc-well: #121720;
+  --lc-text: #cfd5e4;
+  --lc-ink: #000000;
+  --lc-shade-1: #31384a;
+  --ring: var(--lc-white);
+}
+
+/* ---- The rules ---- */
+
+/* G1. The screen and every gap are black. */
+[data-lcars-theme="slate"] {
+  --ground: var(--lc-bg);
+}
+/* G2. A frame is grey. Frames side by side take different greys, and the grey says nothing. */
+[data-lcars-theme="slate"] .lc-frame.frame-a {
+  --frame: var(--lc-shade-3);
+}
+[data-lcars-theme="slate"] .lc-frame.frame-b {
+  --frame: var(--lc-shade-6);
+}
+[data-lcars-theme="slate"] .lc-frame.frame-c {
+  --frame: var(--lc-shade-5);
+}
+/* G3. The squares of a bar's strip are greys in a fixed order. */
+[data-lcars-theme="slate"] .lc-keys > i.k-tell {
+  --piece-fill: var(--lc-shade-2);
+}
+[data-lcars-theme="slate"] .lc-keys > i.k-load {
+  --piece-fill: var(--lc-shade-4);
+}
+[data-lcars-theme="slate"] .lc-keys > i.k-wait {
+  --piece-fill: var(--lc-shade-6);
+}
+[data-lcars-theme="slate"] .lc-keys > i.k-generate {
+  --piece-fill: var(--lc-shade-3);
+}
+[data-lcars-theme="slate"] .lc-keys > i.k-link {
+  --piece-fill: var(--lc-shade-5);
+}
+[data-lcars-theme="slate"] .lc-keys > i.k-talk {
+  --piece-fill: var(--lc-shade-4);
+}
+[data-lcars-theme="slate"] .lc-keys > i.k-mission {
+  --piece-fill: var(--lc-shade-2);
+}
+/* G4. The title is grey. It never takes a state colour. */
+[data-lcars-theme="slate"] .lc-rail-title {
+  --piece-ink: var(--lc-shade-5);
+}
+/* G5. The time is the lightest grey. */
+[data-lcars-theme="slate"] .lc-rail-clock {
+  --piece-ink: var(--lc-shade-6);
+}
+/* G6. The date is grey. */
+[data-lcars-theme="slate"] .lc-rail-date {
+  --piece-ink: var(--lc-shade-5);
+}
+/* G7. A header block is the lightest grey with dark words. */
+[data-lcars-theme="slate"] .lc-blk.head {
+  --piece-fill: var(--lc-shade-6);
+  --piece-ink: var(--lc-ink);
+}
+/* G8. A panel is near black with a thin grey outline. */
+[data-lcars-theme="slate"] .lc-panel {
+  --piece-fill: var(--lc-surface);
+  --piece-edge: var(--lc-shade-2);
+}
+/* G9. Running text in a panel is pale grey. */
+[data-lcars-theme="slate"] {
+  --text: var(--lc-text);
+}
+/* G10. A gauge's empty channel is a dark well. */
+[data-lcars-theme="slate"] .lc-hbar-track,
+[data-lcars-theme="slate"] .lc-scale-track {
+  --piece-fill: var(--lc-well);
+}
+/* G11. A scale's ticks are grey. */
+[data-lcars-theme="slate"] .lc-hbar-ticks,
+[data-lcars-theme="slate"] .lc-scale-rule {
+  --piece-fill: var(--lc-shade-4);
+}
+/* G12. A scale's numbers are grey. */
+[data-lcars-theme="slate"] .lc-hbar-end,
+[data-lcars-theme="slate"] .lc-hbar-labels,
+[data-lcars-theme="slate"] .lc-scale-labels {
+  --piece-ink: var(--lc-shade-5);
+}
+/* G13. The end of a gauge's level has a thin white cap. */
+[data-lcars-theme="slate"] .lc-level {
+  --piece-cap: var(--lc-white);
+}
+/* G14. A lit dot is white. An unlit dot is the ground. */
+[data-lcars-theme="slate"] .lc-dots > i.on {
+  --piece-fill: var(--lc-white);
+}
+/* G20. A label at rest is dark slate with pale words. */
+[data-lcars-theme="slate"] .lc-blk.label:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-normal {
+  --piece-fill: var(--lc-label-1);
+  --piece-ink: var(--lc-text);
+}
+[data-lcars-theme="slate"] .lc-blk.label:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-normal {
+  --piece-fill: var(--lc-label-2);
+  --piece-ink: var(--lc-text);
+}
+/* G21. The label of the row in use is blue with dark words, like the row's value. */
+[data-lcars-theme="slate"] .lc-blk.label.t-active {
+  --piece-fill: var(--lc-reading);
+  --piece-ink: var(--lc-ink);
+}
+/* G22. The label of a row with a warning is salmon with dark words, like the row's value. */
+[data-lcars-theme="slate"] .lc-blk.label:is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+  --piece-ink: var(--lc-ink);
+}
+/* G23. The label of a row in crisis is orange-red with dark words, like the row's value. */
+[data-lcars-theme="slate"] .lc-blk.label:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+  --piece-ink: var(--lc-ink);
+}
+/* G24. The label of a row that waits on a person is hollow: the ground inside a white outline, with white words. */
+[data-lcars-theme="slate"] .lc-blk.label.t-await {
+  --piece-fill: var(--lc-bg);
+  --piece-ink: var(--lc-white);
+  --piece-edge: var(--lc-white);
+}
+/* G25. The label of a row that is off keeps its slate and its words go the lightest grey, 4.9 to 1. */
+[data-lcars-theme="slate"] .lc-blk.label:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-idle {
+  --piece-fill: var(--lc-label-1);
+  --piece-ink: var(--lc-shade-6);
+}
+[data-lcars-theme="slate"] .lc-blk.label:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-idle {
+  --piece-fill: var(--lc-label-2);
+  --piece-ink: var(--lc-shade-6);
+}
+/* G30. A value at rest is a grey block with dark words. */
+[data-lcars-theme="slate"] .lc-blk.value:not(.shade-1, .shade-2, .shade-4, .shade-5, .shade-7, .shade-8, .shade-10, .shade-11).t-normal {
+  --piece-fill: var(--lc-shade-6);
+  --piece-ink: var(--lc-ink);
+}
+[data-lcars-theme="slate"] .lc-blk.value:is(.shade-1, .shade-4, .shade-7, .shade-10).t-normal {
+  --piece-fill: var(--lc-shade-5);
+  --piece-ink: var(--lc-ink);
+}
+[data-lcars-theme="slate"] .lc-blk.value:is(.shade-2, .shade-5, .shade-8, .shade-11).t-normal {
+  --piece-fill: var(--lc-shade-4);
+  --piece-ink: var(--lc-ink);
+}
+/* G31. The value of the row in use is blue with dark words. */
+[data-lcars-theme="slate"] .lc-blk.value.t-active {
+  --piece-fill: var(--lc-reading);
+  --piece-ink: var(--lc-ink);
+}
+/* G32. A value with a warning is salmon with dark words. */
+[data-lcars-theme="slate"] .lc-blk.value:is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+  --piece-ink: var(--lc-ink);
+}
+/* G33. A value in crisis is orange-red with dark words. */
+[data-lcars-theme="slate"] .lc-blk.value:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+  --piece-ink: var(--lc-ink);
+}
+/* G34. A value that waits on a person is hollow: the ground inside a white outline, with white words. */
+[data-lcars-theme="slate"] .lc-blk.value.t-await {
+  --piece-fill: var(--lc-bg);
+  --piece-ink: var(--lc-white);
+  --piece-edge: var(--lc-white);
+}
+/* G35. A value block that is off is the near-black of an unlit cell, with words in the lightest grey, 6.1 to 1. */
+[data-lcars-theme="slate"] .lc-blk.value.t-idle {
+  --piece-fill: var(--lc-idle-block);
+  --piece-ink: var(--lc-shade-6);
+}
+/* G40. A line of words is blue while all is well. */
+[data-lcars-theme="slate"] .lc-line:is(.t-normal, .t-active) {
+  --piece-ink: var(--lc-reading);
+}
+/* G41. A line of words with a warning is salmon. */
+[data-lcars-theme="slate"] .lc-line:is(.t-concern, .t-warning) {
+  --piece-ink: var(--lc-light-salmon);
+}
+/* G42. A line of words in crisis is orange-red. */
+[data-lcars-theme="slate"] .lc-line:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--lc-orange-red);
+}
+/* G43. A line of words that waits on a person is white. */
+[data-lcars-theme="slate"] .lc-line.t-await {
+  --piece-ink: var(--lc-white);
+}
+/* G44. A line of words that is off is the fifth grey, 4.6 to 1, and so is any other word on the ground about what is off. A mark, a line and a level that are off stay dark. */
+[data-lcars-theme="slate"] .lc-line.t-idle {
+  --piece-ink: var(--lc-shade-5);
+}
+/* G50. A gauge's level is blue while it is in range. */
+[data-lcars-theme="slate"] .lc-level:is(.t-normal, .t-active) {
+  --piece-fill: var(--lc-reading);
+}
+/* G51. A gauge's level with a warning is salmon. */
+[data-lcars-theme="slate"] .lc-level:is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+}
+/* G52. A gauge's level in crisis is orange-red. */
+[data-lcars-theme="slate"] .lc-level:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+}
+/* G53. A level that waits on a person is white. No screen draws one today. */
+[data-lcars-theme="slate"] .lc-level.t-await {
+  --piece-fill: var(--lc-white);
+}
+/* G54. A gauge with no reading has a dark grey level. */
+[data-lcars-theme="slate"] .lc-level.t-idle {
+  --piece-fill: var(--lc-shade-2);
+}
+/* G60. A readout's state square is grey while there is nothing to say. */
+[data-lcars-theme="slate"] .lc-gauge-readout > i:is(.t-normal, .t-idle),
+[data-lcars-theme="slate"] .lc-scale-readout > i:is(.t-normal, .t-idle) {
+  --piece-fill: var(--lc-shade-4);
+}
+/* G61. A readout's state square is blue for the row in use. */
+[data-lcars-theme="slate"] .lc-gauge-readout > i.t-active,
+[data-lcars-theme="slate"] .lc-scale-readout > i.t-active {
+  --piece-fill: var(--lc-reading);
+}
+/* G62. A readout's state square with a warning is salmon. */
+[data-lcars-theme="slate"] .lc-gauge-readout > i:is(.t-concern, .t-warning),
+[data-lcars-theme="slate"] .lc-scale-readout > i:is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+}
+/* G63. A readout's state square in crisis is orange-red. */
+[data-lcars-theme="slate"] .lc-gauge-readout > i:is(.t-serious, .t-crisis),
+[data-lcars-theme="slate"] .lc-scale-readout > i:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+}
+/* G64. A readout's state square that waits on a person is white. */
+[data-lcars-theme="slate"] .lc-gauge-readout > i.t-await,
+[data-lcars-theme="slate"] .lc-scale-readout > i.t-await {
+  --piece-fill: var(--lc-white);
+}
+/* G70. The block that names a gauge is grey with dark words. A gauge does not wait on a person, so waiting leaves it grey. */
+[data-lcars-theme="slate"] .lc-blk.gauge-head:is(.t-normal, .t-await) {
+  --piece-fill: var(--lc-shade-4);
+  --piece-ink: var(--lc-ink);
+}
+/* G71. The block that names a gauge with a warning is salmon with dark words. */
+[data-lcars-theme="slate"] .lc-blk.gauge-head:is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+  --piece-ink: var(--lc-ink);
+}
+/* G72. The block that names a gauge in crisis is orange-red with dark words. */
+[data-lcars-theme="slate"] .lc-blk.gauge-head:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+  --piece-ink: var(--lc-ink);
+}
+/* G80. The mark on a bar where its warning range begins is salmon, at all times. */
+[data-lcars-theme="slate"] .lc-mark:is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+}
+/* G81. The mark beside a scale where its crisis range lies is orange-red, at all times. */
+[data-lcars-theme="slate"] .lc-mark:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+}
+/* K1. The words in a bar are dark on the bar's grey. */
+[data-lcars-theme="slate"] .lc-cap {
+  --piece-ink: var(--lc-ink);
+}
+/* K2. Small print beside a line of words is grey. */
+[data-lcars-theme="slate"] .lc-notes {
+  --piece-ink: var(--lc-shade-5);
+}
+/* K3. A lamp is its frame's own grey, whatever its source does. This theme lights nothing. */
+[data-lcars-theme="slate"] .lc-seg.lamp {
+  --piece-fill: var(--frame);
+}
+/* K4. A block that can be pressed is dark slate with pale words, like a label at rest. */
+[data-lcars-theme="slate"] .lc-blk.lc-key:not(.lw-touch-ring).t-normal {
+  --piece-fill: var(--lc-label-1);
+  --piece-ink: var(--lc-text);
+}
+/* K5. A piece of a bar that can be pressed is its frame's own grey. */
+[data-lcars-theme="slate"] .lc-seg.lc-key {
+  --piece-fill: var(--frame);
+}
+/* K44. A reading in a frame's bottom bar is the frame's own grey with dark words. */
+[data-lcars-theme="slate"] .lc-seg.reading {
+  --piece-fill: var(--frame);
+  --seg-ink: var(--lc-ink);
+}
+/* K45. A block the amount has come up to is the frame's own grey. */
+[data-lcars-theme="slate"] .lc-seg.run.t-normal {
+  --piece-fill: var(--frame);
+  --seg-ink: var(--lc-ink);
+}
+/* K46. A block the amount does not come up to is the darkest grey, with the lightest for its words. */
+[data-lcars-theme="slate"] .lc-seg.run.t-idle {
+  --piece-fill: var(--lc-shade-1);
+  --seg-ink: var(--lc-shade-6);
+}
+/* K6. A boxed figure has white words in a blue outline. */
+[data-lcars-theme="slate"] .lc-readout:is(.t-normal, .t-active) {
+  --piece-ink: var(--lc-white);
+  --piece-edge: var(--lc-reading);
+}
+/* K7. A boxed figure with a warning is salmon, words and outline. */
+[data-lcars-theme="slate"] .lc-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--lc-light-salmon);
+  --piece-edge: var(--lc-light-salmon);
+}
+/* K8. A boxed figure in crisis is orange-red, words and outline. */
+[data-lcars-theme="slate"] .lc-readout:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--lc-orange-red);
+  --piece-edge: var(--lc-orange-red);
+}
+/* K9. A boxed figure that waits on a person is white, words and outline, and its outline is heavier. */
+[data-lcars-theme="slate"] .lc-readout.t-await {
+  --piece-ink: var(--lc-white);
+  --piece-edge: var(--lc-white);
+}
+/* K10. A boxed figure that is off is the fifth grey in a dark outline. */
+[data-lcars-theme="slate"] .lc-readout.t-idle {
+  --piece-ink: var(--lc-shade-5);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K11. The boxed figure over a gauge keeps its pale words and thin grey outline. Its square says the state. */
+[data-lcars-theme="slate"] .lc-gauge-readout {
+  --piece-ink: var(--lc-text);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K32. The boxed figure under a zone scale has pale words in a thin grey outline while there is nothing to say, and while it waits on a person: its square says that. */
+[data-lcars-theme="slate"] .lc-scale-readout:is(.t-normal, .t-await) {
+  --piece-ink: var(--lc-text);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K33. For the scale in use its words are blue. The figure is what is read from across a room, so it says the state itself, as its square does. */
+[data-lcars-theme="slate"] .lc-scale-readout.t-active {
+  --piece-ink: var(--lc-reading);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K34. With a warning its words are salmon. */
+[data-lcars-theme="slate"] .lc-scale-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--lc-light-salmon);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K35. In crisis its words are orange-red. */
+[data-lcars-theme="slate"] .lc-scale-readout:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--lc-orange-red);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K36. One that is off has words of the fifth grey, like other words about what is off. */
+[data-lcars-theme="slate"] .lc-scale-readout.t-idle {
+  --piece-ink: var(--lc-shade-5);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K37. A second set of data in a drawing is dark slate, the first of a label's two. */
+[data-lcars-theme="slate"] .lc-blk.series {
+  --piece-fill: var(--lc-label-1);
+}
+/* K38. A plate (the header of a table's column, a block of a widget's own frame) is dark slate with pale words, like a label at rest. */
+[data-lcars-theme="slate"] .lc-blk.plate:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-normal {
+  --piece-fill: var(--lc-label-1);
+  --piece-ink: var(--lc-text);
+}
+[data-lcars-theme="slate"] .lc-blk.plate:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-normal {
+  --piece-fill: var(--lc-label-2);
+  --piece-ink: var(--lc-text);
+}
+/* K39. A plate for what is in use is blue with dark words, like a label. */
+[data-lcars-theme="slate"] .lc-blk.plate.t-active {
+  --piece-fill: var(--lc-reading);
+  --piece-ink: var(--lc-ink);
+}
+/* K40. A plate for something with a warning is salmon with dark words, like a label. */
+[data-lcars-theme="slate"] .lc-blk.plate:is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+  --piece-ink: var(--lc-ink);
+}
+/* K41. A plate for something in crisis is orange-red with dark words, like a label. */
+[data-lcars-theme="slate"] .lc-blk.plate:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+  --piece-ink: var(--lc-ink);
+}
+/* K42. A plate for something that waits on a person is hollow, like a label: the ground inside a white outline, with white words. */
+[data-lcars-theme="slate"] .lc-blk.plate.t-await {
+  --piece-fill: var(--lc-bg);
+  --piece-ink: var(--lc-white);
+  --piece-edge: var(--lc-white);
+}
+/* K43. A plate for something that is off keeps its slate and its words go the lightest grey, like a label. */
+[data-lcars-theme="slate"] .lc-blk.plate:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-idle {
+  --piece-fill: var(--lc-label-1);
+  --piece-ink: var(--lc-shade-6);
+}
+[data-lcars-theme="slate"] .lc-blk.plate:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-idle {
+  --piece-fill: var(--lc-label-2);
+  --piece-ink: var(--lc-shade-6);
+}
+/* K12. The second figure at a gauge's foot is the lightest grey in a thin grey outline. */
+[data-lcars-theme="slate"] .lc-gauge-foot {
+  --piece-ink: var(--lc-shade-6);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K14. The key that is chosen is blue with dark words, like the label of the row in use. */
+[data-lcars-theme="slate"] .lc-blk.lc-key:not(.lw-touch-ring).t-active {
+  --piece-fill: var(--lc-reading);
+  --piece-ink: var(--lc-ink);
+}
+/* K47. The ring round a mark on a map that can be touched is the fourth grey: a dark key would be lost on the map. */
+[data-lcars-theme="slate"] .lc-blk.lw-touch-ring.t-normal {
+  --piece-fill: var(--lc-shade-4);
+}
+/* K48. It is blue for the moment after it is touched, as the key that is chosen is. */
+[data-lcars-theme="slate"] .lc-blk.lw-touch-ring.t-active {
+  --piece-fill: var(--lc-reading);
+}
+/* K15. A key about something with a warning is salmon with dark words, like its label (G22). */
+[data-lcars-theme="slate"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-concern, .t-warning) {
+  --piece-fill: var(--lc-light-salmon);
+  --piece-ink: var(--lc-ink);
+}
+/* K16. A key about something in crisis is orange-red with dark words, like its label (G23). */
+[data-lcars-theme="slate"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-serious, .t-crisis) {
+  --piece-fill: var(--lc-orange-red);
+  --piece-ink: var(--lc-ink);
+}
+/* K17. A key that waits on a person is hollow: the ground inside a white outline, with white words. */
+[data-lcars-theme="slate"] .lc-blk.lc-key:not(.lw-touch-ring).t-await {
+  --piece-fill: var(--lc-bg);
+  --piece-ink: var(--lc-white);
+  --piece-edge: var(--lc-white);
+}
+/* K18. A key that cannot be pressed now keeps its slate and its words go the lightest grey, like a label that is off (G25). */
+[data-lcars-theme="slate"] .lc-blk.lc-key:not(.lw-touch-ring).t-idle {
+  --piece-fill: var(--lc-label-1);
+  --piece-ink: var(--lc-shade-6);
+}
+/* K13. The block that names a gauge stays grey for a gauge in use and for one with no reading. */
+[data-lcars-theme="slate"] .lc-blk.gauge-head:is(.t-active, .t-idle) {
+  --piece-fill: var(--lc-shade-4);
+  --piece-ink: var(--lc-ink);
+}
+
+/* ---- For what is drawn with lines and words (ROLES in src/pieces.ts) ---- */
+
+[data-lcars-theme="slate"] {
+  --panel-fill: var(--lc-surface);
+  --panel-edge: var(--lc-shade-2);
+  --track: var(--lc-well);
+  --grid: var(--lc-shade-2);
+  --guide: var(--lc-shade-3);
+  --tick: var(--lc-shade-4);
+  --leader: var(--lc-shade-5);
+  --edge: var(--lc-shade-6);
+  --vacant: var(--lc-shade-1);
+  --bright: var(--lc-white);
+  --figure: var(--lc-shade-6);
+  --heading: var(--lc-shade-5);
+  --reading: var(--lc-reading);
+  --note: var(--lc-shade-5);
+  --aside: var(--lc-shade-6);
+  --open-words: var(--lc-shade-6);
+  --off-words: var(--lc-shade-5);
+  --dark-words: var(--lc-ink);
+  --state: var(--lc-reading);
+  --state-words: var(--lc-reading);
+}
+[data-lcars-theme="slate"] .t-normal {
+  --state: var(--lc-reading);
+  --state-words: var(--lc-reading);
+}
+[data-lcars-theme="slate"] .t-active {
+  --state: var(--lc-reading);
+  --state-words: var(--lc-reading);
+}
+[data-lcars-theme="slate"] :is(.t-concern, .t-warning) {
+  --state: var(--lc-light-salmon);
+  --state-words: var(--lc-light-salmon);
+}
+[data-lcars-theme="slate"] :is(.t-serious, .t-crisis) {
+  --state: var(--lc-orange-red);
+  --state-words: var(--lc-orange-red);
+}
+[data-lcars-theme="slate"] .t-await {
+  --state: var(--lc-white);
+  --state-words: var(--lc-white);
+}
+[data-lcars-theme="slate"] .t-idle {
+  --state: var(--lc-shade-2);
+  --state-words: var(--lc-shade-5);
+}

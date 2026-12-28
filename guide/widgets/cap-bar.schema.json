@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cap bar",
+  "description": "A title bar with round end caps that heads a part of a frame's body.",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 36, "description": "The name of what is under the bar. Best under 16 characters." },
+    "tag": { "type": "string", "maxLength": 10, "description": "A code or one short word inside the bar." },
+    "titleAt": { "enum": ["start", "end"] },
+    "caps": { "enum": ["both", "start", "end", "none"] }
+  }
+}

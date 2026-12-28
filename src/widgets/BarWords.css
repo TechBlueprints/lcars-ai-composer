@@ -1,0 +1,13 @@
+/* A caption that is drawn smaller, or on two lines, where its bar is too
+   short for it (BarWords.tsx, fit.ts) */
+.lw-bar-words {
+  flex: 0 1 auto;
+  align-self: center;
+  min-width: 0;
+  overflow: clip visible;
+}
+.lw-bar-words > .lw-fit {
+  display: block;
+  width: max-content;
+  font-size: calc(1em * var(--fit, 1));
+}

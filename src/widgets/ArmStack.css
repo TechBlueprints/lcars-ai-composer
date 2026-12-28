@@ -1,0 +1,39 @@
+/* Arm stack (ArmStack.tsx). The blocks are the frame's own arm blocks; only
+   the figure beside one is drawn here. Measured on the designer's still in
+   the classic colours: the figure's row is one block high, the figure 1.6
+   blocks wide for two digits, the block that closes it 2.3 blocks wide. */
+
+.lw-armfig {
+  display: flex;
+  align-items: stretch;
+  gap: var(--g);
+  min-width: 0;
+}
+.lw-armfig-n {
+  flex: 0 0 auto;
+  /* Capitals as tall as the row: the face's capitals are 0.86 em */
+  font-size: calc(var(--m) / 0.86);
+  line-height: var(--m);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--figure);
+  transform: translateY(-0.075em);
+}
+.lw-armfig-note {
+  /* 2.3 blocks wide, or as wide as its words need */
+  flex: 0 1 auto;
+  min-width: min(100%, calc(var(--m) * 2.3));
+  font-size: calc(2.3vh * var(--fit, 1));
+}
+
+/* A block's name, fitted to the arm: it stands where the theme sets a
+   block's words, and is drawn smaller, then on lines (fit.ts); it is never cut */
+.lw-arm-label {
+  display: flex;
+  justify-content: inherit;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-arm-label > .lw-fit { flex: 0 0 auto; white-space: nowrap; }

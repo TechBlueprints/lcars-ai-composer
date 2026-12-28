@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Big figure",
+  "description": "One number drawn large, with its unit, what it counts, and segment blocks that fill as it rises.",
+  "type": "object",
+  "required": ["value"],
+  "additionalProperties": false,
+  "properties": {
+    "value": { "type": "string", "maxLength": 5, "description": "The number as it is to be read. Digits, with at most one point or colon. Empty draws two dashes." },
+    "unit": { "type": "string", "maxLength": 4, "description": "The unit or a code, in the small block." },
+    "label": { "type": "string", "maxLength": 32, "description": "What the number counts. Best under 16 characters." },
+    "level": { "type": "number", "minimum": 0, "maximum": 1, "description": "How full. Leave out when the number has no scale." },
+    "segments": { "type": "integer", "minimum": 2, "maximum": 8 },
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Step slider",
+  "description": "A bar set in steps: ticks at each step, filled from its start up to a round knob.",
+  "type": "object",
+  "required": ["steps", "at"],
+  "additionalProperties": false,
+  "properties": {
+    "steps": { "type": "integer", "minimum": 2, "maximum": 13, "description": "How many places the knob can stand at." },
+    "at": { "type": "integer", "minimum": 0, "maximum": 12, "description": "The place it stands at, counted from 0; less than steps." },
+    "label": { "type": "string", "maxLength": 16, "description": "What it sets. Best under 10 characters." },
+    "value": { "type": "string", "maxLength": 6, "description": "Where it stands, as read." },
+    "disabled": { "type": "boolean" },
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] }
+  }
+}

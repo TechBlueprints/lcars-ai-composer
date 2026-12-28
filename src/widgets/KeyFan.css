@@ -1,0 +1,78 @@
+/* Key fan (KeyFan.tsx). The part works out every slice in pixels and
+   takes its fill and ink from a block (blockPaint.tsx); the dial is thin
+   lines in the greys; the reading in the middle is a reading. */
+
+.lw-fan { min-height: 0; }
+.lw-fan-room {
+  position: relative;
+  height: 100%;
+}
+.lw-fan-room > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.lw-fan-slice > text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.lw-fan-slice.pick { cursor: pointer; }
+.lw-fan-slice.pick:active { filter: brightness(1.45); }
+.lw-fan-slice:focus { outline: none; }
+.lw-fan-slice:focus-visible > path:first-child {
+  stroke: var(--ring);
+  stroke-width: 0.3vh;
+}
+.lw-fan-dial {
+  fill: none;
+  stroke: var(--guide);
+}
+.lw-fan-centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6vh;
+  justify-items: center;
+  transform: translate(-50%, -50%);
+}
+.lw-fan-value {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-size: calc(5vh * var(--fit, 1));
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--reading);
+}
+.lw-fan-value > .lw-fit { flex: none; }
+.lw-fan-centre:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) .lw-fan-value { color: var(--state-words); }
+.lw-fan-centre.t-idle .lw-fan-value { color: var(--state-words); }
+.lw-fan-label {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-size: calc(1.7vh * var(--fit, 1));
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--note);
+}
+.lw-fan-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 1.9vh;
+  line-height: 1.2;
+  color: var(--note);
+}
+.lw-fan-none {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 2.3vh;
+  color: var(--note);
+}

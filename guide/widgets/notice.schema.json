@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Notice",
+  "description": "A message cut into whatever is behind it: what it is, large; a rule; who says so, where or until when, smaller; a ring with a sign beside them.",
+  "type": "object",
+  "required": ["title", "state"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 28, "description": "What is the matter, in two or three words." },
+    "detail": { "type": "string", "minLength": 1, "maxLength": 44, "description": "Who says so, where, or until when: about twice as many characters as the title. Leave out for words that need no more said." },
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "How bad it is. crisis only for danger, or something lost: in some looks it takes every colour but red off the screen. warning for what is worth acting on today. await: a person has to decide. normal for news." },
+    "mark": { "type": "string", "maxLength": 3, "description": "Up to three characters for the ring, such as a count. Leave out for the sign its state gives it (! ? i); empty for no ring." }
+  }
+}

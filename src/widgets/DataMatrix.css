@@ -1,0 +1,28 @@
+/* Data matrix (DataMatrix.tsx). Measured on the designer's stills: a cell
+   is 0.75 by 0.33 of a block at a pitch of 0.95 by 0.43 to 0.5, so two
+   lines of cells stand in one row and the gaps are a quarter of a cell. */
+
+.lw-matrix {
+  display: grid;
+  grid-auto-rows: calc((var(--m) - var(--g) * 0.5) / 2);
+  gap: calc(var(--g) * 0.5);
+  align-content: start;
+}
+.lw-matrix.lines-1 {
+  grid-auto-rows: var(--m);
+  gap: var(--g) calc(var(--g) * 0.5);
+}
+.lw-matrix > .lc-blk {
+  padding: 0 min(0.5vh, 10%) 0.1em;
+  font-size: calc(2.3vh * var(--fit, 1));
+}
+/* Room for the cap one theme cuts into a cell that is in use */
+.lw-matrix > .lc-blk.t-active { padding-left: min(1vh, 40%); }
+.lw-matrix.lines-1 > .lc-blk.t-active { padding-left: min(1.5vh, 40%); }
+/* Two lines to a row: the codes are small print, as the designers' are */
+.lw-matrix.lines-2 > .lc-blk {
+  font-size: calc(min(1.5vh, var(--m) * 0.36) * var(--fit, 1));
+  letter-spacing: 0.04em;
+}
+.lw-matrix > .lw-matrix-none { grid-column: 1 / -1; justify-content: flex-start; }
+

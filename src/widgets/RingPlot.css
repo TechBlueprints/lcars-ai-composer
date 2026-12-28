@@ -1,0 +1,100 @@
+/* Ring plot (RingPlot.tsx). The part works out every place in pixels.
+   The cells take a block's colour (blockColour.tsx); past the limit they
+   take a state's; rings, spokes and boxes are thin lines in the greys.
+
+   Measured on the designers' flat sheet in the purple colours, with the
+   longest stack's end as 1: the ring the stacks stand on is at 0.6, the
+   inward stacks end at 0.36; a cell is 0.05 deep; a name's box 0.12 high. */
+
+.lw-rp { min-height: 0; }
+.lw-rp-room {
+  position: relative;
+  height: 100%;
+}
+.lw-rp-room > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.lw-rp-line {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 0.18vh;
+}
+.lw-rp-cell { fill: var(--lw-cell, var(--reading)); }
+.lw-rp-second { fill: var(--lw-second, var(--leader)); }
+.lw-rp-over { fill: var(--state); }
+.lw-rp-word {
+  fill: var(--note);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lw-rp-spoke {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 0.2vh;
+}
+.lw-rp-spoke[class*="t-"] {
+  stroke: var(--state);
+  stroke-width: 0.3vh;
+}
+.lw-rp-pointer { fill: var(--bright); }
+.lw-rp-name {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 2.8vh;
+  padding: 0 0.7vh 0.1em;
+  transform: translateY(-50%);
+  font-size: calc(1.8vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--ground);
+  box-shadow: inset 0 0 0 0.2vh var(--tick);
+}
+.lw-rp-name.left { justify-content: flex-end; }
+.lw-rp-name[class*="t-"] {
+  color: var(--state-words);
+  box-shadow: inset 0 0 0 0.25vh var(--state);
+}
+.lw-rp-name > .lw-fit { flex: none; }
+.lw-rp-centre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5vh;
+  justify-items: center;
+  transform: translate(-50%, -50%);
+}
+.lw-rp-value {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--reading);
+}
+.lw-rp-value > .lw-fit { flex: none; }
+.lw-rp-centre:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) .lw-rp-value { color: var(--state-words); }
+.lw-rp-centre.t-idle .lw-rp-value { color: var(--state-words); }
+.lw-rp-label {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-size: calc(1.6vh * var(--fit, 1));
+  line-height: 1.1;
+  text-align: center;
+  color: var(--note);
+}
+.lw-rp-centre.t-idle .lw-rp-label { color: var(--state-words); }
+.lw-rp-none {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 2.3vh;
+  color: var(--note);
+}

@@ -1,0 +1,100 @@
+/* Big figure (BigFigure.tsx). Measured on the designer's still in the grey
+   look: the numeral is as tall as its segment blocks; a segment is 0.45 of
+   its height wide and they stand 0.69 of it apart; up to four. On a filmed
+   slab in the first season's blue the small block beside the numeral is
+   0.43 of its height, level with its top. */
+
+.lw-bigfig {
+  display: flex;
+  align-items: stretch;
+  gap: min(calc(var(--h) * 0.14), 4%);
+  height: var(--h);
+  min-width: 0;
+}
+.lw-bigfig-n {
+  /* The figure comes first: the segments and the words give way */
+  flex: 0 0 auto;
+  max-width: 62%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: clip visible;
+  /* Capitals as tall as the widget: the face's capitals are 0.86 em */
+  font-size: calc(var(--h) / 0.86);
+  line-height: var(--h);
+  letter-spacing: 0.01em;
+  color: var(--figure);
+}
+.lw-bigfig:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) > .lw-bigfig-n { color: var(--state-words); }
+.lw-bigfig.t-idle > .lw-bigfig-n { color: var(--state-words); }
+.lw-bigfig-n > .lw-fit {
+  flex: 0 0 auto;
+  font-size: calc(1em * var(--fit, 1));
+  transform: translateY(-0.075em);
+}
+/* With segments beside it, a long one leaves them room */
+.lw-bigfig.scaled > .lw-bigfig-n { max-width: 46%; }
+.lw-bigfig-side {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: min(calc(var(--h) * 0.6), 28%);
+  max-width: min(42%, 24vh);
+}
+/* One row high: the unit and the line stand side by side */
+.lw-bigfig.one > .lw-bigfig-side {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8vh;
+  max-width: 55%;
+}
+.lw-bigfig-unit {
+  flex: 0 0 auto;
+  height: calc(var(--h) * 0.43);
+  min-height: 2.4vh;
+  min-width: min(calc(var(--h) * 0.6), 100%);
+  max-width: 100%;
+  font-size: calc(min(2.3vh, var(--h) * 0.3) * var(--fit, 1));
+}
+.lw-bigfig.one .lw-bigfig-unit {
+  height: calc(var(--h) * 0.7);
+  min-width: 3.4vh;
+  max-width: 50%;
+  font-size: calc(2vh * var(--fit, 1));
+}
+/* With no line beside it the unit has the side to itself: half of a box
+   that is only as wide as the unit makes it left a four-letter unit no room */
+.lw-bigfig.one .lw-bigfig-unit:only-child { max-width: 100%; }
+/* What it counts: small print on the ground, on as many lines as it needs,
+   and smaller where those are higher than the room (fit.ts) */
+.lw-bigfig-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: calc(2vh * var(--fit, 1));
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+.lw-bigfig.one .lw-bigfig-label {
+  font-size: calc(1.8vh * var(--fit, 1));
+}
+/* --n segments with a gap between every two. In little room both give way
+   alike, so the row keeps its look and stays in the frame. */
+.lw-bigfig-segs {
+  --parts: calc(0.65 * var(--n) - 0.2);
+  flex: 0 100 calc(var(--h) * var(--parts));
+  display: flex;
+  justify-content: space-between;
+  margin-left: auto;
+  min-width: min(calc(0.8vh * var(--n)), 18%);
+}
+.lw-bigfig-segs > i {
+  flex: 0 0 auto;
+  width: calc(100% * 0.45 / var(--parts));
+  min-width: 0;
+  padding: 0;
+}
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Condition band",
+  "description": "A band across a frame that states one condition the whole screen is under, with ticks that spread from its words to both ends.",
+  "type": "object",
+  "required": ["text", "state"],
+  "additionalProperties": false,
+  "properties": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 32, "description": "The condition, in two to four words, as a state and not a sentence: STORM WARNING, QUIET HOURS. Drawn in capitals." },
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "How grave the condition is. alert only for a real emergency, danger to people now: in some looks it turns the whole screen red and warnings cannot be told apart. serious or caution for anything less. await for something a person must do." },
+    "ticks": { "enum": ["spread", "still", "none"], "description": "spread: the ticks run out from the words and start again, for a condition that is live now (default). still: all shown, nothing moves, for one that simply holds. none: words only." },
+    "progress": { "type": "number", "minimum": 0, "maximum": 1, "description": "How far along, 0 to 1. Given, the ticks do not cycle: they stand filled to this share of the way to each end." },
+    "at": { "enum": ["centre", "start"], "description": "Where the words stand. Default centre. At the start, all the ticks run one way." },
+    "about": { "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"], "description": "What the condition is about, where that is not what its frame is about." }
+  }
+}

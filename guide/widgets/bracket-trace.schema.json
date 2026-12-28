@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bracket traces",
+  "description": "One to four readings, each drawn as a trace in a window between two brackets, with a scale on the left bracket and a block under the window that names it.",
+  "type": "object",
+  "required": ["traces"],
+  "additionalProperties": false,
+  "properties": {
+    "empty": { "type": "string", "minLength": 1, "maxLength": 16, "description": "What a window with no values says, and what the one window says when there are no traces. Default NO DATA." },
+    "traces": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "The windows, left to right. Three is the most that reads well in a frame narrower than the screen's half.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "values", "scale"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 32, "description": "What is measured, in the block under the window. Drawn in capitals; best under 14 characters when three or four stand in a row." },
+          "figure": { "type": "string", "minLength": 1, "maxLength": 10, "description": "The reading now, with its unit, in small print at the window's top right: 14 MPH." },
+          "kind": { "enum": ["burst", "bars", "line"], "description": "burst (default): each value is a size, drawn up and down from a centre line. bars: each value is a bar standing on the foot of the scale. line: one line through the values." },
+          "values": { "type": "array", "maxItems": 480, "items": { "type": "number" }, "description": "The readings, oldest first, evenly spaced in time. More than 96 are gathered into 96. None: the window says so." },
+          "scale": {
+            "type": "object",
+            "required": ["min", "max"],
+            "additionalProperties": false,
+            "properties": {
+              "min": { "type": "number", "description": "The foot of the scale (for a burst, the centre line)." },
+              "max": { "type": "number", "description": "The top of the scale. Greater than min. A value beyond the scale is drawn at its end." },
+              "steps": { "type": "integer", "minimum": 1, "maximum": 8, "description": "How many equal steps the numerals mark. Default 4. A low window shows fewer, at even levels." }
+            }
+          },
+          "span": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number", "minimum": 0, "maximum": 1 },
+            "description": "The part of the trace the brackets stand round, as two shares of its length, [0.25, 0.6]. Leave out to bracket the whole trace."
+          },
+          "limits": {
+            "type": "array",
+            "maxItems": 4,
+            "description": "Ranges of the scale that are a state. The left bracket's strip shows them at all times, and the trace is that state's colour wherever it is inside one.",
+            "items": {
+              "type": "object",
+              "required": ["level", "state"],
+              "additionalProperties": false,
+              "properties": {
+                "level": { "type": "number", "description": "Where on the scale the range begins." },
+                "state": { "enum": ["concern", "warning", "serious", "crisis"] },
+                "side": { "enum": ["above", "below"], "description": "Which side of the level is in the range. Default above. A burst has no below." }
+              }
+            }
+          },
+          "pointer": { "type": "number", "description": "A level a small pointer stands at beside the left bracket: the reading now, or a target." },
+          "rings": { "type": "array", "maxItems": 3, "items": { "type": "integer", "minimum": 0 }, "description": "Which values (counted from 0) to draw a ring round." },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "The state of the whole reading: it colours the trace outside any range, the figure and the name block." }
+        }
+      }
+    }
+  }
+}

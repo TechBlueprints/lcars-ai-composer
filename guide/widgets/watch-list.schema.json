@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watch list",
+  "description": "Things being watched, one to a row: a name in a half pill, a status in words, and a lamp that is filled while the thing is in play. Rows of one kind stand together as a group.",
+  "type": "object",
+  "required": ["groups"],
+  "additionalProperties": false,
+  "properties": {
+    "columns": { "type": "integer", "minimum": 1, "maximum": 3, "description": "The most columns the list may split into when it is longer than its room. Default 1." },
+    "empty": { "type": "string", "maxLength": 16, "description": "What an empty list says. Default NONE." },
+    "groups": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "One group for each kind of thing, in the order they are read.",
+      "items": {
+        "type": "object",
+        "required": ["items"],
+        "additionalProperties": false,
+        "properties": {
+          "about": {
+            "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"],
+            "description": "What this kind of thing is about, where that is not what its frame is about. A colour theme gives each its own colour."
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["id", "name"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+                "name": { "type": "string", "minLength": 1, "maxLength": 18, "description": "What is watched: one or two words. Drawn in capitals." },
+                "status": { "type": "string", "maxLength": 28, "description": "What it is doing now: a few words or a figure with its unit." },
+                "on": { "type": "boolean", "description": "True while the thing is running, open, connected or otherwise in play: its lamp is filled. False or left out: its lamp is an outline." },
+                "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "Its level where it is not fine. idle: switched off or absent. await: waiting on a person." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

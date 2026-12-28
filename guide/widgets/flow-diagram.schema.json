@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flow diagram",
+  "description": "A system drawn as its parts in the order things flow, and the lines that join them: tanks, units, blocks and nodes in up to five stages, with small taps along a bus line under them.",
+  "type": "object",
+  "required": [
+    "stages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "stages": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "In the order things flow, left to right.",
+      "items": {
+        "type": "object",
+        "required": [
+          "parts"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "parts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "description": "Side by side in the flow, top to bottom.",
+            "items": {
+              "anyOf": [
+                {
+                  "title": "A part",
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 32
+                    },
+                    "kind": {
+                      "enum": [
+                        "tank",
+                        "unit",
+                        "block"
+                      ],
+                      "description": "tank: it holds something. unit: it works on what passes (a pump, a heater, a filter, a converter). block: anything else (a tap, a load, a room)."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20,
+                      "description": "One to three words."
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24,
+                      "description": "A reading or a state in words, under the part: 62 percent, Running, Fault."
+                    },
+                    "state": {
+                      "enum": [
+                        "normal",
+                        "active",
+                        "concern",
+                        "warning",
+                        "serious",
+                        "crisis",
+                        "idle",
+                        "await"
+                      ],
+                      "description": "Its state. Leave out when it is as it should be."
+                    }
+                  }
+                },
+                {
+                  "title": "A node",
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 32
+                    },
+                    "kind": {
+                      "const": "node",
+                      "description": "node: a small junction or device in the line (a valve, a sensor, a fuse)."
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4,
+                      "description": "A code of one to four characters."
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24,
+                      "description": "A reading or a state in words, under the part: 62 percent, Running, Fault."
+                    },
+                    "state": {
+                      "enum": [
+                        "normal",
+                        "active",
+                        "concern",
+                        "warning",
+                        "serious",
+                        "crisis",
+                        "idle",
+                        "await"
+                      ],
+                      "description": "Its state. Leave out when it is as it should be."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "link": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The lines from this stage to the next. Ignored on the last stage.",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12,
+                "description": "What runs in them, one or two words."
+              },
+              "state": {
+                "enum": [
+                  "normal",
+                  "active",
+                  "concern",
+                  "warning",
+                  "serious",
+                  "crisis",
+                  "idle",
+                  "await"
+                ],
+                "description": "active: flowing now. idle: shut. A trouble state: the fault is in the line itself."
+              }
+            }
+          }
+        }
+      }
+    },
+    "taps": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Small things that hang off the system and are not in its flow: valves, fuses, sensors.",
+      "items": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ],
+            "description": "Its state. Leave out when it is as it should be."
+          }
+        }
+      }
+    },
+    "tapsLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12,
+      "description": "What the taps are, one word."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "What to say when there are no stages. Default NO PARTS."
+    },
+    "about": {
+      "enum": [
+        "generate",
+        "load",
+        "mission",
+        "link",
+        "talk",
+        "tell",
+        "wait"
+      ],
+      "description": "What the diagram is about. Default load."
+    }
+  }
+}

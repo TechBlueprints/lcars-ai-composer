@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lamp keys",
+  "description": "One row of small keys, each with a lamp under it that is filled while the key's thing is on.",
+  "type": "object",
+  "required": [
+    "keys"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "keys": {
+      "type": "array",
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "on"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5,
+            "description": "Its name: one short word, or a letter and a number."
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ],
+            "description": "Only when its thing is not fine: it colours the lamp. idle: the key cannot be used now."
+          }
+        }
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12,
+      "description": "A word in the bar before the keys: what they are."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12,
+      "description": "A word in the bar after the keys."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "What an empty row says. Default NONE."
+    }
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Key tree",
+  "description": "Sources, what they feed and what those feed, as tiers of blocks joined by lines, with a gate in each branch that can be switched.",
+  "type": "object",
+  "required": [
+    "roots"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "roots": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "One or two words, best under 9 characters."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "A reading under its name."
+          },
+          "on": {
+            "type": "boolean",
+            "description": "Given only where the branch can be switched."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ],
+            "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+          },
+          "about": {
+            "enum": [
+              "generate",
+              "load",
+              "mission",
+              "link",
+              "talk",
+              "tell",
+              "wait"
+            ]
+          },
+          "feeds": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "description": "One or two words, best under 9 characters."
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "description": "A reading under its name."
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Given only where the branch can be switched."
+                },
+                "state": {
+                  "enum": [
+                    "normal",
+                    "active",
+                    "concern",
+                    "warning",
+                    "serious",
+                    "crisis",
+                    "idle",
+                    "await"
+                  ],
+                  "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                },
+                "about": {
+                  "enum": [
+                    "generate",
+                    "load",
+                    "mission",
+                    "link",
+                    "talk",
+                    "tell",
+                    "wait"
+                  ]
+                },
+                "feeds": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "label"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16,
+                        "description": "One or two words, best under 9 characters."
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16,
+                        "description": "A reading under its name."
+                      },
+                      "on": {
+                        "type": "boolean",
+                        "description": "Given only where the branch can be switched."
+                      },
+                      "state": {
+                        "enum": [
+                          "normal",
+                          "active",
+                          "concern",
+                          "warning",
+                          "serious",
+                          "crisis",
+                          "idle",
+                          "await"
+                        ],
+                        "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                      },
+                      "about": {
+                        "enum": [
+                          "generate",
+                          "load",
+                          "mission",
+                          "link",
+                          "talk",
+                          "tell",
+                          "wait"
+                        ]
+                      },
+                      "feeds": {
+                        "type": "array",
+                        "maxItems": 8,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "label"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 32
+                            },
+                            "label": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 16,
+                              "description": "One or two words, best under 9 characters."
+                            },
+                            "value": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 16,
+                              "description": "A reading under its name."
+                            },
+                            "on": {
+                              "type": "boolean",
+                              "description": "Given only where the branch can be switched."
+                            },
+                            "state": {
+                              "enum": [
+                                "normal",
+                                "active",
+                                "concern",
+                                "warning",
+                                "serious",
+                                "crisis",
+                                "idle",
+                                "await"
+                              ],
+                              "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                            },
+                            "about": {
+                              "enum": [
+                                "generate",
+                                "load",
+                                "mission",
+                                "link",
+                                "talk",
+                                "tell",
+                                "wait"
+                              ]
+                            }
+                          }
+                        },
+                        "description": "What it feeds, left to right."
+                      }
+                    }
+                  },
+                  "description": "What it feeds, left to right."
+                }
+              }
+            },
+            "description": "What it feeds, left to right."
+          },
+          "above": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "description": "One or two words, best under 9 characters."
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16,
+                  "description": "A reading under its name."
+                },
+                "on": {
+                  "type": "boolean",
+                  "description": "Given only where the branch can be switched."
+                },
+                "state": {
+                  "enum": [
+                    "normal",
+                    "active",
+                    "concern",
+                    "warning",
+                    "serious",
+                    "crisis",
+                    "idle",
+                    "await"
+                  ],
+                  "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                },
+                "about": {
+                  "enum": [
+                    "generate",
+                    "load",
+                    "mission",
+                    "link",
+                    "talk",
+                    "tell",
+                    "wait"
+                  ]
+                },
+                "feeds": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "label"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16,
+                        "description": "One or two words, best under 9 characters."
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16,
+                        "description": "A reading under its name."
+                      },
+                      "on": {
+                        "type": "boolean",
+                        "description": "Given only where the branch can be switched."
+                      },
+                      "state": {
+                        "enum": [
+                          "normal",
+                          "active",
+                          "concern",
+                          "warning",
+                          "serious",
+                          "crisis",
+                          "idle",
+                          "await"
+                        ],
+                        "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                      },
+                      "about": {
+                        "enum": [
+                          "generate",
+                          "load",
+                          "mission",
+                          "link",
+                          "talk",
+                          "tell",
+                          "wait"
+                        ]
+                      },
+                      "feeds": {
+                        "type": "array",
+                        "maxItems": 8,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "label"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 32
+                            },
+                            "label": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 16,
+                              "description": "One or two words, best under 9 characters."
+                            },
+                            "value": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 16,
+                              "description": "A reading under its name."
+                            },
+                            "on": {
+                              "type": "boolean",
+                              "description": "Given only where the branch can be switched."
+                            },
+                            "state": {
+                              "enum": [
+                                "normal",
+                                "active",
+                                "concern",
+                                "warning",
+                                "serious",
+                                "crisis",
+                                "idle",
+                                "await"
+                              ],
+                              "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                            },
+                            "about": {
+                              "enum": [
+                                "generate",
+                                "load",
+                                "mission",
+                                "link",
+                                "talk",
+                                "tell",
+                                "wait"
+                              ]
+                            }
+                          }
+                        },
+                        "description": "What it feeds, left to right."
+                      }
+                    }
+                  },
+                  "description": "What it feeds, left to right."
+                }
+              }
+            },
+            "description": "What it feeds upward: gives a tree with its sources in the middle."
+          }
+        }
+      },
+      "description": "The sources, side by side."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "What it says with no source."
+    }
+  }
+}

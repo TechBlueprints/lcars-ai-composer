@@ -1,0 +1,593 @@
+/* The ice theme.
+
+   Written by `npm run colours:css` from themes/ice.rules.json and
+   tools/colours/ice.json. Change those, not this file. It sets custom
+   properties and nothing else; src/lcars.css reads them. */
+
+/* ---- The colours ---- */
+
+[data-lcars-theme="ice"] {
+  --ic-night: #02030a;
+  --ic-panel: #03050e;
+  --ic-well: #0a1458;
+  --ic-sky: #47bae1;
+  --ic-azure: #3a86f6;
+  --ic-steel: #5590c8;
+  --ic-pale: #6aa6e6;
+  --ic-frost: #8ed2ed;
+  --ic-deep: #0325d3;
+  --ic-salmon: #e09268;
+  --ic-ink: #010538;
+  --ic-text: #d2ecf4;
+  --ic-title: #5a96cc;
+  --lc-shade-2: #1c3a6e;
+  --lc-shade-4: #3a6ea8;
+  --ic-cyan: #12b4f2;
+  --ic-white: #e4f6fb;
+  --ic-gold: #e3ac2e;
+  --ic-red: #b80c1a;
+  --ic-red-words: #ee5548;
+  --ic-cream: #f2f8c4;
+  --ic-off: #1a212c;
+  --ic-off-words: #8492a0;
+  --lc-shade-1: #12274c;
+  --lc-shade-3: #2b5488;
+  --ring: var(--ic-white);
+}
+
+/* ---- The rules ---- */
+
+/* I1. The screen and every gap are black. */
+[data-lcars-theme="ice"] {
+  --ground: var(--ic-night);
+}
+/* I2. Every piece of every frame is one light blue: corners, bars and the solid arm. */
+[data-lcars-theme="ice"] .lc-frame {
+  --frame: var(--ic-sky);
+}
+/* I3. The squares of a bar's strip are blues in a fixed order, closed by one salmon square. They say nothing and never change. A bar's short end piece with nothing in it is salmon too. */
+[data-lcars-theme="ice"] .lc-keys > i.k-tell {
+  --piece-fill: var(--ic-azure);
+}
+[data-lcars-theme="ice"] .lc-keys > i.k-load {
+  --piece-fill: var(--ic-pale);
+}
+[data-lcars-theme="ice"] .lc-keys > i.k-wait {
+  --piece-fill: var(--ic-deep);
+}
+[data-lcars-theme="ice"] .lc-keys > i.k-generate {
+  --piece-fill: var(--ic-steel);
+}
+[data-lcars-theme="ice"] .lc-keys > i.k-link {
+  --piece-fill: var(--ic-frost);
+}
+[data-lcars-theme="ice"] .lc-keys > i.k-talk {
+  --piece-fill: var(--ic-azure);
+}
+[data-lcars-theme="ice"] .lc-keys > i.k-mission {
+  --piece-fill: var(--ic-salmon);
+}
+/* I4. The title is steel blue words on the ground. It never takes a state colour. */
+[data-lcars-theme="ice"] .lc-rail-title {
+  --piece-ink: var(--ic-title);
+}
+/* I5. The time is pale blue-white, like the other words on the ground. */
+[data-lcars-theme="ice"] .lc-rail-clock {
+  --piece-ink: var(--ic-text);
+}
+/* I6. The date is small print: steel blue. */
+[data-lcars-theme="ice"] .lc-rail-date {
+  --piece-ink: var(--ic-steel);
+}
+/* I7. A header block is the lightest blue with dark words. */
+[data-lcars-theme="ice"] .lc-blk.head {
+  --piece-fill: var(--ic-frost);
+  --piece-ink: var(--ic-ink);
+}
+/* I8. A panel is a step off the ground inside a thin outline of dark blue. */
+[data-lcars-theme="ice"] .lc-panel {
+  --piece-fill: var(--ic-panel);
+  --piece-edge: var(--lc-shade-2);
+}
+/* I9. Running text is pale blue-white on the ground. */
+[data-lcars-theme="ice"] {
+  --text: var(--ic-text);
+}
+/* I10. A gauge's empty channel is the darkest blue. */
+[data-lcars-theme="ice"] .lc-hbar-track,
+[data-lcars-theme="ice"] .lc-scale-track {
+  --piece-fill: var(--ic-well);
+}
+/* I11. A scale's ticks are a blue drawn down toward the ground. */
+[data-lcars-theme="ice"] .lc-hbar-ticks,
+[data-lcars-theme="ice"] .lc-scale-rule {
+  --piece-fill: var(--lc-shade-4);
+}
+/* I12. A scale's numbers are small print: steel blue. */
+[data-lcars-theme="ice"] .lc-hbar-end,
+[data-lcars-theme="ice"] .lc-hbar-labels,
+[data-lcars-theme="ice"] .lc-scale-labels {
+  --piece-ink: var(--ic-steel);
+}
+/* I13. The end of a gauge's level has a thin white cap. */
+[data-lcars-theme="ice"] .lc-level {
+  --piece-cap: var(--ic-white);
+}
+/* I14. A lit dot is white. An unlit dot is the ground. */
+[data-lcars-theme="ice"] .lc-dots > i.on {
+  --piece-fill: var(--ic-white);
+}
+/* I20. A label at rest is a blue with dark words. Labels down an arm take three blues in turn, so no two neighbours match. */
+[data-lcars-theme="ice"] .lc-blk.label:not(.shade-1, .shade-2, .shade-4, .shade-5, .shade-7, .shade-8, .shade-10, .shade-11).t-normal:not(.lit) {
+  --piece-fill: var(--ic-azure);
+  --piece-ink: var(--ic-ink);
+}
+[data-lcars-theme="ice"] .lc-blk.label:is(.shade-1, .shade-4, .shade-7, .shade-10).t-normal:not(.lit) {
+  --piece-fill: var(--ic-steel);
+  --piece-ink: var(--ic-ink);
+}
+[data-lcars-theme="ice"] .lc-blk.label:is(.shade-2, .shade-5, .shade-8, .shade-11).t-normal:not(.lit) {
+  --piece-fill: var(--ic-pale);
+  --piece-ink: var(--ic-ink);
+}
+/* I21. The label of a row in use is lit: near white with dark words. How near white says how strongly it is running. */
+[data-lcars-theme="ice"] .lc-blk.label:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)) {
+  --piece-fill: var(--ic-white);
+  --piece-ink: var(--ic-ink);
+  --piece-lift: 1;
+}
+/* I22. The label of a row with a warning is gold with dark words. */
+[data-lcars-theme="ice"] .lc-blk.label:is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+  --piece-ink: var(--ic-ink);
+}
+/* I23. The label of a row with something serious is red with cream words. */
+[data-lcars-theme="ice"] .lc-blk.label.t-serious {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+}
+/* I24. The label of a row that waits on a person is hollow: a cream outline and cream words on the ground, breathing slowly. */
+[data-lcars-theme="ice"] .lc-blk.label.t-await {
+  --piece-fill: var(--ic-night);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I25. The label of a row in a crisis is red with cream words and a cream edge, and beats between two reds. */
+[data-lcars-theme="ice"] .lc-blk.label.t-crisis {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I26. The label of a row that is off is near black with grey words. */
+[data-lcars-theme="ice"] .lc-blk.label.t-idle {
+  --piece-fill: var(--ic-off);
+  --piece-ink: var(--ic-off-words);
+}
+/* I30. A value at rest is the lightest blue with dark words. */
+[data-lcars-theme="ice"] .lc-blk.value.t-normal:not(.lit) {
+  --piece-fill: var(--ic-frost);
+  --piece-ink: var(--ic-ink);
+}
+/* I31. A value in use is lit: near white with dark words. How near white says how strongly it is running. */
+[data-lcars-theme="ice"] .lc-blk.value:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)) {
+  --piece-fill: var(--ic-white);
+  --piece-ink: var(--ic-ink);
+  --piece-lift: 1;
+}
+/* I32. A value with a warning is gold with dark words. */
+[data-lcars-theme="ice"] .lc-blk.value:is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+  --piece-ink: var(--ic-ink);
+}
+/* I33. A value with something serious is red with cream words. */
+[data-lcars-theme="ice"] .lc-blk.value.t-serious {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+}
+/* I34. A value that waits on a person is hollow: a cream outline and cream words on the ground, breathing slowly. */
+[data-lcars-theme="ice"] .lc-blk.value.t-await {
+  --piece-fill: var(--ic-night);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I35. A value in a crisis is red with cream words and a cream edge, and beats between two reds. */
+[data-lcars-theme="ice"] .lc-blk.value.t-crisis {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I36. A value that is off is near black with grey words. */
+[data-lcars-theme="ice"] .lc-blk.value.t-idle {
+  --piece-fill: var(--ic-off);
+  --piece-ink: var(--ic-off-words);
+}
+/* I70. The block that names a gauge is mid blue with dark words. */
+[data-lcars-theme="ice"] .lc-blk.gauge-head.t-normal {
+  --piece-fill: var(--ic-azure);
+  --piece-ink: var(--ic-ink);
+}
+/* I71. The block that names a gauge in use is lit: near white with dark words. How near white says how strongly it is running. */
+[data-lcars-theme="ice"] .lc-blk.gauge-head.t-active {
+  --piece-fill: var(--ic-white);
+  --piece-ink: var(--ic-ink);
+  --piece-lift: 1;
+}
+/* I72. The block that names a gauge with a warning is gold with dark words. */
+[data-lcars-theme="ice"] .lc-blk.gauge-head:is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+  --piece-ink: var(--ic-ink);
+}
+/* I73. The block that names a gauge with something serious is red with cream words. */
+[data-lcars-theme="ice"] .lc-blk.gauge-head.t-serious {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+}
+/* I74. The block that names a gauge that waits on a person is hollow: a cream outline and cream words on the ground, breathing slowly. */
+[data-lcars-theme="ice"] .lc-blk.gauge-head.t-await {
+  --piece-fill: var(--ic-night);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I75. The block that names a gauge in a crisis is red with cream words and a cream edge, and beats between two reds. */
+[data-lcars-theme="ice"] .lc-blk.gauge-head.t-crisis {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I76. The block that names a gauge that is off is near black with grey words. */
+[data-lcars-theme="ice"] .lc-blk.gauge-head.t-idle {
+  --piece-fill: var(--ic-off);
+  --piece-ink: var(--ic-off-words);
+}
+/* I40. A status line is pale blue-white while all is well. */
+[data-lcars-theme="ice"] .lc-line.t-normal {
+  --piece-ink: var(--ic-text);
+}
+/* I41. A status line about what is in use is near white. */
+[data-lcars-theme="ice"] .lc-line.t-active {
+  --piece-ink: var(--ic-white);
+}
+/* I42. A status line with a warning is gold. */
+[data-lcars-theme="ice"] .lc-line:is(.t-concern, .t-warning) {
+  --piece-ink: var(--ic-gold);
+}
+/* I43. A status line about something serious or in a crisis is red words on the ground. */
+[data-lcars-theme="ice"] .lc-line:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--ic-red-words);
+}
+/* I44. A status line about something that waits on a person is cream. */
+[data-lcars-theme="ice"] .lc-line.t-await {
+  --piece-ink: var(--ic-cream);
+}
+/* I45. A status line that is off is grey, and so is any other word on the ground about what is off. */
+[data-lcars-theme="ice"] .lc-line.t-idle {
+  --piece-ink: var(--ic-off-words);
+}
+/* I50. A gauge's level is cyan while it is in range. */
+[data-lcars-theme="ice"] .lc-level.t-normal {
+  --piece-fill: var(--ic-cyan);
+}
+/* I51. A gauge's level is near white for what is in use. */
+[data-lcars-theme="ice"] .lc-level.t-active {
+  --piece-fill: var(--ic-white);
+}
+/* I52. A gauge's level with a warning is gold. */
+[data-lcars-theme="ice"] .lc-level:is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+}
+/* I53. A gauge's level for something serious or in a crisis is red. */
+[data-lcars-theme="ice"] .lc-level:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--ic-red-words);
+}
+/* I54. A gauge's level for something that waits on a person is cream. */
+[data-lcars-theme="ice"] .lc-level.t-await {
+  --piece-fill: var(--ic-cream);
+}
+/* I55. A gauge's level with nothing to read is a dark blue. */
+[data-lcars-theme="ice"] .lc-level.t-idle {
+  --piece-fill: var(--lc-shade-2);
+}
+/* I60. A readout's state square is cyan while it is in range. */
+[data-lcars-theme="ice"] .lc-gauge-readout > i.t-normal,
+[data-lcars-theme="ice"] .lc-scale-readout > i.t-normal {
+  --piece-fill: var(--ic-cyan);
+}
+/* I61. A readout's state square is near white for what is in use. */
+[data-lcars-theme="ice"] .lc-gauge-readout > i.t-active,
+[data-lcars-theme="ice"] .lc-scale-readout > i.t-active {
+  --piece-fill: var(--ic-white);
+}
+/* I62. A readout's state square with a warning is gold. */
+[data-lcars-theme="ice"] .lc-gauge-readout > i:is(.t-concern, .t-warning),
+[data-lcars-theme="ice"] .lc-scale-readout > i:is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+}
+/* I63. A readout's state square for something serious or in a crisis is red. */
+[data-lcars-theme="ice"] .lc-gauge-readout > i:is(.t-serious, .t-crisis),
+[data-lcars-theme="ice"] .lc-scale-readout > i:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--ic-red-words);
+}
+/* I64. A readout's state square for something that waits on a person is cream. */
+[data-lcars-theme="ice"] .lc-gauge-readout > i.t-await,
+[data-lcars-theme="ice"] .lc-scale-readout > i.t-await {
+  --piece-fill: var(--ic-cream);
+}
+/* I65. A readout's state square with nothing to read is a dark blue. */
+[data-lcars-theme="ice"] .lc-gauge-readout > i.t-idle,
+[data-lcars-theme="ice"] .lc-scale-readout > i.t-idle {
+  --piece-fill: var(--lc-shade-2);
+}
+/* I80. The mark where a scale's warning range begins is gold, at all times. */
+[data-lcars-theme="ice"] .lc-mark:is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+}
+/* I81. The mark where a scale's serious or crisis range begins is red, at all times. */
+[data-lcars-theme="ice"] .lc-mark:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--ic-red-words);
+}
+/* I15. The words in a bar are dark on the frame's light blue. */
+[data-lcars-theme="ice"] .lc-cap {
+  --piece-ink: var(--ic-ink);
+}
+/* I16. Small print beside a line of words is steel blue. */
+[data-lcars-theme="ice"] .lc-notes {
+  --piece-ink: var(--ic-steel);
+}
+/* I17. A lamp is steel blue while its feed has data. */
+[data-lcars-theme="ice"] .lc-seg.lamp.t-normal {
+  --piece-fill: var(--ic-steel);
+}
+/* I18. A lamp is lit, near white, for 90 seconds after its feed delivers. */
+[data-lcars-theme="ice"] .lc-seg.lamp.t-active {
+  --piece-fill: var(--ic-white);
+  --piece-lift: 1;
+}
+/* I19. A lamp is near black while its feed has nothing. */
+[data-lcars-theme="ice"] .lc-seg.lamp.t-idle {
+  --piece-fill: var(--ic-off);
+}
+/* I82. An arm block that can be pressed has round ends and is the lightest blue with dark words. */
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring).t-normal:not(.lit) {
+  --piece-fill: var(--ic-frost);
+  --piece-ink: var(--ic-ink);
+}
+/* I83. It is lit, near white, while it is the one chosen, and brighter while it is pressed. */
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)) {
+  --piece-fill: var(--ic-white);
+  --piece-ink: var(--ic-ink);
+  --piece-lift: 1;
+}
+/* K36. The ring round a mark on a map that can be touched is the lightest blue, as a control is. */
+[data-lcars-theme="ice"] .lc-blk.lw-touch-ring.t-normal:not(.lit) {
+  --piece-fill: var(--ic-frost);
+}
+/* K37. It is lit, near white, for the moment after it is touched. */
+[data-lcars-theme="ice"] .lc-blk.lw-touch-ring:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)) {
+  --piece-fill: var(--ic-white);
+  --piece-lift: 1;
+}
+/* I84. A piece of a bar that can be pressed has round ends and is the lightest blue. */
+[data-lcars-theme="ice"] .lc-seg.lc-key.t-normal {
+  --piece-fill: var(--ic-frost);
+}
+/* I85. It is lit, near white, while it is the one chosen, and brighter while it is pressed. */
+[data-lcars-theme="ice"] .lc-seg.lc-key.t-active {
+  --piece-fill: var(--ic-white);
+  --piece-lift: 1;
+}
+/* K33. A reading in a frame's bottom bar is the lightest blue, with dark words. */
+[data-lcars-theme="ice"] .lc-seg.reading {
+  --piece-fill: var(--ic-frost);
+  --seg-ink: var(--ic-ink);
+}
+/* K34. A block the amount has come up to is steel blue, as a lamp with data is. */
+[data-lcars-theme="ice"] .lc-seg.run.t-normal {
+  --piece-fill: var(--ic-steel);
+  --seg-ink: var(--ic-ink);
+}
+/* K35. A block the amount does not come up to is near black, with dim words. */
+[data-lcars-theme="ice"] .lc-seg.run.t-idle {
+  --piece-fill: var(--ic-off);
+  --seg-ink: var(--ic-off-words);
+}
+/* I90. A boxed figure on a row has near-white words in a steel blue outline. */
+[data-lcars-theme="ice"] .lc-readout:is(.t-normal, .t-active) {
+  --piece-ink: var(--ic-white);
+  --piece-edge: var(--ic-steel);
+}
+/* I91. A boxed figure with a warning is gold, words and outline. */
+[data-lcars-theme="ice"] .lc-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--ic-gold);
+  --piece-edge: var(--ic-gold);
+}
+/* I92. A boxed figure about something serious or in a crisis is red, words and outline. */
+[data-lcars-theme="ice"] .lc-readout:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--ic-red-words);
+  --piece-edge: var(--ic-red-words);
+}
+/* I93. A boxed figure that waits on a person is cream, words and outline, and the outline breathes slowly. */
+[data-lcars-theme="ice"] .lc-readout.t-await {
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I94. A boxed figure that is off is grey in a dark blue outline. */
+[data-lcars-theme="ice"] .lc-readout.t-idle {
+  --piece-ink: var(--ic-off-words);
+  --piece-edge: var(--lc-shade-2);
+}
+/* I95. The boxed figure over a gauge keeps its pale words and thin dark blue outline. Its square says the state. */
+[data-lcars-theme="ice"] .lc-gauge-readout:is(.t-normal, .t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-idle) {
+  --piece-ink: var(--ic-text);
+  --piece-edge: var(--lc-shade-2);
+}
+/* I96. The boxed figure over a gauge that waits on a person is cream, words and outline, and the outline breathes slowly. */
+[data-lcars-theme="ice"] .lc-gauge-readout.t-await {
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* I97. The second figure at a gauge's foot is pale blue in a thin dark blue outline. */
+[data-lcars-theme="ice"] .lc-gauge-foot {
+  --piece-ink: var(--ic-pale);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K1. A control about something with a warning is gold with dark words, like any block. */
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+  --piece-ink: var(--ic-ink);
+}
+/* K2. A control about something serious is red with cream words. */
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring).t-serious {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+}
+/* K3. In a crisis it is red with cream words and a cream edge, and it beats (W4). */
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring).t-crisis {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* K4. A control that waits on a person is the hollow cream box, breathing (W5). */
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring).t-await {
+  --piece-fill: var(--ic-night);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* K5. A control that cannot be used now is near black with grey words. */
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring).t-idle {
+  --piece-fill: var(--ic-off);
+  --piece-ink: var(--ic-off-words);
+}
+/* K6. The boxed figure under a zone scale is the pale blue-white of words on the ground, in the thin dark blue outline, as a gauge's figure is. */
+[data-lcars-theme="ice"] .lc-scale-readout:is(.t-normal, .t-active) {
+  --piece-ink: var(--ic-text);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K7. With a warning its words are gold. */
+[data-lcars-theme="ice"] .lc-scale-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--ic-gold);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K8. Serious or in a crisis they are the red of words on the ground. */
+[data-lcars-theme="ice"] .lc-scale-readout:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--ic-red-words);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K9. Waiting on a person its words and its outline are cream. */
+[data-lcars-theme="ice"] .lc-scale-readout.t-await {
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* K10. Off, its words are grey in the thin dark blue outline. */
+[data-lcars-theme="ice"] .lc-scale-readout.t-idle {
+  --piece-ink: var(--ic-off-words);
+  --piece-edge: var(--lc-shade-2);
+}
+/* K11. A second set of data in a drawing is mid blue, beside the cyan of the first. */
+[data-lcars-theme="ice"] .lc-blk.series {
+  --piece-fill: var(--ic-azure);
+}
+/* K12. A plate (the header of a table's column, a block of a widget's own frame) is mid blue with dark words. The blue says nothing. */
+[data-lcars-theme="ice"] .lc-blk.plate.t-normal:not(.lit) {
+  --piece-fill: var(--ic-azure);
+  --piece-ink: var(--ic-ink);
+}
+/* K13. In use it is lit, near white. */
+[data-lcars-theme="ice"] .lc-blk.plate:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)) {
+  --piece-fill: var(--ic-white);
+  --piece-ink: var(--ic-ink);
+  --piece-lift: 1;
+}
+/* K14. With a warning it is gold. */
+[data-lcars-theme="ice"] .lc-blk.plate:is(.t-concern, .t-warning) {
+  --piece-fill: var(--ic-gold);
+  --piece-ink: var(--ic-ink);
+}
+/* K15. Serious, it is red with cream words. */
+[data-lcars-theme="ice"] .lc-blk.plate.t-serious {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+}
+/* K16. In a crisis it has the cream edge as well, and beats (W4). */
+[data-lcars-theme="ice"] .lc-blk.plate.t-crisis {
+  --piece-fill: var(--ic-red);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* K17. Waiting on a person it is the hollow cream box. */
+[data-lcars-theme="ice"] .lc-blk.plate.t-await {
+  --piece-fill: var(--ic-night);
+  --piece-ink: var(--ic-cream);
+  --piece-edge: var(--ic-cream);
+}
+/* K18. Off, it is near black with grey words. */
+[data-lcars-theme="ice"] .lc-blk.plate.t-idle {
+  --piece-fill: var(--ic-off);
+  --piece-ink: var(--ic-off-words);
+}
+
+/* ---- For what is drawn with lines and words (ROLES in src/pieces.ts) ---- */
+
+[data-lcars-theme="ice"] {
+  --panel-fill: var(--ic-panel);
+  --panel-edge: var(--lc-shade-2);
+  --track: var(--ic-well);
+  --grid: var(--lc-shade-2);
+  --guide: var(--lc-shade-3);
+  --tick: var(--lc-shade-4);
+  --leader: var(--ic-steel);
+  --edge: var(--ic-pale);
+  --vacant: var(--lc-shade-1);
+  --bright: var(--ic-white);
+  --figure: var(--ic-text);
+  --heading: var(--ic-title);
+  --reading: var(--ic-text);
+  --note: var(--ic-steel);
+  --aside: var(--ic-pale);
+  --open-words: var(--ic-frost);
+  --off-words: var(--ic-off-words);
+  --dark-words: var(--ic-ink);
+  --state: var(--ic-cyan);
+  --state-words: var(--ic-text);
+}
+[data-lcars-theme="ice"] .t-normal {
+  --state: var(--ic-cyan);
+  --state-words: var(--ic-text);
+}
+[data-lcars-theme="ice"] .t-active {
+  --state: var(--ic-white);
+  --state-words: var(--ic-white);
+}
+[data-lcars-theme="ice"] :is(.t-concern, .t-warning) {
+  --state: var(--ic-gold);
+  --state-words: var(--ic-gold);
+}
+[data-lcars-theme="ice"] .t-serious {
+  --state: var(--ic-red-words);
+  --state-words: var(--ic-red-words);
+}
+[data-lcars-theme="ice"] .t-await {
+  --state: var(--ic-cream);
+  --state-words: var(--ic-cream);
+}
+[data-lcars-theme="ice"] .t-crisis {
+  --state: var(--ic-red-words);
+  --state-words: var(--ic-red-words);
+}
+[data-lcars-theme="ice"] .t-idle {
+  --state: var(--lc-shade-2);
+  --state-words: var(--ic-off-words);
+}
+
+/* ---- Surfaces that are not flat ---- */
+
+/* lit: Nothing glows. How near white a lit piece is says how strongly it is running: a weak one is drawn toward pale blue, 40 % near white when it barely runs. */
+[data-lcars-theme="ice"] .lc-blk.label:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)),
+[data-lcars-theme="ice"] .lc-blk.value:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)),
+[data-lcars-theme="ice"] .lc-blk.gauge-head.t-active,
+[data-lcars-theme="ice"] .lc-seg.lamp.t-active,
+[data-lcars-theme="ice"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)),
+[data-lcars-theme="ice"] .lc-blk.lw-touch-ring:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)),
+[data-lcars-theme="ice"] .lc-seg.lc-key.t-active,
+[data-lcars-theme="ice"] .lc-blk.plate:is(.t-active, .lit:not(.t-await, .t-crisis, .t-idle, .t-concern, .t-warning, .t-serious)) {
+  --piece-image: linear-gradient(color-mix(in srgb, var(--ic-pale) calc((1 - var(--lit, 1)) * 60%), transparent), color-mix(in srgb, var(--ic-pale) calc((1 - var(--lit, 1)) * 60%), transparent));
+}

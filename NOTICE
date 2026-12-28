@@ -1,0 +1,86 @@
+LCARS AI Composer
+Copyright 2026 Clint Goudie
+
+This product includes software and documents developed for the
+"LCARS AI Composer" project and is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Inspiration
+-------------------------------------------------------------------------------
+
+This is a fan-made interface kit inspired by the LCARS computer displays of
+"Star Trek", a design by Michael Okuda and the Star Trek art departments. It
+was made in good faith, out of admiration for that design.
+
+Its "ziggy" theme is the look of another project by the same author, "Ziggy
+Persona", a fan-made persona inspired by the character "Ziggy" from the TV
+series "Quantum Leap" (NBC / Universal, 2022). The colours of that theme are
+the author's own.
+
+Nothing in this repository is copied from a Star Trek or Quantum Leap
+production. It holds no artwork, footage, logos, sounds or fonts from the
+shows or films. All code, styles and documents here were written for this
+project.
+
+-------------------------------------------------------------------------------
+Credit
+-------------------------------------------------------------------------------
+
+LCARS is the work of Michael Okuda, who created it for "Star Trek: The Next
+Generation" (1987), and of the Star Trek art departments who carried it
+through the series and films that followed.
+
+The grey look that this kit's "slate" theme follows was made for "Star Trek:
+Picard" (2020 to 2023). Andrew Jarvis was its lead designer. As his own
+account of the work names them, the screens of season 1 were made with Chris
+Kieffer, Noah Schloss and Martin Garner, and those of seasons 2 and 3 with
+Noah Schloss, Seth Molson and Casey Feldt, under the direction of Michael
+Okuda and the production designer Dave Blass. The art of the season 3
+credits, on which the theme's colours were measured, is by Sean Tourangeau.
+
+The purple look that the "violet" theme follows was drawn at Wardenlight
+Studio; its published sheets name Dominique Rossier as their designer.
+
+The pages in guide/widgets and the tables in tools/colours cite the public
+work each part and colour was compared against, by its maker's initials and
+the address of its public page. Nothing is traced or copied from any of it.
+
+These people made the designs this kit admires. None of them took part in
+this project or endorses it, and no work of theirs is copied to it. A name
+left out or a part described wrongly is the maintainer's mistake: write to
+the address below and it will be put right.
+
+-------------------------------------------------------------------------------
+Trademarks
+-------------------------------------------------------------------------------
+
+The author claims no ownership of the LCARS name or design. "Star Trek",
+"Quantum Leap", "Ziggy" and all related names and marks are the property of
+their respective rights holders (including CBS Studios, Paramount, Universal
+Studios and NBC). They are used here nominatively, only to identify the
+sources that inspired this work. This project is NOT affiliated with,
+endorsed by, or sponsored by those rights holders.
+
+The Apache-2.0 license covers this project's own original content only; it
+grants no rights in the "Star Trek" or "Quantum Leap" / "Ziggy" intellectual
+property referenced above, or in the LCARS design.
+
+-------------------------------------------------------------------------------
+Map data
+-------------------------------------------------------------------------------
+
+The outlines of the Earth's land that the map widgets draw
+(src/widgets/earthFar.ts and earthNear.ts) were made from Natural Earth
+(naturalearthdata.com), which is in the public domain. tools/earth.mjs says
+how.
+
+-------------------------------------------------------------------------------
+Contact
+-------------------------------------------------------------------------------
+
+Good-faith notice: if you are a rights holder with a concern, please contact
+the maintainer and it will be addressed promptly, including renaming or
+removing material as appropriate:
+
+    clint+github-request [at] magicalspirits [dot] net

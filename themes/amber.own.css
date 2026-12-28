@@ -1,0 +1,211 @@
+/* The amber theme: what it draws of its own (the entries W1 to W13 in
+   themes/amber.rules.json, listed in rules/colour-amber.md). Written by hand.
+   Load it after themes/amber.css, which gives every piece its colour; this
+   file adds the shapes a rule cannot give, and the colours of what is no
+   piece of the kit's.
+
+   Every colour here is one of the theme's, by name. Only the two it draws
+   lighter at night are given by value, as W13 records them. Where it colours
+   a piece past the rules it sets --lcars-own on that piece, so that the check
+   of a drawn screen (src/audit.ts) leaves it alone. */
+
+/* ---- W13. Dimmed for the night ---- */
+
+/* A page that dims its screen for the night says so with the class "night",
+   on the screen or on anything around it. Black words cannot get darker with
+   the screen, so the two colours they were hardest to read on are lighter. */
+.night [data-lcars-theme="amber"],
+[data-lcars-theme="amber"].night {
+  --am-red: #fe4542;
+  --am-gold-deep: #be9e51;
+}
+
+/* ---- W1. A control is a pill ---- */
+
+/* Both ends round, on every piece that can be pressed, whatever shape its
+   widget gave it. With its pale yellow (A82, A84) that is the mark. */
+[data-lcars-theme="amber"] :is(.lc-blk.lc-key.lc-key, .lc-bar > .lc-seg.lc-key.lc-key) { border-radius: 999px; }
+/* White while pressed, not brighter */
+[data-lcars-theme="amber"] :is(.lc-blk, .lc-seg).lc-key.lc-key.lc-key:is(:active, .lit) {
+  --lcars-own: pressed;
+  --piece-fill: var(--am-white);
+  filter: none;
+}
+/* A key in the arm is as tall as its rows: its name is centred in it */
+[data-lcars-theme="amber"] .lc-a.lc-blk.lc-key {
+  justify-content: center;
+  align-items: center;
+  padding: 0 0 0.15em;
+}
+/* A capsule that is a key keeps the one flat end it was given */
+[data-lcars-theme="amber"] .lc-blk.lw-capsule.lc-key.lc-key.flat-right { border-radius: 999px 0 0 999px; }
+[data-lcars-theme="amber"] .lc-blk.lw-capsule.lc-key.lc-key.flat-left { border-radius: 0 999px 999px 0; }
+/* A switch that cannot be used shows which way it is set: the key it holds
+   is olive brown with black words, the other an olive brown outline and word */
+[data-lcars-theme="amber"] .lc-blk.lw-switch-key.lc-key.t-idle {
+  --piece-fill: var(--am-olive);
+  --piece-ink: var(--am-ink);
+  --lcars-own: switch;
+}
+[data-lcars-theme="amber"] .lw-switch-key.open.t-idle > span { color: var(--am-olive); }
+
+/* ---- W2. The bullet beside a boxed figure is half round ---- */
+
+[data-lcars-theme="amber"] :is(.lc-gauge-readout, .lc-scale-readout) > i {
+  height: 1.3vh;
+  border-radius: 0.65vh 0 0 0.65vh;
+}
+
+/* ---- W3. A bar past its sweep ---- */
+
+/* Periwinkle along the top, mustard gold along the bottom. The piece at the
+   corner's end of a bar is the sweep's own and keeps the frame's tan. */
+[data-lcars-theme="amber"] .lc-bar.top > .lc-seg:not(.lamp, .lc-key, .reading, .run) {
+  --piece-fill: var(--am-peri);
+  --lcars-own: bar;
+}
+[data-lcars-theme="amber"] .lc-bar.bottom > .lc-seg:not(.lamp, .lc-key, .reading, .run) {
+  --piece-fill: var(--am-gold);
+  --lcars-own: bar;
+}
+[data-lcars-theme="amber"] :is(.arm-left > .lc-bar > .lc-seg:first-child, .arm-right > .lc-bar > .lc-seg:last-child):not(.lamp, .lc-key, .reading, .run) {
+  --piece-fill: var(--frame);
+  --lcars-own: initial;
+}
+
+/* ---- W4. A frame with a crisis in it, and W5, a small frame ---- */
+
+/* A frame that shares a column with another is a small one, and a small
+   sweep is grey tan */
+[data-lcars-theme="amber"] .lc-stack .lc-frame.frame-a { --frame: var(--am-tan-grey); }
+[data-lcars-theme="amber"] .lc-stack .lc-frame.frame-a :is(.lc-elbow, .lc-armfill, .lc-bar > .lc-seg) { --lcars-own: small; }
+/* A name is never its frame's own tan: beside a grey tan sweep the tan
+   between the cool names is gold-brown (W6 reads this) */
+[data-lcars-theme="amber"] :is(.lc-frame.frame-c, .lc-stack .lc-frame.frame-a) { --name-tan: var(--am-tan-deep); }
+/* Its corners turn red, and its blocks keep their own colours, so the one in
+   crisis still stands out. Only a block counts, and only a true crisis. */
+[data-lcars-theme="amber"] .lc-frame.lc-frame:has(.lc-blk.t-crisis) { --frame: var(--am-red); }
+[data-lcars-theme="amber"] .lc-frame:has(.lc-blk.t-crisis) :is(.lc-elbow, .lc-armfill, .lc-bar > .lc-seg) { --lcars-own: crisis; }
+
+/* ---- W6. The order blocks stand in ---- */
+
+/* The blocks of an arm walk their lists (A20, A30) in the order they stand
+   in, whatever shade a part gave them, so that no block is the colour of the
+   one above it. Names are a cool colour and a tan by turns: periwinkle, tan,
+   pale blue, tan. Values walk dark gold, blue, pale yellow. No name in an arm
+   takes a value's colour, so a name and the value beside it never match. */
+[data-lcars-theme="amber"] .lc-a.lc-blk.label:is(.t-normal, .t-await) {
+  --piece-fill: var(--am-peri);
+  --lcars-own: order;
+}
+[data-lcars-theme="amber"] .lc-a.lc-blk.label:is(.t-normal, .t-await):nth-child(2n of .lc-a.lc-blk) { --piece-fill: var(--name-tan, var(--am-tan-grey)); }
+[data-lcars-theme="amber"] .lc-a.lc-blk.label:is(.t-normal, .t-await):nth-child(4n + 3 of .lc-a.lc-blk) { --piece-fill: var(--am-sky); }
+[data-lcars-theme="amber"] .lc-a.lc-blk.value:is(.t-normal, .t-await) {
+  --piece-fill: var(--am-gold-deep);
+  --lcars-own: order;
+}
+[data-lcars-theme="amber"] .lc-a.lc-blk.value:is(.t-normal, .t-await):nth-child(3n + 2 of .lc-a.lc-blk) { --piece-fill: var(--am-blue); }
+[data-lcars-theme="amber"] .lc-a.lc-blk.value:is(.t-normal, .t-await):nth-child(3n of .lc-a.lc-blk) { --piece-fill: var(--am-cream); }
+/* The names over a row of gauges are dark gold and periwinkle by turns (A60) */
+[data-lcars-theme="amber"] .lc-blk.gauge-head:is(.t-normal, .t-await):nth-child(2n of .gauge-head) {
+  --piece-fill: var(--am-peri);
+  --lcars-own: order;
+}
+/* A block that is not in an arm has no place in one. A widget's own name
+   takes one of three by its shade, and its own value block is dark gold:
+   pale yellow on a round piece is a control's. */
+[data-lcars-theme="amber"] .lc-blk.label:not(.lc-a):is(.t-normal, .t-await) {
+  --piece-fill: var(--am-peri);
+  --lcars-own: shade;
+}
+[data-lcars-theme="amber"] .lc-blk.label:not(.lc-a):is(.t-normal, .t-await):is(.shade-1, .shade-4, .shade-7, .shade-10) { --piece-fill: var(--am-tan-grey); }
+[data-lcars-theme="amber"] .lc-blk.label:not(.lc-a):is(.t-normal, .t-await):is(.shade-2, .shade-5, .shade-8, .shade-11) { --piece-fill: var(--am-gold-deep); }
+[data-lcars-theme="amber"] .lc-blk.value:not(.lc-a):is(.t-normal, .t-await) {
+  --piece-fill: var(--am-gold-deep);
+  --lcars-own: shade;
+}
+
+/* ---- W7. A reading on a strip ---- */
+
+[data-lcars-theme="amber"] .lc-strip > .lc-blk.value:is(.t-normal, .t-await) { --piece-fill: var(--am-cream); }
+
+/* ---- W8. A tag: a pill that cannot be pressed ---- */
+
+/* A short reading in a capsule. At rest it walks six block colours, none of
+   them the control's pale yellow. */
+[data-lcars-theme="amber"] .lc-blk.lw-capsule.value:is(.t-normal, .t-await):nth-child(6n + 2 of .lw-capsule) { --piece-fill: var(--am-peri); }
+[data-lcars-theme="amber"] .lc-blk.lw-capsule.value:is(.t-normal, .t-await):nth-child(6n + 3 of .lw-capsule) { --piece-fill: var(--am-tan-grey); }
+[data-lcars-theme="amber"] .lc-blk.lw-capsule.value:is(.t-normal, .t-await):nth-child(6n + 4 of .lw-capsule) { --piece-fill: var(--am-sky); }
+[data-lcars-theme="amber"] .lc-blk.lw-capsule.value:is(.t-normal, .t-await):nth-child(6n + 5 of .lw-capsule) { --piece-fill: var(--am-olive); }
+[data-lcars-theme="amber"] .lc-blk.lw-capsule.value:is(.t-normal, .t-await):nth-child(6n of .lw-capsule) { --piece-fill: var(--am-blue); }
+
+/* ---- W9. The record sheet ---- */
+
+/* Its sidebar, top to bottom, as the filmed record screens have it: tans
+   above the rails, a cool corner and block below, the small lit block the
+   palest piece, a dark block last. Rails are tan with one cool cell each. */
+[data-lcars-theme="amber"] .lc-blk:is(.lw-rec-p0, .lw-rec-p1, .lw-rec-p2, .lw-rec-p3, .lw-rec-p4, .lw-rec-p5, .lw-rec-c1, .lw-rec-c2, .lw-rec-c3, .lw-rec-c4, .lw-rec-c5, .lw-rec-c6, .lw-rec-c7, .lw-rec-c8, .lw-rec-f0, .lw-rec-f1, .lw-rec-f2, .lw-rec-f3):is(.t-normal, .t-await):not(.lc-a, .lc-key) {
+  --lcars-own: record;
+}
+[data-lcars-theme="amber"] .lc-blk:is(.lw-rec-p0, .lw-rec-c2, .lw-rec-c3, .lw-rec-c5, .lw-rec-f1, .lw-rec-f3):is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-tan); }
+[data-lcars-theme="amber"] .lc-blk:is(.lw-rec-p1, .lw-rec-c6, .lw-rec-f2):is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-tan-grey); }
+[data-lcars-theme="amber"] .lc-blk:is(.lw-rec-c4, .lw-rec-c8, .lw-rec-f0):is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-tan-deep); }
+[data-lcars-theme="amber"] .lc-blk:is(.lw-rec-p2, .lw-rec-c7):is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-peri); }
+[data-lcars-theme="amber"] .lc-blk:is(.lw-rec-p3, .lw-rec-c1):is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-sky); }
+[data-lcars-theme="amber"] .lc-blk.lw-rec-p4:is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-cream); }
+[data-lcars-theme="amber"] .lc-blk.lw-rec-p5:is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-gold-deep); }
+
+/* ---- W10. The flow diagram ---- */
+
+/* A part's kind gives it its colour, and one kind is one colour all over the
+   diagram. The lines are gold-brown, which no part is, so a line is never
+   taken for a part. */
+[data-lcars-theme="amber"] .lc-blk.lw-flow-shape:is(.tank, .unit, .block, .node):is(.t-normal, .t-await):not(.lc-a, .lc-key) { --lcars-own: flow; }
+[data-lcars-theme="amber"] .lc-blk.lw-flow-shape.tank:is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-peri); }
+[data-lcars-theme="amber"] .lc-blk.lw-flow-shape.unit:is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-blue); }
+[data-lcars-theme="amber"] .lc-blk.lw-flow-shape.block:is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-cream); }
+[data-lcars-theme="amber"] .lc-blk.lw-flow-shape.node:is(.t-normal, .t-await):not(.lc-a, .lc-key) { --piece-fill: var(--am-tan); }
+[data-lcars-theme="amber"] .lw-flow-ribs > i { background: var(--am-tan); }
+
+/* ---- W11. A map's areas ---- */
+
+/* An area is a dark tint of a block colour, and areas are told apart by hue.
+   The first two shades would both be gold-brown, so the first is periwinkle:
+   blue, brown, pale tan. A warning's yellow and a crisis's red are never an
+   area at rest. */
+[data-lcars-theme="amber"] :is(.lw-chart-cell, .lw-track-patch, .lw-track-ticks).shade-0 { --area: var(--am-peri); }
+
+/* ---- W12. Words on the ground in a drawing ---- */
+
+/* A status line follows the rules (A70 to A75). Words a drawing sets on the
+   ground beside what they name take that thing's own colour instead: dark
+   gold at rest and while it waits, as a level is. What is off is gold-brown,
+   which is easier to read than olive brown, and so is the small print of a
+   list. */
+[data-lcars-theme="amber"] { --off-words: var(--am-tan-deep); }
+[data-lcars-theme="amber"] :where(.lw-watch-status, .lw-switch-code) { color: var(--am-tan-deep); }
+[data-lcars-theme="amber"] :is(.t-normal, .t-await) { --state-words: var(--am-gold-deep); }
+[data-lcars-theme="amber"] .t-idle { --state-words: var(--am-tan-deep); }
+/* A reading in no state is a figure, not white: white is a piece in use */
+[data-lcars-theme="amber"] .lw-cp-label:not([class*=" t-"]) b { color: var(--figure); }
+/* A row of a table that is off has the words of a piece that is off */
+[data-lcars-theme="amber"] .lw-table-cell.t-idle { color: var(--am-olive); }
+/* A line of words that waits blinks as a block does */
+[data-lcars-theme="amber"] .lc-line.t-await { animation: lc-dim 1.6s steps(1, end) infinite; }
+/* Nothing in this look is hollow: a boxed figure that waits has its thin outline and no heavier one */
+[data-lcars-theme="amber"] .lc-readout.t-await { box-shadow: none; }
+
+/* ---- W17. A name for a whole part of the frame ---- */
+
+/* A label some rows tall that names a part of the frame (`slab`) is the arm
+   itself with a name on it, and has the frame's tan: in a cool colour one
+   such block outweighs all that is warm. In a frame with a crisis the frame
+   is red, and the name keeps its own colour. */
+[data-lcars-theme="amber"] .lc-frame:not(:has(.lc-blk.t-crisis)) > .lc-a.lc-blk.label.slab.t-normal:not(.lit) {
+  --piece-fill: var(--frame);
+  --lcars-own: slab;
+}
+
+/* ---- W18. No small square in a corner ---- */
+
+[data-lcars-theme="amber"] .lc-notch { display: none; }

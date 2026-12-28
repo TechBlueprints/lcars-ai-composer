@@ -1,0 +1,83 @@
+/* Step slider (StepSlider.tsx). The designers' are seen only filmed, so
+   the proportions are ours: a rail a third of the row high, a round knob
+   four fifths of it, a tick under the rail at each step. The whole row
+   takes the touch, not the knob alone. */
+
+.lw-slider {
+  --k: max(calc(var(--m) * 0.8), 3vh);
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--g) * 0.5);
+  min-width: 0;
+  /* One row high wherever it stands: given more rows it keeps the first,
+     or its blocks would be slabs and its rail higher than its knob */
+  align-self: start;
+  height: var(--m);
+}
+/* The three pieces' least widths hang off the row's height. In a row much
+   higher than usual they are held to a share of its width, or together
+   they would be wider than the row and push the value out of it */
+.lc-blk.lw-slider-label {
+  flex: 0 1 auto;
+  min-width: min(calc(var(--m) * 1.6), 30%);
+  max-width: 30%;
+}
+.lw-slider-label > .lw-fit,
+.lw-slider-value > .lw-fit {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-slider-track {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  min-width: min(calc(var(--k) * 2), 24%);
+  margin: 0 0.6vh;
+  touch-action: none;
+}
+.lw-slider.live > .lw-slider-track { cursor: pointer; }
+.lw-slider-tick {
+  position: absolute;
+  bottom: 4%;
+  width: 0.2vh;
+  height: 18%;
+  margin-left: -0.1vh;
+  background: var(--tick);
+}
+.lc-blk.lw-slider-rail {
+  flex: 1 1 0;
+  justify-content: flex-start;
+  align-items: stretch;
+  height: 34%;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+}
+.lc-blk.lw-slider-fill {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+}
+/* The knob stands at the fill's end, inside it, so that nothing runs out
+   of the rail sideways */
+.lc-blk.lw-slider-knob {
+  flex: 0 0 var(--k);
+  width: var(--k);
+  height: var(--k);
+  padding: 0;
+  border-radius: 50%;
+}
+.lc-blk.lw-slider-value {
+  flex: 0 0 auto;
+  max-width: 36%;
+  min-width: min(calc(var(--m) * 1.6), 30%);
+}
+
+/* Too small for what a theme draws inside a block (a cap in a lit value) */
+.lw-slider-track .lc-blk::before,
+.lw-slider-track .lc-blk::after { content: none !important; }

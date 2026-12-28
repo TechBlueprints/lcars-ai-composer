@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-demo/
+*.tsbuildinfo
+.DS_Store
+
+# Reference frames, and notes on where they can be found, stay on the
+# machine that measured them. See CONTRIBUTING.md.
+research-local/

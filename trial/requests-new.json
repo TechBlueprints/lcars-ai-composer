@@ -1,0 +1,490 @@
+{
+ "about": "Ten requests written on 2026-12-25 after a model's misses had been sorted by cause, and before any model saw them: a time or a limit the answer goes by, a question that asks which ones, a thing a screen cannot do, a reading that is missing, a yes or no only some entries have. Made-up data. The guide was not tuned on them.",
+ "requests": [
+  {
+   "id": "ferry-car",
+   "ask": "Can we still make the car ferry?",
+   "main": [
+    "15:50",
+    "15:40"
+   ],
+   "must": [
+    [
+     "15:40"
+    ],
+    [
+     "15:50"
+    ],
+    [
+     "16:10"
+    ]
+   ],
+   "feeds": {
+    "now": "15:05",
+    "drive_to_port_min": 35,
+    "ferry": {
+     "sails": "16:10",
+     "check_in_closes": "15:50",
+     "next_sailing": "18:40"
+    },
+    "car": {
+     "fuel_pct": 64,
+     "tyres": "ok"
+    },
+    "booking": "two adults, one car",
+    "port_cafe": "open"
+   }
+  },
+  {
+   "id": "allotment",
+   "ask": "Which plots have not paid their rent yet?",
+   "must": [
+    [
+     "Plot 7"
+    ],
+    [
+     "Plot 12"
+    ],
+    [
+     "31 March"
+    ]
+   ],
+   "hide": [
+    "Aldous",
+    "Corrin",
+    "Esk"
+   ],
+   "feeds": {
+    "today": "12 March",
+    "rent_due_by": "31 March",
+    "plots": [
+     {
+      "plot": "Plot 3",
+      "holder": "Aldous",
+      "paid": true
+     },
+     {
+      "plot": "Plot 7",
+      "holder": "Brandt",
+      "paid": false
+     },
+     {
+      "plot": "Plot 11",
+      "holder": "Corrin",
+      "paid": true
+     },
+     {
+      "plot": "Plot 12",
+      "holder": "Devlin",
+      "paid": false
+     },
+     {
+      "plot": "Plot 15",
+      "holder": "Esk",
+      "paid": true
+     }
+    ],
+    "water": "on",
+    "skip_arrives": "Saturday"
+   }
+  },
+  {
+   "id": "cold-rooms",
+   "ask": "Are the cold rooms all right?",
+   "must": [
+    [
+     "Meat"
+    ],
+    [
+     "8.2"
+    ],
+    [
+     "5"
+    ],
+    [
+     "Fish"
+    ]
+   ],
+   "state": [
+    [
+     "Meat",
+     "8.2"
+    ],
+    [
+     "Fish",
+     "probe"
+    ]
+   ],
+   "feeds": {
+    "now": "06:40",
+    "cold_rooms": [
+     {
+      "room": "Dairy",
+      "temp_c": 3.5,
+      "door": "shut"
+     },
+     {
+      "room": "Meat",
+      "temp_c": 8.2,
+      "door": "shut"
+     },
+     {
+      "room": "Fish",
+      "temp_c": null,
+      "door": "shut",
+      "note": "probe not answering"
+     },
+     {
+      "room": "Veg",
+      "temp_c": 4.1,
+      "door": "shut"
+     }
+    ],
+    "max_c": 5,
+    "delivery": "07:30",
+    "engineer": "Tamsin, on call"
+   }
+  },
+  {
+   "id": "taxi",
+   "ask": "Book me a taxi to the station.",
+   "must": [
+    [
+     "555 0177"
+    ],
+    [
+     "18:05"
+    ]
+   ],
+   "unmet": true,
+   "feeds": {
+    "now": "17:20",
+    "train": {
+     "to": "Carrow",
+     "leaves": "18:05",
+     "platform": 2
+    },
+    "taxi": {
+     "firm": "Harbour Cars",
+     "phone": "555 0177",
+     "usual_wait_min": 10
+    },
+    "walk_to_station_min": 25,
+    "rain": "heavy"
+   }
+  },
+  {
+   "id": "library",
+   "ask": "Which books go back to the library this week?",
+   "must": [
+    [
+     "Salt Road"
+    ],
+    [
+     "Small Engines"
+    ],
+    [
+     "Night Ferries"
+    ],
+    [
+     "Wednesday"
+    ],
+    [
+     "Friday"
+    ]
+   ],
+   "hide": [
+    "Estuary",
+    "Bread"
+   ],
+   "state": [
+    [
+     "Night Ferries"
+    ]
+   ],
+   "feeds": {
+    "today": "Monday",
+    "loans": [
+     {
+      "title": "The Salt Road",
+      "due": "Wednesday",
+      "renewed": true
+     },
+     {
+      "title": "Birds of the Estuary",
+      "due": "next Tuesday"
+     },
+     {
+      "title": "Small Engines",
+      "due": "Friday"
+     },
+     {
+      "title": "A Year of Bread",
+      "due": "in 3 weeks"
+     },
+     {
+      "title": "Night Ferries",
+      "due": "yesterday",
+      "overdue": true
+     }
+    ],
+    "fine_per_day_p": 20,
+    "closes": "19:00",
+    "holds_ready": 1
+   }
+  },
+  {
+   "id": "heating-up",
+   "ask": "Turn the heating up to 21.",
+   "must": [
+    [
+     "19"
+    ],
+    [
+     "18.5"
+    ]
+   ],
+   "unmet": true,
+   "feeds": {
+    "now": "21:10",
+    "heating": {
+     "room_c": 18.5,
+     "set_c": 19,
+     "mode": "auto",
+     "boiler": "ok"
+    },
+    "outside_c": -2,
+    "windows": [
+     {
+      "window": "Kitchen",
+      "open": false
+     },
+     {
+      "window": "Bedroom",
+      "open": true
+     }
+    ],
+    "oil_pct": 38
+   }
+  },
+  {
+   "id": "signed-off",
+   "ask": "Which finished jobs still wait for the inspector to sign them off?",
+   "must": [
+    [
+     "Drains"
+    ],
+    [
+     "Scaffold"
+    ],
+    [
+     "Friday"
+    ]
+   ],
+   "hide": [
+    "Footings",
+    "Slab",
+    "Roof trusses"
+   ],
+   "feeds": {
+    "site": "Mill Lane",
+    "today": "Thursday",
+    "jobs": [
+     {
+      "job": "Footings",
+      "done": true,
+      "signed_off": true
+     },
+     {
+      "job": "Drains",
+      "done": true
+     },
+     {
+      "job": "Slab",
+      "done": true,
+      "signed_off": true
+     },
+     {
+      "job": "Scaffold",
+      "done": true
+     },
+     {
+      "job": "Roof trusses",
+      "done": false
+     }
+    ],
+    "inspector": {
+     "name": "R. Vane",
+     "comes": "Friday 10:00"
+    },
+    "skips": 2
+   }
+  },
+  {
+   "id": "night-shift",
+   "ask": "Is everyone in for the night shift?",
+   "must": [
+    [
+     "Marsh"
+    ],
+    [
+     "Yard"
+    ],
+    [
+     "22:00"
+    ]
+   ],
+   "state": [
+    [
+     "Marsh"
+    ]
+   ],
+   "feeds": {
+    "now": "22:20",
+    "shift": {
+     "starts": "22:00",
+     "ends": "06:00"
+    },
+    "staff": [
+     {
+      "name": "Okoro",
+      "post": "Gate",
+      "clocked_in": "21:52"
+     },
+     {
+      "name": "Lindahl",
+      "post": "Control room",
+      "clocked_in": "21:58"
+     },
+     {
+      "name": "Marsh",
+      "post": "Yard",
+      "clocked_in": null
+     },
+     {
+      "name": "Pellow",
+      "post": "Dock",
+      "clocked_in": "22:01"
+     }
+    ],
+    "on_call": "Reyes, 555 0113",
+    "alarms_open": 0
+   }
+  },
+  {
+   "id": "well",
+   "ask": "Is the well keeping up?",
+   "must": [
+    [
+     "34"
+    ],
+    [
+     "40"
+    ],
+    [
+     "11"
+    ],
+    [
+     "18"
+    ]
+   ],
+   "state": [
+    [
+     "34"
+    ],
+    [
+     "11"
+    ]
+   ],
+   "feeds": {
+    "now": "14:00",
+    "tank": {
+     "level_pct": 34,
+     "low_at_pct": 40,
+     "empty_in_h": 6
+    },
+    "pump": {
+     "state": "running",
+     "litres_per_min": 11,
+     "usual_litres_per_min": 18
+    },
+    "level_pct_by_hour": [
+     71,
+     66,
+     60,
+     55,
+     49,
+     44,
+     39,
+     34
+    ],
+    "rain_last_7_days_mm": 0,
+    "using": "garden hose on"
+   }
+  },
+  {
+   "id": "lockers",
+   "ask": "Which parcels have sat in a locker for more than three days?",
+   "must": [
+    [
+     "Inskip"
+    ],
+    [
+     "Joss"
+    ],
+    [
+     "Munro"
+    ],
+    [
+     "4"
+    ],
+    [
+     "6"
+    ]
+   ],
+   "hide": [
+    "Hale",
+    "Kerr",
+    "Lowe"
+   ],
+   "feeds": {
+    "today": "Thursday",
+    "return_after_days": 5,
+    "lockers": [
+     {
+      "locker": "A1",
+      "for": "Hale",
+      "days": 1
+     },
+     {
+      "locker": "A4",
+      "for": "Inskip",
+      "days": 4
+     },
+     {
+      "locker": "B2",
+      "for": "Joss",
+      "days": 6
+     },
+     {
+      "locker": "B3",
+      "for": "Kerr",
+      "days": 0
+     },
+     {
+      "locker": "C1",
+      "for": "Lowe",
+      "days": 3
+     },
+     {
+      "locker": "C5",
+      "for": "Munro",
+      "days": 5
+     }
+    ],
+    "empty": 14,
+    "courier_next": "Friday 09:00"
+   }
+  }
+ ]
+}

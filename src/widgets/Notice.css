@@ -1,0 +1,36 @@
+/* Notice (Notice.tsx). Its colour is that of a line of words in the same
+   state, so every theme gives it its own; all its pieces take it. The
+   sizes are the drawing's own, in heights of the title's letters. */
+
+.lw-notice {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+  height: 100%;
+  overflow: hidden;
+  /* What it is cut into can still be touched */
+  pointer-events: none;
+}
+.lw-notice-ground,
+.lc-line.lw-notice-words { grid-area: 1 / 1; }
+.lw-notice-ground { background: var(--ground); }
+.lc-line.lw-notice-words {
+  padding: 0;
+  font-size: 1vh;
+  letter-spacing: 0;
+  overflow: visible;
+}
+.lw-notice-words > svg {
+  display: block;
+  fill: currentColor;
+}
+.lw-notice-ring {
+  fill: none;
+  stroke: currentColor;
+}
+.lw-notice-sign {
+  text-anchor: middle;
+  text-transform: none;
+}

@@ -1,0 +1,175 @@
+{
+  "theme": "amber",
+  "about": "The classic warm look of 1987 to 2002: tans and golds with periwinkle and pale blue on black. Sixteen values are measured from one picture, a screen in this look drawn and published by its designer as flat art. Seven are chosen here and say why; two of those, the reds, are worked out from filmed frames, because the picture has no red. Nothing comes from a palette page, a stylesheet or another theme. The classic colours were never fixed on set, so these are one designer's flat rendering of the look, not the look's true values. Every value is on trial until it has been looked at on a real screen. \"night\" under a colour is what it is while the page dims its screen for the night.",
+  "reading": "\"at\" under a measured colour is a 3 by 3 spot. \"beside\" lists places on filmed frames: \"block\" is the middle value of all the pixels joined to the point and within 26 levels of it. P1 is the picture the values were measured from. F, M and A numbers name filmed frames in the theme's own log of pictures, which is kept outside this repository; the frames a value leans on are listed here.",
+  "frames": {
+    "credits-classic": {
+      "what": "P1. A screen titled Communications drawn in the classic warm style and published by its designer, ST, who drew the credit screens of the 2023 series: flat art, the same layout as the grey screen the grey theme is measured from. The screen is the top 690 rows. The picture is kept outside the repository.",
+      "published": { "by": "ST", "page": "https://www.artstation.com/artwork/bl060m", "which": "image 3 of 3" },
+      "file": "credits-classic-style.jpeg",
+      "size": [
+        1920,
+        1242
+      ],
+      "sha256": "17084b239bfb941a583bc9537a5bbf38519d48d116cbc82d2d37c22c1a0e47c3"
+    },
+    "F8": {
+      "what": "F8. TNG S05E05: a wall screen in an alert, filmed. Kept outside the repository.",
+      "cite": { "work": "TNG", "episode": "S05E05" },
+      "file": "tng-5x05-181.jpg",
+      "size": [
+        1436,
+        1080
+      ],
+      "sha256": "6783e00363fe64789e39005e0a94d3241379120dcd4b4cbd6aca950b9a0e3f23"
+    },
+    "F11": {
+      "what": "F11. The same episode: a second wall screen in the alert, filmed.",
+      "cite": { "work": "TNG", "episode": "S05E05" },
+      "file": "tng-5x05-377.jpg",
+      "size": [
+        1436,
+        1080
+      ],
+      "sha256": "4effd739f22fb81bb5801af90907a786bb070838fa760b53c10d2f082b416ea2"
+    },
+    "F13": {
+      "what": "F13. TNG S06E02: a monitor with four red blocks, filmed.",
+      "cite": { "work": "TNG", "episode": "S06E02" },
+      "file": "tng-6x02-171.jpg",
+      "size": [
+        1436,
+        1080
+      ],
+      "sha256": "f074749b0bf25eca165243f47a0a7cfb94f8ef4ec361ba4d5e86dc726608613f"
+    },
+    "A1": {
+      "what": "A1. One of the later films: a status screen in an alert, as an encyclopedia shows it.",
+      "cite": { "work": "FC" },
+      "file": "red-1996-film.jpg",
+      "size": [
+        1920,
+        820
+      ],
+      "sha256": "42c7b383658102a880b0245e545cffab8a3532a59c257db7c3c520e1c3014f3c"
+    },
+    "A2": {
+      "what": "A2. The 1995 series: a status screen in an alert, filmed off a display.",
+      "cite": { "work": "VOY" },
+      "file": "red-1995-series.jpg",
+      "size": [
+        436,
+        368
+      ],
+      "sha256": "ca2f75b5c30708946276497cd068ca0050fc2145dcf96ed76282f092ddf235c2"
+    },
+    "A3": {
+      "what": "A3. The 1987 series: a wall strip in its three conditions, lit from behind.",
+      "cite": { "work": "TNG" },
+      "file": "red-1987-strip.jpg",
+      "size": [
+        299,
+        570
+      ],
+      "sha256": "50fe9836a553d9291e926794139de511edc249ee9e66be05bc08ee3c7409114e"
+    },
+    "A4": {
+      "what": "A4. The 2002 film, chapter 19: a wall display in the alert, filmed.",
+      "cite": { "work": "NEM", "release": "2023 remaster", "chapter": 19 },
+      "file": "nem-1973.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "sha256": "b8d14376fa415b11c9d4ffeb5093d4319104b9b041917f50ad116936ea7db8f1"
+    },
+    "A5": {
+      "what": "A5. The same film and chapter: a status screen in the alert, at an angle.",
+      "cite": { "work": "NEM", "chapter": 19 },
+      "file": "nem-2001.jpg",
+      "size": [
+        1920,
+        815
+      ],
+      "sha256": "e4de9b6cc8a56a6e34bbd97e38c4b7c88e1f982e77d9186634ecc3590d7345ef"
+    }
+  },
+  "colours": [
+    { "name": "--am-ground", "value": "#000000", "role": "the screen, every gap, and a panel", "source": "frame", "frame": "credits-classic", "at": [1, 1], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread." },
+    { "name": "--am-tan", "value": "#d8c58f", "role": "pale tan: a frame's sweep; a header block", "source": "frame", "frame": "credits-classic", "at": [20, 30], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "17.7 % of the lit area that sorts to a colour" },
+    { "name": "--am-tan-deep", "value": "#a48751", "role": "gold-brown tan: the sweep of the frame beside it; ticks, small print and the lesser figure; a name in a frame that is grey tan", "source": "frame", "frame": "credits-classic", "at": [1400, 35], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "11.9 %" },
+    { "name": "--am-tan-grey", "value": "#b6a57f", "role": "grey tan: a small frame's sweep; a row's name", "source": "frame", "frame": "credits-classic", "at": [420, 121], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "5.5 %" },
+    { "name": "--am-gold", "value": "#d5bb3e", "role": "mustard gold: a bottom bar past its sweep; the date", "source": "frame", "frame": "credits-classic", "at": [800, 668], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "15.2 %" },
+    { "name": "--am-gold-deep", "value": "#9b7c2d", "role": "dark gold: a value block, a gauge's name, a bullet; a level at rest", "source": "frame", "frame": "credits-classic", "at": [30, 290], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "11.0 %", "night": "#be9e51", "nightWhy": "Chosen. The dark gold in its own hue, as light as gives black words 4.5 to 1 while the screen is dimmed, where #9b7c2d gives 3.1." },
+    { "name": "--am-olive", "value": "#786747", "role": "olive brown, the darkest: a bullet, a tag; the words of a piece that is off", "source": "frame", "frame": "credits-classic", "at": [1195, 335], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "4.5 %" },
+    { "name": "--am-cream", "value": "#fcf09a", "role": "pale yellow: a value block; a control; figures on the ground; the time", "source": "frame", "frame": "credits-classic", "at": [1195, 280], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "7.8 %" },
+    { "name": "--am-yellow", "value": "#fece1e", "role": "bright yellow: a warning. On the picture it is on two value blocks and two pills with nothing wrong; this theme holds it back", "source": "frame", "frame": "credits-classic", "at": [1195, 225], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "3.3 %" },
+    { "name": "--am-select", "value": "#fcb617", "role": "orange gold: one pill of eight on the picture. No rule puts it on a piece: beside a warning's yellow it reads as one. Its value is the title's", "source": "frame", "frame": "credits-classic", "at": [1705, 425], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "1.5 %" },
+    { "name": "--am-peri", "value": "#7c99cf", "role": "periwinkle: a top bar past its sweep; chips; a row's name, a gauge's name, a bullet", "source": "frame", "frame": "credits-classic", "at": [30, 220], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "10.0 %" },
+    { "name": "--am-blue", "value": "#71a2d8", "role": "blue: a value block, a bullet; the ring of the family's own mark on a map", "source": "frame", "frame": "credits-classic", "at": [1005, 225], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "4.0 %" },
+    { "name": "--am-sky", "value": "#b9def5", "role": "pale blue: a chip in a bar; a lamp whose feed has data; a row's name", "source": "frame", "frame": "credits-classic", "at": [1620, 552], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "5.9 %" },
+    { "name": "--am-words", "value": "#bfe4f8", "role": "a second pale blue: words on the ground", "source": "frame", "frame": "credits-classic", "at": [345, 505], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread." },
+    { "name": "--am-ice", "value": "#e3f4fc", "role": "ice: one base-row block on the picture. On record; no rule uses it", "source": "frame", "frame": "credits-classic", "at": [1720, 553], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "1.1 %" },
+    { "name": "--am-white", "value": "#f5f6ef", "role": "white: the piece in use; a pressed control; a level's cap; a lit dot; a crisis on an alert screen", "source": "frame", "frame": "credits-classic", "at": [369, 537], "read": "Measured 2026-12-24 with the kit's own decoder: a flat 3 by 3 spot, no spread.", "share": "0.5 %" },
+    { "name": "--am-title", "value": "#fcb617", "role": "the title", "source": "chosen", "why": "The orange gold of the one pill. The title's own lettering reads #fcb818 as the mean of 11,948 pixels, within four levels of the pill; lettering is not a flat spot the check can read, so the pill's value stands for it." },
+    { "name": "--am-ink", "value": "#000000", "role": "words on any coloured piece", "source": "chosen", "why": "The ground's black. The code on fifteen blocks of nine colours reads within 14 levels of #000000, which is black after a JPEG has been at small lettering." },
+    { "name": "--am-unlit", "value": "#08080a", "role": "a piece that is off", "source": "chosen", "why": "Read from lettering, not a flat spot: the code before the picture's first text line, where the other four lines have a lit bullet, is #08080a on the black ground (20 pixels). It is 1.0 to 1 against the ground: there to be found, not to be read." },
+    { "name": "--am-red", "value": "#e2242a", "role": "a crisis; every piece at rest on an alert screen", "source": "chosen", "why": "The picture has no red, so this one is worked out from seven filmed ones (beside). A filmed piece is darker than its art and often tinted: where the same frame shows a piece whose flat colour is known from the picture, the red is scaled in linear light, channel by channel, by what that piece lost. The hues then lie from 350 to 6 degrees, the middle one at 358, which is this value's; its strength, 84 of 100, is the middle one too. Lightness does not agree (66 to 93 of 100), so it is the least of what was measured that carries black words at 4.5 to 1.", "scaled": [{ "picture": "F11", "read": "#971d22", "scaled": "#bd2822" }, { "picture": "F8", "read": "#8d121c", "scaled": "#b61c1e" }, { "picture": "F13", "read": "#7e142a", "scaled": "#a91f2e" }, { "picture": "A1", "read": "#840b15", "scaled": "#df0c14" }, { "picture": "A4", "read": "#ad001a", "scaled": "#b80012" }, { "picture": "A2", "read": "#af4731", "scaled": "#cf4939" }, { "picture": "A3", "read": "#ed294b", "scaled": "not scaled: lit from behind" }], "beside": [{ "frame": "F8", "at": [808, 280], "what": "the lower corner of the sidebar and its rail", "block": "#8a121c" }, { "frame": "F11", "at": [808, 280], "what": "the same corner on the second screen", "block": "#961721" }, { "frame": "F13", "at": [456, 560], "what": "a red block of the sidebar", "block": "#781228" }, { "frame": "A1", "at": [180, 420], "what": "a red block of the sidebar", "block": "#820c15" }, { "frame": "A2", "at": [75, 129], "what": "the lower corner of the sidebar", "block": "#aa462f" }, { "frame": "A3", "at": [261, 384], "what": "the brightest piece of the red strip", "block": "#ed2b4e" }, { "frame": "A4", "at": [936, 300], "what": "a corner of the sidebar", "block": "#ad001a" }, { "frame": "A5", "at": [756, 264], "what": "a corner of the sidebar", "block": "#790019" }], "night": "#fe4542", "nightWhy": "Chosen. The red in its own hue, as light as it goes before it turns pink: black words 3.5 to 1 while the screen is dimmed, where #e2242a gives 2.7." },
+    { "name": "--am-red-words", "value": "#db5f5a", "role": "red words on the ground", "source": "chosen", "why": "Red lettering on two filmed screens of the 1987 series (F8, F11) reads #af485a, lighter and paler than a red piece on the same frames. Scaled the same way it is this value: 5.8 to 1 on the ground, where the red of a piece is 4.5.", "beside": [{ "frame": "F11", "at": [824, 144], "what": "a letter of the title", "block": "#ab424f" }, { "frame": "F11", "at": [736, 184], "what": "a letter of the title", "block": "#a93d45" }] },
+    { "name": "--am-rule", "value": "#5a4a2d", "role": "the outline of a boxed reading; the grid of a map", "source": "chosen", "why": "The gold-brown of the picture's line work (--am-tan-deep) drawn down over the ground: 55 % of it. In the stylesheet it is a mix of those two, not a value of its own." },
+    { "name": "--am-well", "value": "#2e271b", "role": "a gauge's empty channel", "source": "chosen", "why": "Olive brown (--am-olive) drawn down over the ground: 38 % of it. The picture has no gauge; a channel in full olive read as a filled bar. In the stylesheet it is a mix of those two." }
+  ],
+  "lettering": [
+    {
+      "role": "the title",
+      "value": "#fcb818",
+      "how": "mean of the 11,948 pixels farthest from the ground in the title's box"
+    },
+    {
+      "role": "text lines 1, 2 and 5 (what the system says)",
+      "value": "#bfe4f9",
+      "how": "mean of the far pixels of each line; the three agree within one level"
+    },
+    {
+      "role": "text lines 3 and 4 (what was entered)",
+      "value": "#fcbb1a",
+      "how": "mean of the far pixels; the two agree"
+    },
+    {
+      "role": "large numeral beside a sidebar block",
+      "value": "#f0e25d",
+      "how": "commonest far colour; thin strokes, so between pale yellow and mustard gold"
+    },
+    {
+      "role": "large numeral beside the lower frame",
+      "value": "#d8bf3e",
+      "how": "commonest far colour; the mustard gold"
+    },
+    {
+      "role": "numerals 0 and 890 in the readout",
+      "value": "#aa8c53",
+      "how": "mean of far pixels; the gold-brown tan"
+    },
+    {
+      "role": "numeral 290 in the readout",
+      "value": "#56b5e5",
+      "how": "commonest far colour; a data blue that no block has"
+    },
+    {
+      "role": "numeral 36 in the readout",
+      "value": "#facf1e",
+      "how": "commonest far colour; the bright yellow"
+    },
+    {
+      "role": "code on one bright yellow pill",
+      "value": "#102050",
+      "how": "darkest 12 pixels; dark blue words, the only lettering on a block that is not black"
+    },
+    {
+      "role": "grid lines of the signal strips",
+      "value": "#d88868",
+      "how": "commonest strong colour along a grid line, to the nearest 8 levels"
+    }
+  ],
+  "notMeasured": "Hairlines, the glow in the graphics and the magenta in the signal strips are not flat and are recorded only under lettering. The look as filmed has other values (lavender for its cool colour, pale green corners); they are on record outside the repository and are the source of no value here but the two reds."
+}

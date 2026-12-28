@@ -1,0 +1,201 @@
+/* Contour plot (ContourPlot.tsx; the field and its names: ground.css).
+   Colour comes from the theme: a level's tint and line take its state or a
+   grey, the frame its state or a grey, the front of a survey the data
+   colour. */
+
+.lw-contour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* No higher than its rows, however long the readout is */
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+.lw-contour.with-readout { grid-template-columns: minmax(0, 1fr) 27vh; }
+.lw-contour > .lw-room {
+  min-width: 0;
+  min-height: 0;
+  --north: 2.2vh;
+  --south: 2.2vh;
+  --east: 2.2vh;
+  --west: 2.2vh;
+}
+
+/* The ground round a piece that is picked out */
+.lw-contour-round {
+  fill: var(--panel-fill);
+  fill-opacity: 0.55;
+}
+
+/* A tint is laid on from its line up, one over the other */
+.lw-contour-tint {
+  fill: var(--leader);
+  fill-opacity: 0.12;
+}
+.lw-contour-tint.stated {
+  fill: var(--state);
+  fill-opacity: 0.24;
+}
+.lw-contour-line {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 0.22vh;
+  stroke-linejoin: round;
+}
+.lw-contour-line.stated { stroke: var(--state); }
+.lw-contour-lines {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 0.15vh;
+}
+
+/* How far a survey has come */
+.lw-contour-front {
+  fill: var(--reading);
+  fill-opacity: 0.4;
+}
+
+/* The frame: a heavy line with teeth inside, a thin one round it */
+.lw-contour-frame {
+  --edge: var(--tick);
+  fill: var(--edge);
+}
+.lw-contour-frame.stated { --edge: var(--state); }
+.lw-contour-frame > .outer {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 0.15vh;
+}
+
+.lw-contour-value,
+.lw-contour-level,
+.lw-contour-ruler {
+  position: absolute;
+  font-size: 1.5vh;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 0.3vh var(--panel-fill), 0 0 0.3vh var(--panel-fill), 0 0 0.3vh var(--panel-fill), 0 0 0.6vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}
+.lw-contour-value {
+  transform: translate(-50%, -50%);
+  font-size: 1.6vh;
+  color: var(--aside);
+}
+.lw-contour-value.stated { color: var(--state-words); }
+.lw-contour-level {
+  transform: translateY(calc(-100% - 0.4vh));
+  color: var(--note);
+}
+.lw-contour-ruler {
+  transform: translate(-100%, -100%);
+  color: var(--note);
+}
+
+/* A place where something was read, and a mark */
+.lw-contour-reading {
+  fill: var(--edge);
+  stroke: var(--panel-fill);
+  stroke-width: 0.3vh;
+  paint-order: stroke;
+}
+.lw-contour-mark {
+  fill: var(--edge);
+  stroke: var(--panel-fill);
+  stroke-width: 0.35vh;
+  paint-order: stroke;
+}
+.lw-contour-mark.major { fill: var(--text); }
+.lw-contour-mark.stated { fill: var(--state); }
+
+/* What was read, in corner brackets at the foot of its column */
+.lw-contour-readout {
+  align-self: end;
+  position: relative;
+  margin: 0 2vh 2.2vh 0;
+  padding: 1.6vh 1.6vh 1.4vh;
+  min-width: 0;
+}
+.lw-contour-readout::before,
+.lw-contour-readout::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2.6vh;
+  border: solid var(--leader);
+  pointer-events: none;
+  /* Only the corners: the middle of the bar is cut away */
+  mask: linear-gradient(to right, var(--text) 0 3vh, transparent 3vh calc(100% - 3vh), var(--text) calc(100% - 3vh));
+}
+.lw-contour-readout::before {
+  top: 0;
+  border-width: 0.4vh 0.4vh 0;
+}
+.lw-contour-readout::after {
+  bottom: 0;
+  border-width: 0 0.4vh 0.4vh;
+}
+.lw-contour-readout > h4 {
+  margin: 0 0 1vh;
+  font-weight: 400;
+  font-size: 1.9vh;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: right;
+  color: var(--text);
+}
+.lw-contour-readout > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lw-contour-readout li {
+  display: flex;
+  /* A value too long to stand beside its label goes under it */
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4vh 1.2vh;
+  font-size: 1.7vh;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--aside);
+}
+.lw-contour-readout li > span {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-contour-readout li[data-off] { display: none; }
+/* How many rows there was no height for */
+.lw-contour-readout > p {
+  margin: 1vh 0 0;
+  font-size: 1.6vh;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: right;
+  color: var(--note);
+}
+.lw-contour-readout li > b {
+  display: flex;
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: clip visible;
+  font-weight: inherit;
+  font-size: calc(2.1vh * var(--fit, 1));
+  /* Closer as it gets smaller: 0.04em at full size, 0.01em at the least */
+  letter-spacing: calc(0.07em * var(--fit, 1) - 0.03em);
+  padding-bottom: 0.08em;
+  color: var(--reading);
+}
+.lw-contour-readout li > b > .lw-fit { flex: 0 0 auto; }
+.lw-contour-readout li.stated > b { color: var(--state-words); }

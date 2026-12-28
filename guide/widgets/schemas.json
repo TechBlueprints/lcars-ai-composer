@@ -1,0 +1,7049 @@
+{
+ "about": "Every widget's data, as JSON Schema, gathered from the schemas beside this file by npm run widgets:index. Do not edit.",
+ "widgets": {
+  "arm-stack": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Arm stack",
+   "description": "A frame's arm as blocks of unequal height, one for each section of the body.",
+   "type": "object",
+   "required": [
+    "blocks"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "blocks": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 14,
+        "description": "The section's name or a two-digit code. Capitals."
+       },
+       "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "The rows of the body this section has."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ]
+       },
+       "figure": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4,
+        "description": "A number set large beside the block on its first row."
+       },
+       "figureNote": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "What the figure counts, in the block that closes it."
+       }
+      }
+     }
+    }
+   }
+  },
+  "band-frame": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Two-band frame",
+   "description": "A frame whose arm is two bands turning each corner together, the outer one cut into blocks. What it holds is another widget or plain rows with their own data.",
+   "type": "object",
+   "required": [
+    "blocks"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32,
+     "description": "What the frame holds, in its top bar. Two or three words are best."
+    },
+    "note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 18,
+     "description": "One line in the bottom bar: when it was read, how old it is."
+    },
+    "blocks": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "description": "The arm, from its head to its foot.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "The part's name or a two-digit code. Capitals."
+       },
+       "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "How many rows it is high. Two to four blocks of unequal height look right."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "bearing-plot": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Bearing plot",
+   "description": "What is round us, by which way it lies and how far: seen from above, tilted with heights, or only what lies ahead.",
+   "type": "object",
+   "required": [
+    "rings"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    }
+   },
+   "properties": {
+    "look": {
+     "enum": [
+      "round",
+      "tilted",
+      "ahead"
+     ],
+     "description": "round: from above. tilted: from the side, for things with a height and for bodies on orbits. ahead: only what lies in front, on level lines that close up with distance. Default round."
+    },
+    "rings": {
+     "type": "array",
+     "maxItems": 9,
+     "items": {
+      "type": "object",
+      "required": [
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "at": {
+        "type": "number",
+        "minimum": 0,
+        "description": "A distance, in one unit for the whole plot."
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "\"20 km\". The unit need only stand on the first."
+       }
+      }
+     },
+     "minItems": 1,
+     "description": "Distance rings, nearest first. The last is the rim."
+    },
+    "even": {
+     "type": "boolean",
+     "description": "Rings the same way apart whatever their distances, for distances that grow fast (1, 5, 25, 100)."
+    },
+    "top": {
+     "type": "number",
+     "minimum": -360,
+     "maximum": 720,
+     "description": "The bearing at the top of the plot: 0 for north up, our heading for ahead up."
+    },
+    "rim": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "at",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "at": {
+        "type": "number",
+        "minimum": -360,
+        "maximum": 720,
+        "description": "Its bearing."
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 6
+       }
+      }
+     },
+     "description": "What the rim says: N, E, S, W."
+    },
+    "zones": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "from",
+       "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16
+       },
+       "from": {
+        "type": "number",
+        "minimum": -360,
+        "maximum": 720,
+        "description": "The bearing it starts at."
+       },
+       "to": {
+        "type": "number",
+        "minimum": -360,
+        "maximum": 720,
+        "description": "The bearing it ends at, going clockwise."
+       },
+       "near": {
+        "type": "number",
+        "minimum": 0
+       },
+       "far": {
+        "type": "number",
+        "minimum": 0
+       },
+       "state": {
+        "$ref": "#/$defs/state",
+        "description": "Its state. Left out, it is where we are looking: a finer net."
+       }
+      }
+     }
+    },
+    "contacts": {
+     "type": "array",
+     "maxItems": 24,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "bearing",
+       "distance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+       },
+       "bearing": {
+        "type": "number",
+        "minimum": -360,
+        "maximum": 720,
+        "description": "Which way it lies, clockwise from north."
+       },
+       "distance": {
+        "type": "number",
+        "minimum": 0,
+        "description": "In the same unit as the rings. Farther than the rim, it is drawn open, on the rim."
+       },
+       "up": {
+        "type": "number",
+        "minimum": 0,
+        "description": "How high it stands, in any one unit. Only how the heights compare is drawn: put the figure in lines."
+       },
+       "heading": {
+        "type": "number",
+        "minimum": -360,
+        "maximum": 720,
+        "description": "The way it is going: an arrowhead."
+       },
+       "size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "description": "Its size as a body. Left out, a point."
+       },
+       "orbit": {
+        "type": "boolean",
+        "description": "Draw the ring it goes round on."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "rank": {
+        "enum": [
+         "major",
+         "minor"
+        ]
+       },
+       "lines": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 28
+        }
+       },
+       "picture": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "The id of a picture panel on the same screen that shows it. On a screen that is touched the mark has a ring to touch, and a touch lights that picture for a moment."
+       }
+      }
+     }
+    },
+    "course": {
+     "type": "object",
+     "required": [
+      "bearing"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "bearing": {
+       "type": "number",
+       "minimum": -360,
+       "maximum": 720
+      },
+      "state": {
+       "$ref": "#/$defs/state"
+      }
+     },
+     "description": "The way we are going: a line from the middle to the rim."
+    },
+    "centre": {
+     "type": "object",
+     "required": [],
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 20
+      },
+      "state": {
+       "$ref": "#/$defs/state"
+      },
+      "size": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      }
+     },
+     "description": "What stands in the middle. Left out, us. With a size, a body."
+    },
+    "ground": {
+     "type": "object",
+     "required": [
+      "src"
+     ],
+     "additionalProperties": false,
+     "description": "A picture of the ground inside the rim, for the round look: square, us in its middle, the rim at its edges.",
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "description": "The picture's address."
+      },
+      "dim": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9,
+       "description": "How far it is darkened. Default 0.45."
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "description": "What it says with nothing near."
+    }
+   }
+  },
+  "big-figure": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Big figure",
+   "description": "One number drawn large, with its unit, what it counts, and segment blocks that fill as it rises.",
+   "type": "object",
+   "required": [
+    "value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "maxLength": 5,
+     "description": "The number as it is to be read. Digits, with at most one point or colon. Empty draws two dashes."
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 4,
+     "description": "The unit or a code, in the small block."
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "What the number counts. Best under 16 characters."
+    },
+    "level": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "How full. Leave out when the number has no scale."
+    },
+    "segments": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 8
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    }
+   }
+  },
+  "bracket-trace": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Bracket traces",
+   "description": "One to four readings, each drawn as a trace in a window between two brackets, with a scale on the left bracket and a block under the window that names it.",
+   "type": "object",
+   "required": [
+    "traces"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16,
+     "description": "What a window with no values says, and what the one window says when there are no traces. Default NO DATA."
+    },
+    "traces": {
+     "type": "array",
+     "maxItems": 4,
+     "description": "The windows, left to right. Three is the most that reads well in a frame narrower than the screen's half.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "values",
+       "scale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "What is measured, in the block under the window. Drawn in capitals; best under 14 characters when three or four stand in a row."
+       },
+       "figure": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "The reading now, with its unit, in small print at the window's top right: 14 MPH."
+       },
+       "kind": {
+        "enum": [
+         "burst",
+         "bars",
+         "line"
+        ],
+        "description": "burst (default): each value is a size, drawn up and down from a centre line. bars: each value is a bar standing on the foot of the scale. line: one line through the values."
+       },
+       "values": {
+        "type": "array",
+        "maxItems": 480,
+        "items": {
+         "type": "number"
+        },
+        "description": "The readings, oldest first, evenly spaced in time. More than 96 are gathered into 96. None: the window says so."
+       },
+       "scale": {
+        "type": "object",
+        "required": [
+         "min",
+         "max"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "min": {
+          "type": "number",
+          "description": "The foot of the scale (for a burst, the centre line)."
+         },
+         "max": {
+          "type": "number",
+          "description": "The top of the scale. Greater than min. A value beyond the scale is drawn at its end."
+         },
+         "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "How many equal steps the numerals mark. Default 4. A low window shows fewer, at even levels."
+         }
+        }
+       },
+       "span": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "description": "The part of the trace the brackets stand round, as two shares of its length, [0.25, 0.6]. Leave out to bracket the whole trace."
+       },
+       "limits": {
+        "type": "array",
+        "maxItems": 4,
+        "description": "Ranges of the scale that are a state. The left bracket's strip shows them at all times, and the trace is that state's colour wherever it is inside one.",
+        "items": {
+         "type": "object",
+         "required": [
+          "level",
+          "state"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "level": {
+           "type": "number",
+           "description": "Where on the scale the range begins."
+          },
+          "state": {
+           "enum": [
+            "concern",
+            "warning",
+            "serious",
+            "crisis"
+           ]
+          },
+          "side": {
+           "enum": [
+            "above",
+            "below"
+           ],
+           "description": "Which side of the level is in the range. Default above. A burst has no below."
+          }
+         }
+        }
+       },
+       "pointer": {
+        "type": "number",
+        "description": "A level a small pointer stands at beside the left bracket: the reading now, or a target."
+       },
+       "rings": {
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "description": "Which values (counted from 0) to draw a ring round."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "The state of the whole reading: it colours the trace outside any range, the figure and the name block."
+       }
+      }
+     }
+    }
+   }
+  },
+  "callout-plan": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Callout plan",
+   "description": "One object in plan or side view, or both, stencilled from plain shapes, with points on it named by labels joined to them with lines. Each point may carry a reading and a state.",
+   "type": "object",
+   "required": [
+    "size",
+    "body"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "size": {
+     "$ref": "#/$defs/size"
+    },
+    "body": {
+     "$ref": "#/$defs/body"
+    },
+    "parts": {
+     "$ref": "#/$defs/parts"
+    },
+    "points": {
+     "$ref": "#/$defs/points"
+    },
+    "spans": {
+     "$ref": "#/$defs/spans"
+    },
+    "name": {
+     "$ref": "#/$defs/name"
+    },
+    "second": {
+     "type": "object",
+     "description": "A second view of the same object, drawn under the first to the same scale: a plan from above under a side view. Give both the same width in units so they line up. Each view has its own points and its own share of the two edges.",
+     "required": [
+      "size",
+      "body"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "size": {
+       "$ref": "#/$defs/size"
+      },
+      "body": {
+       "$ref": "#/$defs/body"
+      },
+      "parts": {
+       "$ref": "#/$defs/parts"
+      },
+      "points": {
+       "$ref": "#/$defs/points"
+      },
+      "spans": {
+       "$ref": "#/$defs/spans"
+      },
+      "name": {
+       "$ref": "#/$defs/name"
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 20,
+     "description": "What it says when body is empty. Default NOTHING TO SHOW."
+    }
+   },
+   "$defs": {
+    "size": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10000
+     },
+     "description": "The drawing's own width and height, in any units. Every shape and point is placed inside it, x from the left and y from the top. A long low object (3 or 4 to 1) leaves the most room."
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 20,
+     "description": "What this view is, written small under it: SIDE, FROM ABOVE. Leave out for a single view whose frame already says."
+    },
+    "body": {
+     "type": "array",
+     "maxItems": 16,
+     "items": {
+      "$ref": "#/$defs/shape"
+     },
+     "description": "The object's outline, as shapes that overlap: they are drawn as one, with one line round all of them. A shell, a nose, wheels. None in the first view and no second view: the widget says so."
+    },
+    "parts": {
+     "type": "array",
+     "maxItems": 40,
+     "description": "What is inside the outline, as thin line work: doors, windows, tanks, rooms.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "shape"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "shape": {
+        "$ref": "#/$defs/shape"
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "A part in a state is tinted with that state's colour. Leave out when all is well."
+       },
+       "line": {
+        "enum": [
+         "strong"
+        ],
+        "description": "Drawn in the brighter of two line colours. Use it for one kind of thing throughout, such as what opens."
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "description": "A notice about this part, in a box joined to it by a line, in its state's colour: LEAK UNDER THE FLOOR. It takes one of the view's 44 labels."
+       }
+      }
+     }
+    },
+    "points": {
+     "type": "array",
+     "maxItems": 44,
+     "description": "The points that are named in this view: at most 44, which is four lists of eleven. Each edge of the widget holds one label for every 2.3 hundredths of the screen's height it is given: on a whole screen one view names all 44 and two views about 60 between them; in a frame 7 rows high one view names 30 and two views 26; in one 5 rows high, 22 and 20. When an edge is full, points in trouble are named first, the worst first, then points with no word, then the rest in the order given; those that do not fit are dots without a label.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "The point's name: FRESH WATER. Drawn in capitals; best under 14 characters when it has a reading, under 18 without."
+       },
+       "reading": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12,
+        "description": "What it reads now, with its unit: 18%, 12.9 V, OPEN. Drawn brighter than the name, at the label's end nearest the object, so one edge's readings line up."
+       },
+       "at": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 10000
+        },
+        "description": "Where on the drawing, [x, y] in its own units."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "A point in a state has its dot, line, name and reading in that state's colour."
+       },
+       "list": {
+        "enum": [
+         "above",
+         "below"
+        ],
+        "description": "Whether its label is stacked above or below the drawing. Default: above for a point in the drawing's upper half, below for the lower."
+       },
+       "box": {
+        "type": "boolean",
+        "description": "Its label stands in a thin box: a reading that belongs to a part, among names that only say what is where."
+       }
+      }
+     }
+    },
+    "spans": {
+     "type": "array",
+     "maxItems": 4,
+     "description": "Stretches of the object, each named by one bracket along its top or its foot: a room, a bay, a zone. Brackets that overlap stand in rows of their own, and each row makes the object a little smaller.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "from",
+       "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18,
+        "description": "One to three words; a short stretch needs a short one."
+       },
+       "from": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000,
+        "description": "Where it begins across the drawing, in its own units."
+       },
+       "to": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000
+       },
+       "side": {
+        "enum": [
+         "above",
+         "below"
+        ],
+        "description": "Default: the side with fewer lines to cross."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "The whole stretch is in a state."
+       }
+      }
+     }
+    },
+    "shape": {
+     "description": "One plain shape, in the drawing's units.",
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "box"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "box": {
+         "type": "array",
+         "minItems": 4,
+         "maxItems": 4,
+         "items": {
+          "type": "number"
+         },
+         "description": "[x, y, width, height]"
+        },
+        "round": {
+         "type": "number",
+         "minimum": 0,
+         "description": "The corners' radius."
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "circle"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "circle": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "number"
+         },
+         "description": "[centre x, centre y, radius]"
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "poly"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "poly": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 16,
+         "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          }
+         },
+         "description": "A closed outline through these [x, y] points, for a slanted or tapered piece."
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "cap-bar": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Cap bar",
+   "description": "A title bar with round end caps that heads a part of a frame's body.",
+   "type": "object",
+   "required": [
+    "title"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 36,
+     "description": "The name of what is under the bar. Best under 16 characters."
+    },
+    "tag": {
+     "type": "string",
+     "maxLength": 10,
+     "description": "A code or one short word inside the bar."
+    },
+    "titleAt": {
+     "enum": [
+      "start",
+      "end"
+     ]
+    },
+    "caps": {
+     "enum": [
+      "both",
+      "start",
+      "end",
+      "none"
+     ]
+    }
+   }
+  },
+  "capsule": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Capsule group",
+   "description": "A list of capsules in columns: keys when they can be pressed, tags when they only say something.",
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "columns": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4,
+     "description": "Capsules across. Default 2."
+    },
+    "ends": {
+     "enum": [
+      "round",
+      "flat-right",
+      "flat-left"
+     ],
+     "description": "round: both ends round. flat-right: a bullet before a line. flat-left: its mirror."
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 16,
+     "description": "What an empty list says. Default NONE."
+    },
+    "items": {
+     "type": "array",
+     "maxItems": 24,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "One or two words, or a code. Drawn in capitals."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       },
+       "selected": {
+        "type": "boolean"
+       },
+       "disabled": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  },
+  "condition-band": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Condition band",
+   "description": "A band across a frame that states one condition the whole screen is under, with ticks that spread from its words to both ends.",
+   "type": "object",
+   "required": [
+    "text",
+    "state"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32,
+     "description": "The condition, in two to four words, as a state and not a sentence: STORM WARNING, QUIET HOURS. Drawn in capitals."
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ],
+     "description": "How grave the condition is. alert only for a real emergency, danger to people now: in some looks it turns the whole screen red and warnings cannot be told apart. serious or caution for anything less. await for something a person must do."
+    },
+    "ticks": {
+     "enum": [
+      "spread",
+      "still",
+      "none"
+     ],
+     "description": "spread: the ticks run out from the words and start again, for a condition that is live now (default). still: all shown, nothing moves, for one that simply holds. none: words only."
+    },
+    "progress": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "How far along, 0 to 1. Given, the ticks do not cycle: they stand filled to this share of the way to each end."
+    },
+    "at": {
+     "enum": [
+      "centre",
+      "start"
+     ],
+     "description": "Where the words stand. Default centre. At the start, all the ticks run one way."
+    },
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What the condition is about, where that is not what its frame is about."
+    }
+   }
+  },
+  "contour-plot": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Contour plot",
+   "description": "One value over a piece of ground: lines through equal values, tints for what the value means, in a frame whose teeth are a ruler.",
+   "type": "object",
+   "required": [
+    "levels"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "place": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     },
+     "description": "A position: [x, y] in the view's values, or [latitude, longitude] when the view is in degrees."
+    }
+   },
+   "properties": {
+    "view": {
+     "description": "What the positions mean. Give either plain values, x at the left and right edge and y at the top and bottom edge, or the four edges in degrees. Left out: 0 to 1 from the left and from the top.",
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "x",
+        "y"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "x": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the left edge, then at the right."
+        },
+        "y": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "north",
+        "south",
+        "west",
+        "east"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "north": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "south": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "west": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "east": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        }
+       }
+      }
+     ]
+    },
+    "piece": {
+     "type": "object",
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "from": {
+       "$ref": "#/$defs/place"
+      },
+      "to": {
+       "$ref": "#/$defs/place"
+      }
+     },
+     "description": "The part of the view the values lie over: two opposite corners. Left out, the whole view."
+    },
+    "values": {
+     "type": "array",
+     "maxItems": 40,
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 40,
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "minItems": 2,
+     "description": "The values as a grid: rows from the top, each from the left, evenly spread, the outer ones on the edges. null where it is not known. Give this or readings."
+    },
+    "readings": {
+     "type": "array",
+     "maxItems": 60,
+     "items": {
+      "type": "object",
+      "required": [
+       "at",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "at": {
+        "$ref": "#/$defs/place"
+       },
+       "value": {
+        "type": "number"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+       }
+      }
+     },
+     "minItems": 2,
+     "description": "Readings taken here and there. The plot spreads them over the ground between."
+    },
+    "levels": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "required": [
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "at": {
+        "type": "number",
+        "description": "The value the line runs through."
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12,
+        "description": "Left out, the value and the unit."
+       },
+       "state": {
+        "$ref": "#/$defs/state",
+        "description": "What the value means from this line up. Leave it out where it means nothing in particular."
+       }
+      }
+     },
+     "description": "The lines, low to high. Three to six read best."
+    },
+    "unit": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8
+    },
+    "marks": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+       },
+       "at": {
+        "$ref": "#/$defs/place"
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "rank": {
+        "enum": [
+         "major",
+         "minor"
+        ]
+       },
+       "lines": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 24
+        }
+       }
+      }
+     }
+    },
+    "lines": {
+     "type": "object",
+     "required": [],
+     "additionalProperties": false,
+     "properties": {
+      "across": {
+       "type": "array",
+       "maxItems": 12,
+       "items": {
+        "type": "object",
+        "required": [
+         "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number"
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+         }
+        }
+       }
+      },
+      "down": {
+       "type": "array",
+       "maxItems": 12,
+       "items": {
+        "type": "object",
+        "required": [
+         "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number"
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+         }
+        }
+       }
+      }
+     },
+     "description": "Hairlines over the piece."
+    },
+    "swept": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "How far a survey has come, from the left. Left out, all of it."
+    },
+    "ruler": {
+     "type": "object",
+     "required": [
+      "at",
+      "label"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "at": {
+       "type": "number",
+       "minimum": 0,
+       "description": "What one tooth of the frame is, in the view's unit (kilometres when it is in degrees)."
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 8,
+       "description": "\"50 m\"."
+      }
+     },
+     "description": "Needs a view."
+    },
+    "state": {
+     "$ref": "#/$defs/state",
+     "description": "The state of the piece as a whole: its frame."
+    },
+    "readout": {
+     "type": "object",
+     "required": [
+      "title",
+      "rows"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 24
+      },
+      "rows": {
+       "type": "array",
+       "maxItems": 7,
+       "items": {
+        "type": "object",
+        "required": [
+         "label",
+         "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 14
+         },
+         "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+         },
+         "state": {
+          "$ref": "#/$defs/state"
+         }
+        }
+       },
+       "minItems": 1
+      }
+     },
+     "description": "What was read, in a column beside the plot."
+    },
+    "ground": {
+     "type": "object",
+     "required": [
+      "src"
+     ],
+     "additionalProperties": false,
+     "description": "A picture of the ground to lie over. The plot takes its shape.",
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "description": "The picture's address."
+      },
+      "dim": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9,
+       "description": "How far it is darkened. Default 0.45."
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    }
+   }
+  },
+  "data-matrix": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Data matrix",
+   "description": "A dense grid of small cells, each one thing of a set with a short code and a state.",
+   "type": "object",
+   "required": [
+    "columns",
+    "cells"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "columns": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 16
+    },
+    "lines": {
+     "enum": [
+      1,
+      2
+     ],
+     "description": "Lines of cells in one row of the frame. 2 is dense with small codes; 1 has codes at block size."
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 24
+    },
+    "cells": {
+     "type": "array",
+     "maxItems": 128,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "code": {
+        "type": "string",
+        "maxLength": 4
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "facing-arms": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Facing arms",
+   "description": "A frame in two halves with what is shown between them. What stands between is another widget with its own data.",
+   "type": "object",
+   "required": [
+    "left"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32,
+     "description": "What is shown between the arms. Two or three words are best."
+    },
+    "note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 18,
+     "description": "One line at the foot: when it was read, how old it is."
+    },
+    "left": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "The part's name or a two-digit code. Capitals."
+       },
+       "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "How many rows it is high. Blocks of unequal height look right; all alike look like a list."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ]
+       }
+      }
+     },
+     "description": "The left arm, from its head to its foot."
+    },
+    "right": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "The part's name or a two-digit code. Capitals."
+       },
+       "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "How many rows it is high. Blocks of unequal height look right; all alike look like a list."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ]
+       }
+      }
+     },
+     "description": "The right arm. Left out, it is cut as the left one, without its words."
+    }
+   }
+  },
+  "flat-scale": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Flat scale",
+   "description": "A reading along a wide scale that lies on its side, with the ranges that are good, worth watching and bad under it and pointers to other places on it. One, or up to four, one under another.",
+   "type": "object",
+   "required": [
+    "scales"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "scales": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "description": "The scales, top to bottom. Each has its own unit and range.",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "What is read, over the scale: two to four words."
+       },
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": -99999,
+        "maximum": 99999,
+        "description": "The reading, in the scale's unit. null when there is none: the scale is drawn without its bar."
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 9,
+        "description": "How the reading is written at the scale's right, only where the number and its unit are not right (a time of day, a word)."
+       },
+       "unit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3,
+        "description": "Written after the reading: \"%\", \"°\", \"V\", \"psi\"."
+       },
+       "min": {
+        "type": "number",
+        "minimum": -99999,
+        "maximum": 99999,
+        "description": "The left end of the scale. Default 0."
+       },
+       "max": {
+        "type": "number",
+        "minimum": -99999,
+        "maximum": 99999,
+        "description": "The right end of the scale. Default 100. Greater than min."
+       },
+       "step": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 50000,
+        "description": "A figure at every multiple of this. Leave it out: the widget picks the closest figures that can be read."
+       },
+       "zones": {
+        "type": "array",
+        "maxItems": 7,
+        "description": "The ranges and what each means, for a reading that can be good or bad. Together they should cover the scale, with no overlap; the reading takes the state of the range it stands in. Leave them out where no place on the scale is bad.",
+        "items": {
+         "type": "object",
+         "required": [
+          "from",
+          "to",
+          "state"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "from": {
+           "type": "number",
+           "description": "The range's lower end. A reading of exactly this is in the range."
+          },
+          "to": {
+           "type": "number",
+           "description": "The range's upper end. A reading of exactly this is in the next range, if one starts here."
+          },
+          "state": {
+           "enum": [
+            "normal",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle"
+           ],
+           "description": "normal: good. concern or warning: worth watching. serious or crisis: bad, act. idle: the thing is off down here."
+          }
+         }
+        }
+       },
+       "marks": {
+        "type": "array",
+        "maxItems": 4,
+        "description": "Other places on the same scale: a limit, where it was, where it should be, a stop on the way. Most important first.",
+        "items": {
+         "type": "object",
+         "required": [
+          "at"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "at": {
+           "type": "number",
+           "minimum": -99999,
+           "maximum": 99999,
+           "description": "Where, in the scale's unit."
+          },
+          "label": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 14,
+           "description": "What it is, in a word or two, under its pointer. Left out of the drawing where it would touch another."
+          },
+          "state": {
+           "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+           ],
+           "description": "Its state. Leave out for a plain mark."
+          }
+         }
+        }
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ],
+        "description": "What this reading is about, where that is not what its frame is about."
+       }
+      }
+     }
+    }
+   }
+  },
+  "flow-diagram": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Flow diagram",
+   "description": "A system drawn as its parts in the order things flow, and the lines that join them: tanks, units, blocks and nodes in up to five stages, with small taps along a bus line under them.",
+   "type": "object",
+   "required": [
+    "stages"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "stages": {
+     "type": "array",
+     "maxItems": 5,
+     "description": "In the order things flow, left to right.",
+     "items": {
+      "type": "object",
+      "required": [
+       "parts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "parts": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "description": "Side by side in the flow, top to bottom.",
+        "items": {
+         "anyOf": [
+          {
+           "title": "A part",
+           "type": "object",
+           "required": [
+            "id",
+            "kind",
+            "name"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 32
+            },
+            "kind": {
+             "enum": [
+              "tank",
+              "unit",
+              "block"
+             ],
+             "description": "tank: it holds something. unit: it works on what passes (a pump, a heater, a filter, a converter). block: anything else (a tap, a load, a room)."
+            },
+            "name": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 20,
+             "description": "One to three words."
+            },
+            "note": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 24,
+             "description": "A reading or a state in words, under the part: 62 percent, Running, Fault."
+            },
+            "state": {
+             "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+             ],
+             "description": "Its state. Leave out when it is as it should be."
+            }
+           }
+          },
+          {
+           "title": "A node",
+           "type": "object",
+           "required": [
+            "id",
+            "kind",
+            "name"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 32
+            },
+            "kind": {
+             "const": "node",
+             "description": "node: a small junction or device in the line (a valve, a sensor, a fuse)."
+            },
+            "name": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 4,
+             "description": "A code of one to four characters."
+            },
+            "note": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 24,
+             "description": "A reading or a state in words, under the part: 62 percent, Running, Fault."
+            },
+            "state": {
+             "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+             ],
+             "description": "Its state. Leave out when it is as it should be."
+            }
+           }
+          }
+         ]
+        }
+       },
+       "link": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "The lines from this stage to the next. Ignored on the last stage.",
+        "properties": {
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12,
+          "description": "What runs in them, one or two words."
+         },
+         "state": {
+          "enum": [
+           "normal",
+           "active",
+           "concern",
+           "warning",
+           "serious",
+           "crisis",
+           "idle",
+           "await"
+          ],
+          "description": "active: flowing now. idle: shut. A trouble state: the fault is in the line itself."
+         }
+        }
+       }
+      }
+     }
+    },
+    "taps": {
+     "type": "array",
+     "maxItems": 10,
+     "description": "Small things that hang off the system and are not in its flow: valves, fuses, sensors.",
+     "items": {
+      "type": "object",
+      "required": [
+       "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "code": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "Its state. Leave out when it is as it should be."
+       }
+      }
+     }
+    },
+    "tapsLabel": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 12,
+     "description": "What the taps are, one word."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32,
+     "description": "What to say when there are no stages. Default NO PARTS."
+    },
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What the diagram is about. Default load."
+    }
+   }
+  },
+  "globe-plot": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Globe plot",
+   "description": "A round world with a net of lines on it: places, tracks over the ground or above it, patches, the night side, and up to three things read out beside it.",
+   "type": "object",
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "latlon": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "prefixItems": [
+      {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      {
+       "type": "number",
+       "minimum": -360,
+       "maximum": 360
+      }
+     ],
+     "items": {
+      "type": "number"
+     },
+     "description": "Latitude, then longitude, in degrees. South and west are minus."
+    }
+   },
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24,
+     "description": "What world it is."
+    },
+    "view": {
+     "$ref": "#/$defs/latlon",
+     "description": "The place in the middle, which turns the world. Left out, the middle of what is read out, or of what is on it."
+    },
+    "net": {
+     "type": "integer",
+     "enum": [
+      10,
+      15,
+      20,
+      30,
+      45
+     ],
+     "description": "Degrees from one line of the net to the next. Leave it out."
+    },
+    "degrees": {
+     "type": "boolean",
+     "description": "Say the degrees at the globe's edge. For a screen where someone reads positions."
+    },
+    "sun": {
+     "$ref": "#/$defs/latlon",
+     "description": "Where the sun stands overhead: the other side is night. From the clock (sunOver), never guessed. Left out, no night side."
+    },
+    "land": {
+     "description": "\"earth\" for the Earth's own land. For another world, its outlines from a measured source. Never made up. Without either one sees through the world.",
+     "anyOf": [
+      {
+       "const": "earth"
+      },
+      {
+       "type": "array",
+       "maxItems": 60,
+       "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 1200,
+        "items": {
+         "$ref": "#/$defs/latlon"
+        }
+       }
+      }
+     ]
+    },
+    "areas": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "required": [
+       "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16
+       },
+       "outline": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 200,
+        "items": {
+         "$ref": "#/$defs/latlon"
+        },
+        "description": "Its edge."
+       },
+       "at": {
+        "$ref": "#/$defs/latlon"
+       },
+       "reach": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 170,
+        "description": "How far round `at` it reaches, in degrees: 1 degree is 111 km on the Earth."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       }
+      },
+      "anyOf": [
+       {
+        "required": [
+         "outline"
+        ]
+       },
+       {
+        "required": [
+         "at",
+         "reach"
+        ]
+       }
+      ]
+     },
+     "description": "A patch of ground: an outline, or a place and how far round it."
+    },
+    "tracks": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+       },
+       "points": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 60,
+        "items": {
+         "$ref": "#/$defs/latlon"
+        },
+        "description": "Places on it, in order. Between two of them it takes the shortest way round the world."
+       },
+       "up": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Its height over the ground as a share of the world's radius: 0.06 for 400 km over the Earth. Left out, on the ground."
+       },
+       "here": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "How far along it the thing is. Left out, a track with nothing on it."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       }
+      }
+     }
+    },
+    "places": {
+     "type": "array",
+     "maxItems": 24,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+       },
+       "at": {
+        "$ref": "#/$defs/latlon"
+       },
+       "up": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Its height over the ground as a share of the world's radius: 0.06 for 400 km over the Earth. Left out, on the ground."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "rank": {
+        "enum": [
+         "major",
+         "minor"
+        ]
+       },
+       "lines": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 28
+        }
+       },
+       "picture": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "The id of a picture panel on the same screen that shows it. On a screen that is touched the mark has a ring to touch, and a touch lights that picture for a moment."
+       }
+      }
+     }
+    },
+    "cards": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "required": [
+       "of"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "of": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "The id of the place, track or area it reads out."
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 36,
+        "description": "Left out, that thing's own name."
+       },
+       "rows": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+         "type": "object",
+         "required": [
+          "label",
+          "value"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 14
+          },
+          "value": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 26
+          }
+         }
+        }
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       }
+      }
+     },
+     "description": "What is read out beside the globe, each with a line to its thing."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "description": "What it says with nothing on it."
+    }
+   }
+  },
+  "grid-chart": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Grid chart",
+   "description": "A chart on a lettered and numbered grid: tinted areas, named places, a route, a legend and a scale. Everything is placed by its cell, a column letter and a row number, such as C4.",
+   "type": "object",
+   "required": [
+    "columns",
+    "rows"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "cell": {
+     "type": "string",
+     "pattern": "^[A-Za-z][0-9]{1,2}$",
+     "description": "A column letter and a row number: C4. Row numbers start at 1."
+    },
+    "cells": {
+     "type": "string",
+     "pattern": "^[A-Za-z][0-9]{1,2}(:[A-Za-z][0-9]{1,2})?$",
+     "description": "One cell (C4) or a block from corner to corner (B2:E4)."
+    }
+   },
+   "properties": {
+    "columns": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 26,
+     "description": "Cells across, lettered A onwards. 8 to 14 reads best."
+    },
+    "rows": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 20,
+     "description": "Cells down, numbered 01 onwards."
+    },
+    "areas": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "cells"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "description": "Set in capitals across the top of the area. One to three words."
+       },
+       "cells": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 60,
+        "items": {
+         "$ref": "#/$defs/cells"
+        },
+        "description": "The cells the area covers. Areas should not overlap."
+       },
+       "state": {
+        "$ref": "#/$defs/state",
+        "description": "The area's state. Leave it out for an area that is simply there."
+       },
+       "shade": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2,
+        "description": "For an area with no state: which of three neutral tints, so neighbours differ."
+       },
+       "fringe": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+         "$ref": "#/$defs/cells"
+        },
+        "description": "Cells just beyond the area's edge where it thins out, drawn fainter than the edge. Use for an area with no sharp boundary: smoke, about, shade, a flood."
+       }
+      }
+     }
+    },
+    "places": {
+     "type": "array",
+     "maxItems": 40,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28,
+        "description": "What is there, in one to three words."
+       },
+       "at": {
+        "$ref": "#/$defs/cell"
+       },
+       "dx": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Where in the cell, from its left edge. Default 0.5."
+       },
+       "dy": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Where in the cell, from its top edge. Default 0.5."
+       },
+       "rank": {
+        "enum": [
+         "major",
+         "minor"
+        ],
+        "description": "major: drawn larger, and keeps its name on a crowded chart. Default minor."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "tag": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 6,
+        "description": "A short code or word in a tag beside the name: a site number, a state."
+       }
+      }
+     }
+    },
+    "route": {
+     "type": "object",
+     "required": [
+      "stops"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "stops": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 12,
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "description": "In order: a place's id, or a cell (its middle)."
+      },
+      "state": {
+       "$ref": "#/$defs/state",
+       "description": "Default active."
+      }
+     }
+    },
+    "legend": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "type": "object",
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 14
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "shade": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+       }
+      }
+     }
+    },
+    "scale": {
+     "type": "object",
+     "required": [
+      "cells",
+      "label"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "cells": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 26,
+       "description": "The bar's length in cells."
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 12,
+       "description": "What that length is: 100 m."
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 20,
+     "description": "What a chart with nothing on it says. Default NO CHART."
+    },
+    "ground": {
+     "type": "object",
+     "required": [
+      "src"
+     ],
+     "additionalProperties": false,
+     "description": "A picture the chart lies over: an aerial photograph or a drawn plan of the same ground the cells divide. The tints become washes over it.",
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200000,
+       "description": "The picture's address."
+      },
+      "dim": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9,
+       "description": "How far the picture is darkened so the chart can be read over it. Default 0.45."
+      }
+     }
+    },
+    "bands": {
+     "type": "array",
+     "maxItems": 4,
+     "description": "Title plates along the top row, each naming a run of columns: the two halves of a chart, say. They cover the top row, so put nothing else there.",
+     "items": {
+      "type": "object",
+      "required": [
+       "from",
+       "to",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "from": {
+        "type": "string",
+        "pattern": "^[A-Za-z]$",
+        "description": "The first column's letter."
+       },
+       "to": {
+        "type": "string",
+        "pattern": "^[A-Za-z]$",
+        "description": "The last column's letter. A plate needs at least three columns."
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       }
+      }
+     }
+    },
+    "chosen": {
+     "type": "object",
+     "required": [
+      "cells"
+     ],
+     "additionalProperties": false,
+     "description": "One cell or one block of cells picked out by a box with a tab on each side: the cell being read, the block about to be shown larger.",
+     "properties": {
+      "cells": {
+       "$ref": "#/$defs/cells"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 16,
+       "description": "A word or a figure over the box."
+      },
+      "state": {
+       "$ref": "#/$defs/state",
+       "description": "Default active."
+      }
+     }
+    }
+   }
+  },
+  "header-table": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Header table",
+   "description": "A small table under a row of header blocks: each header heads its column of figures, set on the ground with no rules.",
+   "type": "object",
+   "required": [
+    "columns",
+    "rows"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What the table is about, where that is not what its frame is about. A colour theme gives each its own colour."
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 16,
+     "description": "What a table with no rows says. Default NONE."
+    },
+    "columns": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "description": "The headers, left to right. The first column names the row.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 14,
+        "description": "One or two words. Drawn in capitals."
+       },
+       "align": {
+        "enum": [
+         "left",
+         "right"
+        ],
+        "description": "Default: the first column left, the others right. Give left for a column of words."
+       }
+      }
+     }
+    },
+    "groups": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "description": "Titles in thin boxes, left to right, in place of the header blocks: each stands over the next few columns, and the columns' own words are drawn small under it. Give them only where the columns fall into sets.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "span"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20,
+        "description": "One to three words."
+       },
+       "span": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "description": "How many columns it stands over."
+       }
+      }
+     }
+    },
+    "rows": {
+     "type": "array",
+     "maxItems": 24,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "cells"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "cells": {
+        "type": "array",
+        "maxItems": 8,
+        "description": "One cell a column, in the columns' order. A missing cell is blank.",
+        "items": {
+         "type": "string",
+         "maxLength": 24,
+         "description": "A figure with its unit, a code, or a few words."
+        }
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "The row's level where it is not fine. idle: off or absent. await: waiting on a person."
+       }
+      }
+     }
+    }
+   }
+  },
+  "key-board": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Key board",
+   "description": "Keys for typing letters, figures or both, flat or in two curved wings, with a window that shows what has been keyed.",
+   "type": "object",
+   "required": [],
+   "additionalProperties": false,
+   "properties": {
+    "layout": {
+     "enum": [
+      "pad",
+      "arch"
+     ],
+     "description": "pad: a flat block of keys. arch: two curved wings with letters and figures, for a wide frame. Default pad."
+    },
+    "keys": {
+     "enum": [
+      "figures",
+      "letters",
+      "both"
+     ],
+     "description": "Which keys a pad has. Default figures."
+    },
+    "extra": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2
+     },
+     "description": "Keys more, one or two characters each: a point, a dash."
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16,
+     "description": "What is being keyed."
+    },
+    "value": {
+     "type": "string",
+     "minLength": 0,
+     "maxLength": 40,
+     "description": "What has been keyed so far."
+    },
+    "places": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12,
+     "description": "How many characters it takes; each open place shows a dash."
+    },
+    "hide": {
+     "type": "boolean",
+     "description": "Show a dot for each character."
+    },
+    "enter": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 8,
+     "description": "The word on the key that finishes: FIND, SET, SAVE. Default ENTER."
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ],
+     "description": "How the window stands: crisis when what was keyed is wrong, await while something waits for it."
+    }
+   }
+  },
+  "key-fan": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Key fan",
+   "description": "Groups and what is in them, as slices of up to three rings round a dial that carries one reading.",
+   "type": "object",
+   "required": [
+    "groups"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "groups": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 14,
+        "description": "One word, best under 9 characters."
+       },
+       "share": {
+        "type": "number",
+        "minimum": 0.05,
+        "maximum": 1000,
+        "description": "How much of the angle it takes, against its neighbours. Left out: each end the same."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "active: the one in use. idle: cannot be used now."
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ],
+        "description": "What it is about; what it holds takes the same."
+       },
+       "items": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "label"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32
+          },
+          "label": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 14,
+           "description": "One word, best under 9 characters."
+          },
+          "share": {
+           "type": "number",
+           "minimum": 0.05,
+           "maximum": 1000,
+           "description": "How much of the angle it takes, against its neighbours. Left out: each end the same."
+          },
+          "state": {
+           "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+           ],
+           "description": "active: the one in use. idle: cannot be used now."
+          },
+          "about": {
+           "enum": [
+            "generate",
+            "load",
+            "mission",
+            "link",
+            "talk",
+            "tell",
+            "wait"
+           ],
+           "description": "What it is about; what it holds takes the same."
+          },
+          "items": {
+           "type": "array",
+           "maxItems": 8,
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+             },
+             "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 14,
+              "description": "One word, best under 9 characters."
+             },
+             "share": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1000,
+              "description": "How much of the angle it takes, against its neighbours. Left out: each end the same."
+             },
+             "state": {
+              "enum": [
+               "normal",
+               "active",
+               "concern",
+               "warning",
+               "serious",
+               "crisis",
+               "idle",
+               "await"
+              ],
+              "description": "active: the one in use. idle: cannot be used now."
+             },
+             "about": {
+              "enum": [
+               "generate",
+               "load",
+               "mission",
+               "link",
+               "talk",
+               "tell",
+               "wait"
+              ],
+              "description": "What it is about; what it holds takes the same."
+             }
+            }
+           },
+           "description": "What it holds: the next ring out."
+          }
+         }
+        },
+        "description": "What it holds: the next ring out."
+       }
+      }
+     },
+     "description": "The inner ring, clockwise from the foot (or the gap at the foot). 36 ends in all at most."
+    },
+    "centre": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 8,
+       "description": "The reading in the middle."
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 14,
+       "description": "What it is."
+      },
+      "state": {
+       "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+       ]
+      }
+     }
+    },
+    "foot": {
+     "type": "array",
+     "maxItems": 7,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3,
+        "description": "One to three characters."
+       },
+       "on": {
+        "type": "boolean"
+       }
+      }
+     },
+     "description": "Small keys on the curve in a gap at the foot, each with a lamp."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24,
+     "description": "What it says with no groups."
+    }
+   }
+  },
+  "key-tree": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Key tree",
+   "description": "Sources, what they feed and what those feed, as tiers of blocks joined by lines, with a gate in each branch that can be switched.",
+   "type": "object",
+   "required": [
+    "roots"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "roots": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "One or two words, best under 9 characters."
+       },
+       "value": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "A reading under its name."
+       },
+       "on": {
+        "type": "boolean",
+        "description": "Given only where the branch can be switched."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ]
+       },
+       "feeds": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "label"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32
+          },
+          "label": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 16,
+           "description": "One or two words, best under 9 characters."
+          },
+          "value": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 16,
+           "description": "A reading under its name."
+          },
+          "on": {
+           "type": "boolean",
+           "description": "Given only where the branch can be switched."
+          },
+          "state": {
+           "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+           ],
+           "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+          },
+          "about": {
+           "enum": [
+            "generate",
+            "load",
+            "mission",
+            "link",
+            "talk",
+            "tell",
+            "wait"
+           ]
+          },
+          "feeds": {
+           "type": "array",
+           "maxItems": 8,
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+             },
+             "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "One or two words, best under 9 characters."
+             },
+             "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "A reading under its name."
+             },
+             "on": {
+              "type": "boolean",
+              "description": "Given only where the branch can be switched."
+             },
+             "state": {
+              "enum": [
+               "normal",
+               "active",
+               "concern",
+               "warning",
+               "serious",
+               "crisis",
+               "idle",
+               "await"
+              ],
+              "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+             },
+             "about": {
+              "enum": [
+               "generate",
+               "load",
+               "mission",
+               "link",
+               "talk",
+               "tell",
+               "wait"
+              ]
+             },
+             "feeds": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "label"
+               ],
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 32
+                },
+                "label": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 16,
+                 "description": "One or two words, best under 9 characters."
+                },
+                "value": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 16,
+                 "description": "A reading under its name."
+                },
+                "on": {
+                 "type": "boolean",
+                 "description": "Given only where the branch can be switched."
+                },
+                "state": {
+                 "enum": [
+                  "normal",
+                  "active",
+                  "concern",
+                  "warning",
+                  "serious",
+                  "crisis",
+                  "idle",
+                  "await"
+                 ],
+                 "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                },
+                "about": {
+                 "enum": [
+                  "generate",
+                  "load",
+                  "mission",
+                  "link",
+                  "talk",
+                  "tell",
+                  "wait"
+                 ]
+                }
+               }
+              },
+              "description": "What it feeds, left to right."
+             }
+            }
+           },
+           "description": "What it feeds, left to right."
+          }
+         }
+        },
+        "description": "What it feeds, left to right."
+       },
+       "above": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "label"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32
+          },
+          "label": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 16,
+           "description": "One or two words, best under 9 characters."
+          },
+          "value": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 16,
+           "description": "A reading under its name."
+          },
+          "on": {
+           "type": "boolean",
+           "description": "Given only where the branch can be switched."
+          },
+          "state": {
+           "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+           ],
+           "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+          },
+          "about": {
+           "enum": [
+            "generate",
+            "load",
+            "mission",
+            "link",
+            "talk",
+            "tell",
+            "wait"
+           ]
+          },
+          "feeds": {
+           "type": "array",
+           "maxItems": 8,
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+             },
+             "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "One or two words, best under 9 characters."
+             },
+             "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "A reading under its name."
+             },
+             "on": {
+              "type": "boolean",
+              "description": "Given only where the branch can be switched."
+             },
+             "state": {
+              "enum": [
+               "normal",
+               "active",
+               "concern",
+               "warning",
+               "serious",
+               "crisis",
+               "idle",
+               "await"
+              ],
+              "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+             },
+             "about": {
+              "enum": [
+               "generate",
+               "load",
+               "mission",
+               "link",
+               "talk",
+               "tell",
+               "wait"
+              ]
+             },
+             "feeds": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+               "type": "object",
+               "required": [
+                "id",
+                "label"
+               ],
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 32
+                },
+                "label": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 16,
+                 "description": "One or two words, best under 9 characters."
+                },
+                "value": {
+                 "type": "string",
+                 "minLength": 1,
+                 "maxLength": 16,
+                 "description": "A reading under its name."
+                },
+                "on": {
+                 "type": "boolean",
+                 "description": "Given only where the branch can be switched."
+                },
+                "state": {
+                 "enum": [
+                  "normal",
+                  "active",
+                  "concern",
+                  "warning",
+                  "serious",
+                  "crisis",
+                  "idle",
+                  "await"
+                 ],
+                 "description": "Its state where it is not fine; idle: it is off and nothing it feeds is live."
+                },
+                "about": {
+                 "enum": [
+                  "generate",
+                  "load",
+                  "mission",
+                  "link",
+                  "talk",
+                  "tell",
+                  "wait"
+                 ]
+                }
+               }
+              },
+              "description": "What it feeds, left to right."
+             }
+            }
+           },
+           "description": "What it feeds, left to right."
+          }
+         }
+        },
+        "description": "What it feeds upward: gives a tree with its sources in the middle."
+       }
+      }
+     },
+     "description": "The sources, side by side."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24,
+     "description": "What it says with no source."
+    }
+   }
+  },
+  "lamp-keys": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Lamp keys",
+   "description": "One row of small keys, each with a lamp under it that is filled while the key's thing is on.",
+   "type": "object",
+   "required": [
+    "keys"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "keys": {
+     "type": "array",
+     "maxItems": 18,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 5,
+        "description": "Its name: one short word, or a letter and a number."
+       },
+       "on": {
+        "type": "boolean"
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "Only when its thing is not fine: it colours the lamp. idle: the key cannot be used now."
+       }
+      }
+     }
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 12,
+     "description": "A word in the bar before the keys: what they are."
+    },
+    "note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 12,
+     "description": "A word in the bar after the keys."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 16,
+     "description": "What an empty row says. Default NONE."
+    }
+   }
+  },
+  "level-bank": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Level bank",
+   "description": "A bank of thin upright sliders side by side in one frame, one for each of many readings of one kind.",
+   "type": "object",
+   "required": [
+    "levels"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "levels": {
+     "type": "array",
+     "minItems": 4,
+     "maxItems": 32,
+     "description": "The readings, in their own order (cell 1 to cell 16, hour 0 to hour 23). All of one kind and one unit.",
+     "items": {
+      "type": "object",
+      "required": [
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "The reading, between min and max. null when there is no reading: the slider is drawn without its cap."
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3,
+        "description": "One to three characters under the slider: a number or a code. Label all, or every second or third, or none."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "The reading's state; the lamp takes its colour. Leave out for a reading with nothing wrong."
+       }
+      }
+     }
+    },
+    "min": {
+     "type": "number",
+     "description": "The reading at the foot of a slider. Default 0."
+    },
+    "max": {
+     "type": "number",
+     "description": "The reading at the top of a slider. Default 100. Must be greater than min."
+    },
+    "chosen": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 31,
+     "description": "Which slider is the chosen one, counted from 0: the one a readout beside the bank is showing."
+    },
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What the readings are about, where that is not what their frame is about."
+    }
+   }
+  },
+  "level-plan": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Level plan",
+   "description": "The levels of one building or vehicle, and the chosen one seen from above with every room named.",
+   "type": "object",
+   "required": [
+    "levels"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "xy": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     },
+     "description": "[from the left, from the top], in the plan's unit."
+    }
+   },
+   "properties": {
+    "levels": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "rooms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 44,
+        "description": "A few words on the level as a whole."
+       },
+       "rooms": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "name"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 20,
+           "description": "Best under 12 characters."
+          },
+          "box": {
+           "type": "array",
+           "minItems": 4,
+           "maxItems": 4,
+           "items": {
+            "type": "number"
+           },
+           "description": "Left, top, width, height, in the plan's unit."
+          },
+          "outline": {
+           "type": "array",
+           "minItems": 3,
+           "maxItems": 16,
+           "items": {
+            "$ref": "#/$defs/xy"
+           },
+           "description": "Corner after corner, for a room that is no box."
+          },
+          "value": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 16,
+           "description": "One short reading: \"21 °C\", \"Window open\"."
+          },
+          "state": {
+           "$ref": "#/$defs/state"
+          },
+          "stairs": {
+           "type": "boolean",
+           "description": "Drawn as steps."
+          }
+         }
+        },
+        "description": "No two overlap."
+       },
+       "ways": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "required": [
+          "at",
+          "heading"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "at": {
+           "$ref": "#/$defs/xy"
+          },
+          "heading": {
+           "type": "number",
+           "description": "The way one goes in, degrees clockwise from the top of the plan."
+          },
+          "state": {
+           "$ref": "#/$defs/state"
+          }
+         }
+        },
+        "description": "Ways in: the place on the wall. A small triangle is drawn just outside it."
+       },
+       "points": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "name",
+          "at"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 20
+          },
+          "at": {
+           "$ref": "#/$defs/xy"
+          },
+          "state": {
+           "$ref": "#/$defs/state"
+          },
+          "rank": {
+           "enum": [
+            "major",
+            "minor"
+           ]
+          }
+         }
+        },
+        "description": "Things in the rooms."
+       }
+      }
+     },
+     "description": "From the top one down, all on one grid: a place lies over the place below it."
+    },
+    "chosen": {
+     "type": "string",
+     "description": "The id of the level shown. Left out, the first."
+    },
+    "here": {
+     "type": "object",
+     "required": [
+      "level",
+      "at"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "level": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 32
+      },
+      "at": {
+       "$ref": "#/$defs/xy"
+      },
+      "heading": {
+       "type": "number"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 12
+      }
+     },
+     "description": "Where we are."
+    },
+    "unit": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 6,
+     "description": "What one unit is: \"m\". Left out, no scale is drawn."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    }
+   }
+  },
+  "notice": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Notice",
+   "description": "A message cut into whatever is behind it: what it is, large; a rule; who says so, where or until when, smaller; a ring with a sign beside them.",
+   "type": "object",
+   "required": [
+    "title",
+    "state"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 28,
+     "description": "What is the matter, in two or three words."
+    },
+    "detail": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 44,
+     "description": "Who says so, where, or until when: about twice as many characters as the title. Leave out for words that need no more said."
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ],
+     "description": "How bad it is. crisis only for danger, or something lost: in some looks it takes every colour but red off the screen. warning for what is worth acting on today. await: a person has to decide. normal for news."
+    },
+    "mark": {
+     "type": "string",
+     "maxLength": 3,
+     "description": "Up to three characters for the ring, such as a count. Leave out for the sign its state gives it (! ? i); empty for no ring."
+    }
+   }
+  },
+  "numbered-lines": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Numbered lines",
+   "description": "A list read in order: a large numeral, a slanted tick and a line of words, one to a row.",
+   "type": "object",
+   "required": [
+    "lines"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "start": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 99
+    },
+    "numbers": {
+     "type": "boolean",
+     "description": "False: no numeral and no tick, for lines that have no order."
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 28
+    },
+    "lines": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "description": "Best under 26 characters."
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 6
+       },
+       "done": {
+        "type": "boolean"
+       },
+       "current": {
+        "type": "boolean"
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "picture-panel": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Picture panel",
+   "description": "One picture, as large as its place allows, in a thin outline, with one line of words under it.",
+   "type": "object",
+   "required": [
+    "picture"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32,
+     "description": "A name for this picture, its own on the screen. A place on a place map that gives it as its picture lights this panel for a moment when touched."
+    },
+    "picture": {
+     "type": "object",
+     "required": [
+      "src",
+      "alt"
+     ],
+     "additionalProperties": false,
+     "description": "The picture. Only an address the data holds; never one made up.",
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 20000,
+       "description": "The picture's address, or a small picture as a data address."
+      },
+      "alt": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "description": "What the picture shows, for a reader who cannot see it."
+      }
+     }
+    },
+    "caption": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60,
+     "description": "One line under the picture: what it is, or what is happening in it."
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ],
+     "description": "The caption's state, where what the picture shows is in one. Leave out for a plain caption."
+    },
+    "note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 28,
+     "description": "A few small words at the line's other end: when it was taken, whose it is, its number."
+    },
+    "whole": {
+     "type": "boolean",
+     "description": "true where the picture's edges matter (a chart, a drawing): it is never cropped. Left out, up to a fifth may be cropped to fill the place."
+    },
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What it is about, where that is not what its frame is about."
+    }
+   }
+  },
+  "place-map": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Place map",
+   "description": "A flat map of a world, a country or a stretch of ground over a net of six-sided cells: up to forty places with a name and a second line each, tinted areas, links, one chosen place, and rings where something is happening.",
+   "type": "object",
+   "required": [
+    "places"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "place": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     },
+     "description": "A position: [x, y] in the view's values, or [latitude, longitude] when the view is in degrees."
+    }
+   },
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 28,
+     "description": "What the map shows, in its lower left corner. Leave it out when the frame's title says it."
+    },
+    "view": {
+     "description": "What the positions mean. Either the four edges in degrees, or plain values: x at the left and right edge, y at the top and bottom edge. Left out with land \"earth\": the whole world. Else left out: 0 to 1 from the left and from the top.",
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "x",
+        "y"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "x": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the left edge, then at the right."
+        },
+        "y": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "north",
+        "south",
+        "west",
+        "east"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "north": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "south": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "west": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "east": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        }
+       }
+      }
+     ]
+    },
+    "land": {
+     "description": "\"earth\" for the Earth's own land: good for a world, a continent or one country, too coarse for a map less than about 800 km across. Or outlines from a measured source, in the view's positions. Never make a coast up.",
+     "anyOf": [
+      {
+       "const": "earth"
+      },
+      {
+       "type": "array",
+       "maxItems": 60,
+       "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 1200,
+        "items": {
+         "$ref": "#/$defs/place"
+        }
+       }
+      }
+     ]
+    },
+    "places": {
+     "type": "array",
+     "maxItems": 40,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+       },
+       "line": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24,
+        "description": "A second line under the name: a time, a reading, a number."
+       },
+       "at": {
+        "$ref": "#/$defs/place"
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "rank": {
+        "enum": [
+         "major",
+         "minor"
+        ],
+        "description": "Major: larger. Minor: a dot, whose name gives way first."
+       },
+       "event": {
+        "type": "boolean",
+        "description": "Something is happening there now: rings go out from it. For one place, two at most."
+       },
+       "picture": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "The id of a picture panel on the same screen that shows this place. On a screen that is touched the place has a ring to touch, and a touch lights that picture for a moment."
+       }
+      }
+     }
+    },
+    "areas": {
+     "type": "array",
+     "maxItems": 8,
+     "description": "Ground of one kind, as tinted cells. A later one lies over an earlier one.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+       {
+        "required": [
+         "outline"
+        ]
+       },
+       {
+        "required": [
+         "at",
+         "reach"
+        ]
+       }
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+       },
+       "outline": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 200,
+        "items": {
+         "$ref": "#/$defs/place"
+        },
+        "description": "Its edge, from a measured source."
+       },
+       "at": {
+        "$ref": "#/$defs/place"
+       },
+       "reach": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "With at: how far round it it reaches. Kilometres on a map in degrees, else the view's own unit across."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       }
+      }
+     }
+    },
+    "links": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "from",
+       "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "from": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "A place's id."
+       },
+       "to": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "A place's id."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "broken": {
+        "type": "boolean",
+        "description": "Drawn as dashes."
+       }
+      }
+     },
+     "description": "Straight lines between two places."
+    },
+    "chosen": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32,
+     "description": "The id of the place being read. A dial goes round it, and its name always shows."
+    },
+    "sun": {
+     "$ref": "#/$defs/place",
+     "description": "Where the sun stands overhead, latitude and longitude: land on the night side is dimmer. Only on a map in degrees."
+    },
+    "ground": {
+     "type": "object",
+     "required": [
+      "src"
+     ],
+     "additionalProperties": false,
+     "description": "A picture of the ground to lie over. The plot takes its shape.",
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "description": "The picture's address."
+      },
+      "dim": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9,
+       "description": "How far it is darkened. Default 0.45."
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "description": "What it says with nothing on it."
+    }
+   }
+  },
+  "progress-run": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Progress run",
+   "description": "Jobs under way, one to a row: a name, a figure, a run of dots that fills, and the time left.",
+   "type": "object",
+   "required": [
+    "runs"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "runs": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "The job, in one or two words."
+       },
+       "level": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "How far it is. 1 is done."
+       },
+       "value": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "The figure for how far: 62%, 186 MI, 3 OF 8. Best under 7 characters."
+       },
+       "left": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10,
+        "description": "The figure at the end: 0:08:34, 1 H 50, DONE."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "Only when the job is not fine; idle: it is paused."
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ],
+        "description": "What the job is about, where that is not what the frame is about."
+       }
+      }
+     }
+    },
+    "leftName": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 10,
+     "description": "What the figure at the end is. Default LEFT."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24,
+     "description": "What it says with nothing under way."
+    }
+   }
+  },
+  "range-net": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Range net",
+   "description": "Things that reach: points with how far each reaches drawn round it, joined into a net, and a route that is heavy where it is within reach.",
+   "type": "object",
+   "required": [
+    "nodes"
+   ],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "place": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     },
+     "description": "A position: [x, y] in the view's values, or [latitude, longitude] when the view is in degrees."
+    }
+   },
+   "properties": {
+    "view": {
+     "description": "What the positions mean. Give either plain values, x at the left and right edge and y at the top and bottom edge, or the four edges in degrees. Left out: 0 to 1 from the left and from the top.",
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "x",
+        "y"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "x": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the left edge, then at the right."
+        },
+        "y": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "north",
+        "south",
+        "west",
+        "east"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "north": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "south": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "west": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "east": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        }
+       }
+      }
+     ]
+    },
+    "lines": {
+     "type": "object",
+     "required": [],
+     "additionalProperties": false,
+     "properties": {
+      "across": {
+       "type": "array",
+       "maxItems": 12,
+       "items": {
+        "type": "object",
+        "required": [
+         "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number",
+          "description": "The value the line is drawn at."
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "Its part of the code at each crossing: \"B\" with \"4\" makes B4."
+         }
+        }
+       }
+      },
+      "down": {
+       "type": "array",
+       "maxItems": 12,
+       "items": {
+        "type": "object",
+        "required": [
+         "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number",
+          "description": "The value the line is drawn at."
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "Its part of the code at each crossing: \"B\" with \"4\" makes B4."
+         }
+        }
+       }
+      }
+     },
+     "description": "Hairlines. The code at each crossing is the level line's label followed by the upright's."
+    },
+    "nodes": {
+     "type": "array",
+     "maxItems": 40,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28
+       },
+       "at": {
+        "$ref": "#/$defs/place"
+       },
+       "reach": {
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "description": "In the view's unit across, or in kilometres when the view is in degrees."
+        },
+        "minItems": 1,
+        "description": "How far it reaches. One distance is drawn as a rim, two or three as graded bands."
+       },
+       "beam": {
+        "type": "object",
+        "required": [
+         "heading",
+         "width"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "heading": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Degrees clockwise from up."
+         },
+         "width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 359
+         }
+        },
+        "description": "The way it points, for a thing that does not reach evenly all round."
+       },
+       "rank": {
+        "enum": [
+         "major",
+         "minor"
+        ],
+        "description": "major for a hub, or for the two or three things the net is about."
+       },
+       "state": {
+        "$ref": "#/$defs/state",
+        "description": "Its state. Leave it out when all is well. idle is off: an empty ring."
+       },
+       "lines": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        },
+        "description": "Short lines under its name: a battery, a speed."
+       },
+       "picture": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "The id of a picture panel on the same screen that shows it. On a screen that is touched the mark has a ring to touch, and a touch lights that picture for a moment."
+       }
+      }
+     }
+    },
+    "links": {
+     "type": "array",
+     "maxItems": 60,
+     "items": {
+      "type": "object",
+      "required": [
+       "from",
+       "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "from": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "to": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "broken": {
+        "type": "boolean",
+        "description": "It should be there and is not."
+       }
+      }
+     }
+    },
+    "route": {
+     "type": "object",
+     "required": [
+      "points"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "points": {
+       "type": "array",
+       "maxItems": 24,
+       "items": {
+        "$ref": "#/$defs/place"
+       },
+       "minItems": 2,
+       "description": "The points it passes, in order."
+      },
+      "state": {
+       "$ref": "#/$defs/state"
+      }
+     },
+     "description": "A way through the field. The widget works out where it is within reach."
+    },
+    "scale": {
+     "type": "object",
+     "required": [
+      "length",
+      "label"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "length": {
+       "type": "number",
+       "minimum": 0,
+       "description": "In the same unit as a reach."
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 12
+      }
+     }
+    },
+    "ground": {
+     "type": "object",
+     "required": [
+      "src"
+     ],
+     "additionalProperties": false,
+     "description": "A picture of the ground to lie over. The plot takes its shape.",
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "description": "The picture's address."
+      },
+      "dim": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9,
+       "description": "How far it is darkened. Default 0.45."
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "description": "What a net with nothing in it says."
+    }
+   }
+  },
+  "record-sheet": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Record sheet",
+   "description": "One record on a sheet of its own: a title and head lines above two rails, fields, an optional picture and the record's name below them, in a frame whose pieces show the record's state.",
+   "type": "object",
+   "required": [
+    "title"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 36,
+     "description": "What kind of record this is, with its number if it has one. Drawn large, in capitals, set to the right."
+    },
+    "head": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20,
+        "description": "What the line is, one to three words, with its colon if it wants one."
+       },
+       "value": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "description": "What it holds."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "Only where this one line is not fine, or not as the record is."
+       }
+      }
+     },
+     "description": "What places the record: where, when, whose. Under the title."
+    },
+    "fields": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20,
+        "description": "What the line is, one to three words, with its colon if it wants one."
+       },
+       "value": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "description": "What it holds."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "Only where this one line is not fine, or not as the record is."
+       }
+      }
+     },
+     "description": "The record's own lines, most important first. Beside a picture a label is 16 characters at most and a value 30."
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 48,
+     "description": "The record's own name, drawn large at the foot."
+    },
+    "note": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 56,
+     "description": "One line about the state, drawn in the state's colour under the name."
+    },
+    "picture": {
+     "type": "object",
+     "required": [
+      "src",
+      "alt"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 20000,
+       "description": "The picture's address, or a small picture as a data address. Upright pictures fit the window best; any other is cropped to it."
+      },
+      "alt": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "description": "What the picture shows, for a reader who cannot see it."
+      }
+     },
+     "description": "A picture of the thing, in an upright window at the right of the body. With one, the fields are shorter (see fields)."
+    },
+    "pictureCaption": {
+     "type": "object",
+     "required": [
+      "label",
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 10,
+       "description": "What the line is, one to three words, with its colon if it wants one."
+      },
+      "value": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 12,
+       "description": "What it holds."
+      },
+      "state": {
+       "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+       ],
+       "description": "Only where this one line is not fine, or not as the record is."
+      }
+     },
+     "description": "The short line over the picture window: what the picture is and its number. Label 10 characters at most."
+    },
+    "codes": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 9
+     },
+     "description": "Short codes for the six blocks of the sidebar, top to bottom. A block without one shows its number."
+    },
+    "foot": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8
+     },
+     "description": "One short word for each cell along the foot. None: no cells."
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ],
+     "description": "The record's state. It colours four pieces of the frame, the title and the note."
+    },
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What the record is about. Default link."
+    }
+   },
+   "anyOf": [
+    {
+     "title": "Without a picture",
+     "properties": {
+      "picture": {
+       "const": null
+      }
+     }
+    },
+    {
+     "title": "With a picture: the fields' column is narrower",
+     "properties": {
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 16
+         },
+         "value": {
+          "type": "string",
+          "maxLength": 30
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "result-list": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Result list",
+   "description": "A large status word over a short list of results, each a code cell and a round-ended plate with a dot that fills when done.",
+   "type": "object",
+   "required": [
+    "status",
+    "items"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "type": "string",
+     "maxLength": 18,
+     "description": "The status in a word or two. Best under 10 characters."
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 28
+    },
+    "items": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "code": {
+        "type": "string",
+        "maxLength": 3
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 8
+       },
+       "done": {
+        "type": "boolean"
+       },
+       "selected": {
+        "type": "boolean"
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "ring-dial": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Ring dial",
+   "description": "A reading on a ring: segments fill clockwise as it rises, the figure in the middle, marks for limits.",
+   "type": "object",
+   "required": [
+    "level"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "level": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "How full."
+    },
+    "value": {
+     "type": "string",
+     "maxLength": 5,
+     "description": "The figure as it is to be read, without its unit."
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 4
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "What is read. Best under 20 characters; more takes more lines, and smaller letters where those are higher than the dial."
+    },
+    "segments": {
+     "type": "integer",
+     "minimum": 8,
+     "maximum": 36
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "marks": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "required": [
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "at": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 20
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "ring-plot": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Ring plot",
+   "description": "Readings of something that comes round again, as stacks of cells round a circle, with boxed names on spokes.",
+   "type": "object",
+   "required": [
+    "values"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "values": {
+     "type": "array",
+     "maxItems": 96,
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+     },
+     "description": "One reading a place, evenly spaced, the first at the top, clockwise. Each is a share of the most, 0 to 1; null where there is none. 8 at least, or none."
+    },
+    "inner": {
+     "type": "array",
+     "maxItems": 96,
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+     },
+     "description": "A second set, drawn inward from the ring: as many as values."
+    },
+    "limit": {
+     "type": "object",
+     "required": [
+      "over",
+      "state"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "over": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "state": {
+       "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+       ]
+      }
+     },
+     "description": "Cells of values past this share of the most take this state's colour."
+    },
+    "scale": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 12,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4
+     },
+     "description": "Short words round the edge, evenly spaced from the top: N E S W, or hours."
+    },
+    "marks": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "at",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "at": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Where round the circle, from the top, clockwise."
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 18,
+        "description": "One to three words."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       }
+      }
+     },
+     "description": "Names in boxes, each on a spoke at its place."
+    },
+    "pointer": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "A pointer inside the ring: now, or where something comes from."
+    },
+    "centre": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 8
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 12
+      },
+      "state": {
+       "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+       ]
+      }
+     },
+     "description": "The reading in the middle."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24,
+     "description": "What it says with no readings."
+    }
+   }
+  },
+  "ring-roster": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Ring roster",
+   "description": "A ring with a mark inside it for each thing in a group, and a roster of their names and figures beside it.",
+   "type": "object",
+   "required": [
+    "marks"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "description": "The group's name, over the roster. Drawn in capitals; best under 24 characters."
+    },
+    "marks": {
+     "type": "array",
+     "maxItems": 12,
+     "description": "The things in the group, the ones that matter first. A room 4 rows high lists 3 and counts the rest; 7 rows list all 12. None: the ring says so.",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "description": "The thing's name in its row. Best under 18 characters."
+       },
+       "figure": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8,
+        "description": "A short figure or code, written in the row's second column and under the mark: 3.2, .101, A4. Left out, the row's number is used."
+       },
+       "bearing": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 360,
+        "description": "Degrees clockwise from straight up. Needs range and distance."
+       },
+       "distance": {
+        "type": "number",
+        "minimum": 0,
+        "description": "How far from the centre, in the range's units. Past range.max, the mark is drawn at the edge."
+       },
+       "kind": {
+        "enum": [
+         "disc",
+         "square",
+         "diamond",
+         "triangle"
+        ],
+        "description": "The mark's shape, to tell kinds of thing apart. Default disc."
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "A thing in a state has its mark, its caption and its row in that state's colour."
+       }
+      }
+     }
+    },
+    "range": {
+     "type": "object",
+     "required": [
+      "max"
+     ],
+     "additionalProperties": false,
+     "description": "Give it when where a mark is means something: marks are then placed by bearing and distance and range rings are drawn. A mark with no bearing or distance is in the roster and not in the ring. Leave it out and the marks are spread evenly.",
+     "properties": {
+      "max": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "The distance at the outermost place a mark can be."
+      },
+      "rings": {
+       "type": "array",
+       "maxItems": 4,
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "description": "Distances to draw a thin ring at. Default: half of max, and max."
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4,
+       "description": "Written after the outermost ring's figure: MI, KM, M."
+      }
+     }
+    },
+    "gaps": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "maxLength": 2
+     },
+     "description": "Short words written in the ring's four gaps, in the order top, right, foot, left: N, E, S, W."
+    },
+    "ring": {
+     "enum": [
+      "broken",
+      "whole"
+     ],
+     "description": "Broken (the default) has four gaps; whole has none. Words in the gaps keep it broken."
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 20,
+     "description": "What it says inside the ring when marks is empty. Default NONE."
+    }
+   }
+  },
+  "round-pad": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Round pad",
+   "description": "Four direction keys round a centre key on a disc, for moving something a step at a time.",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "label": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "What the pad moves. Best under 20 characters; more takes more lines, and smaller letters where those are higher than the room."
+    },
+    "centre": {
+     "type": "string",
+     "maxLength": 3
+    },
+    "off": {
+     "type": "array",
+     "maxItems": 5,
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "up",
+       "right",
+       "down",
+       "left",
+       "centre"
+      ]
+     }
+    },
+    "position": {
+     "type": "object",
+     "required": [
+      "at",
+      "of"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "at": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      },
+      "of": {
+       "type": "integer",
+       "minimum": 2,
+       "maximum": 12
+      }
+     }
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    }
+   }
+  },
+  "running-text": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Running text",
+   "description": "Words shown as they are written: they come in at the end, the letters get smaller as the text needs room, then the lines move up.",
+   "type": "object",
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "type": "string",
+     "maxLength": 2000,
+     "description": "The words so far. A line break begins a new line."
+    },
+    "state": {
+     "enum": [
+      "growing",
+      "done",
+      "broken"
+     ],
+     "description": "More is coming; it is whole (the default); or it stopped before its end."
+    }
+   }
+  },
+  "signal-strip": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Signal strip",
+   "description": "A wide, low graph of one or two readings over time, on a hairline grid under a caption bar.",
+   "type": "object",
+   "required": [
+    "series"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "tag": {
+     "type": "string",
+     "maxLength": 8
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "What is graphed and over how long. Best under 30 characters."
+    },
+    "now": {
+     "type": "string",
+     "maxLength": 10,
+     "description": "The latest figure with its unit."
+    },
+    "lamps": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "boolean"
+     }
+    },
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 24
+    },
+    "series": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 2,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "values": {
+        "type": "array",
+        "maxItems": 240,
+        "items": {
+         "type": "number"
+        }
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "slot-rows": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Slot rows",
+   "description": "Things against the same run of slots, one thing to a row: a name, a strip of small squares lit where the thing is there, and a figure counted from them.",
+   "type": "object",
+   "required": [
+    "columns",
+    "rows"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "columns": {
+     "type": "integer",
+     "minimum": 4,
+     "maximum": 62,
+     "description": "Slots along a strip: 31 nights, 24 hours, 16 cells. The same for every row."
+    },
+    "lines": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4,
+     "description": "Slots in one column, one under another: 4 quarters of an hour, 2 halves of a day. Slots are counted down a column, then on to the next. Default 1."
+    },
+    "rows": {
+     "type": "array",
+     "maxItems": 12,
+     "description": "The things, the most important first: what does not fit is counted, not shown.",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "filled"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12,
+        "description": "The thing: a word, two short ones or a code."
+       },
+       "filled": {
+        "type": [
+         "array",
+         "null"
+        ],
+        "maxItems": 124,
+        "description": "The slots that are there, as runs: [first, last], both counted from 0 and both included. [] when none is there, null when nothing is known.",
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "integer",
+          "minimum": 0
+         }
+        }
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "The row's state. Leave out where nothing is wrong. active: it is changing now, and a bright line passes along it."
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ],
+        "description": "What this thing is about, where that is not what its frame is about."
+       }
+      }
+     }
+    },
+    "until": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 248,
+     "description": "How many slots have been so far, where the strip runs on into the future. The ones after are neither there nor missing. Leave out when every slot counts."
+    },
+    "figure": {
+     "enum": [
+      "share",
+      "count",
+      "none"
+     ],
+     "description": "What stands at the end of a row, counted from its squares: share (39%), count (12), or none. Default share."
+    },
+    "marks": {
+     "type": "array",
+     "maxItems": 12,
+     "description": "Words over the strips, in a row of their own.",
+     "items": {
+      "type": "object",
+      "required": [
+       "at",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "at": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 61,
+        "description": "The column it stands at, counted from 0."
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8,
+        "description": "A date, an hour, a number."
+       }
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 28,
+     "description": "What it says when there are no rows."
+    }
+   }
+  },
+  "split-band": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Split band",
+   "description": "A long band that stands for one whole thing, cut into parts as long as their share of it, with tabs at points along it and one callout. One band, or two stacked.",
+   "type": "object",
+   "required": [
+    "bands"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "bands": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 2,
+     "items": {
+      "$ref": "#/$defs/band"
+     },
+     "description": "One band, or two of the same whole to compare (planned and actual, yesterday and today). The second is drawn under the first, mirrored."
+    },
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What the band is about, where that is not what its frame is about."
+    }
+   },
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "band": {
+     "type": "object",
+     "required": [
+      "parts"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "parts": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 8,
+       "description": "The parts of the whole, in order. They must add up to the whole: give what is left over as a part too.",
+       "items": {
+        "type": "object",
+        "required": [
+         "size"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "description": "One or two words. Never left out: where the part is too short for it, it goes on lines, and past that the part shows a number and the name stands in a key under the band, which makes the band lower."
+         },
+         "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "How big the part is, in any one unit (minutes, miles, gallons). Its length is its share of the sum."
+         },
+         "state": {
+          "$ref": "#/$defs/state",
+          "description": "The part's state. Leave out for a plain part."
+         }
+        }
+       }
+      },
+      "tabs": {
+       "type": "array",
+       "maxItems": 6,
+       "description": "Marks at points along the band: a time, a mile, a level.",
+       "items": {
+        "type": "object",
+        "required": [
+         "at",
+         "code"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Where along the band, as a share from 0 to 1."
+         },
+         "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8,
+          "description": "A figure or a code."
+         }
+        }
+       }
+      },
+      "callout": {
+       "type": "object",
+       "required": [
+        "at",
+        "title"
+       ],
+       "additionalProperties": false,
+       "description": "The one point that matters now.",
+       "properties": {
+        "at": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1,
+         "description": "Where along the band the callout starts, as a share from 0 to 1."
+        },
+        "title": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 14,
+         "description": "One to three words."
+        },
+        "lines": {
+         "type": "array",
+         "maxItems": 3,
+         "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+         },
+         "description": "Up to three short lines of figures. Left out when the band is too short for them."
+        },
+        "state": {
+         "$ref": "#/$defs/state",
+         "description": "Colours the title. Leave out unless the point is in a state."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "step-slider": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Step slider",
+   "description": "A bar set in steps: ticks at each step, filled from its start up to a round knob.",
+   "type": "object",
+   "required": [
+    "steps",
+    "at"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "steps": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 13,
+     "description": "How many places the knob can stand at."
+    },
+    "at": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 12,
+     "description": "The place it stands at, counted from 0; less than steps."
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 16,
+     "description": "What it sets. Best under 10 characters."
+    },
+    "value": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Where it stands, as read."
+    },
+    "disabled": {
+     "type": "boolean"
+    },
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    }
+   }
+  },
+  "switch-rows": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Switch rows",
+   "description": "Things that are each on or off, one to a row: a name, a mark, and a pair of keys of which the one that holds is filled. A rail can join the rows to one key that switches them all off.",
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "about": {
+     "enum": [
+      "generate",
+      "load",
+      "mission",
+      "link",
+      "talk",
+      "tell",
+      "wait"
+     ],
+     "description": "What the things are about, where that is not what their frame is about."
+    },
+    "words": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5
+     },
+     "description": "The two keys' words, the on one first. Default ON and OFF. Five letters at most each."
+    },
+    "all": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 12,
+     "description": "The words on a key at the rail's end that switches every row off. Left out: no rail and no such key. It takes one row."
+    },
+    "columns": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3,
+     "description": "The most columns the rows may split into when there are more than the room. Default 1."
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 16,
+     "description": "What an empty list says. Default NONE."
+    },
+    "items": {
+     "type": "array",
+     "maxItems": 24,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 22,
+        "description": "What is switched: one to three words."
+       },
+       "code": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3,
+        "description": "A mark of one to three characters in a small box: its kind, number or place."
+       },
+       "on": {
+        "type": "boolean"
+       },
+       "state": {
+        "enum": [
+         "normal",
+         "active",
+         "concern",
+         "warning",
+         "serious",
+         "crisis",
+         "idle",
+         "await"
+        ],
+        "description": "Its level where it is not fine. idle: it cannot be switched now, and its keys are dim."
+       }
+      }
+     }
+    }
+   }
+  },
+  "tilt-dial": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Tilt dial",
+   "description": "How far something leans two ways, on one dial: a curved scale over it for side to side, a straight one beside it for front to back.",
+   "type": "object",
+   "required": [
+    "side",
+    "length"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "side": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "number",
+       "description": "The lean: below zero one way, above it the other."
+      },
+      "range": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 180,
+       "description": "The most the scale shows each way. Default 10."
+      },
+      "within": {
+       "type": "number",
+       "minimum": 0,
+       "description": "Up to this much counts as level."
+      },
+      "ends": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12
+       },
+       "description": "What the two ways are called, the one below zero first."
+      },
+      "state": {
+       "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+       ],
+       "description": "Its state. Left out: a warning past within."
+      }
+     },
+     "description": "Side to side, on the curved scale. Above zero leans right."
+    },
+    "length": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "number",
+       "description": "The lean: below zero one way, above it the other."
+      },
+      "range": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 180,
+       "description": "The most the scale shows each way. Default 10."
+      },
+      "within": {
+       "type": "number",
+       "minimum": 0,
+       "description": "Up to this much counts as level."
+      },
+      "ends": {
+       "type": "array",
+       "minItems": 2,
+       "maxItems": 2,
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12
+       },
+       "description": "What the two ways are called, the one below zero first."
+      },
+      "state": {
+       "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+       ],
+       "description": "Its state. Left out: a warning past within."
+      }
+     },
+     "description": "Front to back, on the straight scale. Above zero is up."
+    },
+    "unit": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 4,
+     "description": "After each figure. Default °."
+    },
+    "level": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 10,
+     "description": "What it says while within. Default LEVEL."
+    }
+   }
+  },
+  "track-plot": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Track plot",
+   "description": "Where things are heading: lines to read positions by, tracks that bend across the field with a marker on each, fixed marks, patches of ground, and a cross on the point being read.",
+   "type": "object",
+   "required": [],
+   "additionalProperties": false,
+   "$defs": {
+    "state": {
+     "enum": [
+      "normal",
+      "active",
+      "concern",
+      "warning",
+      "serious",
+      "crisis",
+      "idle",
+      "await"
+     ]
+    },
+    "place": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     },
+     "description": "A position: [x, y] in the view's values, or [latitude, longitude] when the view is in degrees."
+    }
+   },
+   "properties": {
+    "view": {
+     "description": "What the positions mean. Give either plain values, x at the left and right edge and y at the top and bottom edge, or the four edges in degrees. Left out: 0 to 1 from the left and from the top.",
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "x",
+        "y"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "x": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the left edge, then at the right."
+        },
+        "y": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "type": "number"
+         },
+         "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "north",
+        "south",
+        "west",
+        "east"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "north": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "south": {
+         "type": "number",
+         "minimum": -85,
+         "maximum": 85
+        },
+        "west": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "east": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        }
+       }
+      }
+     ]
+    },
+    "lines": {
+     "type": "object",
+     "required": [],
+     "additionalProperties": false,
+     "properties": {
+      "across": {
+       "type": "array",
+       "maxItems": 12,
+       "items": {
+        "type": "object",
+        "required": [
+         "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number",
+          "description": "The value the line is drawn at, in the view's own values."
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12,
+          "description": "What the line is called: \"45.5 N\", \"18:00\"."
+         }
+        }
+       },
+       "description": "Level lines, each at a value of the view's height (a latitude)."
+      },
+      "down": {
+       "type": "array",
+       "maxItems": 12,
+       "items": {
+        "type": "object",
+        "required": [
+         "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number",
+          "description": "The value the line is drawn at, in the view's own values."
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12,
+          "description": "What the line is called: \"45.5 N\", \"18:00\"."
+         }
+        }
+       },
+       "description": "Upright lines, each at a value of the view's width (a longitude, an hour)."
+      }
+     }
+    },
+    "patches": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "points": {
+        "type": "array",
+        "maxItems": 16,
+        "items": {
+         "$ref": "#/$defs/place"
+        },
+        "minItems": 3,
+        "description": "Its outline, in order. It is closed for you."
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20,
+        "description": "Set wide in capitals inside it."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "shade": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2,
+        "description": "Which of three neutral tints, so neighbours differ. Ignored with a state."
+       },
+       "straight": {
+        "type": "boolean",
+        "description": "Keep the corners. Left out, they are rounded into one another."
+       },
+       "ruled": {
+        "type": "boolean",
+        "description": "Ticks along its edge: a boundary that is being watched. One patch at most."
+       }
+      }
+     }
+    },
+    "tracks": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "points": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+         "$ref": "#/$defs/place"
+        },
+        "minItems": 2,
+        "description": "The points it passes, in order."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "faint": {
+        "type": "boolean",
+        "description": "Thin and broken: where it would have gone, or went before."
+       },
+       "marker": {
+        "type": "object",
+        "required": [
+         "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "at": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 23,
+          "description": "Which of the points it has reached, counted from 0. 1.5 is halfway from the second to the third."
+         },
+         "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 28
+         },
+         "lines": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32
+          },
+          "description": "Short lines under the name: a speed, a time."
+         },
+         "own": {
+          "type": "boolean",
+          "description": "This is us: the arrow is set in a diamond. One track at most."
+         }
+        },
+        "description": "The thing on the track. The track is thick ahead of it and thin behind."
+       }
+      }
+     }
+    },
+    "marks": {
+     "type": "array",
+     "maxItems": 16,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28
+       },
+       "at": {
+        "$ref": "#/$defs/place"
+       },
+       "lines": {
+        "type": "array",
+        "maxItems": 2,
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        }
+       },
+       "rank": {
+        "enum": [
+         "major",
+         "minor"
+        ],
+        "description": "A major mark is larger and is named first when names are short of room."
+       },
+       "state": {
+        "$ref": "#/$defs/state"
+       },
+       "gone": {
+        "type": "boolean",
+        "description": "No longer there: two arcs round the empty place."
+       },
+       "picture": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "The id of a picture panel on the same screen that shows it. On a screen that is touched the mark has a ring to touch, and a touch lights that picture for a moment."
+       }
+      }
+     }
+    },
+    "cross": {
+     "type": "object",
+     "required": [
+      "at"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "at": {
+       "$ref": "#/$defs/place"
+      },
+      "across": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 10,
+       "description": "Its value on the height, boxed at the two sides."
+      },
+      "down": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 10,
+       "description": "Its value on the width, boxed at the top and the foot."
+      },
+      "state": {
+       "$ref": "#/$defs/state"
+      }
+     },
+     "description": "The point being read: hairlines right across, and a ring."
+    },
+    "ground": {
+     "type": "object",
+     "required": [
+      "src"
+     ],
+     "additionalProperties": false,
+     "description": "A picture of the ground to lie over. The plot takes its shape.",
+     "properties": {
+      "src": {
+       "type": "string",
+       "minLength": 1,
+       "description": "The picture's address."
+      },
+      "dim": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 0.9,
+       "description": "How far it is darkened. Default 0.45."
+      }
+     }
+    },
+    "empty": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "description": "What a plot with nothing on it says."
+    }
+   }
+  },
+  "watch-list": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Watch list",
+   "description": "Things being watched, one to a row: a name in a half pill, a status in words, and a lamp that is filled while the thing is in play. Rows of one kind stand together as a group.",
+   "type": "object",
+   "required": [
+    "groups"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "columns": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3,
+     "description": "The most columns the list may split into when it is longer than its room. Default 1."
+    },
+    "empty": {
+     "type": "string",
+     "maxLength": 16,
+     "description": "What an empty list says. Default NONE."
+    },
+    "groups": {
+     "type": "array",
+     "maxItems": 6,
+     "description": "One group for each kind of thing, in the order they are read.",
+     "items": {
+      "type": "object",
+      "required": [
+       "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ],
+        "description": "What this kind of thing is about, where that is not what its frame is about. A colour theme gives each its own colour."
+       },
+       "items": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "name"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 18,
+           "description": "What is watched: one or two words. Drawn in capitals."
+          },
+          "status": {
+           "type": "string",
+           "maxLength": 28,
+           "description": "What it is doing now: a few words or a figure with its unit."
+          },
+          "on": {
+           "type": "boolean",
+           "description": "True while the thing is running, open, connected or otherwise in play: its lamp is filled. False or left out: its lamp is an outline."
+          },
+          "state": {
+           "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+           ],
+           "description": "Its level where it is not fine. idle: switched off or absent. await: waiting on a person."
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "zone-scale": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "Zone scale",
+   "description": "Upright scales side by side, each with one reading and the ranges that are good, worth watching and bad marked beside it.",
+   "type": "object",
+   "required": [
+    "scales"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "scales": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "description": "The scales, left to right. Each has its own unit and range.",
+     "items": {
+      "type": "object",
+      "required": [
+       "name",
+       "value",
+       "zones"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12,
+        "description": "What is read, on the block over the scale."
+       },
+       "value": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": -99999,
+        "maximum": 99999,
+        "description": "The reading, in the scale's unit. null when there is none: the scale is drawn without its column."
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 9,
+        "description": "How the reading is written under the scale, only where the number and its unit are not right (a time of day, a word)."
+       },
+       "unit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3,
+        "description": "Written after the reading: \"%\", \"°\", \"V\", \"psi\"."
+       },
+       "min": {
+        "type": "number",
+        "minimum": -99999,
+        "maximum": 99999,
+        "description": "The foot of the scale. Default 0."
+       },
+       "max": {
+        "type": "number",
+        "minimum": -99999,
+        "maximum": 99999,
+        "description": "The top of the scale. Default 100. Greater than min."
+       },
+       "step": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 50000,
+        "description": "A figure at every multiple of this. Leave it out: the widget picks the closest figures that can be read."
+       },
+       "zones": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 7,
+        "description": "The ranges and what each means. Together they should cover the scale, with no overlap; the reading takes the state of the range it stands in.",
+        "items": {
+         "type": "object",
+         "required": [
+          "from",
+          "to",
+          "state"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "from": {
+           "type": "number",
+           "description": "The range's lower end. A reading of exactly this is in the range."
+          },
+          "to": {
+           "type": "number",
+           "description": "The range's upper end. A reading of exactly this is in the next range, if one starts here."
+          },
+          "state": {
+           "enum": [
+            "normal",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle"
+           ],
+           "description": "normal: good. concern or warning: worth watching. serious or crisis: bad, act. idle: the thing is off down here."
+          },
+          "label": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 12,
+           "description": "The range in a word or two (\"Too warm\", \"Safe\"), drawn beside it where there is room."
+          }
+         }
+        }
+       },
+       "about": {
+        "enum": [
+         "generate",
+         "load",
+         "mission",
+         "link",
+         "talk",
+         "tell",
+         "wait"
+        ],
+        "description": "What this reading is about, where that is not what its frame is about."
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

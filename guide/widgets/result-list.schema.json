@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Result list",
+  "description": "A large status word over a short list of results, each a code cell and a round-ended plate with a dot that fills when done.",
+  "type": "object",
+  "required": ["status", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "status": { "type": "string", "maxLength": 18, "description": "The status in a word or two. Best under 10 characters." },
+    "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] },
+    "empty": { "type": "string", "maxLength": 28 },
+    "items": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "code": { "type": "string", "maxLength": 3 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "note": { "type": "string", "maxLength": 8 },
+          "done": { "type": "boolean" },
+          "selected": { "type": "boolean" },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"] }
+        }
+      }
+    }
+  }
+}

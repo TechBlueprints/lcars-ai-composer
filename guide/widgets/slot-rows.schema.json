@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Slot rows",
+  "description": "Things against the same run of slots, one thing to a row: a name, a strip of small squares lit where the thing is there, and a figure counted from them.",
+  "type": "object",
+  "required": ["columns", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "columns": { "type": "integer", "minimum": 4, "maximum": 62, "description": "Slots along a strip: 31 nights, 24 hours, 16 cells. The same for every row." },
+    "lines": { "type": "integer", "minimum": 1, "maximum": 4, "description": "Slots in one column, one under another: 4 quarters of an hour, 2 halves of a day. Slots are counted down a column, then on to the next. Default 1." },
+    "rows": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "The things, the most important first: what does not fit is counted, not shown.",
+      "items": {
+        "type": "object",
+        "required": ["name", "filled"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 12, "description": "The thing: a word, two short ones or a code." },
+          "filled": {
+            "type": ["array", "null"],
+            "maxItems": 124,
+            "description": "The slots that are there, as runs: [first, last], both counted from 0 and both included. [] when none is there, null when nothing is known.",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "The row's state. Leave out where nothing is wrong. active: it is changing now, and a bright line passes along it." },
+          "about": { "enum": ["generate", "load", "mission", "link", "talk", "tell", "wait"], "description": "What this thing is about, where that is not what its frame is about." }
+        }
+      }
+    },
+    "until": { "type": "integer", "minimum": 0, "maximum": 248, "description": "How many slots have been so far, where the strip runs on into the future. The ones after are neither there nor missing. Leave out when every slot counts." },
+    "figure": { "enum": ["share", "count", "none"], "description": "What stands at the end of a row, counted from its squares: share (39%), count (12), or none. Default share." },
+    "marks": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "Words over the strips, in a row of their own.",
+      "items": {
+        "type": "object",
+        "required": ["at", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "at": { "type": "integer", "minimum": 0, "maximum": 61, "description": "The column it stands at, counted from 0." },
+          "label": { "type": "string", "minLength": 1, "maxLength": 8, "description": "A date, an hour, a number." }
+        }
+      }
+    },
+    "empty": { "type": "string", "minLength": 1, "maxLength": 28, "description": "What it says when there are no rows." }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": {
+      "lcars-ai-composer": ["../src/index.ts"],
+      "lcars-ai-composer/themes/*": ["../themes/*"]
+    }
+  },
+  "include": ["."],
+  "exclude": ["vite.config.ts"]
+}

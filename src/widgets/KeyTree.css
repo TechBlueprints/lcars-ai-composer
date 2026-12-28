@@ -1,0 +1,92 @@
+/* Key tree (KeyTree.tsx). The part works out every place in pixels; this
+   gives weights and colours. The blocks are blocks; one that can be
+   switched is a touch block, and an outline while it is off; the lines
+   and the gates are the theme's greys, bright while live.
+
+   Measured on the designers' flat sheet in the purple colours, with a
+   block's height as 1: blocks are 0.13 apart; the row in the middle is
+   1.8 high; a gate is 1.07 by 0.96, its outline 0.07 thick; a line 0.03;
+   a line stops 0.13 short of the block it feeds. */
+
+.lw-tree { min-height: 0; }
+.lw-tree-room {
+  position: relative;
+  height: 100%;
+}
+.lw-tree-room > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.lw-tree-line {
+  fill: none;
+  stroke: var(--grid);
+  stroke-width: 0.22vh;
+}
+.lw-tree-line.live {
+  stroke: var(--edge);
+  stroke-width: 0.35vh;
+}
+.lw-tree-line[class*="t-"] { stroke: var(--state); }
+.lw-tree-gate > * {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 0.3vh;
+}
+.lw-tree-gate.live > path { stroke: var(--edge); stroke-width: 0.35vh; }
+.lw-tree-gate[class*="t-"] > path { stroke: var(--state); }
+.lw-tree-gate.on.live > rect { stroke: var(--leader); }
+
+.lw-tree .lc-blk.lw-tree-blk {
+  position: absolute;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  text-transform: inherit;
+}
+button.lw-tree-blk { cursor: pointer; }
+.lw-tree-words {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 0.5vh 0.1em;
+  font-size: calc(2.1vh * var(--fit, 1));
+  line-height: 1.15;
+  text-align: center;
+}
+.lw-tree-words > .lw-fit { flex: none; }
+.lw-tree-words b {
+  display: block;
+  font-weight: inherit;
+}
+/* Off: the block with its middle cut out. A name's words are then in its
+   own colour; a key's are those of any key drawn as an outline. */
+.lw-tree-blk.open > i {
+  position: absolute;
+  inset: 0.3vh;
+  border-radius: inherit;
+  background: var(--ground);
+}
+.lw-tree-blk.open > .lw-tree-words {
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lw-tree-blk.lc-key.open > .lw-tree-words {
+  background: none;
+  color: var(--open-words);
+}
+.lw-tree-none {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 2.3vh;
+  color: var(--note);
+}
+
+/* Too small for a mark a theme sets into a block's edge */
+.lw-tree .lw-tree-room .lc-blk.lw-tree-blk.lw-tree-blk.lw-tree-blk.lw-tree-blk::before,
+.lw-tree .lw-tree-room .lc-blk.lw-tree-blk.lw-tree-blk.lw-tree-blk.lw-tree-blk::after { content: none; }

@@ -1,0 +1,83 @@
+/* Progress run (ProgressRun.tsx). Shape only: the pills are blocks, the
+   dots take the reading's state, an unfilled dot is a thin outline of it.
+
+   Measured on the designers' flat sheet in the purple colours, with the
+   row's height as 1: a pill is 2.4 wide with its outer end half round; a
+   stop bar 0.4 wide stands at each end of the run; a dot is 0.42 across
+   and its pitch 0.64; thirty-three dots; the figures' capitals 0.55. */
+
+.lw-prog {
+  display: grid;
+  grid-auto-rows: var(--m);
+  row-gap: var(--g);
+  align-content: start;
+  min-height: 0;
+}
+.lw-prog-row {
+  display: flex;
+  gap: 1vh;
+  min-width: 0;
+}
+.lw-prog .lc-blk.lw-prog-name,
+.lw-prog .lc-blk.lw-prog-tag {
+  flex: 0 0 var(--name);
+  height: var(--m);
+  border: 0;
+  border-radius: 999px 0 0 999px;
+  padding: 0 0.9vh 0.15em 1.8vh;
+  font-size: calc(min(2.1vh, calc(var(--m) * 0.55)) * var(--fit, 1));
+}
+.lw-prog .lc-blk.lw-prog-tag {
+  flex-basis: var(--tag);
+  justify-content: flex-start;
+  border-radius: 0 999px 999px 0;
+  padding: 0 1.8vh 0.15em 0.9vh;
+}
+.lw-prog .lc-line.lw-prog-value {
+  flex: 0 0 var(--v);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: visible; /* fitted (fit.ts): a letter's last pixel is not taken off */
+  font-size: calc(min(2.9vh, calc(var(--m) * 0.72)) * var(--fit, 1));
+  line-height: 1;
+  white-space: nowrap;
+}
+.lw-prog .lc-line.lw-prog-value.end { flex-basis: var(--e); }
+.lw-prog-value > .lw-fit { flex: none; }
+/* A short bar stands at each end of the run */
+.lw-prog-stop {
+  flex: 0 0 0.8vh;
+  height: var(--m);
+  background: color-mix(in srgb, var(--state) 45%, var(--ground));
+}
+.lw-prog-dots {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+.lw-prog-dots > i {
+  flex: 0 0 1.7vh;
+  height: 1.7vh;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.25vh color-mix(in srgb, var(--state) 60%, var(--ground));
+}
+.lw-prog-dots > i.on {
+  background: var(--state);
+  box-shadow: none;
+}
+.lw-prog-note {
+  align-self: center;
+  font-size: 2.1vh;
+  line-height: 1;
+  color: var(--note);
+}
+
+/* The pill's round end is no place for a mark a theme sets there */
+.lw-prog .lw-prog-row .lc-blk.lw-prog-name.lw-prog-name.lw-prog-name::before,
+.lw-prog .lw-prog-row .lc-blk.lw-prog-name.lw-prog-name.lw-prog-name::after,
+.lw-prog .lw-prog-row .lc-blk.lw-prog-tag.lw-prog-tag.lw-prog-tag::before,
+.lw-prog .lw-prog-row .lc-blk.lw-prog-tag.lw-prog-tag.lw-prog-tag::after { content: none; }

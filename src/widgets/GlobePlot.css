@@ -1,0 +1,203 @@
+/* Globe plot (GlobePlot.tsx; the field and its names: ground.css). Colour
+   comes from the theme: the world, its net and its land take the greys,
+   the night is the screen's own ground laid over them, and a patch, a
+   track, a place and its card take their state. */
+
+.lw-globe-sea { fill: var(--track); }
+.lw-globe:not(.solid) .lw-globe-sea { fill: color-mix(in srgb, var(--track) 60%, var(--panel-fill)); }
+/* A lit world without outlines is bare ground all over */
+.lw-globe.bare .lw-globe-sea { fill: color-mix(in srgb, var(--tick) 52%, var(--panel-fill)); }
+.lw-globe-edge {
+  fill: none;
+  stroke: var(--leader);
+  stroke-width: 0.2vh;
+}
+.lw-globe-land {
+  fill-rule: evenodd;
+  fill: color-mix(in srgb, var(--tick) 62%, var(--panel-fill));
+  stroke: var(--leader);
+  stroke-width: 0.12vh;
+  stroke-linejoin: round;
+}
+/* Laid on twice: from sunset, and from the end of dusk */
+.lw-globe-night {
+  fill: var(--panel-fill);
+  fill-opacity: 0.56;
+}
+
+/* The net, a little off the ground. One sees through a world without land. */
+.lw-globe-net {
+  fill: none;
+  stroke: var(--tick);
+  stroke-width: 0.14vh;
+}
+.lw-globe.solid .lw-globe-net { stroke: color-mix(in srgb, var(--edge) 55%, transparent); }
+.lw-globe-net.equator { stroke-width: 0.28vh; }
+.lw-globe-net.behind {
+  stroke: var(--grid);
+  stroke-width: 0.12vh;
+}
+
+.lw-globe-patch {
+  --area: var(--edge);
+  fill: var(--area);
+  fill-opacity: 0.2;
+  stroke: var(--area);
+  stroke-width: 0.22vh;
+  stroke-linejoin: round;
+}
+.lw-globe-patch.stated { --area: var(--state); }
+
+/* A track. With a thing on it: thick where it is still to go, thin where
+   it has been, as on the track plot. */
+.lw-globe-way {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.35vh;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lw-globe-way.ahead { stroke-width: 0.5vh; }
+.lw-globe-way.past {
+  stroke-width: 0.2vh;
+  opacity: 0.8;
+}
+.lw-globe-way.behind {
+  stroke-width: 0.15vh;
+  opacity: 0.55;
+}
+
+.lw-globe-stem {
+  stroke: var(--edge);
+  stroke-width: 0.15vh;
+}
+.lw-globe-stem.stated { stroke: var(--state); }
+.lw-globe-dot { --paint: var(--edge); }
+.lw-globe-dot.major { --paint: var(--text); }
+.lw-globe-dot.stated { --paint: var(--state); }
+.lw-globe-dot > circle {
+  fill: var(--paint);
+  stroke: var(--panel-fill);
+  stroke-width: 0.3vh;
+  paint-order: stroke;
+}
+.lw-globe-dot > .ring {
+  fill: none;
+  stroke: var(--paint);
+  stroke-width: 0.18vh;
+}
+.lw-globe-thing {
+  fill: var(--state);
+  stroke: var(--panel-fill);
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* From a card to what it reads out: level, and one round turn. What is
+   behind the world is an open mark at its edge. */
+.lw-globe-lead {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 0.18vh;
+}
+.lw-globe-lead.stated { stroke: var(--state); }
+.lw-globe-away {
+  fill: var(--panel-fill);
+  stroke: var(--edge);
+  stroke-width: 0.2vh;
+}
+.lw-globe-away.stated { stroke: var(--state); }
+
+.lw-globe-degree,
+.lw-globe-patch-name {
+  position: absolute;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}
+.lw-globe-degree {
+  transform: translateY(-50%);
+  font-size: 1.5vh;
+  letter-spacing: 0.04em;
+  color: var(--note);
+}
+.lw-globe-degree.left { transform: translate(-100%, -50%); }
+.lw-globe-patch-name {
+  transform: translate(-50%, -50%);
+  font-size: 1.8vh;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: var(--text);
+}
+.lw-globe-patch-name.stated { color: var(--state-words); }
+
+/* A card: a thin line round it, its corners round, its name first */
+.lw-globe-card {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 1.1vh 1.4vh 1.1vh;
+  border: 0.2vh solid var(--edge);
+  border-radius: 1.6vh;
+  background: var(--panel-fill);
+}
+.lw-globe-card.stated { border-color: var(--state); }
+.lw-globe-card > h4 {
+  display: flex;
+  height: 2.2vh;
+  margin: 0;
+  overflow: clip visible;
+  font-weight: 400;
+  font-size: calc(2.1vh * var(--fit, 1));
+  line-height: 2.2vh;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--text);
+}
+.lw-globe-card.stated > h4 { color: var(--state-words); }
+.lw-globe-card > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 2.7vh;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lw-globe-card li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2vh;
+  font-size: 1.6vh;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--aside);
+}
+/* A long value takes two lines in its row */
+.lw-globe-card li:has(> [data-lines]) { align-items: center; }
+.lw-globe-card li > span { font-size: calc(1em * var(--fit, 1)); }
+.lw-globe-card li > b {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: clip visible;
+  font-weight: inherit;
+  font-size: calc(2vh * var(--fit, 1));
+  color: var(--reading);
+}
+.lw-globe-card li > b > .lw-fit { flex: 0 0 auto; }
+
+.lw-globe-empty {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, 2vh);
+  font-size: 2.3vh;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--aside);
+  text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
+}

@@ -1,0 +1,40 @@
+{
+ "about": "Twelve requests where a thing is well or not by its own second figure, written on 2026-12-25 before a state could hold one figure against another: a plan met and a plan missed, one just over and one just under, a budget where more is worse and a goal where less is worse, a limit that is the same for all, a goal nobody set. Which side is trouble, and whether a little counts, is settled by the sentence or by the data. Each thing that is wrong stands in 'state' by itself; what is well is in marks.json. Same scoring.",
+ "requests": [
+  {"id": "weeks-short", "ask": "Which weeks did I fall short of my plan?", "must": [["22"], ["24"], ["19"], ["28"]], "state": [["22"], ["24"], ["19"], ["28"]],
+   "feeds": {"now": "Sunday", "race": {"name": "Fennmoor Marathon", "in_days": 41}, "weeks": [
+    {"week": 1, "planned_miles": 18, "run_miles": 18}, {"week": 2, "planned_miles": 20, "run_miles": 21}, {"week": 3, "planned_miles": 23, "run_miles": 22}, {"week": 4, "planned_miles": 16, "run_miles": 16}, {"week": 5, "planned_miles": 26, "run_miles": 24}, {"week": 6, "planned_miles": 29, "run_miles": 19}, {"week": 7, "planned_miles": 32, "run_miles": 28}], "resting_heart_rate": 52, "shoes": "nearly new"}},
+  {"id": "overspent", "ask": "What have we overspent this month?", "must": [["Groceries"], ["640"], ["Repairs"], ["905"], ["Clothes"], ["61"]], "state": [["Groceries", "640"], ["Repairs", "905"], ["Clothes", "61"]],
+   "feeds": {"today": "28 May", "budget": [
+    {"on": "Groceries", "spent": 640, "budget": 600}, {"on": "Eating out", "spent": 180, "budget": 180}, {"on": "Fuel", "spent": 142, "budget": 200}, {"on": "Repairs", "spent": 905, "budget": 400}, {"on": "Clothes", "spent": 61, "budget": 60}, {"on": "Garden", "spent": 0, "budget": 75}], "paid_on": "the 30th", "savings_goal": "new roof"}},
+  {"id": "reading-goal", "ask": "Who still has to read to reach their goal?", "must": [["Tove"], ["45"], ["Emil"], ["149"]], "state": [["Tove", "45"], ["Emil", "149"]],
+   "feeds": {"week": 21, "readers": [
+    {"name": "Nils", "pages_read": 120, "pages_goal": 100}, {"name": "Tove", "pages_read": 45, "pages_goal": 90}, {"name": "Signe", "pages_read": 80, "pages_goal": 80}, {"name": "Emil", "pages_read": 149, "pages_goal": 150}], "library_day": "Thursday", "books_out": 11}},
+  {"id": "orders-baked", "ask": "Did we bake everything that was ordered?", "must": [["Rye"], ["Seeded"], ["Rolls"], ["Plaits"]],
+   "feeds": {"now": "06:40", "orders": [
+    {"bread": "Rye", "ordered": 24, "baked": 24}, {"bread": "Seeded", "ordered": 36, "baked": 37}, {"bread": "Rolls", "ordered": 60, "baked": 60}, {"bread": "Plaits", "ordered": 12, "baked": 14}], "van_leaves": "07:15", "flour_kg": 310}},
+  {"id": "van-tyres", "ask": "Are the van's tyres all right for the motorway?", "must": [["Rear right"], ["58"]], "state": [["Rear right", "58"]],
+   "feeds": {"now": "08:05", "tyres": [
+    {"tyre": "Front left", "psi": 44, "wanted_psi": 44}, {"tyre": "Front right", "psi": 43, "wanted_psi": 44}, {"tyre": "Rear left", "psi": 65, "wanted_psi": 65}, {"tyre": "Rear right", "psi": 58, "wanted_psi": 65}], "fine_within_psi": 2, "washer_fluid": "full", "next_service_miles": 4100}},
+  {"id": "incubators", "ask": "Are the incubators holding their temperature?", "must": [["Hens"], ["36.1"], ["Ducks"], ["38.6"]], "state": [["Hens", "36.1"], ["Ducks", "38.6"]],
+   "feeds": {"now": "13:20", "incubators": [
+    {"eggs": "Quail", "now_c": 37.4, "set_c": 37.5, "days_left": 4}, {"eggs": "Hens", "now_c": 36.1, "set_c": 37.5, "days_left": 9}, {"eggs": "Ducks", "now_c": 38.6, "set_c": 37.2, "days_left": 15}, {"eggs": "Tortoises", "now_c": 29.1, "set_c": 29.0, "days_left": 48}], "off_by_too_much_c": 0.5, "generator": "tested Monday", "visitors": 6}},
+  {"id": "freezers", "ask": "Which freezers are too warm?", "must": [["Ice cream"], ["-17.5|17.5"], ["Bread"], ["-12|12"]], "state": [["Ice cream", "17.5"], ["Bread", "12"]],
+   "feeds": {"now": "11:10", "must_stay_below_c": -18, "freezers": [
+    {"freezer": "Fish", "now_c": -21, "set_c": -24}, {"freezer": "Berries", "now_c": -19, "set_c": -20}, {"freezer": "Ice cream", "now_c": -17.5, "set_c": -22}, {"freezer": "Bread", "now_c": -12, "set_c": -20}], "engineer": "on call", "deliveries_today": 2}},
+  {"id": "van-diesel", "ask": "Do the vans have enough diesel for Saturday's runs?", "must": [["Red"], ["20"], ["22"]], "state": [["Red"]],
+   "feeds": {"today": "Friday", "vans": [
+    {"van": "Blue", "diesel_l": 48, "needs_l": 35, "run_km": 390}, {"van": "Red", "diesel_l": 20, "needs_l": 22, "run_km": 240}, {"van": "White", "diesel_l": 30, "needs_l": 30, "run_km": 325}, {"van": "Green", "diesel_l": 61, "needs_l": 18, "run_km": 190}], "drivers_off_sick": 1, "pump": "open until 20:00"}},
+  {"id": "walk-raised", "ask": "Who has not reached their goal for the sponsored walk yet?", "must": [["Bram"], ["130"], ["Ines"], ["399"]], "state": [["Bram", "130"], ["Ines", "399"]],
+   "feeds": {"walk_in_days": 6, "walkers": [
+    {"name": "Asta", "raised": 510, "goal": 500}, {"name": "Bram", "raised": 130, "goal": 400}, {"name": "Clea", "raised": 250, "goal": null}, {"name": "Ines", "raised": 399, "goal": 400}, {"name": "Olof", "raised": 300, "goal": 300}], "money_for": "the lifeboat", "shirts": "ordered"}},
+  {"id": "classes-full", "ask": "Which classes are full?", "must": [["Pottery"], ["Welding"]], "state": [["Pottery"], ["Welding"]],
+   "feeds": {"now": "17:30", "classes": [
+    {"class": "Pottery", "day": "Mon", "booked": 12, "places": 12}, {"class": "Upholstery", "day": "Tue", "booked": 9, "places": 10}, {"class": "Welding", "day": "Wed", "booked": 6, "places": 6}, {"class": "Bookbinding", "day": "Thu", "booked": 3, "places": 8}, {"class": "Weaving", "day": "Fri", "booked": 11, "places": 12}], "teachers_wanted": "none", "car_park": "free after 18:00"}},
+  {"id": "night-trains", "ask": "Are any of the trains running late?", "must": [["Oldmoor"], ["23:53"], ["Port Vale"], ["00:06"]], "state": [["Oldmoor", "23:53"], ["Port Vale", "00:06"]],
+   "feeds": {"now": "23:40", "trains": [
+    {"to": "Brackley", "due": "23:46", "expected": "23:46", "platform": 2}, {"to": "Oldmoor", "due": "23:52", "expected": "23:53", "platform": 1}, {"to": "Port Vale", "due": "23:58", "expected": "00:06", "platform": 4}, {"to": "Hexley", "due": "00:10", "expected": "00:10", "platform": 3}], "last_bus": "gone", "buffet": "closed"}},
+  {"id": "pool-warm", "ask": "Is the water warm enough for the lessons?", "must": [["Main"], ["27.4"], ["29"], ["Teaching"]], "state": [["Main", "27.4"]],
+   "feeds": {"now": "14:45", "main_pool": {"water_c": 27.4, "wanted_c": 29, "lesson_at": "16:00"}, "teaching_pool": {"water_c": 31.2, "wanted_c": 31, "lesson_at": "15:15"}, "lifeguards": {"on_duty": 2, "needed": 2}, "cafe": "open", "lockers_broken": 5}}
+ ]
+}

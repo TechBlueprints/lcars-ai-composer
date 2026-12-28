@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bearing plot",
+  "description": "What is round us, by which way it lies and how far: seen from above, tilted with heights, or only what lies ahead.",
+  "type": "object",
+  "required": [
+    "rings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ]
+    }
+  },
+  "properties": {
+    "look": {
+      "enum": [
+        "round",
+        "tilted",
+        "ahead"
+      ],
+      "description": "round: from above. tilted: from the side, for things with a height and for bodies on orbits. ahead: only what lies in front, on level lines that close up with distance. Default round."
+    },
+    "rings": {
+      "type": "array",
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": [
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "type": "number",
+            "minimum": 0,
+            "description": "A distance, in one unit for the whole plot."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "\"20 km\". The unit need only stand on the first."
+          }
+        }
+      },
+      "minItems": 1,
+      "description": "Distance rings, nearest first. The last is the rim."
+    },
+    "even": {
+      "type": "boolean",
+      "description": "Rings the same way apart whatever their distances, for distances that grow fast (1, 5, 25, 100)."
+    },
+    "top": {
+      "type": "number",
+      "minimum": -360,
+      "maximum": 720,
+      "description": "The bearing at the top of the plot: 0 for north up, our heading for ahead up."
+    },
+    "rim": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 720,
+            "description": "Its bearing."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6
+          }
+        }
+      },
+      "description": "What the rim says: N, E, S, W."
+    },
+    "zones": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "from": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 720,
+            "description": "The bearing it starts at."
+          },
+          "to": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 720,
+            "description": "The bearing it ends at, going clockwise."
+          },
+          "near": {
+            "type": "number",
+            "minimum": 0
+          },
+          "far": {
+            "type": "number",
+            "minimum": 0
+          },
+          "state": {
+            "$ref": "#/$defs/state",
+            "description": "Its state. Left out, it is where we are looking: a finer net."
+          }
+        }
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "bearing",
+          "distance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "bearing": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 720,
+            "description": "Which way it lies, clockwise from north."
+          },
+          "distance": {
+            "type": "number",
+            "minimum": 0,
+            "description": "In the same unit as the rings. Farther than the rim, it is drawn open, on the rim."
+          },
+          "up": {
+            "type": "number",
+            "minimum": 0,
+            "description": "How high it stands, in any one unit. Only how the heights compare is drawn: put the figure in lines."
+          },
+          "heading": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 720,
+            "description": "The way it is going: an arrowhead."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Its size as a body. Left out, a point."
+          },
+          "orbit": {
+            "type": "boolean",
+            "description": "Draw the ring it goes round on."
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          },
+          "rank": {
+            "enum": [
+              "major",
+              "minor"
+            ]
+          },
+          "lines": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 28
+            }
+          },
+          "picture": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "The id of a picture panel on the same screen that shows it. On a screen that is touched the mark has a ring to touch, and a touch lights that picture for a moment."
+          }
+        }
+      }
+    },
+    "course": {
+      "type": "object",
+      "required": [
+        "bearing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bearing": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 720
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        }
+      },
+      "description": "The way we are going: a line from the middle to the rim."
+    },
+    "centre": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "description": "What stands in the middle. Left out, us. With a size, a body."
+    },
+    "ground": {
+      "type": "object",
+      "required": [
+        "src"
+      ],
+      "additionalProperties": false,
+      "description": "A picture of the ground inside the rim, for the round look: square, us in its middle, the rim at its edges.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The picture's address."
+        },
+        "dim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9,
+          "description": "How far it is darkened. Default 0.45."
+        }
+      }
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "What it says with nothing near."
+    }
+  }
+}

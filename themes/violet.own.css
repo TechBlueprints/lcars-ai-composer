@@ -1,0 +1,222 @@
+/* The violet theme: what it draws of its own (the entries W1 to W7 and W10 to W12 in
+   themes/violet.rules.json, listed in rules/colour-violet.md). Written by
+   hand. Load it after themes/violet.css, which gives every piece its colour;
+   this file adds the shapes a rule cannot give, and the third tint of a
+   family.
+
+   Every colour here is one of the theme's, by name; a family's third tint is
+   the colour table's, by value. Where it colours a piece past the rules it
+   sets --lcars-own on that piece, so that the check of a drawn screen
+   (src/audit.ts) leaves it alone. */
+
+/* With nothing said, a piece is violet: the screen's main family */
+[data-lcars-theme="violet"] {
+  --about: var(--vi-violet-1);
+  --about-deep: var(--vi-violet-2);
+  --about-words: var(--vi-violet-1);
+  --about-third: var(--vi-violet-1);
+}
+
+/* ---- W1. A bar ends in a half round ---- */
+
+/* At its free end, away from the corner */
+[data-lcars-theme="violet"] .arm-right > .lc-bar > .lc-seg:first-child:not(.lc-key, .lamp, .run) { border-radius: 999px 0 0 999px; }
+[data-lcars-theme="violet"] .arm-left > .lc-bar > .lc-seg:last-child:not(.lc-key, .lamp, .run) { border-radius: 0 999px 999px 0; }
+[data-lcars-theme="violet"] .arm-right > .lc-bar > .lc-seg:first-child:not(.lc-key, .lamp, .run) > .lc-cap { padding-left: 2.4vh; }
+[data-lcars-theme="violet"] .arm-left > .lc-bar > .lc-seg:last-child:not(.lc-key, .lamp, .run) > .lc-cap { padding-right: 2.4vh; }
+
+/* ---- W2. A family's tints, one step a neighbour ---- */
+
+/* The third tint of each family (the colour table's --vi-blue-3 and
+   --vi-orchid-2). Violet and teal turn at their second: their third is too
+   deep for black words. */
+[data-lcars-theme="violet"] :is(.s-generate, .s-load, .s-mission, .s-tell, .s-wait) { --about-third: var(--about); }
+[data-lcars-theme="violet"] .s-link { --about-third: #3774ad; }
+[data-lcars-theme="violet"] .s-talk { --about-third: #963f9e; }
+
+/* Down a column of names the tint goes first, second, third, second,
+   whatever shade a part gave them, and a control among them has its place in
+   the turn; the values beside them run one step ahead, so a name and its
+   value differ too */
+[data-lcars-theme="violet"] .lc-blk.label.label:is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --lcars-own: order;
+}
+[data-lcars-theme="violet"] .lc-blk.label:is(.t-normal, .t-active):nth-child(4n + 1 of :is(.lc-blk.label, .lc-blk.lc-key)) { --piece-fill: var(--about); }
+[data-lcars-theme="violet"] .lc-blk.label:is(.t-normal, .t-active):nth-child(4n + 3 of :is(.lc-blk.label, .lc-blk.lc-key)) { --piece-fill: var(--about-third); }
+[data-lcars-theme="violet"] .lc-blk.value.value:is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --lcars-own: order;
+}
+[data-lcars-theme="violet"] .lc-blk.value:is(.t-normal, .t-active):nth-child(4n + 2 of .lc-blk.value) { --piece-fill: var(--about-third); }
+[data-lcars-theme="violet"] .lc-blk.value:is(.t-normal, .t-active):nth-child(4n of .lc-blk.value) { --piece-fill: var(--about); }
+/* The names over a row of gauges step as a column of names does */
+[data-lcars-theme="violet"] .lc-blk.gauge-head.gauge-head:is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --lcars-own: order;
+}
+[data-lcars-theme="violet"] .lc-blk.gauge-head:is(.t-normal, .t-active):nth-child(4n + 1 of .gauge-head) { --piece-fill: var(--about); }
+[data-lcars-theme="violet"] .lc-blk.gauge-head:is(.t-normal, .t-active):nth-child(4n + 3 of .gauge-head) { --piece-fill: var(--about-third); }
+/* A widget's own blocks step as a column of names does */
+[data-lcars-theme="violet"] .lc-blk.plate.plate:is(.t-normal, .t-active) {
+  --piece-fill: var(--about-deep);
+  --lcars-own: order;
+}
+[data-lcars-theme="violet"] .lc-blk.plate:is(.t-normal, .t-active):nth-child(4n + 1 of .lc-blk.plate) { --piece-fill: var(--about); }
+[data-lcars-theme="violet"] .lc-blk.plate:is(.t-normal, .t-active):nth-child(4n + 3 of .lc-blk.plate) { --piece-fill: var(--about-third); }
+/* A block that names a group is the second tint, and the name of a strip
+   the first */
+[data-lcars-theme="violet"] .lc-blk.head.head {
+  --piece-fill: var(--about-deep);
+  --lcars-own: order;
+}
+[data-lcars-theme="violet"] .lc-strip > .lc-blk.head.grow { --piece-fill: var(--about); }
+
+/* ---- W3. A control is a pill with one round end ---- */
+
+/* The round end is the outer one, away from the frame's contents */
+[data-lcars-theme="violet"] .arm-left > .lc-blk.lc-key { border-radius: 2.2vh 0 0 2.2vh; }
+[data-lcars-theme="violet"] .arm-right > .lc-blk.lc-key { border-radius: 0 2.2vh 2.2vh 0; }
+/* Controls side by side take the two golds by turns, in the order they
+   stand in (:where: a state must win over the step of gold) */
+[data-lcars-theme="violet"] .lc-blk.lc-key.lc-key:is(.t-normal, .t-active) {
+  --piece-fill: var(--vi-gold-2);
+  --lcars-own: order;
+}
+[data-lcars-theme="violet"] .lc-blk.lc-key.lc-key:not(.lw-touch-ring):is(.t-normal, .t-active):nth-child(even of .lc-key) { --piece-fill: var(--vi-gold-3); }
+[data-lcars-theme="violet"] .lc-bar > .lc-seg.lc-key:not(.t-active):nth-child(even of .lc-key) {
+  --piece-fill: var(--vi-gold-3);
+  --lcars-own: order;
+}
+
+/* Words in a control set into a bar are on a coloured piece: black */
+[data-lcars-theme="violet"] .lc-bar > .lc-seg.lc-key .lc-cap {
+  --piece-ink: var(--vi-ink);
+  --lcars-own: on-gold;
+}
+
+/* ---- W4. What is in use has a cap ---- */
+
+/* A filled half round in a black slot at the free end of the row's value.
+   The block keeps its own colour, and the row's name is left alone: one cap
+   to a row. */
+[data-lcars-theme="violet"] :is(.lc-blk.value.t-active, .lc-blk.value.lit, .lc-blk.lc-key.lit) { position: relative; }
+[data-lcars-theme="violet"] :is(.lc-blk.value.t-active, .lc-blk.value.lit, .lc-blk.lc-key.lit)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  aspect-ratio: 1 / 2;
+  border-radius: 0 999px 999px 0;
+  background: var(--about-words);
+  box-shadow: 0 0 0 0.7vh var(--vi-ground);
+}
+/* A control that is on: the same cap, in the palest gold */
+[data-lcars-theme="violet"] .lc-blk.lc-key.lit::before { background: var(--vi-gold-1); }
+/* On a block of several rows half its height would reach over its words, or be
+   wider than the arm: its cap is a shallow bow, as wide as leaves six letters
+   clear of it on an arm of 11vh */
+[data-lcars-theme="violet"] .lc-blk.tall:is(.value.t-active, .value.lit, .lc-key.lit)::before {
+  aspect-ratio: auto;
+  width: 2.2vh;
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+}
+/* The cap never lies on the words. A block's words stand at its far end, so
+   on a row they are clear of it; where a widget sets them at the start or in
+   the middle, or is only as wide as they are, they begin after the cap, which
+   is half its block's height wide, and its slot. */
+[data-lcars-theme="violet"] .lw-flow .lc-blk.lw-flow-shape:is(.block, .tank).t-active { padding-left: calc(var(--p) * 0.5 + 1.1vh); }
+[data-lcars-theme="violet"] .lw-flow .lc-blk.lw-flow-shape.unit.t-active { padding-left: calc(var(--p) * 0.25 + 1.1vh); }
+[data-lcars-theme="violet"] .lc-blk.lw-result-plate.t-active > .lw-result-in { padding-left: calc(var(--m) * 0.5 + 1.1vh); }
+/* (all of them, so that a scale does not move when its value is in use) */
+[data-lcars-theme="violet"] .lc-blk.lw-slider-value { min-width: min(calc(var(--m) * 2.1), 32%); }
+[data-lcars-theme="violet"] .lc-blk.lw-slider-value.t-active { padding-left: calc(var(--m) * 0.5 + 1.1vh); }
+/* A chart's tag and a cell of a matrix are too small to give that much: a
+   slimmer cap in a finer slot, and the tag's words move up to its round end.
+   Its other end is flat, as a row's value is, so that the cap has an end to
+   be cut into. */
+[data-lcars-theme="violet"] :is(.lw-chart-tag, .lw-matrix > .lc-blk).t-active::before {
+  aspect-ratio: auto;
+  width: 0.65vh;
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+  box-shadow: 0 0 0 0.3vh var(--vi-ground);
+}
+[data-lcars-theme="violet"] .lc-blk.lw-chart-tag.t-active {
+  justify-content: flex-end;
+  padding-right: 0.45vh;
+  border-radius: 0 999px 999px 0;
+  overflow: hidden;
+}
+[data-lcars-theme="violet"] .lw-matrix.lines-2 > .lc-blk.t-active { padding-right: 0.25vh; }
+[data-lcars-theme="violet"] .lw-matrix.lines-2 > .lc-blk.t-active::before { width: 0.7vh; box-shadow: 0 0 0 0.25vh var(--vi-ground); }
+[data-lcars-theme="violet"] .lw-matrix.lines-1 > .lc-blk.t-active::before { width: 1vh; }
+/* A node has no flat end, only a flat top: the cap hangs from that */
+[data-lcars-theme="violet"] .lw-flow .lw-flow-shape.node.t-active::before {
+  left: 30%;
+  right: 30%;
+  bottom: auto;
+  aspect-ratio: auto;
+  height: calc(var(--p) * 0.17);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 0 0 0.3vh var(--vi-ground);
+}
+
+/* ---- W5. The strip's square for what waits ---- */
+
+/* Hollow: a yellow outline with nothing inside, as every piece that waits
+   on a person is */
+[data-lcars-theme="violet"] .lc-keys > i.k-wait.t-active {
+  --piece-fill: var(--vi-ground);
+  box-shadow: inset 0 0 0 0.3vh var(--vi-caution);
+  --lcars-own: hollow;
+}
+
+/* ---- W6. Words and marks on the ground in a drawing ---- */
+
+/* A pointer is the main family's light tint, and so is a name on a map:
+   periwinkle is what small print and what is off are drawn in, and off must
+   not look like on. Words over a coloured piece are black. */
+[data-lcars-theme="violet"] {
+  --bright: var(--vi-violet-1);
+  --dark-words: var(--vi-ink);
+}
+[data-lcars-theme="violet"] :is(.lw-mapname, .lw-place-tag):not(.stated) { color: var(--vi-violet-1); }
+/* A list's figure is the pale tint of what its row is about, as a reading is */
+[data-lcars-theme="violet"] .lw-watch-status:is(.t-normal, .t-active) { color: var(--about-words); }
+/* A table's figures are the pale tint of their family, as under the look's
+   header cells. A row in a state keeps its state's colour. */
+[data-lcars-theme="violet"] .lw-table-cell:is(.t-normal, .t-active) { color: var(--about-words); }
+/* The name of a record that is off is periwinkle, as a line that is off is */
+[data-lcars-theme="violet"] .lw-rec-title.t-idle { color: var(--vi-rail); }
+
+/* ---- W7. A chart's title plate, and a table's header ---- */
+
+/* The full periwinkle with black words, as on any coloured piece */
+[data-lcars-theme="violet"] .lw-chart-band:not(.stated) {
+  --area: var(--vi-rail);
+  color: var(--vi-ink);
+}
+/* A table's header cell has slightly round corners: about a twelfth of its
+   height */
+[data-lcars-theme="violet"] .lc-blk.lw-table-h { border-radius: 0.5vh; }
+
+/* ---- W10. A name for a whole part of the frame ---- */
+
+/* A label some rows tall that names a part of the frame (`slab`) is the arm
+   itself with a name on it: the frame's indigo, and pale words as on a bar */
+[data-lcars-theme="violet"] .lc-frame > .lc-a.lc-blk.label.slab.slab.slab.t-normal:not(.lit) {
+  --piece-fill: var(--frame);
+  --piece-ink: var(--about-words);
+  --lcars-own: slab;
+}
+
+/* ---- W11. No small square in a corner ---- */
+
+[data-lcars-theme="violet"] .lc-notch { display: none; }
+
+/* ---- W12. A dark line parts a level from its cap ---- */
+
+/* Pieces do not touch, and a level in a warning is nearly the cap's gold */
+[data-lcars-theme="violet"] .lc-hbar-track > .lc-level { box-shadow: inset -0.25vh 0 0 var(--vi-ground); }
+[data-lcars-theme="violet"] .lc-scale-track > .lc-level { box-shadow: inset 0 0.25vh 0 var(--vi-ground); }

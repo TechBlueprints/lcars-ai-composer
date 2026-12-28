@@ -1,0 +1,266 @@
+/* Grid chart (GridChart.tsx). Square cells, as large as the room allows:
+   --cw is one cell's side. Colour comes from the theme's own variables:
+   lines and small print take the greys, an area is a tint of a grey or of
+   its state over the panel, a place's tag is a value block. */
+
+.lw-chart {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lw-chart-in {
+  --cw: min((100cqw - 5vh) / var(--c), (100cqh - 4.2vh - var(--foot)) / var(--r));
+  display: grid;
+  grid-template-columns: 3.4vh calc(var(--cw) * var(--c));
+  grid-template-rows: 2.6vh calc(var(--cw) * var(--r)) var(--foot);
+  /* The letters and numbers stand outside the plot, so the plot is a
+     little right of and below the middle: pull the whole back */
+  margin: 0 1.6vh 1.6vh 0;
+}
+
+/* Column letters across the top, row numbers down the side */
+.lw-chart-letters,
+.lw-chart-numbers {
+  display: grid;
+  font-size: clamp(1.35vh, var(--cw) * 0.62, 1.6vh);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+.lw-chart-letters {
+  grid-column: 2;
+  grid-template-columns: repeat(var(--c), 1fr);
+  align-items: center;
+  justify-items: center;
+}
+.lw-chart-numbers {
+  grid-row: 2;
+  grid-template-rows: repeat(var(--r), 1fr);
+  align-items: center;
+  justify-items: end;
+  padding-right: 0.8vh;
+}
+
+.lw-chart-plot {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+}
+/* The grid's hairlines lie over the tints and under the names */
+.lw-chart-lines {
+  position: absolute;
+  inset: 0;
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+  background:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / var(--cw) var(--cw),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / var(--cw) var(--cw);
+}
+
+/* An area: whole cells, tinted. Its edge is lighter than its core. */
+.lw-chart-cell {
+  --area: var(--tick);
+  position: absolute;
+  left: calc(var(--cw) * var(--x));
+  top: calc(var(--cw) * var(--y));
+  width: var(--cw);
+  height: var(--cw);
+  background: color-mix(in srgb, var(--area) 30%, var(--panel-fill));
+}
+.lw-chart-cell.core { background: color-mix(in srgb, var(--area) 52%, var(--panel-fill)); }
+.lw-chart-cell.shade-1 { --area: var(--leader); }
+.lw-chart-cell.shade-2 { --area: var(--edge); }
+.lw-chart-cell.stated { --area: var(--state); }
+
+.lw-chart-area-name {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--text);
+  pointer-events: none;
+}
+
+/* A route: a thin line from stop to stop */
+.lw-chart-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lw-chart-route polyline {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.3vh;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A place: a small square where it lies, its tag beside it, and its name
+   where it is clear (names.tsx) */
+.lw-chart-mark {
+  position: absolute;
+  width: 0.9vh;
+  height: 0.9vh;
+  translate: -50% -50%;
+  background: var(--edge);
+  box-shadow: 0 0 0 0.25vh var(--panel-fill);
+}
+.lw-chart-mark.major {
+  width: 1.2vh;
+  height: 1.2vh;
+  background: var(--text);
+}
+.lw-chart-mark.stated { background: var(--state); }
+/* A theme may set a block's own position, so what places it is around it */
+.lw-chart-tag-at {
+  position: absolute;
+  display: grid;
+}
+.lc-blk.lw-chart-tag {
+  height: 2.2vh;
+  justify-content: center;
+  padding: 0 0 0.12em;
+  border-radius: 999px;
+  font-size: 1.6vh;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.lw-chart-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.3vh;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+
+/* Under the plot: what the tints mean, and how long a cell is */
+.lw-chart-foot {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6vh;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.5vh;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--note);
+}
+.lw-chart-legend {
+  display: flex;
+  gap: 1.6vh;
+  height: 1.6vh;
+}
+.lw-chart-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6vh;
+}
+.lw-chart-legend .lw-chart-cell {
+  position: static;
+  flex: 0 0 1.6vh;
+  width: 1.6vh;
+  height: 1.6vh;
+}
+.lw-chart-scale {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4vh;
+}
+.lw-chart-scale > i {
+  width: calc(var(--cw) * var(--n));
+  height: 0.7vh;
+  border: solid var(--leader);
+  border-width: 0 1px 1px;
+}
+
+/* --- Added for the map views (guide/widgets/grid-chart.md, "Added
+   for the map views") --- */
+
+/* An area thins out past its edge, and is deepest at its heart: four
+   strengths in all, as the designer's chart has */
+.lw-chart-cell.fringe { background: color-mix(in srgb, var(--area) 16%, var(--panel-fill)); }
+.lw-chart-cell.core.heart { background: color-mix(in srgb, var(--area) 68%, var(--panel-fill)); }
+
+/* Over a picture of the ground the tints are washes, so the ground shows */
+.lw-chart-plot.on-ground .lw-chart-cell { background: color-mix(in srgb, var(--area) 34%, transparent); }
+.lw-chart-plot.on-ground .lw-chart-cell.fringe { background: color-mix(in srgb, var(--area) 18%, transparent); }
+.lw-chart-plot.on-ground .lw-chart-cell.core { background: color-mix(in srgb, var(--area) 50%, transparent); }
+.lw-chart-plot.on-ground .lw-chart-cell.core.heart { background: color-mix(in srgb, var(--area) 64%, transparent); }
+.lw-chart-plot.on-ground .lw-chart-area-name { text-shadow: 0 0 0.5vh var(--panel-fill), 0 0 0.2vh var(--panel-fill); }
+
+/* A title plate: a round-ended bar in the top row, over a run of columns */
+.lw-chart-band {
+  --area: var(--grid);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--area);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--text);
+  pointer-events: none;
+}
+.lw-chart-band.stated { --area: color-mix(in srgb, var(--state) 45%, var(--panel-fill)); }
+
+/* A cell or a block picked out: a thin box a little outside it, with a
+   tab pointing in at the middle of each side */
+.lw-chart-chosen {
+  --out: min(0.5vh, var(--cw) * 0.1);
+  position: absolute;
+  left: calc(var(--cw) * var(--x) - var(--out));
+  top: calc(var(--cw) * var(--y) - var(--out));
+  width: calc(var(--cw) * var(--w) + var(--out) * 2);
+  height: calc(var(--cw) * var(--h) + var(--out) * 2);
+  border: 0.25vh solid var(--state);
+  pointer-events: none;
+}
+.lw-chart-chosen > i {
+  position: absolute;
+  background: var(--state);
+}
+.lw-chart-chosen > i:nth-child(1),
+.lw-chart-chosen > i:nth-child(2) {
+  left: calc(50% - min(1vh, var(--cw) * 0.2));
+  width: min(2vh, var(--cw) * 0.4);
+  height: min(0.7vh, var(--cw) * 0.14);
+}
+.lw-chart-chosen > i:nth-child(1) { top: 0; }
+.lw-chart-chosen > i:nth-child(2) { bottom: 0; }
+.lw-chart-chosen > i:nth-child(3),
+.lw-chart-chosen > i:nth-child(4) {
+  top: calc(50% - min(1vh, var(--cw) * 0.2));
+  height: min(2vh, var(--cw) * 0.4);
+  width: min(0.7vh, var(--cw) * 0.14);
+}
+.lw-chart-chosen > i:nth-child(3) { left: 0; }
+.lw-chart-chosen > i:nth-child(4) { right: 0; }
+.lw-chart-chosen-name {
+  position: absolute;
+  font-weight: inherit;
+  font-size: 1.6vh;
+  line-height: 1.8vh;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--state-words);
+  pointer-events: none;
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Key board",
+  "description": "Keys for typing letters, figures or both, flat or in two curved wings, with a window that shows what has been keyed.",
+  "type": "object",
+  "required": [],
+  "additionalProperties": false,
+  "properties": {
+    "layout": {
+      "enum": [
+        "pad",
+        "arch"
+      ],
+      "description": "pad: a flat block of keys. arch: two curved wings with letters and figures, for a wide frame. Default pad."
+    },
+    "keys": {
+      "enum": [
+        "figures",
+        "letters",
+        "both"
+      ],
+      "description": "Which keys a pad has. Default figures."
+    },
+    "extra": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2
+      },
+      "description": "Keys more, one or two characters each: a point, a dash."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "What is being keyed."
+    },
+    "value": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 40,
+      "description": "What has been keyed so far."
+    },
+    "places": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "description": "How many characters it takes; each open place shows a dash."
+    },
+    "hide": {
+      "type": "boolean",
+      "description": "Show a dot for each character."
+    },
+    "enter": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8,
+      "description": "The word on the key that finishes: FIND, SET, SAVE. Default ENTER."
+    },
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ],
+      "description": "How the window stands: crisis when what was keyed is wrong, await while something waits for it."
+    }
+  }
+}

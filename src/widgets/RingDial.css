@@ -1,0 +1,145 @@
+/* Ring dial (RingDial.tsx). No picture of the designers' gives a dial's
+   proportions (it is always small or seen at a slant), so these are ours:
+   a ring three quarters round and open at the foot, its band a tenth of
+   the dial's width, gaps a quarter of a segment as in the data matrix. */
+
+.lw-ring {
+  container-type: size;
+  height: var(--h);
+  min-width: 0;
+}
+.lw-ring-in {
+  --d: min(var(--h), 100cqw); /* the dial's width */
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--d) * 0.12);
+  height: 100%;
+}
+.lw-ring-dial {
+  position: relative;
+  flex: 0 0 var(--d);
+  width: var(--d);
+  height: var(--d);
+}
+/* The words beside it keep a quarter of a narrow room */
+.said > .lw-ring-in { --d: min(var(--h), 68cqw); }
+/* Higher than it is wide, or nearly: the words stand under the dial, a
+   line of 2.6vh for each, and the dial takes the rest */
+@container (max-aspect-ratio: 8 / 5) {
+  .stands > .lw-ring-in {
+    --d: min(100cqw, calc(var(--h) - var(--words) * 2.6vh - 1.2vh));
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.2vh;
+  }
+  .stands > .lw-ring-in > .lw-ring-side {
+    flex: 1 1 0;
+    min-height: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+    gap: 0.9vh;
+  }
+}
+.lw-ring-dial > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lw-ring-seg {
+  fill: none;
+  /* The theme's own colours for a block that is off and a value block
+     (blockColour.tsx reads them) */
+  stroke: var(--lw-unlit, var(--vacant));
+  stroke-width: 10;
+}
+.lw-ring-seg.on { stroke: var(--lw-lit, var(--state)); }
+.lw-ring-tick {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 3;
+}
+.lw-ring-n {
+  position: absolute;
+  left: 23%;
+  right: 23%;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: calc(var(--d) * 0.3);
+  line-height: 1;
+  color: var(--figure);
+}
+.lw-ring:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) .lw-ring-n { color: var(--state-words); }
+.lw-ring.t-idle .lw-ring-n { color: var(--state-words); }
+.lw-ring-n > .lw-fit {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: calc(1em * var(--fit, 1));
+}
+.lw-ring-unit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3%;
+  text-align: center;
+  font-size: max(calc(var(--d) * 0.11), 1.4vh);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--note);
+}
+.lw-ring-side {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5vh;
+  min-width: 0;
+  max-width: 26vh;
+}
+.lw-ring-label {
+  /* As many lines as the words need; smaller letters where those lines are
+     higher than the room (RingDial.tsx). Nothing ends in an ellipsis */
+  flex: none;
+  /* Room for a comma's tail under the last line */
+  padding-bottom: 0.15em;
+  font-size: calc(2vh * var(--fit, 1));
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+/* (.lw-fit is one line wherever else it is used: Capsule.css) */
+.lw-ring-label > .lw-fit {
+  display: block;
+  padding: 0;
+  white-space: normal;
+  font-size: inherit;
+}
+.lw-ring-marks {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+}
+.lw-ring-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.7vh;
+  /* A limit's words are never cut: where the side is narrower than they
+     are they take more lines (the owner, 2026-12-26: "It either needs
+     to shrink text, wrap lines, or put a different bar around it") */
+  font-size: calc(1.7vh * var(--fit, 1));
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+.lw-ring-mark > i {
+  flex: 0 0 auto;
+  width: 0.5vh;
+  height: 1.5vh;
+  background: var(--state);
+}

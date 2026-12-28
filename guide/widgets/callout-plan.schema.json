@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Callout plan",
+  "description": "One object in plan or side view, or both, stencilled from plain shapes, with points on it named by labels joined to them with lines. Each point may carry a reading and a state.",
+  "type": "object",
+  "required": ["size", "body"],
+  "additionalProperties": false,
+  "properties": {
+    "size": { "$ref": "#/$defs/size" },
+    "body": { "$ref": "#/$defs/body" },
+    "parts": { "$ref": "#/$defs/parts" },
+    "points": { "$ref": "#/$defs/points" },
+    "spans": { "$ref": "#/$defs/spans" },
+    "name": { "$ref": "#/$defs/name" },
+    "second": {
+      "type": "object",
+      "description": "A second view of the same object, drawn under the first to the same scale: a plan from above under a side view. Give both the same width in units so they line up. Each view has its own points and its own share of the two edges.",
+      "required": ["size", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "size": { "$ref": "#/$defs/size" },
+        "body": { "$ref": "#/$defs/body" },
+        "parts": { "$ref": "#/$defs/parts" },
+        "points": { "$ref": "#/$defs/points" },
+        "spans": { "$ref": "#/$defs/spans" },
+        "name": { "$ref": "#/$defs/name" }
+      }
+    },
+    "empty": { "type": "string", "minLength": 1, "maxLength": 20, "description": "What it says when body is empty. Default NOTHING TO SHOW." }
+  },
+  "$defs": {
+    "size": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": 1, "maximum": 10000 },
+      "description": "The drawing's own width and height, in any units. Every shape and point is placed inside it, x from the left and y from the top. A long low object (3 or 4 to 1) leaves the most room."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 20, "description": "What this view is, written small under it: SIDE, FROM ABOVE. Leave out for a single view whose frame already says." },
+    "body": {
+      "type": "array",
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/shape" },
+      "description": "The object's outline, as shapes that overlap: they are drawn as one, with one line round all of them. A shell, a nose, wheels. None in the first view and no second view: the widget says so."
+    },
+    "parts": {
+      "type": "array",
+      "maxItems": 40,
+      "description": "What is inside the outline, as thin line work: doors, windows, tanks, rooms.",
+      "items": {
+        "type": "object",
+        "required": ["id", "shape"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "shape": { "$ref": "#/$defs/shape" },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "A part in a state is tinted with that state's colour. Leave out when all is well." },
+          "line": { "enum": ["strong"], "description": "Drawn in the brighter of two line colours. Use it for one kind of thing throughout, such as what opens." },
+          "note": { "type": "string", "minLength": 1, "maxLength": 24, "description": "A notice about this part, in a box joined to it by a line, in its state's colour: LEAK UNDER THE FLOOR. It takes one of the view's 44 labels." }
+        }
+      }
+    },
+    "points": {
+      "type": "array",
+      "maxItems": 44,
+      "description": "The points that are named in this view: at most 44, which is four lists of eleven. Each edge of the widget holds one label for every 2.3 hundredths of the screen's height it is given: on a whole screen one view names all 44 and two views about 60 between them; in a frame 7 rows high one view names 30 and two views 26; in one 5 rows high, 22 and 20. When an edge is full, points in trouble are named first, the worst first, then points with no word, then the rest in the order given; those that do not fit are dots without a label.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "at"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 32, "description": "The point's name: FRESH WATER. Drawn in capitals; best under 14 characters when it has a reading, under 18 without." },
+          "reading": { "type": "string", "minLength": 1, "maxLength": 12, "description": "What it reads now, with its unit: 18%, 12.9 V, OPEN. Drawn brighter than the name, at the label's end nearest the object, so one edge's readings line up." },
+          "at": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0, "maximum": 10000 }, "description": "Where on the drawing, [x, y] in its own units." },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "A point in a state has its dot, line, name and reading in that state's colour." },
+          "list": { "enum": ["above", "below"], "description": "Whether its label is stacked above or below the drawing. Default: above for a point in the drawing's upper half, below for the lower." },
+          "box": { "type": "boolean", "description": "Its label stands in a thin box: a reading that belongs to a part, among names that only say what is where." }
+        }
+      }
+    },
+    "spans": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Stretches of the object, each named by one bracket along its top or its foot: a room, a bay, a zone. Brackets that overlap stand in rows of their own, and each row makes the object a little smaller.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "from", "to"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 18, "description": "One to three words; a short stretch needs a short one." },
+          "from": { "type": "number", "minimum": 0, "maximum": 10000, "description": "Where it begins across the drawing, in its own units." },
+          "to": { "type": "number", "minimum": 0, "maximum": 10000 },
+          "side": { "enum": ["above", "below"], "description": "Default: the side with fewer lines to cross." },
+          "state": { "enum": ["normal", "active", "concern", "warning", "serious", "crisis", "idle", "await"], "description": "The whole stretch is in a state." }
+        }
+      }
+    },
+    "shape": {
+      "description": "One plain shape, in the drawing's units.",
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["box"],
+          "additionalProperties": false,
+          "properties": {
+            "box": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }, "description": "[x, y, width, height]" },
+            "round": { "type": "number", "minimum": 0, "description": "The corners' radius." }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["circle"],
+          "additionalProperties": false,
+          "properties": { "circle": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "[centre x, centre y, radius]" } }
+        },
+        {
+          "type": "object",
+          "required": ["poly"],
+          "additionalProperties": false,
+          "properties": {
+            "poly": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 16,
+              "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+              "description": "A closed outline through these [x, y] points, for a slanted or tapered piece."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

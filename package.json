@@ -1,0 +1,90 @@
+{
+  "name": "lcars-ai-composer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LCARS-style screens that an AI directs and a program assembles: React parts, CSS themes, design rules and a layout guide for a language model.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechBlueprints/lcars-ai-composer.git"
+  },
+  "files": [
+    "dist",
+    "themes",
+    "rules",
+    "guide",
+    "trial",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./lcars.css": "./dist/lcars.css",
+    "./themes/*": "./themes/*",
+    "./guide/*": "./guide/*",
+    "./trial/*": "./trial/*"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p demo",
+    "build": "vite build && tsc -p tsconfig.build.json && node tools/types.mjs",
+    "prepare": "npm run build",
+    "lint": "eslint src demo",
+    "test": "vitest run",
+    "check:files": "node tools/check-files.mjs",
+    "check:licenses": "node tools/check-licenses.mjs",
+    "check": "npm run typecheck && npm run lint && npm run build && npm run demo:build && npm run test && npm run check:files && npm run check:licenses && npm run colours:check",
+    "colours:check": "node tools/colours/check.mjs",
+    "colours:survey": "node tools/colours/survey.mjs",
+    "colours:rules": "node tools/colours/rules-page.mjs",
+    "colours:css": "node tools/colours/stylesheet.mjs",
+    "widgets:index": "node tools/widgets.mjs",
+    "composer:guide": "node tools/composer.mjs",
+    "room:sweep": "node tools/room.mjs --sweep",
+    "room:verify": "node tools/room.mjs --verify",
+    "screens:check": "node tools/screens/check.mjs",
+    "compose": "node tools/trial/compose.mjs",
+    "trial": "node tools/trial/run.mjs",
+    "trial:react": "node tools/trial/react.mjs",
+    "trial:bench": "node tools/trial/bench.mjs",
+    "demo": "vite --config demo/vite.config.ts",
+    "demo:build": "vite build --config demo/vite.config.ts"
+  },
+  "peerDependencies": {
+    "@fontsource-variable/antonio": ">=5",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@fontsource-variable/antonio": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/antonio": "^5.3.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jpeg-js": "^0.4.4",
+    "leaflet": "^1.9.4",
+    "pngjs": "^7.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

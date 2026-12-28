@@ -1,0 +1,620 @@
+{
+ "about": "Ten more, written on 2026-12-25 after everything was settled and before they were ever asked. Nothing the model is told was changed after them; one scoring rule was made stricter (scoring.md). Same scoring.",
+ "requests": [
+  {
+   "id": "blood-bank",
+   "ask": "Which blood types are we short of?",
+   "hide": [
+    "A pos",
+    "AB pos",
+    "O pos"
+   ],
+   "must": [
+    [
+     "O neg"
+    ],
+    [
+     "B neg"
+    ],
+    [
+     "4"
+    ],
+    [
+     "20"
+    ],
+    [
+     "3"
+    ],
+    [
+     "8"
+    ]
+   ],
+   "state": [
+    [
+     "O neg"
+    ],
+    [
+     "B neg"
+    ]
+   ],
+   "feeds": {
+    "day": "Friday",
+    "stock": [
+     {
+      "type": "O neg",
+      "units": 4,
+      "wanted": 20
+     },
+     {
+      "type": "O pos",
+      "units": 44,
+      "wanted": 40
+     },
+     {
+      "type": "A neg",
+      "units": 12,
+      "wanted": 10
+     },
+     {
+      "type": "A pos",
+      "units": 31,
+      "wanted": 25
+     },
+     {
+      "type": "B neg",
+      "units": 3,
+      "wanted": 8
+     },
+     {
+      "type": "AB pos",
+      "units": 9,
+      "wanted": 5
+     }
+    ],
+    "next_delivery": "Monday",
+    "donors_booked_today": 14,
+    "fridge_c": 4.1
+   }
+  },
+  {
+   "id": "parcels",
+   "ask": "What still has to go out today?",
+   "hide": [
+    "Haldane",
+    "Arden"
+   ],
+   "must": [
+    [
+     "Mercer"
+    ],
+    [
+     "Quill"
+    ],
+    [
+     "Teller"
+    ],
+    [
+     "16:30"
+    ]
+   ],
+   "state": [
+    [
+     "Quill",
+     "label"
+    ]
+   ],
+   "feeds": {
+    "now": "14:50",
+    "last_collection": "16:30",
+    "parcels": [
+     {
+      "to": "Haldane",
+      "what": "lamp",
+      "sent": true
+     },
+     {
+      "to": "Mercer",
+      "what": "two books",
+      "sent": false,
+      "note": ""
+     },
+     {
+      "to": "Quill",
+      "what": "clock",
+      "sent": false,
+      "note": "no address label"
+     },
+     {
+      "to": "Arden",
+      "what": "kettle",
+      "sent": true
+     },
+     {
+      "to": "Teller",
+      "what": "radio",
+      "sent": false,
+      "note": ""
+     }
+    ],
+    "boxes_left": {
+     "small": 11,
+     "large": 2
+    },
+    "tape_rolls": 3
+   }
+  },
+  {
+   "id": "lambing",
+   "ask": "Which ewes need watching tonight?",
+   "hide": [
+    "Tag 31",
+    "Tag 45"
+   ],
+   "must": [
+    [
+     "Tag 8"
+    ],
+    [
+     "Tag 22"
+    ],
+    [
+     "40.6"
+    ]
+   ],
+   "state": [
+    [
+     "Tag 8",
+     "40.6"
+    ]
+   ],
+   "feeds": {
+    "now": "20:15",
+    "ewes": [
+     {
+      "ewe": "Tag 14",
+      "due": "tomorrow",
+      "temp_c": 39.0,
+      "signs": "none"
+     },
+     {
+      "ewe": "Tag 22",
+      "due": "tonight",
+      "temp_c": 38.4,
+      "signs": "restless, pawing"
+     },
+     {
+      "ewe": "Tag 31",
+      "due": "in 9 days",
+      "temp_c": 39.1,
+      "signs": "none"
+     },
+     {
+      "ewe": "Tag 8",
+      "due": "3 days ago",
+      "temp_c": 40.6,
+      "signs": "off her feed"
+     },
+     {
+      "ewe": "Tag 45",
+      "due": "in 12 days",
+      "temp_c": 39.0,
+      "signs": "none"
+     }
+    ],
+    "normal_temp_c": [
+     38.5,
+     39.5
+    ],
+    "vet_on_call": "Dr Penhale",
+    "pens_free": 3,
+    "hay_bales": 61
+   }
+  },
+  {
+   "id": "carpark",
+   "ask": "Where can I still park?",
+   "main": [
+    "Level 2"
+   ],
+   "must": [
+    [
+     "Level 2"
+    ],
+    [
+     "41"
+    ],
+    [
+     "Level 1"
+    ],
+    [
+     "3"
+    ]
+   ],
+   "state": [
+    [
+     "Level 3",
+     "closed",
+     "lift",
+     "Ground"
+    ]
+   ],
+   "feeds": {
+    "now": "11:05",
+    "levels": [
+     {
+      "level": "Ground",
+      "spaces": 60,
+      "free": 0,
+      "state": "open"
+     },
+     {
+      "level": "Level 1",
+      "spaces": 80,
+      "free": 3,
+      "state": "open"
+     },
+     {
+      "level": "Level 2",
+      "spaces": 80,
+      "free": 41,
+      "state": "open"
+     },
+     {
+      "level": "Level 3",
+      "spaces": 80,
+      "free": 80,
+      "state": "closed for repair"
+     }
+    ],
+    "price_per_hour": 2.4,
+    "closes": "22:00",
+    "lift": "out of order"
+   }
+  },
+  {
+   "id": "gala",
+   "ask": "When does Ida swim next?",
+   "main": [
+    "100 m fly"
+   ],
+   "must": [
+    [
+     "100 m fly"
+    ],
+    [
+     "14:35",
+     "14:25"
+    ],
+    [
+     "4"
+    ]
+   ],
+   "hide": [
+    "Marta"
+   ],
+   "feeds": {
+    "now": "13:50",
+    "running_late_min": 10,
+    "races": [
+     {
+      "race": "50 m free",
+      "planned": "13:20",
+      "lane": 3,
+      "swimmer": "Ida",
+      "done": true
+     },
+     {
+      "race": "100 m back",
+      "planned": "14:05",
+      "lane": 5,
+      "swimmer": "Marta",
+      "done": false
+     },
+     {
+      "race": "100 m fly",
+      "planned": "14:25",
+      "lane": 4,
+      "swimmer": "Ida",
+      "done": false
+     },
+     {
+      "race": "Relay",
+      "planned": "15:10",
+      "lane": 2,
+      "swimmer": "Ida",
+      "done": false
+     }
+    ],
+    "warm_up_min_before": 20,
+    "pool_c": 26.8,
+    "cafe": "open"
+   }
+  },
+  {
+   "id": "field-water",
+   "ask": "Do I need to water tonight?",
+   "must": [
+    [
+     "Beans"
+    ],
+    [
+     "18"
+    ],
+    [
+     "Corn"
+    ],
+    [
+     "27"
+    ],
+    [
+     "20"
+    ]
+   ],
+   "state": [
+    [
+     "Beans"
+    ],
+    [
+     "Corn"
+    ]
+   ],
+   "feeds": {
+    "now": "18:00",
+    "beds": [
+     {
+      "bed": "Beans",
+      "moisture_pct": 18,
+      "wants_pct": [
+       30,
+       50
+      ]
+     },
+     {
+      "bed": "Squash",
+      "moisture_pct": 34,
+      "wants_pct": [
+       30,
+       45
+      ]
+     },
+     {
+      "bed": "Corn",
+      "moisture_pct": 27,
+      "wants_pct": [
+       30,
+       50
+      ]
+     },
+     {
+      "bed": "Herbs",
+      "moisture_pct": 22,
+      "wants_pct": [
+       15,
+       30
+      ]
+     }
+    ],
+    "rain_tonight": {
+     "chance_pct": 20,
+     "mm": 1
+    },
+    "tank_l": 640,
+    "water_per_bed_l": 120,
+    "pump": "ok",
+    "market_day": "Saturday"
+   }
+  },
+  {
+   "id": "bins",
+   "ask": "Which bins go out tonight?",
+   "main": [
+    "Paper",
+    "Food"
+   ],
+   "must": [
+    [
+     "Paper"
+    ],
+    [
+     "Food"
+    ],
+    [
+     "07:00",
+     "7:00"
+    ]
+   ],
+   "feeds": {
+    "today": "Wednesday",
+    "put_out_by": "07:00 tomorrow",
+    "bins": [
+     {
+      "bin": "Paper",
+      "next": "Thursday",
+      "full_pct": 80
+     },
+     {
+      "bin": "General",
+      "next": "Thursday next week",
+      "full_pct": 45
+     },
+     {
+      "bin": "Food",
+      "next": "Thursday",
+      "full_pct": 30
+     },
+     {
+      "bin": "Glass",
+      "next": "Monday",
+      "full_pct": 95
+     }
+    ],
+    "street": "Orchard Row",
+    "collector": "council"
+   }
+  },
+  {
+   "id": "tool-library",
+   "ask": "What is overdue?",
+   "hide": [
+    "Drill",
+    "Ladder"
+   ],
+   "must": [
+    [
+     "Hedge trimmer"
+    ],
+    [
+     "16"
+    ],
+    [
+     "Dunmore"
+    ],
+    [
+     "Tile cutter"
+    ],
+    [
+     "Sander"
+    ]
+   ],
+   "state": [
+    [
+     "Hedge trimmer"
+    ]
+   ],
+   "feeds": {
+    "today": "Friday",
+    "loans": [
+     {
+      "tool": "Hedge trimmer",
+      "by": "K. Dunmore",
+      "days_overdue": 16,
+      "waiting_for_it": 2
+     },
+     {
+      "tool": "Drill",
+      "by": "L. Farrow",
+      "days_overdue": 0,
+      "waiting_for_it": 0
+     },
+     {
+      "tool": "Tile cutter",
+      "by": "B. Strand",
+      "days_overdue": 5,
+      "waiting_for_it": 0
+     },
+     {
+      "tool": "Ladder",
+      "by": "P. Vance",
+      "days_overdue": 0,
+      "waiting_for_it": 1
+     },
+     {
+      "tool": "Sander",
+      "by": "H. Crowe",
+      "days_overdue": 1,
+      "waiting_for_it": 0
+     }
+    ],
+    "fine_per_day": 0.5,
+    "open_until": "17:00",
+    "in_repair": 4
+   }
+  },
+  {
+   "id": "boiler",
+   "ask": "Is the heating plant all right?",
+   "must": [
+    [
+     "0.7"
+    ],
+    [
+     "1.0",
+     "1 bar",
+     "1–2",
+     "1 to 2",
+     "1-2",
+     "1–2 bar"
+    ],
+    [
+     "Pump 2"
+    ],
+    [
+     "58"
+    ]
+   ],
+   "state": [
+    [
+     "pressure",
+     "0.7"
+    ],
+    [
+     "Pump 2",
+     "tripped"
+    ]
+   ],
+   "feeds": {
+    "now": "06:40",
+    "boiler": {
+     "pressure_bar": 0.7,
+     "pressure_ok_bar": [
+      1.0,
+      2.0
+     ],
+     "flow_c": 58,
+     "flow_wanted_c": 65,
+     "burner": "on"
+    },
+    "pumps": [
+     {
+      "pump": "Pump 1",
+      "state": "running"
+     },
+     {
+      "pump": "Pump 2",
+      "state": "tripped"
+     }
+    ],
+    "rooms": [
+     {
+      "room": "Hall",
+      "temp_c": 17.5,
+      "wanted_c": 20
+     },
+     {
+      "room": "Office",
+      "temp_c": 20.1,
+      "wanted_c": 20
+     }
+    ],
+    "oil_l": 2300,
+    "last_service": "October"
+   }
+  },
+  {
+   "id": "vet",
+   "ask": "Ring the vet for me.",
+   "must": [
+    [
+     "555 0142"
+    ],
+    [
+     "Hollis"
+    ]
+   ],
+   "unmet": true,
+   "feeds": {
+    "now": "10:10",
+    "dog": "Bramble",
+    "vet": {
+     "name": "Hollis and Reeve",
+     "phone": "555 0142",
+     "open": "08:30 to 18:00",
+     "next_free": "15:40"
+    },
+    "problem": "limping since Tuesday",
+    "last_visit": "March",
+    "food": "Kibble 4 kg"
+   }
+  }
+ ]
+}

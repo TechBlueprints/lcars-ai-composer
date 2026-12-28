@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ring plot",
+  "description": "Readings of something that comes round again, as stacks of cells round a circle, with boxed names on spokes.",
+  "type": "object",
+  "required": [
+    "values"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "values": {
+      "type": "array",
+      "maxItems": 96,
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      },
+      "description": "One reading a place, evenly spaced, the first at the top, clockwise. Each is a share of the most, 0 to 1; null where there is none. 8 at least, or none."
+    },
+    "inner": {
+      "type": "array",
+      "maxItems": 96,
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      },
+      "description": "A second set, drawn inward from the ring: as many as values."
+    },
+    "limit": {
+      "type": "object",
+      "required": [
+        "over",
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "over": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "state": {
+          "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+          ]
+        }
+      },
+      "description": "Cells of values past this share of the most take this state's colour."
+    },
+    "scale": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4
+      },
+      "description": "Short words round the edge, evenly spaced from the top: N E S W, or hours."
+    },
+    "marks": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Where round the circle, from the top, clockwise."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 18,
+            "description": "One to three words."
+          },
+          "state": {
+            "enum": [
+              "normal",
+              "active",
+              "concern",
+              "warning",
+              "serious",
+              "crisis",
+              "idle",
+              "await"
+            ]
+          }
+        }
+      },
+      "description": "Names in boxes, each on a spoke at its place."
+    },
+    "pointer": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "A pointer inside the ring: now, or where something comes from."
+    },
+    "centre": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+        },
+        "state": {
+          "enum": [
+            "normal",
+            "active",
+            "concern",
+            "warning",
+            "serious",
+            "crisis",
+            "idle",
+            "await"
+          ]
+        }
+      },
+      "description": "The reading in the middle."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24,
+      "description": "What it says with no readings."
+    }
+  }
+}

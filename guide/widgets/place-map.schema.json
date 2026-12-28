@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Place map",
+  "description": "A flat map of a world, a country or a stretch of ground over a net of six-sided cells: up to forty places with a name and a second line each, tinted areas, links, one chosen place, and rings where something is happening.",
+  "type": "object",
+  "required": [
+    "places"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ]
+    },
+    "place": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      },
+      "description": "A position: [x, y] in the view's values, or [latitude, longitude] when the view is in degrees."
+    }
+  },
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What the map shows, in its lower left corner. Leave it out when the frame's title says it."
+    },
+    "view": {
+      "description": "What the positions mean. Either the four edges in degrees, or plain values: x at the left and right edge, y at the top and bottom edge. Left out with land \"earth\": the whole world. Else left out: 0 to 1 from the left and from the top.",
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              },
+              "description": "The value at the left edge, then at the right."
+            },
+            "y": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              },
+              "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "north",
+            "south",
+            "west",
+            "east"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "north": {
+              "type": "number",
+              "minimum": -85,
+              "maximum": 85
+            },
+            "south": {
+              "type": "number",
+              "minimum": -85,
+              "maximum": 85
+            },
+            "west": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "east": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            }
+          }
+        }
+      ]
+    },
+    "land": {
+      "description": "\"earth\" for the Earth's own land: good for a world, a continent or one country, too coarse for a map less than about 800 km across. Or outlines from a measured source, in the view's positions. Never make a coast up.",
+      "anyOf": [
+        {
+          "const": "earth"
+        },
+        {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 1200,
+            "items": {
+              "$ref": "#/$defs/place"
+            }
+          }
+        }
+      ]
+    },
+    "places": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "line": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "description": "A second line under the name: a time, a reading, a number."
+          },
+          "at": {
+            "$ref": "#/$defs/place"
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          },
+          "rank": {
+            "enum": [
+              "major",
+              "minor"
+            ],
+            "description": "Major: larger. Minor: a dot, whose name gives way first."
+          },
+          "event": {
+            "type": "boolean",
+            "description": "Something is happening there now: rings go out from it. For one place, two at most."
+          },
+          "picture": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "The id of a picture panel on the same screen that shows this place. On a screen that is touched the place has a ring to touch, and a touch lights that picture for a moment."
+          }
+        }
+      }
+    },
+    "areas": {
+      "type": "array",
+      "maxItems": 8,
+      "description": "Ground of one kind, as tinted cells. A later one lies over an earlier one.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "outline"
+            ]
+          },
+          {
+            "required": [
+              "at",
+              "reach"
+            ]
+          }
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "outline": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 200,
+            "items": {
+              "$ref": "#/$defs/place"
+            },
+            "description": "Its edge, from a measured source."
+          },
+          "at": {
+            "$ref": "#/$defs/place"
+          },
+          "reach": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "With at: how far round it it reaches. Kilometres on a map in degrees, else the view's own unit across."
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "A place's id."
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "A place's id."
+          },
+          "state": {
+            "$ref": "#/$defs/state"
+          },
+          "broken": {
+            "type": "boolean",
+            "description": "Drawn as dashes."
+          }
+        }
+      },
+      "description": "Straight lines between two places."
+    },
+    "chosen": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "The id of the place being read. A dial goes round it, and its name always shows."
+    },
+    "sun": {
+      "$ref": "#/$defs/place",
+      "description": "Where the sun stands overhead, latitude and longitude: land on the night side is dimmer. Only on a map in degrees."
+    },
+    "ground": {
+      "type": "object",
+      "required": [
+        "src"
+      ],
+      "additionalProperties": false,
+      "description": "A picture of the ground to lie over. The plot takes its shape.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The picture's address."
+        },
+        "dim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9,
+          "description": "How far it is darkened. Default 0.45."
+        }
+      }
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "What it says with nothing on it."
+    }
+  }
+}

@@ -1,0 +1,184 @@
+/* Switch rows (SwitchRows.tsx). Shape only. The two keys and the key at
+   the rail's end are touch controls (key blocks), so every theme colours
+   them; the name is a reading on the ground; the mark's box, the ticks
+   and the rail are thin lines in the greys.
+
+   Measured on the designers' flat sheet in the purple colours, with a
+   key's height as 1: a key is 0.95 wide; the two keys are 0.1 apart; the
+   rows are 1.04 apart; the mark's box is 0.62 square; the ticks are 0.25
+   long; the rail stands 0.45 after the second key. Here a row is one row
+   of the frame (1.25 apart), for a finger. */
+
+.lw-switch {
+  --lw-text: min(2.3vh, calc(var(--m) * 0.6));
+  /* Nearly square, as measured; wider where the keys' words need it
+     (--chars is the longer word's length) */
+  /* and never so wide that the two leave the name under two fifths of its
+     column (worked out where it is used: 100cqw is this widget's width) */
+  --lw-col: ((100cqw - (var(--n) - 1) * var(--lw-gap)) / var(--n));
+  --lw-key: min(max(var(--m) * 1.15, var(--chars, 3) * var(--lw-text) * 0.56 + 1.6vh), var(--lw-col) * 0.23);
+  container-type: inline-size;
+  --lw-pair: calc(var(--lw-key) * 2 + min(var(--g), var(--lw-col) * 0.03));
+  --lw-tap: calc(min(var(--m) * 0.5, var(--lw-col) * 0.06) * var(--rail));
+  --lw-gap: min(3vh, 6cqw);
+  --lw-line: 0.25vh;
+  display: grid;
+  grid-auto-rows: min-content;
+  row-gap: var(--g);
+  align-content: start;
+  min-height: 0;
+}
+.lw-switch-cols {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: var(--lw-gap);
+}
+.lw-switch-col {
+  position: relative;
+  display: grid;
+  grid-auto-rows: var(--m);
+  row-gap: var(--g);
+  align-content: start;
+  min-width: 0;
+}
+.lw-switch-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* The name: words on the ground, set toward the keys */
+.lw-switch-name {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  padding-bottom: 0.15em;
+  font-size: calc(var(--lw-text) * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--reading);
+}
+.lw-switch-name > .lw-fit {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.lw-switch-name:is(.t-concern, .t-warning),
+.lw-switch-name:is(.t-serious, .t-crisis),
+.lw-switch-name.t-await,
+.lw-switch-code:is(.t-concern, .t-warning),
+.lw-switch-code:is(.t-serious, .t-crisis),
+.lw-switch-code.t-await { color: var(--state-words); }
+.lw-switch-name.t-idle,
+.lw-switch-code.t-idle { color: var(--state-words); }
+
+/* The mark: a few characters in a small outlined box */
+.lw-switch-code {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: min(calc(var(--m) * 0.7), 12%);
+  max-width: 16%;
+  height: calc(var(--m) * 0.7);
+  margin-left: min(1vh, 2%);
+  padding: 0 min(0.5vh, 1.5%) 0.1em;
+  font-size: calc(var(--lw-text) * 0.8 * var(--fit, 1));
+  line-height: 1;
+  color: var(--aside);
+  box-shadow: inset 0 0 0 var(--lw-line) currentColor;
+}
+
+/* A short line from the row to its keys */
+.lw-switch-tick {
+  flex: 0 0 auto;
+  width: min(calc(var(--m) * 0.3), 4%);
+  height: var(--lw-line);
+  margin: 0 min(0.8vh, 2%);
+  background: var(--tick);
+}
+
+/* The pair of keys. The one that holds is the key as the theme draws it. */
+.lc-blk.lw-switch-key {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--lw-key);
+  height: var(--m);
+  justify-content: center;
+  padding: 0 0.3vh 0.15em;
+  border: 0;
+  font-size: calc(var(--lw-text) * var(--fit, 1));
+}
+.lc-blk.lw-switch-key + .lw-switch-key { margin-left: min(var(--g), 3%); }
+/* The other: the same key with its middle cut out, and its word on the
+   ground */
+.lw-switch-key.open > i {
+  position: absolute;
+  inset: var(--lw-line);
+  /* A theme that rounds its keys rounds the outline too */
+  border-radius: inherit;
+  background: var(--ground);
+}
+.lw-switch-key.open > span {
+  position: relative;
+  color: var(--open-words);
+}
+.lw-switch-key.open.t-idle > span { color: var(--state-words); }
+.lw-switch-key:disabled { cursor: default; }
+.lw-switch-key:disabled:active { filter: none; }
+
+/* From each row a line to the rail; the rail runs down to the key that
+   switches all (the last column's) or to the line that leads there */
+.lw-switch-tap {
+  flex: 0 0 auto;
+  width: var(--lw-tap);
+  height: var(--lw-line);
+  background: var(--tick);
+}
+.lw-switch-rail {
+  position: absolute;
+  right: 0;
+  top: calc(var(--m) / 2);
+  width: var(--lw-line);
+  /* Down the taps, and on to the middle of the foot's row */
+  height: calc((var(--taps) - 1) * (var(--m) + var(--g)) + var(--m) + var(--g));
+  background: var(--tick);
+}
+.lw-switch-col.last > .lw-switch-rail {
+  /* Into the top of the key */
+  height: calc((var(--taps) - 1) * (var(--m) + var(--g)) + var(--m) / 2 + var(--g));
+}
+
+.lw-switch-foot {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  height: var(--m);
+}
+.lc-blk.lw-switch-all {
+  flex: 0 0 auto;
+  width: calc(var(--lw-pair) + var(--lw-tap));
+  max-width: 100%;
+  height: var(--m);
+  justify-content: center;
+  border: 0;
+  font-size: calc(var(--lw-text) * var(--fit, 1));
+}
+.lw-switch-all > span {
+  flex: none;
+  white-space: nowrap;
+}
+.lw-switch-all:disabled { cursor: default; }
+/* The line from the first rail to the key */
+.lw-switch-bus {
+  position: absolute;
+  top: calc(50% - var(--lw-line) / 2);
+  left: calc((100% - (var(--n) - 1) * var(--lw-gap)) / var(--n) - var(--lw-line));
+  right: calc(var(--lw-pair) + var(--lw-tap));
+  height: var(--lw-line);
+  background: var(--tick);
+}
+
+/* A key is too small for a mark a theme sets into a block's edge: the
+   class is repeated to outrank the theme */
+.lw-switch .lw-switch-row .lw-switch-key.lw-switch-key.lw-switch-key.lw-switch-key.lw-switch-key::before,
+.lw-switch .lw-switch-row .lw-switch-key.lw-switch-key.lw-switch-key.lw-switch-key.lw-switch-key::after { content: none; }

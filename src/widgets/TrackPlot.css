@@ -1,0 +1,162 @@
+/* Track plot (TrackPlot.tsx; the field and its names: ground.css). Colour
+   comes from the theme: the lines take a grey, a patch is a tint of a
+   grey or of its state over the panel, a track and its marker take their
+   state, the values down the side the data colour, and the cross the state
+   it is given. */
+
+/* The field's own lines: thinner than anything laid on them. They stop
+   short of each other at every crossing (TrackPlot.tsx). */
+.lw-track-lines {
+  fill: none;
+  stroke: var(--guide);
+  stroke-width: 0.15vh;
+}
+.lw-track-stop { fill: var(--tick); }
+
+/* The level lines' values, each in a dark pill level with its line,
+   outside the field */
+.lw-track-level {
+  position: absolute;
+  right: calc(100% + 0.9vh);
+  width: var(--pill, 7.6vh);
+  display: flex;
+  justify-content: center;
+  transform: translateY(-50%);
+  padding: 0.55vh 0.9vh 0.65vh;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+  font-size: calc(1.7vh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--reading);
+}
+.lw-track-level > .lw-fit { flex: 0 0 auto; }
+/* The upright lines' values, under the field */
+.lw-track-upright {
+  position: absolute;
+  top: calc(100% + 1vh);
+  transform: translateX(-50%);
+  font-size: 1.5vh;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: var(--note);
+}
+
+/* A patch of ground: a tint and a paler edge */
+.lw-track-patch,
+.lw-track-ticks { --area: var(--tick); }
+.lw-track-patch.shade-1,
+.lw-track-ticks.shade-1 { --area: var(--leader); }
+.lw-track-patch.shade-2,
+.lw-track-ticks.shade-2 { --area: var(--edge); }
+.lw-track-patch.stated,
+.lw-track-ticks.stated { --area: var(--state); }
+.lw-track-patch {
+  fill: color-mix(in srgb, var(--area) 30%, transparent);
+  stroke: var(--area);
+  stroke-width: 0.2vh;
+  stroke-linejoin: round;
+}
+.lw-track-ticks {
+  fill: none;
+  stroke: var(--area);
+  stroke-width: 0.15vh;
+}
+.lw-track-patch-name {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  transform: translateY(-50%);
+  overflow: hidden;
+  /* --more: drawn smaller again where it also says "+1" (names.tsx) */
+  font-size: calc(3vh * var(--fit, 1) * var(--more, 1));
+  line-height: 1.1;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  white-space: nowrap;
+  color: var(--text);
+  pointer-events: none;
+}
+.lw-track-patch-name.stated { color: var(--state-words); }
+.lw-track-patch-name > .lw-fit { flex: 0 0 auto; }
+
+/* A track. With a thing on it: thick where it is still to go, thin
+   where it has been. */
+.lw-track-path polyline {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.4vh;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lw-track-path .ahead { stroke-width: 0.6vh; }
+.lw-track-path .behind {
+  stroke-width: 0.2vh;
+  opacity: 0.8;
+}
+.lw-track-path.faint polyline {
+  stroke-width: 0.25vh;
+  stroke-dasharray: 0.9vh 0.9vh;
+  stroke-linecap: butt;
+  opacity: 0.8;
+}
+
+/* The cross: two hairlines right across the field that leave the ring's
+   middle open, and the point's two values boxed at the four ends */
+.lw-track-cross > * {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.15vh;
+}
+.lw-track-cross > circle { stroke-width: 0.25vh; }
+.lw-track-value {
+  position: absolute;
+  min-width: 5vh;
+  padding: 0.4vh 0.9vh 0.5vh;
+  border: 0.2vh solid var(--state);
+  border-radius: 0.4vh;
+  background: var(--panel-fill);
+  font-weight: inherit;
+  font-size: 1.6vh;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--reading);
+}
+.lw-track-value.top { top: 0; transform: translateX(-50%); }
+.lw-track-value.bottom { bottom: 0; transform: translateX(-50%); }
+.lw-track-value.left { left: 0; transform: translateY(-50%); }
+.lw-track-value.right { right: 0; transform: translateY(-50%); }
+
+/* A fixed mark, what is gone, and the thing on a track */
+.lw-track-mark {
+  fill: var(--edge);
+  stroke: var(--panel-fill);
+  stroke-width: 0.25vh;
+  paint-order: stroke;
+}
+.lw-track-mark.major { fill: var(--text); }
+.lw-track-mark.stated { fill: var(--state); }
+/* Drawn at a unit of a hundredth of the screen's height, so these widths
+   are in that unit */
+.lw-track-gone {
+  fill: none;
+  stroke: var(--state);
+  stroke-width: 0.28;
+}
+.lw-track-marker > path {
+  fill: var(--state);
+  stroke: var(--panel-fill);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.lw-track-marker > .diamond {
+  fill: var(--panel-fill);
+  stroke: var(--state);
+  stroke-width: 0.25;
+}

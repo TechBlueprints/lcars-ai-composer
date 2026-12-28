@@ -1,0 +1,279 @@
+{
+  "theme": "ziggy",
+  "frames": {},
+  "colours": [
+    {
+      "name": "--zg-lime",
+      "value": "#b6ef22",
+      "role": "a piece about \"generate\"",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-lime-deep",
+      "value": "#485a19",
+      "role": "a label about \"generate\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 36 % of the lime over the void, for a label that cannot be pressed. It was 24 % until 2026-12-25, when the owner found it \"just a tiny bit too dim\" and, shown 24, 30, 36 and 42 % side by side as A to D, chose \"C\"."
+    },
+    {
+      "name": "--zg-lime-words",
+      "value": "#c2f245",
+      "role": "the words on a label about \"generate\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 84 % of the lime with white, so the words read on the drawn-down label."
+    },
+    {
+      "name": "--zg-orange",
+      "value": "#f06a0e",
+      "role": "a piece about \"load\"",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-orange-deep",
+      "value": "#5d2a12",
+      "role": "a label about \"load\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 36 % of the orange over the void, for a label that cannot be pressed. It was 24 % until 2026-12-25, when the owner found it \"just a tiny bit too dim\" and, shown 24, 30, 36 and 42 % side by side as A to D, chose \"C\"."
+    },
+    {
+      "name": "--zg-orange-words",
+      "value": "#f28235",
+      "role": "the words on a label about \"load\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 84 % of the orange with white, so the words read on the drawn-down label."
+    },
+    {
+      "name": "--zg-pink",
+      "value": "#ff3fa4",
+      "role": "a piece about \"mission\"",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-pink-deep",
+      "value": "#621b48",
+      "role": "a label about \"mission\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 36 % of the pink over the void, for a label that cannot be pressed. It was 24 % until 2026-12-25, when the owner found it \"just a tiny bit too dim\" and, shown 24, 30, 36 and 42 % side by side as A to D, chose \"C\"."
+    },
+    {
+      "name": "--zg-pink-words",
+      "value": "#ff5eb3",
+      "role": "the words on a label about \"mission\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 84 % of the pink with white, so the words read on the drawn-down label."
+    },
+    {
+      "name": "--zg-green",
+      "value": "#20d05a",
+      "role": "a piece about \"link\"",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-green-deep",
+      "value": "#124f2d",
+      "role": "a label about \"link\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 36 % of the green over the void, for a label that cannot be pressed. It was 24 % until 2026-12-25, when the owner found it \"just a tiny bit too dim\" and, shown 24, 30, 36 and 42 % side by side as A to D, chose \"C\"."
+    },
+    {
+      "name": "--zg-green-words",
+      "value": "#44d874",
+      "role": "the words on a label about \"link\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 84 % of the green with white, so the words read on the drawn-down label."
+    },
+    {
+      "name": "--zg-cyan",
+      "value": "#19c8e6",
+      "role": "a piece about \"talk\"",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-cyan-deep",
+      "value": "#0f4c60",
+      "role": "a label about \"talk\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 36 % of the cyan over the void, for a label that cannot be pressed. It was 24 % until 2026-12-25, when the owner found it \"just a tiny bit too dim\" and, shown 24, 30, 36 and 42 % side by side as A to D, chose \"C\"."
+    },
+    {
+      "name": "--zg-cyan-words",
+      "value": "#3ed1ea",
+      "role": "the words on a label about \"talk\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 84 % of the cyan with white, so the words read on the drawn-down label."
+    },
+    {
+      "name": "--zg-red",
+      "value": "#d81a2e",
+      "role": "a piece about \"tell\"",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-red-deep",
+      "value": "#540d1d",
+      "role": "a label about \"tell\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 36 % of the red over the void, for a label that cannot be pressed. It was 24 % until 2026-12-25, when the owner found it \"just a tiny bit too dim\" and, shown 24, 30, 36 and 42 % side by side as A to D, chose \"C\"."
+    },
+    {
+      "name": "--zg-red-words",
+      "value": "#e87682",
+      "role": "the words on a label about \"tell\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 60 % of the red with white. At 84 %, as the other colours have, the words measured 2.35 to 1 on the drawn-down label at the night brightness of 72 %; at 60 % they measure 3.27, and 5.02 by day. The owner, 2026-12-25, asked to lighten a red label's words at night: \"yes\". The 60 % is the kit's, not seen by him."
+    },
+    {
+      "name": "--zg-yellow",
+      "value": "#ffd01e",
+      "role": "a piece about \"wait\"",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-yellow-deep",
+      "value": "#624f18",
+      "role": "a label about \"wait\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 36 % of the yellow over the void, for a label that cannot be pressed. It was 24 % until 2026-12-25, when the owner found it \"just a tiny bit too dim\" and, shown 24, 30, 36 and 42 % side by side as A to D, chose \"C\"."
+    },
+    {
+      "name": "--zg-yellow-words",
+      "value": "#ffd842",
+      "role": "the words on a label about \"wait\", at rest",
+      "source": "chosen",
+      "why": "Worked out: 84 % of the yellow with white, so the words read on the drawn-down label."
+    },
+    {
+      "name": "--zg-blue",
+      "value": "#2152e0",
+      "role": "a reading that is fine: a block that holds one",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-ice",
+      "value": "#7ad8ff",
+      "role": "a reading that is fine: its words, and the light end of a level",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-white",
+      "value": "#fffbea",
+      "role": "words on blue and on red, and small bright marks",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-amber",
+      "value": "#ffa63a",
+      "role": "a warning on a reading",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-red-hot",
+      "value": "#ff5a64",
+      "role": "a crisis, as words and as a level",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-void",
+      "value": "#0a0614",
+      "role": "the ground of a panel, and words on a light block",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-smoke",
+      "value": "#2a2546",
+      "role": "a piece that is off",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-grey",
+      "value": "#9a92b4",
+      "role": "words about what is off",
+      "source": "chosen",
+      "why": "The owner's own: the handlink palette of his Ziggy persona."
+    },
+    {
+      "name": "--zg-bg",
+      "value": "#07071a",
+      "role": "the screen and every gap",
+      "source": "chosen",
+      "why": "The background of the owner's Ziggy web skin, a shade under the void."
+    },
+    {
+      "name": "--zg-text",
+      "value": "#eaf6ff",
+      "role": "running text in a panel",
+      "source": "chosen",
+      "why": "A white with a little of her blue, for running text on the void."
+    },
+    {
+      "name": "--zg-well",
+      "value": "#141a3c",
+      "role": "the empty channel of a gauge",
+      "source": "chosen",
+      "why": "A dark blue a little over the void, so an empty gauge can be seen."
+    },
+    {
+      "name": "--zg-mark-red",
+      "value": "#7d1326",
+      "role": "the mark where a scale's crisis range begins",
+      "source": "chosen",
+      "why": "Worked out: her red over the void, so the mark does not read as a state."
+    },
+    {
+      "name": "--zg-ice-1",
+      "value": "#1c283a",
+      "role": "small print, ticks and outlines, step 1",
+      "source": "chosen",
+      "why": "Worked out: 16 % of the ice blue over the void."
+    },
+    {
+      "name": "--zg-ice-2",
+      "value": "#294156",
+      "role": "small print, ticks and outlines, step 2",
+      "source": "chosen",
+      "why": "Worked out: 28 % of the ice blue over the void."
+    },
+    {
+      "name": "--zg-ice-3",
+      "value": "#375a72",
+      "role": "small print, ticks and outlines, step 3",
+      "source": "chosen",
+      "why": "Worked out: 40 % of the ice blue over the void."
+    },
+    {
+      "name": "--zg-ice-4",
+      "value": "#44738e",
+      "role": "small print, ticks and outlines, step 4",
+      "source": "chosen",
+      "why": "Worked out: 52 % of the ice blue over the void."
+    },
+    {
+      "name": "--zg-ice-5",
+      "value": "#5491af",
+      "role": "small print, ticks and outlines, step 5",
+      "source": "chosen",
+      "why": "Worked out: 66 % of the ice blue over the void."
+    },
+    {
+      "name": "--zg-ice-6",
+      "value": "#66b2d5",
+      "role": "small print, ticks and outlines, step 6",
+      "source": "chosen",
+      "why": "Worked out: 82 % of the ice blue over the void."
+    }
+  ]
+}

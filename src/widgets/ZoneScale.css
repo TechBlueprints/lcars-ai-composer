@@ -1,0 +1,177 @@
+/* Zone scale (ZoneScale.tsx). Shape only. The name is a gauge's name and
+   the reading a readout, as the kit draws them; a range is its state's
+   colour; the column is the reading's; rails, ticks and figures are
+   greys. Sizes across are in --u, one pixel of the filmed scale, whose
+   height from least to greatest was 294 of them: cap 45 wide and 13
+   high, column 12, a range's bracket 9, two rails 5 each, ticks 13 and
+   6, figures from 73. Ours has a floor on --u, so that a scale a few
+   rows high can still be read from across a room. */
+
+.lw-zone {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 28vh));
+  gap: 0 var(--g);
+  height: 100%;
+}
+.lw-zone.more { grid-template-columns: repeat(var(--n), minmax(0, 28vh)) minmax(0, 9vh); }
+.lc-line.lw-zone-rest {
+  align-self: start;
+  line-height: var(--m);
+  padding: 0;
+  font-size: 2.3vh;
+}
+.lw-zone-one {
+  display: grid;
+  grid-template-rows: min(var(--m), 30%) minmax(0, 1fr) min(var(--m), 30%);
+  gap: var(--g);
+  min-width: 0;
+  min-height: 0;
+}
+/* Too low for a scale: the name over the reading, or beside it */
+.lw-zone.as-pair .lw-zone-one { grid-template-rows: repeat(2, min(var(--m), calc((100% - var(--g)) / 2))); }
+.lw-zone.as-line .lw-zone-one {
+  grid-template-rows: min(var(--m), 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lc-blk.lw-zone-name { font-size: calc(2.3vh * var(--fit, 1)); }
+
+.lw-zone-area {
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+}
+/* From least to greatest: the figures at both ends stand half outside it */
+.lw-zone-draw {
+  /* The figures are 1.6vh high, or 18 u where that is more: both ways they have to fit beside the rest */
+  --u: min(
+    max(calc((100cqh - 2vh) / 294), 0.1vh),
+    calc((100cqw - 0.2vh - var(--wide) * 0.78vh) / 74),
+    calc((100cqw - 0.2vh) / (74 + var(--wide) * 8.8))
+  );
+  position: relative;
+  height: calc(100cqh - 2vh);
+  margin: 1vh 0;
+  font-size: max(1.6vh, calc(var(--u) * 18));
+}
+.lw-zone-draw i { position: absolute; }
+
+/* A range: a bracket whose feet point at the column */
+.lw-zone-band {
+  left: calc(var(--u) * 30);
+  width: calc(var(--u) * 9);
+  min-height: 3px;
+  background:
+    linear-gradient(var(--state), var(--state)) right 0 top 0 / calc(var(--u) * 5) 100% no-repeat,
+    linear-gradient(var(--state), var(--state)) 0 0 / 100% max(2px, calc(var(--u) * 2)) no-repeat,
+    linear-gradient(var(--state), var(--state)) 0 100% / 100% max(2px, calc(var(--u) * 2)) no-repeat;
+  background-origin: content-box;
+  background-clip: content-box;
+  padding: 1.5px 0; /* so that two ranges never meet */
+}
+/* A range that means off is a plain bar over the first rail */
+.lw-zone-band.t-idle {
+  left: calc(var(--u) * 35);
+  width: calc(var(--u) * 11);
+  background: var(--guide) content-box;
+}
+
+.lw-zone-rail {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--u) * 41);
+  width: max(2px, calc(var(--u) * 4));
+  background: var(--tick);
+}
+.lw-zone-rail.second {
+  left: calc(var(--u) * 50);
+  background: var(--guide);
+}
+.lw-zone-tick {
+  left: calc(var(--u) * 54);
+  width: calc(var(--u) * 6);
+  height: 1px;
+  translate: 0 -50%;
+  background: var(--tick);
+}
+.lw-zone-tick.long {
+  width: calc(var(--u) * 13);
+  height: max(1px, calc(var(--u) * 1.5));
+  background: var(--leader);
+}
+
+/* Figures, and the ranges' words after them */
+.lw-zone-text {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--u) * 73);
+  color: var(--note);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.lw-zone-figures {
+  display: grid;
+  height: 100%;
+  text-align: right;
+}
+.lw-zone-figures > span {
+  position: relative;
+  grid-area: 1 / 1;
+  top: var(--at);
+  height: 0;
+  line-height: 0;
+}
+.lw-zone-word {
+  position: absolute;
+  left: calc(100% + 1.2vh);
+  translate: 0 -50%;
+  /* The name of a range the reading is not in: as quiet as the scale's ticks */
+  color: var(--tick);
+}
+.lw-zone-word.here { color: var(--state-words); }
+
+/* The column stands on the area's bottom edge. In a state it is that
+   state's colour from end to end. While all is well it is brightest at
+   the reading and falls away in two steps, as filmed. */
+.lw-zone-level {
+  left: calc(var(--u) * 16);
+  bottom: -1vh;
+  width: calc(var(--u) * 12);
+  background: var(--state);
+}
+.lw-zone-one.t-normal .lw-zone-level {
+  background: linear-gradient(
+    to bottom,
+    var(--state) 0 calc((100cqh - 2vh) * 0.119),
+    color-mix(in srgb, var(--state) 72%, var(--ground)) calc((100cqh - 2vh) * 0.119) calc((100cqh - 2vh) * 0.282),
+    color-mix(in srgb, var(--state) 48%, var(--ground)) calc((100cqh - 2vh) * 0.282)
+  );
+}
+/* The cap is as filmed: an ellipse over the column and its ranges */
+.lw-zone-cap {
+  left: 0;
+  width: calc(var(--u) * 45);
+  height: calc(var(--u) * 13);
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--bright);
+  box-shadow: 0 0 0 2px var(--ground);
+}
+
+.lc-scale-readout.lw-zone-read {
+  position: relative;
+  padding-left: 2.2vh; /* the lamp's place */
+  font-size: calc(3vh * var(--fit, 1));
+  overflow: hidden;
+  white-space: nowrap;
+}
+.lc-scale-readout.lw-zone-read > i {
+  position: absolute;
+  top: 50%;
+  left: 0.6vh;
+  width: 1vh;
+  height: 1vh;
+  margin: 0;
+  translate: 0 -50%;
+}

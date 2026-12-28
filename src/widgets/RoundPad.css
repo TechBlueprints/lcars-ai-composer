@@ -1,0 +1,121 @@
+/* Round pad (RoundPad.tsx). Measured on the designer's still in the grey
+   look: the whole is 4.4 by 3.9 blocks, its inner disc 2.6 across, an
+   arrow key 0.66 by 0.55, the centre key 0.64 across, the ring's arcs 0.2
+   to 0.3 thick. Here the keys are a third larger for a finger, and each
+   takes touches well past its own edge. */
+
+.lw-pad {
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--h) * 0.1);
+  container-type: inline-size;
+  height: var(--h);
+  min-width: 0;
+}
+.lw-pad-disc {
+  position: relative;
+  /* As high as the widget, but the words beside it keep a quarter of the width */
+  --d: var(--h);
+  align-self: center;
+  flex: 0 0 var(--d);
+  width: var(--d);
+  height: var(--d);
+}
+.lw-pad-disc:not(:last-child) { --d: min(var(--h), 74cqw); }
+.lw-pad-disc > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lw-pad-ground { fill: var(--track); }
+.lw-pad-arc {
+  fill: none;
+  stroke: var(--frame);
+  stroke-width: 5.5;
+}
+/* The button takes the touch; the key drawn in it is smaller, so a
+   finger has room round each */
+.lw-pad-hit {
+  position: absolute;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.lw-pad-hit:disabled { cursor: default; }
+.lw-pad-hit:focus { outline: none; }
+.lw-pad-hit:focus-visible > .lc-blk { outline: 0.3vh solid var(--ring); }
+.lw-pad-hit:active:not(:disabled) > .lc-blk { filter: brightness(1.45); }
+.lw-pad-hit.up { left: 31%; top: 9%; width: 38%; height: 29%; padding: 7.5% 8% 3.5%; }
+.lw-pad-hit.down { left: 31%; bottom: 9%; width: 38%; height: 29%; padding: 3.5% 8% 7.5%; }
+.lw-pad-hit.left { top: 31%; left: 9%; height: 38%; width: 29%; padding: 8% 3.5% 8% 7.5%; }
+.lw-pad-hit.right { top: 31%; right: 9%; height: 38%; width: 29%; padding: 8% 7.5% 8% 3.5%; }
+.lw-pad-hit.centre { left: 38%; top: 38%; width: 24%; height: 24%; padding: 2%; }
+.lc-blk.lw-pad-key {
+  flex: 1 1 0;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+}
+.lw-pad-key > i {
+  width: calc(var(--d) * 0.085);
+  height: calc(var(--d) * 0.085);
+  background: currentColor;
+  clip-path: polygon(50% 8%, 96% 88%, 4% 88%);
+}
+.lw-pad-hit.right i { transform: rotate(90deg); }
+.lw-pad-hit.down i { transform: rotate(180deg); }
+.lw-pad-hit.left i { transform: rotate(270deg); }
+.lw-pad-hit.centre > .lc-blk.lw-pad-key {
+  border-radius: 50%;
+  font-size: calc(max(var(--d) * 0.075, 1.3vh) * var(--fit, 1));
+  letter-spacing: 0;
+}
+.lw-pad-side {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  max-width: 26vh;
+}
+.lw-pad-label {
+  /* As many lines as the words need, and smaller where those are higher
+     than the pad (fit.ts) */
+  flex: 0 1 auto;
+  font-size: calc(2vh * var(--fit, 1));
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+.lw-pad-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vh;
+}
+.lw-pad-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7vh;
+}
+.lw-pad-dots > i {
+  width: 0.9vh;
+  height: 0.9vh;
+  border-radius: 50%;
+  background: var(--lw-unlit, var(--vacant));
+}
+.lw-pad-dots > i.on { background: var(--lw-lit, var(--state)); }
+.lw-pad-count {
+  font-size: 1.7vh;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}

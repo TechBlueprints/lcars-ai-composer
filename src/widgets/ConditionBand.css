@@ -1,0 +1,79 @@
+/* Condition band (ConditionBand.tsx). Shape and motion only: its colours
+   are a value block's, so every theme gives it each state's colour and
+   the words' colour. Every size is a share of the band's own height
+   (cqh), as measured on the designer's animation: a hairline of the
+   ground a sixth of the way in from each long edge, words and ticks 0.41
+   of the band high between them, a tick every 0.33. */
+
+.lc-blk.lw-cond {
+  container-type: size;
+  position: relative;
+  justify-content: center;
+  /* A band is a band: given more than two rows it stands in their middle */
+  align-self: center;
+  height: min(100%, calc(2 * var(--m) + var(--g)), 13vh);
+  padding: 0 var(--start, 0px);
+}
+.lc-blk.lw-cond.at-start { padding-right: 0; }
+/* The two hairlines that run the length of the band. Pieces of their own:
+   a block's ::before and ::after are the themes', for marks on a state */
+.lw-cond-line {
+  position: absolute;
+  left: var(--start, 0px);
+  right: 0;
+  top: 16cqh;
+  height: max(1px, 3.5cqh);
+  background: var(--ground);
+}
+.lw-cond-line.low { top: auto; bottom: 19cqh; }
+
+/* The band is the container its own sizes are shares of, so they are set
+   on what is in it: the words keep one pitch clear on each side */
+.lw-cond-words {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0 calc(var(--pitch) * 100cqh);
+  padding-bottom: 0.08em;
+  font-size: calc(56cqh * var(--fit, 1));
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* A side takes what room the words leave. Its run of ticks starts at the
+   words and is as long as its whole ticks. */
+.lw-cond-side {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 41cqh;
+  display: flex;
+  overflow: hidden;
+}
+.lw-cond-side.start { justify-content: flex-end; }
+.lw-cond-run {
+  flex: 0 0 auto;
+  display: flex;
+  height: 100%;
+}
+.lw-cond-side.start > .lw-cond-run { flex-direction: row-reverse; }
+.lw-cond-run > i {
+  flex: 0 0 calc(var(--pitch) * 100cqh);
+  height: 100%;
+  /* The tick is the words' colour, at the side of its pitch nearer the words */
+  background: linear-gradient(currentColor, currentColor) left / calc(var(--w) * 100%) 100% no-repeat;
+}
+.lw-cond-side.start > .lw-cond-run > i { background-position: right; }
+
+/* The ticks come out one at a time, both sides reaching their ends
+   together, hold, and clear: 1.75 s in all, as measured. */
+.lw-cond-run.spread { animation: lw-cond-out 1.75s steps(var(--n), jump-end) infinite; }
+.lw-cond-side.start > .lw-cond-run.spread { animation-name: lw-cond-out-start; }
+@keyframes lw-cond-out {
+  0% { clip-path: inset(0 100% 0 0); }
+  86%, 100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes lw-cond-out-start {
+  0% { clip-path: inset(0 0 0 100%); }
+  86%, 100% { clip-path: inset(0 0 0 0); }
+}

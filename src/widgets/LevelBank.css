@@ -1,0 +1,108 @@
+/* Level bank (LevelBank.tsx). Shape only. The frame is a value block, so
+   every theme colours it; the sliders are greys on the ground; a lamp is
+   its reading's state colour. Every size is a share of the well's height
+   S, as measured on the designer's star chart: frame bars 0.13 S, a
+   slider every 0.152 S, a cap 0.66 of that pitch wide and 0.25 S high
+   with a round top, a lamp 0.43 of the cap across, a foot 0.47 of the
+   pitch wide and 0.17 S high. Ours: the cap stands at the reading's
+   level, and the bottom bar can carry labels. */
+
+.lw-bank {
+  container-type: size;
+  height: 100%;
+}
+.lc-blk.lw-bank-frame {
+  /* In a room higher than it is wide the width decides, or the frame alone would fill it */
+  --s: min(calc(100cqh / 1.26), 110cqw);
+  --bar: calc(var(--s) * 0.13);
+  --foot-bar: var(--bar);
+  --side: calc(var(--s) * 0.115);
+  --in: calc(var(--s) * 0.085);
+  --pitch: min(calc(var(--s) * 0.152), calc((100cqw - 2 * var(--side) - 2 * var(--in)) / var(--n)));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: 100%;
+  height: calc(var(--s) * 1.26);
+  padding: var(--bar) var(--side) 0;
+  border-radius: var(--bar) 0 0 var(--bar);
+}
+.lc-blk.lw-bank-frame.labelled {
+  --s: min(calc(100cqh / 1.33), 110cqw);
+  height: calc(var(--s) * 1.33);
+  --foot-bar: calc(var(--s) * 0.2);
+}
+.lw-bank-well {
+  flex: 0 0 var(--s);
+  display: flex;
+  padding: 0 var(--in);
+  border-radius: calc(var(--s) * 0.07);
+  background: var(--ground);
+}
+.lw-bank-level {
+  position: relative;
+  flex: 0 0 var(--pitch);
+  --cap: calc(var(--pitch) * 0.66);
+}
+.lw-bank-level > i {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--grid);
+}
+.lw-bank-stem {
+  top: calc(var(--s) * 0.1);
+  bottom: calc(var(--s) * 0.07);
+  width: max(1px, calc(var(--pitch) * 0.2));
+  background: var(--vacant) !important;
+}
+.lw-bank-foot {
+  bottom: calc(var(--s) * 0.07);
+  width: calc(var(--pitch) * 0.47);
+  height: calc(var(--s) * 0.17);
+}
+/* The cap rests on the foot at the least reading and stands 0.04 S under
+   the well's top at the greatest: 0.47 S of travel */
+.lw-bank-cap {
+  top: calc(var(--s) * (0.04 + 0.47 * (1 - var(--v))));
+  width: var(--cap);
+  height: calc(var(--s) * 0.25);
+  border-radius: calc(var(--cap) / 2) calc(var(--cap) / 2) 0 0;
+}
+.lw-bank-lamp {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cap) * 0.28);
+  width: calc(var(--cap) * 0.43);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--state);
+}
+/* The chosen slider is lighter, all of it */
+.lw-bank-level.chosen > i { background: var(--leader) !important; }
+/* No reading: the stem and foot stay, with no cap */
+.lw-bank-level.none > .lw-bank-cap { display: none; }
+
+/* Labels stand on the frame's bottom bar, one under each slider */
+.lw-bank-labels {
+  flex: 0 0 var(--foot-bar);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--in);
+}
+.lc-blk.lw-bank-frame:not(.labelled)::after {
+  content: "";
+  flex: 0 0 var(--foot-bar);
+}
+.lw-bank-labels > span {
+  flex: 0 0 var(--pitch);
+  overflow: hidden;
+  font-size: max(1.25vh, min(calc(var(--s) * 0.1), calc(var(--pitch) * 0.5)));
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}

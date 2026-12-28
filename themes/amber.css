@@ -1,0 +1,624 @@
+/* The amber theme.
+
+   Written by `npm run colours:css` from themes/amber.rules.json and
+   tools/colours/amber.json. Change those, not this file. It sets custom
+   properties and nothing else; src/lcars.css reads them. */
+
+/* ---- The colours ---- */
+
+[data-lcars-theme="amber"] {
+  --am-ground: #000000;
+  --am-tan: #d8c58f;
+  --am-tan-deep: #a48751;
+  --am-tan-grey: #b6a57f;
+  --am-gold: #d5bb3e;
+  --am-gold-deep: #9b7c2d;
+  --am-olive: #786747;
+  --am-cream: #fcf09a;
+  --am-peri: #7c99cf;
+  --am-blue: #71a2d8;
+  --am-sky: #b9def5;
+  --am-words: #bfe4f8;
+  --am-title: #fcb617;
+  --am-white: #f5f6ef;
+  --am-yellow: #fece1e;
+  --am-red: #e2242a;
+  --am-red-words: #db5f5a;
+  --am-unlit: #08080a;
+  --am-rule: #5a4a2d;
+  --am-well: #2e271b;
+  --am-ink: #000000;
+  --ring: var(--am-white);
+}
+
+/* ---- The rules ---- */
+
+/* A1. The screen and every gap are black. */
+[data-lcars-theme="amber"] {
+  --ground: var(--am-ground);
+}
+/* A2. A frame's sweep (its corner, the end of each bar at the corner, the solid arm) is one tan: pale tan, the frame beside it gold-brown, a small frame grey tan. The tan says nothing. A rounded corner is never a cool colour. */
+[data-lcars-theme="amber"] .lc-frame.frame-a {
+  --frame: var(--am-tan);
+}
+[data-lcars-theme="amber"] .lc-frame.frame-b {
+  --frame: var(--am-tan-deep);
+}
+[data-lcars-theme="amber"] .lc-frame.frame-c {
+  --frame: var(--am-tan-grey);
+}
+/* A3. The chips of the strip in a bar are periwinkle, every third pale blue. They say nothing and never change. */
+[data-lcars-theme="amber"] .lc-keys > i.k-tell {
+  --piece-fill: var(--am-peri);
+}
+[data-lcars-theme="amber"] .lc-keys > i.k-load {
+  --piece-fill: var(--am-sky);
+}
+[data-lcars-theme="amber"] .lc-keys > i.k-wait {
+  --piece-fill: var(--am-peri);
+}
+[data-lcars-theme="amber"] .lc-keys > i.k-generate {
+  --piece-fill: var(--am-peri);
+}
+[data-lcars-theme="amber"] .lc-keys > i.k-link {
+  --piece-fill: var(--am-sky);
+}
+[data-lcars-theme="amber"] .lc-keys > i.k-talk {
+  --piece-fill: var(--am-peri);
+}
+[data-lcars-theme="amber"] .lc-keys > i.k-mission {
+  --piece-fill: var(--am-peri);
+}
+/* A4. The title is orange gold lettering on the ground, beside the frame's bar. It never takes a state's colour. */
+[data-lcars-theme="amber"] .lc-rail-title {
+  --piece-ink: var(--am-title);
+}
+/* A5. The time is pale yellow lettering on the ground. */
+[data-lcars-theme="amber"] .lc-rail-clock {
+  --piece-ink: var(--am-cream);
+}
+/* A6. The date is mustard gold, a step back from the time. */
+[data-lcars-theme="amber"] .lc-rail-date {
+  --piece-ink: var(--am-gold);
+}
+/* A7. A block that heads a column or a group is pale tan with black words. */
+[data-lcars-theme="amber"] .lc-blk.head {
+  --piece-fill: var(--am-tan);
+  --piece-ink: var(--am-ink);
+}
+/* A8. A panel is the ground itself: black, with no fill and no outline. The frame that wraps it is its edge. */
+[data-lcars-theme="amber"] .lc-panel {
+  --piece-fill: var(--am-ground);
+  --piece-edge: var(--am-ground);
+}
+/* A9. Figures and running text on the ground are pale yellow. The lesser of two figures is gold-brown. */
+[data-lcars-theme="amber"] {
+  --text: var(--am-cream);
+}
+/* A10. A gauge's empty channel is olive brown drawn down over the ground. */
+[data-lcars-theme="amber"] .lc-hbar-track,
+[data-lcars-theme="amber"] .lc-scale-track {
+  --piece-fill: var(--am-well);
+}
+/* A11. A scale's ticks are gold-brown. */
+[data-lcars-theme="amber"] .lc-hbar-ticks,
+[data-lcars-theme="amber"] .lc-scale-rule {
+  --piece-fill: var(--am-tan-deep);
+}
+/* A12. A scale's numbers are gold-brown. */
+[data-lcars-theme="amber"] .lc-hbar-end,
+[data-lcars-theme="amber"] .lc-hbar-labels,
+[data-lcars-theme="amber"] .lc-scale-labels {
+  --piece-ink: var(--am-tan-deep);
+}
+/* A13. The end of a gauge's level has a thin white cap. */
+[data-lcars-theme="amber"] .lc-level {
+  --piece-cap: var(--am-white);
+}
+/* A14. A lit dot is white. An unlit dot is the ground. */
+[data-lcars-theme="amber"] .lc-dots > i.on {
+  --piece-fill: var(--am-white);
+}
+/* A15. The words in a bar are black on the bar. */
+[data-lcars-theme="amber"] .lc-cap {
+  --piece-ink: var(--am-ink);
+}
+/* A16. Small print beside a line of words is gold-brown. */
+[data-lcars-theme="amber"] .lc-notes {
+  --piece-ink: var(--am-tan-deep);
+}
+/* A17. A lamp is a pale blue chip while its feed has data. */
+[data-lcars-theme="amber"] .lc-seg.lamp.t-normal {
+  --piece-fill: var(--am-sky);
+}
+/* A18. A lamp is white for 90 seconds after its feed delivers. */
+[data-lcars-theme="amber"] .lc-seg.lamp.t-active {
+  --piece-fill: var(--am-white);
+}
+/* A19. A lamp is dark while its feed has nothing. */
+[data-lcars-theme="amber"] .lc-seg.lamp.t-idle {
+  --piece-fill: var(--am-unlit);
+}
+/* A20. A row's name at rest is a cool colour and a tan by turns, in the order the arm's blocks stand in: periwinkle, grey tan, pale blue, grey tan. So no name is the colour of the one above it. The colour says nothing. */
+[data-lcars-theme="amber"] .lc-blk.label:not(.shade-1, .shade-2, .shade-3, .shade-5, .shade-6, .shade-7, .shade-9, .shade-10, .shade-11).t-normal {
+  --piece-fill: var(--am-peri);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.label:is(.shade-1, .shade-5, .shade-9).t-normal {
+  --piece-fill: var(--am-tan-grey);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.label:is(.shade-2, .shade-6, .shade-10).t-normal {
+  --piece-fill: var(--am-sky);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.label:is(.shade-3, .shade-7, .shade-11).t-normal {
+  --piece-fill: var(--am-tan-grey);
+  --piece-ink: var(--am-ink);
+}
+/* A21. The row's name of the row in use is white with black words. */
+[data-lcars-theme="amber"] .lc-blk.label.t-active {
+  --piece-fill: var(--am-white);
+  --piece-ink: var(--am-ink);
+}
+/* A22. A row's name with a warning is bright yellow with black words. */
+[data-lcars-theme="amber"] .lc-blk.label:is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+  --piece-ink: var(--am-ink);
+}
+/* A23. A row's name that waits on a person keeps the colour it has at rest and blinks. */
+[data-lcars-theme="amber"] .lc-blk.label:not(.shade-1, .shade-2, .shade-3, .shade-5, .shade-6, .shade-7, .shade-9, .shade-10, .shade-11).t-await {
+  --piece-fill: var(--am-peri);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.label:is(.shade-1, .shade-5, .shade-9).t-await {
+  --piece-fill: var(--am-tan-grey);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.label:is(.shade-2, .shade-6, .shade-10).t-await {
+  --piece-fill: var(--am-sky);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.label:is(.shade-3, .shade-7, .shade-11).t-await {
+  --piece-fill: var(--am-tan-grey);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* A24. A row's name in a crisis is red with black words. */
+[data-lcars-theme="amber"] .lc-blk.label:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+  --piece-ink: var(--am-ink);
+}
+/* A25. A row's name that is off goes dark, and its words are olive brown. */
+[data-lcars-theme="amber"] .lc-blk.label.t-idle {
+  --piece-fill: var(--am-unlit);
+  --piece-ink: var(--am-olive);
+}
+/* A30. A value block at rest takes the next of three: dark gold, blue, pale yellow. No name in an arm has any of the three, so a name and the value beside it never match. The colour says nothing. */
+[data-lcars-theme="amber"] .lc-blk.value:not(.shade-1, .shade-2, .shade-4, .shade-5, .shade-7, .shade-8, .shade-10, .shade-11).t-normal {
+  --piece-fill: var(--am-gold-deep);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.value:is(.shade-1, .shade-4, .shade-7, .shade-10).t-normal {
+  --piece-fill: var(--am-blue);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.value:is(.shade-2, .shade-5, .shade-8, .shade-11).t-normal {
+  --piece-fill: var(--am-cream);
+  --piece-ink: var(--am-ink);
+}
+/* A31. The value block of the row in use is white with black words. */
+[data-lcars-theme="amber"] .lc-blk.value.t-active {
+  --piece-fill: var(--am-white);
+  --piece-ink: var(--am-ink);
+}
+/* A32. A value block with a warning is bright yellow with black words. */
+[data-lcars-theme="amber"] .lc-blk.value:is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+  --piece-ink: var(--am-ink);
+}
+/* A33. A value block that waits on a person keeps the colour it has at rest and blinks. */
+[data-lcars-theme="amber"] .lc-blk.value:not(.shade-1, .shade-2, .shade-4, .shade-5, .shade-7, .shade-8, .shade-10, .shade-11).t-await {
+  --piece-fill: var(--am-gold-deep);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.value:is(.shade-1, .shade-4, .shade-7, .shade-10).t-await {
+  --piece-fill: var(--am-blue);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.value:is(.shade-2, .shade-5, .shade-8, .shade-11).t-await {
+  --piece-fill: var(--am-cream);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* A34. A value block in a crisis is red with black words. */
+[data-lcars-theme="amber"] .lc-blk.value:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+  --piece-ink: var(--am-ink);
+}
+/* A35. A value block that is off goes dark, and its words are olive brown. */
+[data-lcars-theme="amber"] .lc-blk.value.t-idle {
+  --piece-fill: var(--am-unlit);
+  --piece-ink: var(--am-olive);
+}
+/* A40. The bullet beside a readout is half round and an ordinary block colour. The colour says nothing. */
+[data-lcars-theme="amber"] .lc-gauge-readout > i.t-normal,
+[data-lcars-theme="amber"] .lc-scale-readout > i.t-normal {
+  --piece-fill: var(--am-blue);
+}
+/* A41. The bullet of the row in use is white. */
+[data-lcars-theme="amber"] .lc-gauge-readout > i.t-active,
+[data-lcars-theme="amber"] .lc-scale-readout > i.t-active {
+  --piece-fill: var(--am-white);
+}
+/* A42. A bullet with a warning is bright yellow. */
+[data-lcars-theme="amber"] .lc-gauge-readout > i:is(.t-concern, .t-warning),
+[data-lcars-theme="amber"] .lc-scale-readout > i:is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+}
+/* A43. A bullet that waits on a person keeps the colour it has at rest and blinks. */
+[data-lcars-theme="amber"] .lc-gauge-readout > i.t-await,
+[data-lcars-theme="amber"] .lc-scale-readout > i.t-await {
+  --piece-fill: var(--am-blue);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* A44. A bullet in a crisis is red. */
+[data-lcars-theme="amber"] .lc-gauge-readout > i:is(.t-serious, .t-crisis),
+[data-lcars-theme="amber"] .lc-scale-readout > i:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+}
+/* A45. A bullet that is off goes dark. */
+[data-lcars-theme="amber"] .lc-gauge-readout > i.t-idle,
+[data-lcars-theme="amber"] .lc-scale-readout > i.t-idle {
+  --piece-fill: var(--am-unlit);
+}
+/* A50. A gauge's level at rest is dark gold: warm, as four fifths of the look is, and dark, so that a warning's yellow and a crisis's red stand apart from it. */
+[data-lcars-theme="amber"] .lc-level:is(.t-normal, .t-await) {
+  --piece-fill: var(--am-gold-deep);
+}
+/* A51. The gauge's level of the row in use is white. */
+[data-lcars-theme="amber"] .lc-level.t-active {
+  --piece-fill: var(--am-white);
+}
+/* A52. A gauge's level with a warning is bright yellow. */
+[data-lcars-theme="amber"] .lc-level:is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+}
+/* A54. A gauge's level in a crisis is red. */
+[data-lcars-theme="amber"] .lc-level:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+}
+/* A55. A gauge that is off has an olive brown level, if it has one at all. */
+[data-lcars-theme="amber"] .lc-level.t-idle {
+  --piece-fill: var(--am-olive);
+}
+/* A60. The block that names a gauge is dark gold or periwinkle, by turns, with black words. */
+[data-lcars-theme="amber"] .lc-blk.gauge-head:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-normal {
+  --piece-fill: var(--am-gold-deep);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.gauge-head:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-normal {
+  --piece-fill: var(--am-peri);
+  --piece-ink: var(--am-ink);
+}
+/* A61. The block that names a gauge of the row in use is white with black words. */
+[data-lcars-theme="amber"] .lc-blk.gauge-head.t-active {
+  --piece-fill: var(--am-white);
+  --piece-ink: var(--am-ink);
+}
+/* A62. A block that names a gauge with a warning is bright yellow with black words. */
+[data-lcars-theme="amber"] .lc-blk.gauge-head:is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+  --piece-ink: var(--am-ink);
+}
+/* A63. A block that names a gauge that waits on a person keeps the colour it has at rest and blinks. */
+[data-lcars-theme="amber"] .lc-blk.gauge-head:not(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-await {
+  --piece-fill: var(--am-gold-deep);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.gauge-head:is(.shade-1, .shade-3, .shade-5, .shade-7, .shade-9, .shade-11).t-await {
+  --piece-fill: var(--am-peri);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* A64. A block that names a gauge in a crisis is red with black words. */
+[data-lcars-theme="amber"] .lc-blk.gauge-head:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+  --piece-ink: var(--am-ink);
+}
+/* A65. A block that names a gauge that is off goes dark, and its words are olive brown. */
+[data-lcars-theme="amber"] .lc-blk.gauge-head.t-idle {
+  --piece-fill: var(--am-unlit);
+  --piece-ink: var(--am-olive);
+}
+/* A70. A line of words is pale blue while all is well. */
+[data-lcars-theme="amber"] .lc-line.t-normal {
+  --piece-ink: var(--am-words);
+}
+/* A71. A line of words about what is in use is white. */
+[data-lcars-theme="amber"] .lc-line.t-active {
+  --piece-ink: var(--am-white);
+}
+/* A72. A line of words with a warning is bright yellow. */
+[data-lcars-theme="amber"] .lc-line:is(.t-concern, .t-warning) {
+  --piece-ink: var(--am-yellow);
+}
+/* A73. A line of words that waits on a person stays pale blue and blinks. */
+[data-lcars-theme="amber"] .lc-line.t-await {
+  --piece-ink: var(--am-words);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* A74. A line of words in a crisis is red: the paler of the two reds. */
+[data-lcars-theme="amber"] .lc-line:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--am-red-words);
+}
+/* A75. A line of words that is off is olive brown. */
+[data-lcars-theme="amber"] .lc-line.t-idle {
+  --piece-ink: var(--am-olive);
+}
+/* A80. The line on a bar gauge where its warning range begins is bright yellow, at all times. */
+[data-lcars-theme="amber"] .lc-mark:is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+}
+/* A81. The mark beside a scale that shows its trouble range is red, at all times. */
+[data-lcars-theme="amber"] .lc-mark:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+}
+/* A82. An arm block that can be pressed is a pale yellow pill with black words. */
+[data-lcars-theme="amber"] .lc-blk.lc-key:not(.lw-touch-ring).t-normal {
+  --piece-fill: var(--am-cream);
+  --piece-ink: var(--am-ink);
+}
+/* A83. It is white while it is pressed, and while it is the one chosen. */
+[data-lcars-theme="amber"] .lc-blk.lc-key:not(.lw-touch-ring).t-active {
+  --piece-fill: var(--am-white);
+  --piece-ink: var(--am-ink);
+}
+/* K33. The ring round a mark on a map that can be touched is pale yellow, as a control is. */
+[data-lcars-theme="amber"] .lc-blk.lw-touch-ring.t-normal {
+  --piece-fill: var(--am-cream);
+}
+/* K34. It is white for the moment after it is touched. */
+[data-lcars-theme="amber"] .lc-blk.lw-touch-ring.t-active {
+  --piece-fill: var(--am-white);
+}
+/* A84. A piece of a bar that can be pressed is a pale yellow pill. */
+[data-lcars-theme="amber"] .lc-seg.lc-key.t-normal {
+  --piece-fill: var(--am-cream);
+}
+/* A85. It is white while it is pressed, and while it is the one chosen. */
+[data-lcars-theme="amber"] .lc-seg.lc-key.t-active {
+  --piece-fill: var(--am-white);
+}
+/* K30. A reading in a frame's bottom bar is the bar's own mustard gold, with black words. */
+[data-lcars-theme="amber"] .lc-seg.reading {
+  --piece-fill: var(--am-gold);
+  --seg-ink: var(--am-ink);
+}
+/* K31. A block the amount has come up to is a pale blue chip, as a lamp with data is. */
+[data-lcars-theme="amber"] .lc-seg.run.t-normal {
+  --piece-fill: var(--am-sky);
+  --seg-ink: var(--am-ink);
+}
+/* K32. A block the amount does not come up to is dark, with olive words. */
+[data-lcars-theme="amber"] .lc-seg.run.t-idle {
+  --piece-fill: var(--am-unlit);
+  --seg-ink: var(--am-olive);
+}
+/* A90. A boxed figure on a row of its own words is pale blue, as the words are, in an outline of the same. */
+[data-lcars-theme="amber"] .lc-readout:is(.t-normal, .t-active) {
+  --piece-ink: var(--am-words);
+  --piece-edge: var(--am-words);
+}
+/* A91. A boxed figure with a warning is bright yellow, words and outline. */
+[data-lcars-theme="amber"] .lc-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--am-yellow);
+  --piece-edge: var(--am-yellow);
+}
+/* A92. A boxed figure that waits on a person stays pale blue and blinks. */
+[data-lcars-theme="amber"] .lc-readout.t-await {
+  --piece-ink: var(--am-words);
+  --piece-edge: var(--am-words);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* A93. A boxed figure in a crisis is the paler red, words and outline. */
+[data-lcars-theme="amber"] .lc-readout:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--am-red-words);
+  --piece-edge: var(--am-red-words);
+}
+/* A94. A boxed figure that is off is olive brown in a thin gold-brown outline. */
+[data-lcars-theme="amber"] .lc-readout.t-idle {
+  --piece-ink: var(--am-olive);
+  --piece-edge: var(--am-rule);
+}
+/* A95. The boxed figure over a gauge is pale yellow in a thin gold-brown outline, whatever its state. Its bullet says the state. */
+[data-lcars-theme="amber"] .lc-gauge-readout:is(.t-normal, .t-active, .t-concern, .t-warning, .t-serious, .t-crisis, .t-idle) {
+  --piece-ink: var(--am-cream);
+  --piece-edge: var(--am-rule);
+}
+/* A96. The boxed figure over a gauge that waits on a person blinks. */
+[data-lcars-theme="amber"] .lc-gauge-readout.t-await {
+  --piece-ink: var(--am-cream);
+  --piece-edge: var(--am-rule);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* A97. The second figure at a gauge's foot is pale tan in the same thin outline. */
+[data-lcars-theme="amber"] .lc-gauge-foot {
+  --piece-ink: var(--am-tan);
+  --piece-edge: var(--am-rule);
+}
+/* K1. A block that can be pressed, about something with a warning, is bright yellow with black words, like its row's name. */
+[data-lcars-theme="amber"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+  --piece-ink: var(--am-ink);
+}
+/* K2. A block that can be pressed and waits on a person keeps its pale yellow and blinks. */
+[data-lcars-theme="amber"] .lc-blk.lc-key:not(.lw-touch-ring).t-await {
+  --piece-fill: var(--am-cream);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* K3. A block that can be pressed, about something in a crisis, is red with black words. */
+[data-lcars-theme="amber"] .lc-blk.lc-key:not(.lw-touch-ring):is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+  --piece-ink: var(--am-ink);
+}
+/* K4. A block that cannot be pressed now goes dark, like any piece that is off, and its words are olive brown. */
+[data-lcars-theme="amber"] .lc-blk.lc-key:not(.lw-touch-ring).t-idle {
+  --piece-fill: var(--am-unlit);
+  --piece-ink: var(--am-olive);
+}
+/* K5. The boxed figure under a zone scale is pale yellow in a thin gold-brown outline while there is nothing to say, and while it waits on a person. */
+[data-lcars-theme="amber"] .lc-scale-readout:is(.t-normal, .t-await) {
+  --piece-ink: var(--am-cream);
+  --piece-edge: var(--am-rule);
+}
+/* K6. For the scale in use its words are white. */
+[data-lcars-theme="amber"] .lc-scale-readout.t-active {
+  --piece-ink: var(--am-white);
+  --piece-edge: var(--am-rule);
+}
+/* K7. With a warning its words are bright yellow. */
+[data-lcars-theme="amber"] .lc-scale-readout:is(.t-concern, .t-warning) {
+  --piece-ink: var(--am-yellow);
+  --piece-edge: var(--am-rule);
+}
+/* K8. In a crisis its words are the paler red. */
+[data-lcars-theme="amber"] .lc-scale-readout:is(.t-serious, .t-crisis) {
+  --piece-ink: var(--am-red-words);
+  --piece-edge: var(--am-rule);
+}
+/* K9. One that is off has gold-brown words, like other words a drawing sets on the ground about what is off (W12). */
+[data-lcars-theme="amber"] .lc-scale-readout.t-idle {
+  --piece-ink: var(--am-tan-deep);
+  --piece-edge: var(--am-rule);
+}
+/* K10. A second set of data in a drawing is periwinkle, the first colour of a name. */
+[data-lcars-theme="amber"] .lc-blk.series {
+  --piece-fill: var(--am-peri);
+}
+/* K11. A plate (the header of a table's column, a block of a widget's own frame) takes the next of three by its shade: periwinkle, grey tan, dark gold, with black words. The colour says nothing. */
+[data-lcars-theme="amber"] .lc-blk.plate:not(.shade-1, .shade-2, .shade-4, .shade-5, .shade-7, .shade-8, .shade-10, .shade-11).t-normal {
+  --piece-fill: var(--am-peri);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.plate:is(.shade-1, .shade-4, .shade-7, .shade-10).t-normal {
+  --piece-fill: var(--am-tan-grey);
+  --piece-ink: var(--am-ink);
+}
+[data-lcars-theme="amber"] .lc-blk.plate:is(.shade-2, .shade-5, .shade-8, .shade-11).t-normal {
+  --piece-fill: var(--am-gold-deep);
+  --piece-ink: var(--am-ink);
+}
+/* K12. A plate for what is in use is white with black words. */
+[data-lcars-theme="amber"] .lc-blk.plate.t-active {
+  --piece-fill: var(--am-white);
+  --piece-ink: var(--am-ink);
+}
+/* K13. A plate for something with a warning is bright yellow with black words. */
+[data-lcars-theme="amber"] .lc-blk.plate:is(.t-concern, .t-warning) {
+  --piece-fill: var(--am-yellow);
+  --piece-ink: var(--am-ink);
+}
+/* K14. A plate for something that waits on a person keeps the colour it has at rest and blinks. */
+[data-lcars-theme="amber"] .lc-blk.plate:not(.shade-1, .shade-2, .shade-4, .shade-5, .shade-7, .shade-8, .shade-10, .shade-11).t-await {
+  --piece-fill: var(--am-peri);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.plate:is(.shade-1, .shade-4, .shade-7, .shade-10).t-await {
+  --piece-fill: var(--am-tan-grey);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+[data-lcars-theme="amber"] .lc-blk.plate:is(.shade-2, .shade-5, .shade-8, .shade-11).t-await {
+  --piece-fill: var(--am-gold-deep);
+  --piece-ink: var(--am-ink);
+  --piece-lift: 1;
+  --piece-blink: lc-dim;
+}
+/* K15. A plate for something in a crisis is red with black words. */
+[data-lcars-theme="amber"] .lc-blk.plate:is(.t-serious, .t-crisis) {
+  --piece-fill: var(--am-red);
+  --piece-ink: var(--am-ink);
+}
+/* K16. A plate for something that is off goes dark, and its words are olive brown. */
+[data-lcars-theme="amber"] .lc-blk.plate.t-idle {
+  --piece-fill: var(--am-unlit);
+  --piece-ink: var(--am-olive);
+}
+
+/* ---- For what is drawn with lines and words (ROLES in src/pieces.ts) ---- */
+
+[data-lcars-theme="amber"] {
+  --panel-fill: var(--am-ground);
+  --panel-edge: var(--am-ground);
+  --track: var(--am-well);
+  --grid: var(--am-rule);
+  --guide: var(--am-olive);
+  --tick: var(--am-tan-deep);
+  --leader: var(--am-tan-deep);
+  --edge: var(--am-tan);
+  --vacant: var(--am-rule);
+  --bright: var(--am-white);
+  --figure: var(--am-cream);
+  --heading: var(--am-title);
+  --reading: var(--am-words);
+  --note: var(--am-tan-deep);
+  --aside: var(--am-tan);
+  --open-words: var(--am-cream);
+  --off-words: var(--am-olive);
+  --dark-words: var(--am-ink);
+  --state: var(--am-gold-deep);
+  --state-words: var(--am-words);
+}
+[data-lcars-theme="amber"] .t-normal {
+  --state: var(--am-gold-deep);
+  --state-words: var(--am-words);
+}
+[data-lcars-theme="amber"] .t-active {
+  --state: var(--am-white);
+  --state-words: var(--am-white);
+}
+[data-lcars-theme="amber"] :is(.t-concern, .t-warning) {
+  --state: var(--am-yellow);
+  --state-words: var(--am-yellow);
+}
+[data-lcars-theme="amber"] :is(.t-serious, .t-crisis) {
+  --state: var(--am-red);
+  --state-words: var(--am-red-words);
+}
+[data-lcars-theme="amber"] .t-await {
+  --state: var(--am-gold-deep);
+  --state-words: var(--am-words);
+}
+[data-lcars-theme="amber"] .t-idle {
+  --state: var(--am-olive);
+  --state-words: var(--am-olive);
+}
+
+/* ---- Surfaces that are not flat ---- */
+
+/* waiting: Nothing glows. A piece that waits on a person is its own flat colour for six tenths of each 1.6 seconds, then drawn down to four tenths, words and all. */
