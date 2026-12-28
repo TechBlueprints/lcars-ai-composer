@@ -19,6 +19,11 @@ is merged.
   The work is the yardstick held up afterwards, never the pattern cut
   round. [Every colour has a recorded source](#every-colour-has-a-recorded-source)
   says how a work is cited.
+- A part need not resemble any work. A widget or a larger part that was
+  designed here, for a use the kit has, is welcome with no film or show
+  reference at all. Its page then says so in plain words (under "Where it
+  comes from": the design is ours, it has no reference), and says which of
+  the kit's own pieces and rules it is made of.
 - Do not copy from another LCARS project, template or stylesheet, whatever
   its licence. Reading one for ideas is fine. Carrying its code, its class
   names or its colour values here is not.

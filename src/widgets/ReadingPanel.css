@@ -1,0 +1,69 @@
+/* Reading panel (ReadingPanel.tsx). The design is ours: there is no drawing
+   of the designers' behind it. Its lines, its pills and the blocks on the
+   arm are the kit's own pieces; the large reading is the numeral colour, and
+   a small figure beside it is boxed in the panel's own faint outline. */
+
+.lw-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: repeat(var(--lw-rows, 5), var(--m));
+  gap: var(--g) 1.6vh;
+  padding: 0 1.4vh;
+}
+.lw-reading .lc-line { grid-column: 1; }
+
+.lw-reading-n {
+  grid-column: 2;
+  align-self: center;
+  justify-self: end;
+  /* As high as its rows allow, a numeral being four fifths of its size high */
+  font-size: calc(min(11vh, (var(--m) * var(--lw-n-rows, 2) + var(--g) * (var(--lw-n-rows, 2) - 1)) / 0.8) * var(--lw-n-fit, 1));
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--figure);
+  transform: translateY(-0.075em);
+}
+.lw-reading-n:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-reading-n.t-idle { color: var(--off-words); }
+
+.lw-reading-box {
+  grid-column: 2;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1vh;
+  min-width: 0;
+  height: calc(var(--m) - 0.8vh);
+  padding: 0 0.6vh 0.15em;
+  border: 1px solid var(--panel-edge);
+  font-size: 2.3vh;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+.lw-reading-box > b {
+  font-weight: 400;
+  color: var(--note);
+}
+.lw-reading-box .lc-pill { height: 2.3vh; }
+
+/* In a side area: the first line across the top, the reading beside its
+   boxes, then a line a row */
+.lw-reading.narrow {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.2vh;
+}
+.lw-reading.narrow .lc-line { grid-column: 1 / -1; }
+.lw-reading.narrow .lw-reading-n {
+  grid-column: 1;
+  justify-self: start;
+  font-size: calc(8.6vh * var(--lw-n-fit, 1));
+}
+.lw-reading.narrow .lw-reading-box {
+  grid-column: 2;
+  justify-self: stretch;
+  justify-content: space-between;
+}

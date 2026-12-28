@@ -1,0 +1,66 @@
+/* Picture board (PictureBoard.tsx). The design is ours: there is no drawing
+   of the designers' behind the board. A card's strip and its picture's thin
+   outline are the kit's own (Strip, LcarsPicture), and those were compared
+   with the designers' pictures (rules/frames.md). */
+
+.lw-board {
+  display: grid;
+  gap: calc(2 * var(--g) + var(--brk));
+  min-width: 0;
+  min-height: 0;
+}
+
+/* No picture at all: it says so */
+.lw-board-none {
+  display: grid;
+  place-items: center;
+  font-size: 2.3vh;
+  letter-spacing: 0.06em;
+  color: var(--note);
+}
+
+/* A card: a thin strip and the picture, joined (lcars.css, .lc-pic) */
+.lw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+}
+.lw-card > .lc-strip {
+  flex: 0 0 auto;
+  height: 4vh;
+}
+.lw-card > .lc-pic {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.lw-card > .lc-strip > .lc-blk { font-size: 2.2vh; }
+.lw-card > .lc-strip > .lc-blk.num { font-size: 2.4vh; }
+.lw-card > .lc-strip > .lc-blk.grow { font-size: calc(2.4vh * var(--fit, 1)); }
+.lw-card > .lc-strip > .lc-blk.grow.wrapped {
+  font-size: calc(1.8vh * var(--wrap-scale, 1));
+  line-height: 1.08;
+  padding-bottom: 0.4vh;
+}
+.lw-card > .lc-strip > .lc-blk.grow.wrapped.tight {
+  line-height: 1;
+  padding-bottom: 0;
+}
+/* Who the picture is by: on a narrow card the name needs the room */
+.lw-card:is(.small, .tall) > .lc-strip > .lc-blk.label {
+  padding-left: 0.9vh;
+  padding-right: 0.9vh;
+}
+
+/* A card whose place on a map is touched: a thick edge inside its picture, in
+   the card's own colour, and the picture brighter. Not a block: the card's
+   strip and its picture are one piece, and one colour. */
+.lw-card-lit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 0.8vh var(--about, var(--bright));
+}
+.lw-card.touched > .lc-pic :is(img, video) { filter: brightness(1.25); }

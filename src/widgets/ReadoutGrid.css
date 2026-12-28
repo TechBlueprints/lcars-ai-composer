@@ -1,0 +1,48 @@
+/* Readout grid (ReadoutGrid.tsx). The design is ours: there is no drawing of
+   the designers' behind it. Its header blocks, its pills and the blocks on
+   the arm are the kit's own pieces; a cell is a thin box in the panel's
+   outline, on the panel's ground. */
+
+.lw-rgrid {
+  display: grid;
+  grid-auto-rows: var(--m);
+  gap: var(--g) 0.8vh;
+  min-width: 0;
+}
+.lw-rgrid-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(0.55vh * var(--fit, 1));
+  min-width: 0;
+  padding-bottom: 0.1em;
+  background: var(--panel-fill);
+  box-shadow: inset 0 0 0 1px var(--panel-edge);
+  font-size: calc(2.5vh * var(--fit, 1));
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lw-rgrid-cell.small {
+  font-size: calc(2.05vh * var(--fit, 1));
+  letter-spacing: 0.01em;
+}
+/* Plain words say the cell's state */
+.lw-rgrid-cell:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-rgrid-cell.t-idle { color: var(--off-words); }
+/* The reading is bright whatever the cell's state: its colour is not a word's */
+.lw-rgrid-n {
+  font-weight: 700;
+  color: var(--figure);
+}
+.lw-rgrid-minor {
+  margin-left: -0.2vh;
+  font-size: calc(1.95vh * var(--fit, 1));
+  color: var(--note);
+}
+.lw-rgrid-minor:is(.t-concern, .t-warning, .t-serious, .t-crisis, .t-await) { color: var(--state-words); }
+.lw-rgrid-cell .lc-pill {
+  height: calc(2.7vh * var(--fit, 1));
+  font-size: calc(2.1vh * var(--fit, 1));
+}

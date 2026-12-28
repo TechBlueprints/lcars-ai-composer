@@ -368,6 +368,7 @@ A rule gives a piece its colour and nothing else. What follows is drawn by a sty
 ### Shapes
 
 - **W2. No small square in a corner.** The small square of the ground set into a frame's top corner is the grey look's. It is not drawn. Decided. The owner, 2026-12-25: "I thought the small square meant it was clickable? IF not, get rid of it". Every frame had it, whatever it held, and nothing there can be pressed.
+- **W3. A touched mark on a map shines.** A numbered mark on a map that was touched has a halo past its ring, in the colour of a touch at seven tenths, as every lit piece has (the finish "lit"). The ring is a line and no block, so no rule for a piece reaches it. Kept from the theme as it was first drawn.
 
 ### Colours for what is no piece of the kit's
 

@@ -106,6 +106,14 @@
    "level": "procedural",
    "why": "It draws a list in its order, with what is done and what is next from the data. *Our judgement:* where the steps are written down nowhere, a model works them out first, and they are then a list like any other."
   },
+  "numbered-marks": {
+   "level": "procedural",
+   "why": "A program that holds the places and their order marks them, and the widget itself finds room for the words. Nothing here is a judgement: the order is the one the things beside the map already have."
+  },
+  "picture-board": {
+   "level": "procedural",
+   "why": "A program that holds the pictures fills the places in order and changes them in the lattice's own order. Which picture is worth the large place, and a name short enough to read on a small card, is better chosen by a model."
+  },
   "picture-panel": {
    "level": "procedural",
    "why": "It shows the picture it is given, with where and when it was taken under it. A caption that says what can be seen in the picture, or the choice of one picture out of many, takes a model."
@@ -121,6 +129,14 @@
   "range-net": {
    "level": "procedural",
    "why": "The points, how far each reaches and what joins them come from the data, and which part of a route is within reach is worked out from those."
+  },
+  "reading-panel": {
+   "level": "procedural",
+   "why": "A program sets the reading and the lines a feed gives it, and they come out right every time. Which lines are worth a row, and a line that says in words what the readings mean, is better chosen by a model."
+  },
+  "readout-grid": {
+   "level": "procedural",
+   "why": "A program with the readings in hand fills every cell, and which rows stay in little room is settled by each row's rank. What a row's state is, and which rows matter most, is a judgement where no feed says it."
   },
   "record-sheet": {
    "level": "recommended",

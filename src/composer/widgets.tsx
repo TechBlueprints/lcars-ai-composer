@@ -35,10 +35,14 @@ import { LevelBank } from "../widgets/LevelBank";
 import { LevelPlan } from "../widgets/LevelPlan";
 import { Notice } from "../widgets/Notice";
 import { NumberedLines } from "../widgets/NumberedLines";
+import { NumberedMarks } from "../widgets/NumberedMarks";
+import { PictureBoard } from "../widgets/PictureBoard";
 import { PicturePanel } from "../widgets/PicturePanel";
 import { PlaceMap } from "../widgets/PlaceMap";
 import { ProgressRun } from "../widgets/ProgressRun";
 import { RangeNet } from "../widgets/RangeNet";
+import { ReadingPanel } from "../widgets/ReadingPanel";
+import { ReadoutGrid } from "../widgets/ReadoutGrid";
 import { RecordSheet } from "../widgets/RecordSheet";
 import { ResultList } from "../widgets/ResultList";
 import { RingDial } from "../widgets/RingDial";
@@ -86,10 +90,14 @@ const PARTS: Record<string, Part> = {
   "level-plan": LevelPlan as Part,
   "notice": Notice as Part,
   "numbered-lines": NumberedLines as Part,
+  "numbered-marks": NumberedMarks as Part,
+  "picture-board": PictureBoard as Part,
   "picture-panel": PicturePanel as Part,
   "place-map": PlaceMap as Part,
   "progress-run": ProgressRun as Part,
   "range-net": RangeNet as Part,
+  "reading-panel": ReadingPanel as Part,
+  "readout-grid": ReadoutGrid as Part,
   "record-sheet": RecordSheet as Part,
   "result-list": ResultList as Part,
   "ring-dial": RingDial as Part,
@@ -111,7 +119,7 @@ const PARTS: Record<string, Part> = {
 export const WIDGET_NAMES = Object.keys(PARTS).sort();
 
 /** Those that place each line on the frame's own rows. */
-const ON_FRAME_ROWS = new Set(["numbered-lines", "result-list", "arm-stack"]);
+const ON_FRAME_ROWS = new Set(["numbered-lines", "result-list", "arm-stack", "readout-grid", "reading-panel"]);
 
 /** What stands in a widget's place when it cannot be drawn. */
 export function NotDrawn({ name, why }: { name: string; why: string }) {

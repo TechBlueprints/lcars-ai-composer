@@ -56,7 +56,7 @@ if (process.argv.includes("--sweep")) {
   });
   await b.close();
   if (arg("out")) writeFileSync(arg("out"), JSON.stringify(out));
-  const size = (d) => { const n = []; const walk = (v, k) => { if (Array.isArray(v)) { n.push(`${k} ${v.length}`); if (v.length && typeof v[0] === "object") v.slice(0, 1).forEach((x) => Object.entries(x).forEach(([kk, vv]) => walk(vv, kk))); } else if (v && typeof v === "object") Object.entries(v).forEach(([kk, vv]) => walk(vv, kk)); }; walk(d, "data"); return n.slice(0, 5).join(", "); };
+  const size = (d) => { const n = []; const walk = (v, k) => { if (Array.isArray(v)) { n.push(`${k} ${v.length}`); if (v.length && v[0] && typeof v[0] === "object") v.slice(0, 1).forEach((x) => Object.entries(x).forEach(([kk, vv]) => walk(vv, kk))); } else if (v && typeof v === "object") Object.entries(v).forEach(([kk, vv]) => walk(vv, kk)); }; walk(d, "data"); return n.slice(0, 5).join(", "); };
   for (const r of out) { if (r.error) { console.log(r.error); continue; } console.log(`${r.widget} [${r.mode}; ${size(r.data)}]`); console.log("   " + Object.entries(r.at).map(([rows, v]) => `${rows}r: ${typeof v === "string" ? v : `${v.least}${v.left ? ` (-${v.left})` : ""}${v.fit < 1 ? ` fit ${v.fit}` : ""}`}`).join(" | ")); }
   process.exit(0);
 }

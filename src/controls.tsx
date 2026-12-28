@@ -42,6 +42,27 @@ export function KeyBlock({ row, on, onPress, children }: { row: number | string;
   );
 }
 
+/** A segment of a bar that does something when touched: open a part, choose
+ *  one of a few. `on`: it is the one that is chosen, or what it opens is open,
+ *  and it stays lit. */
+export function KeySeg({ on, onPress, label, children }: { on?: boolean; onPress: () => void; label?: string; children: ReactNode }) {
+  const [pressed, press] = usePressed();
+  return (
+    <button
+      type="button"
+      className={cls("lc-seg lc-key s-talk", stateClass(pressed || on ? "active" : "normal"))}
+      aria-label={label}
+      aria-pressed={on ?? undefined}
+      onClick={() => {
+        press();
+        onPress();
+      }}
+    >
+      <span className="lc-cap">{children}</span>
+    </button>
+  );
+}
+
 /** How long a refresh shows as under way, at least, and how long it shows that
  *  it failed. */
 const READING_MS = 1500;

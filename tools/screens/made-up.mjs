@@ -16,10 +16,11 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PAGES = join(ROOT, "guide", "widgets");
 export const SCHEMAS = Object.fromEntries(readdirSync(PAGES).filter((f) => f.endsWith(".schema.json")).map((f) => [f.replace(".schema.json", ""), JSON.parse(readFileSync(join(PAGES, f), "utf8"))]));
 /** The widgets that stand in a frame's body. The arm stack is a frame's arm,
- *  and the facing arms and the two-band frame are frames: none has a cell to
+ *  the facing arms and the two-band frame are frames, and the readout grid
+ *  and the reading panel name their rows on a frame's arm: none has a cell to
  *  be measured in. Running text is fed its words as they come
  *  (src/composer/names.ts, FRAME_PARTS and FED_PARTS). */
-export const BODY_WIDGETS = Object.keys(SCHEMAS).filter((w) => !["arm-stack", "facing-arms", "band-frame", "running-text"].includes(w)).sort();
+export const BODY_WIDGETS = Object.keys(SCHEMAS).filter((w) => !["arm-stack", "facing-arms", "band-frame", "running-text", "readout-grid", "reading-panel"].includes(w)).sort();
 
 export function seeded(seed) {
   let a = seed >>> 0;
@@ -53,7 +54,8 @@ function make(schema, rnd, mode, key, root, depth = 0) {
   if (schema.enum) return schema.enum.includes("normal") ? (rnd() < 0.7 ? "normal" : rnd.pick(schema.enum)) : rnd.pick(schema.enum);
   if (schema.const !== undefined) return schema.const;
   const forms = schema.oneOf ?? (schema.type ? null : schema.anyOf);
-  if (forms) return make(rnd.pick(forms), rnd, mode, key, root, depth);
+  // "Nothing here" is a form too (a place left empty): what is made up is something
+  if (forms) return make(rnd.pick(forms.some((f) => f.type !== "null") ? forms.filter((f) => f.type !== "null") : forms), rnd, mode, key, root, depth);
   const type = [].concat(schema.type)[0];
   if (type === "boolean") return rnd() < 0.5;
   if (type === "integer" || type === "number") {
@@ -131,6 +133,18 @@ const RIGHT = {
   "round-pad": (d, rnd) => { if (d.position) d.position.at = rnd.int(1, d.position.of); if (d.off) d.off = [...new Set(d.off)]; },
   "split-band": (d, rnd) => { for (const b of d.bands) { b.parts.forEach((p) => (p.size = rnd.int(1, 10))); b.tabs?.sort((x, y) => x.at - y.at); } },
   "ring-roster": (d, rnd) => { if (d.range) { d.range.max = 5; if (d.range.rings) d.range.rings = [1, 2.5, 4].slice(0, d.range.rings.length); if (d.gaps) d.gaps = ["N", "E", "S", "W"]; for (const m of d.marks) { m.bearing = rnd.int(0, 360); m.distance = Number((rnd() * 5).toFixed(1)); } } else for (const m of d.marks) { delete m.bearing; delete m.distance; } },
+  // A place is a card or nothing; when it came is a program's to say
+  "picture-board": (d) => { d.cards = d.cards.map((c) => (c && typeof c === "object" ? c : null)); for (const c of d.cards) if (c) delete c.since; },
+  // Every place has a part of the ground to itself, in degrees with no view given or in a plan's own numbers
+  "numbered-marks": (d, rnd) => {
+    const near = rnd() < 0.6;
+    if (near) delete d.view; else d.view = { x: [0, 100], y: [0, 60] };
+    const n = d.places.length, across = Math.max(1, Math.ceil(Math.sqrt(n * 2))), down = Math.max(1, Math.ceil(n / across));
+    const spot = (x, y) => (near ? [Number((16 + 0.08 * (1 - y)).toFixed(4)), Number((-34 + 0.12 * x).toFixed(4))] : [Number((100 * x).toFixed(1)), Number((60 * y).toFixed(1))]);
+    d.places.forEach((p, i) => { p.at = spot(0.06 + (0.88 * ((i % across) + 0.25 + 0.5 * rnd())) / across, 0.08 + (0.84 * (Math.floor(i / across) + 0.25 + 0.5 * rnd())) / down); delete p.picture; });
+    if (d.home) d.home = spot(0.5, 0.5);
+    delete d.ground;
+  },
   "grid-chart": (d, rnd) => {
     for (const a of d.areas ?? []) for (const k of ["cells", "fringe"]) if (a[k]) a[k] = a[k].slice(0, 3).map(() => { const c = rnd.int(0, d.columns - 1), r = rnd.int(1, d.rows); return `${String.fromCharCode(65 + c)}${r}:${String.fromCharCode(65 + Math.min(d.columns - 1, c + rnd.int(0, 3)))}${Math.min(d.rows, r + rnd.int(0, 2))}`; });
     for (const p of d.places ?? []) p.at = cellAt(rnd, d);

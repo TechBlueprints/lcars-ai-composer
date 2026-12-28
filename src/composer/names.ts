@@ -19,6 +19,8 @@ export const FRAME_PARTS: Record<string, string> = {
   "arm-stack": "a frame's arm, which every frame has already: it is made of the labels of the widgets in the frame",
   "facing-arms": "a whole frame with an arm on both sides: the page draws one by itself round a single widget",
   "band-frame": "a whole frame whose arm is two bands: it is a look a person asks for, and says nothing",
+  "readout-grid": "a grid whose rows are named on the frame's arm, so it has a frame of its own that a page's program draws: for columns of figures use a header table",
+  "reading-panel": "a reading whose lines are named on the frame's arm, so it has a frame of its own that a page's program draws: for one reading use a big figure, for several a watch list",
 };
 
 /** The widgets whose data is not written once: they show words as they come,

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Picture board",
+  "description": "Numbered picture cards on a lattice, one large and the others beside and under it, each a thin strip (number, name, a figure, who the picture is by) joined to its picture.",
+  "type": "object",
+  "required": [
+    "cards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "layout": {
+      "enum": [
+        "compact",
+        "large"
+      ],
+      "description": "How many places: compact has seven, large thirteen, for a display with room (a television). Left out, compact."
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 13,
+      "description": "The cards in their places, the large one first. A card's number is its place in this list. null leaves a place empty.",
+      "items": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "picture"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "description": "A name for this card, its own on the screen. A mark on a map that gives it as its picture lights the card when touched."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32,
+                "description": "What the picture shows: the name on its strip, up to four words."
+              },
+              "picture": {
+                "type": "object",
+                "required": [
+                  "src"
+                ],
+                "additionalProperties": false,
+                "description": "The picture. Only an address the data holds; never one made up.",
+                "properties": {
+                  "src": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20000,
+                    "description": "The picture's address, or a small picture as a data address."
+                  },
+                  "alt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "description": "What the picture shows, for a reader who cannot see it. Left out, the name."
+                  }
+                }
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 14,
+                "description": "A figure on the strip of a card with room for it: how far, a time."
+              },
+              "credit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 28,
+                "description": "Who the picture is by, as it is to be drawn."
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16,
+                "description": "What kind of thing it is, on the large card's strip."
+              },
+              "about": {
+                "enum": [
+                  "generate",
+                  "load",
+                  "mission",
+                  "link",
+                  "talk",
+                  "tell",
+                  "wait"
+                ],
+                "description": "What the card is about, where that is not what its frame is about."
+              },
+              "since": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "When the card came on to the board, in milliseconds since 1970: its number is lit for a moment after. A program's to give, not a model's."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What it says with no picture at all."
+    }
+  }
+}

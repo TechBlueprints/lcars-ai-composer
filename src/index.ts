@@ -19,10 +19,12 @@ export {
   FitLine,
   Frame,
   GaugeBand,
+  Glyph,
   KeyStrip,
   Lamp,
   Notes,
   Panel,
+  Pill,
   Readout,
   Row,
   RowPair,
@@ -31,6 +33,7 @@ export {
   Strip,
   StripLabel,
   StripName,
+  StripNumber,
   StripValue,
   frameRows,
   litLevel,
@@ -39,7 +42,7 @@ export {
   type StateName,
 } from "./chrome";
 export { LcarsPicture, MovingPicture } from "./LcarsPicture";
-export { KeyBlock, RefreshSeg, useSwipe } from "./controls";
+export { KeyBlock, KeySeg, RefreshSeg, useSwipe } from "./controls";
 export { useNow, type Clock } from "./clock";
 
 // How a screen reacts: rows that frames trade, and the state a reading is in
@@ -85,6 +88,25 @@ export { Capsule, CapsuleGroup, type CapsuleEnds, type CapsuleGroupData, type Ca
 export { DataMatrix, type DataMatrixData, type MatrixCell } from "./widgets/DataMatrix";
 export { HeaderTable, type HeaderTableColumn, type HeaderTableData, type HeaderTableGroup, type HeaderTableRow } from "./widgets/HeaderTable";
 export { NumberedLines, type NumberedLine, type NumberedLinesData } from "./widgets/NumberedLines";
+export { NumberedMarks, viewRound, type NumberedMarksData, type NumberedPlace } from "./widgets/NumberedMarks";
+export {
+  MARK_REACH,
+  drawMark,
+  drawPile,
+  forgetMarkWidths,
+  markInFront,
+  markRoom,
+  markSpots,
+  standMarks,
+  type MarkDrawing,
+  type MarkGround,
+  type MarkSpot,
+  type NumberedMark,
+  type PileLook,
+  type PinWords,
+} from "./widgets/markLayout";
+export { ReadingPanel, type ReadingBox, type ReadingLine, type ReadingPanelData } from "./widgets/ReadingPanel";
+export { ReadoutGrid, keptRows, type ReadoutGridCell, type ReadoutGridColumn, type ReadoutGridData, type ReadoutGridRow } from "./widgets/ReadoutGrid";
 export { RECORD_LIMITS, RecordSheet, type RecordField, type RecordSheetData } from "./widgets/RecordSheet";
 export { ResultList, type ResultItem, type ResultListData } from "./widgets/ResultList";
 export { StepSlider, type StepSliderData } from "./widgets/StepSlider";
@@ -111,6 +133,7 @@ export { FacingArms, type FacingArmsBlock, type FacingArmsData } from "./widgets
 export { FlatScale, type FlatScaleMark, type FlatScaleItem, type FlatScaleData } from "./widgets/FlatScale";
 export { FLOW_LIMITS, FlowDiagram, type FlowKind, type FlowPart, type FlowLink, type FlowStage, type FlowTap, type FlowDiagramData } from "./widgets/FlowDiagram";
 export { Notice, type NoticeData } from "./widgets/Notice";
+export { PictureBoard, boardLattice, type BoardCard, type BoardLattice, type BoardLayout, type BoardSize, type BoardSlot, type PictureBoardData } from "./widgets/PictureBoard";
 export { PicturePanel, type PicturePanelData } from "./widgets/PicturePanel";
 export { RingRoster, type RosterMark, type RingRosterData } from "./widgets/RingRoster";
 export { SplitBand, type SplitBandPart, type SplitBandTab, type SplitBandCallout, type SplitBandRow, type SplitBandData } from "./widgets/SplitBand";

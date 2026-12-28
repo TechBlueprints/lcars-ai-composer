@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reading panel",
+  "description": "One reading drawn large in a panel, with the lines that go with it, each named on the frame's arm, and one or two small boxed figures beside it.",
+  "type": "object",
+  "required": [
+    "lines"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "enum": [
+        "normal",
+        "active",
+        "concern",
+        "warning",
+        "serious",
+        "crisis",
+        "idle",
+        "await"
+      ]
+    }
+  },
+  "properties": {
+    "figure": {
+      "type": "object",
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "The one reading drawn large.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6,
+          "description": "As it is read, with its sign: \"74°\", \"86 %\". Two to four characters read best."
+        },
+        "state": {
+          "$ref": "#/$defs/state",
+          "description": "The reading's state, where it is in one. idle while there is none yet."
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "The lines that go with the reading, the most telling first: a row of the frame each.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "description": "What the line reads, on the arm: one word."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "description": "The line as it is read, up to eight words."
+          },
+          "glyph": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2,
+            "description": "One picture character before it."
+          },
+          "pill": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3,
+            "description": "A figure on a scale before the words, in a pill."
+          },
+          "pillState": {
+            "$ref": "#/$defs/state",
+            "description": "Where on its scale the pill's figure is."
+          },
+          "state": {
+            "$ref": "#/$defs/state",
+            "description": "The line's state, where what it says is in one."
+          }
+        }
+      }
+    },
+    "boxes": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2,
+      "description": "Up to two small boxed figures beside the large one: what it feels like, a set point, an index. They show where there are rows for them: the reading keeps two.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 7,
+            "description": "What the figure is: one short word."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6,
+            "description": "The figure, as it is read."
+          },
+          "pill": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3,
+            "description": "A figure on a scale in place of `value`, in a pill."
+          },
+          "pillState": {
+            "$ref": "#/$defs/state",
+            "description": "Where on its scale the pill's figure is."
+          }
+        }
+      }
+    }
+  }
+}

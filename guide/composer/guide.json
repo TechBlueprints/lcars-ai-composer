@@ -4306,6 +4306,313 @@
    }
   },
   {
+   "name": "numbered-marks",
+   "about": "Places on a map, each marked by a ring with a number in it and its name beside it. The number is the place's own among the things beside the map (a board of pictures, a list), so the eye goes from the one to the other. Places too near each other to stand apart share one ring, with a line out from it to each one's number and name. It knows no particular subject.",
+   "told": "Use numbered marks beside a picture board or a list of the same places,\nin the same order, so that a number on the map is a number beside it. For\nplaces with states, areas or links use a place map.\n\n- `places`: in the order of the things beside the map. `at` is latitude\n  and longitude as the data has them. `line`: how far or when, in two or\n  three words.\n- `picture`: the `id` of the card or picture panel that shows the place.\n- `view`: leave it out; the map then shows the places with room round\n  them. Give it only for positions that are not latitude and longitude.\n- `home`: where the reader is, where the data says.\n\nExample:\n\n```json\n{\n  \"name\": \"Round the lake\",\n  \"places\": [\n    { \"id\": \"m1\", \"name\": \"Heron Point\", \"line\": \"3 min\", \"at\": [16.262, -34.579], \"picture\": \"p1\" },\n    { \"id\": \"m2\", \"name\": \"The Narrows\", \"line\": \"5 min\", \"at\": [16.234, -34.522], \"picture\": \"p2\" }\n  ],\n  \"home\": [16.244, -34.55]\n}\n```",
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Numbered marks",
+    "description": "Places on a map, each a ring with its number in it and its name beside it; places too near to stand apart share one ring with a line out to each. The numbers are those of the things beside the map.",
+    "type": "object",
+    "required": [
+     "places"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "place": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "number"
+      },
+      "description": "A position: [latitude, longitude], or [x, y] in the view's values where the view gives plain values."
+     }
+    },
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What the map shows. It is read out, not drawn: the frame's title says it."
+     },
+     "view": {
+      "description": "What the positions mean. Either the four edges in degrees, or plain values: x at the left and right edge, y at the top and bottom edge. Left out: the positions are latitude and longitude, and the map shows the places with room round them.",
+      "anyOf": [
+       {
+        "type": "object",
+        "required": [
+         "x",
+         "y"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "x": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          },
+          "description": "The value at the left edge, then at the right."
+         },
+         "y": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number"
+          },
+          "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+         }
+        }
+       },
+       {
+        "type": "object",
+        "required": [
+         "north",
+         "south",
+         "west",
+         "east"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "north": {
+          "type": "number",
+          "minimum": -85,
+          "maximum": 85
+         },
+         "south": {
+          "type": "number",
+          "minimum": -85,
+          "maximum": 85
+         },
+         "west": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+         },
+         "east": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+         }
+        }
+       }
+      ]
+     },
+     "ground": {
+      "type": "object",
+      "required": [
+       "src"
+      ],
+      "additionalProperties": false,
+      "description": "A picture of the ground to lie over. The plot takes its shape.",
+      "properties": {
+       "src": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The picture's address."
+       },
+       "dim": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.9,
+        "description": "How far it is darkened. Default 0.45."
+       }
+      }
+     },
+     "places": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "description": "The places, in the order of their numbers: the first is 1 and has a second ring. The same order as the cards or lines beside the map.",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "name",
+        "at"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        },
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32,
+         "description": "The place's name, up to four words."
+        },
+        "line": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 16,
+         "description": "Under the name, smaller: how far, a time, a reading."
+        },
+        "at": {
+         "$ref": "#/$defs/place"
+        },
+        "about": {
+         "enum": [
+          "generate",
+          "load",
+          "mission",
+          "link",
+          "talk",
+          "tell",
+          "wait"
+         ],
+         "description": "What the place is about, where that is not what its frame is about: the colour of its ring and line."
+        },
+        "picture": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32,
+         "description": "The id of the picture on the same screen that shows this place (a picture board's card, a picture panel). A touch on the mark lights it."
+        }
+       }
+      }
+     },
+     "home": {
+      "$ref": "#/$defs/place",
+      "description": "Where the reader is: a dot."
+     },
+     "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What it says with no places."
+     }
+    }
+   }
+  },
+  {
+   "name": "picture-board",
+   "about": "Numbered picture cards on a lattice: one large, the others beside and under it. Each card is a thin strip (its number, its name, a figure, who the picture is by) joined to its picture. For several things to be looked at together: places near by, rooms, the pictures of a day. It knows no particular subject.",
+   "told": "Use a picture board for seven or thirteen pictures the data really has,\neach of a thing with a name. Give each address as it stands in the data;\nnever make one up. For one picture use a picture panel.\n\n- `cards`: in the order they are to be numbered, the one most worth\n  looking at first. `null` for a place to leave empty.\n- `name`: up to four words. `value`: a figure that helps choose between\n  them (how far, when). `credit`: who the picture is by, where the data\n  says; a picture that must show its credit needs a short name beside it.\n- `layout`: `large` only on a television or a display as wide.\n- `id`: only where a map on the same screen marks the same things; the\n  map's place then gives it as its `picture`.\n\nExample:\n\n```json\n{\n  \"layout\": \"compact\",\n  \"cards\": [\n    { \"id\": \"p1\", \"name\": \"Heron Point\", \"picture\": { \"src\": \"/api/photo/heron.jpg\" }, \"value\": \"3 min\", \"kind\": \"Lookout\", \"credit\": \"Photo · R. Vale\" },\n    { \"id\": \"p2\", \"name\": \"The Narrows\", \"picture\": { \"src\": \"/api/photo/narrows.jpg\" }, \"value\": \"5 min\" }\n  ]\n}\n```",
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Picture board",
+    "description": "Numbered picture cards on a lattice, one large and the others beside and under it, each a thin strip (number, name, a figure, who the picture is by) joined to its picture.",
+    "type": "object",
+    "required": [
+     "cards"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "layout": {
+      "enum": [
+       "compact",
+       "large"
+      ],
+      "description": "How many places: compact has seven, large thirteen, for a display with room (a television). Left out, compact."
+     },
+     "cards": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 13,
+      "description": "The cards in their places, the large one first. A card's number is its place in this list. null leaves a place empty.",
+      "items": {
+       "anyOf": [
+        {
+         "type": "null"
+        },
+        {
+         "type": "object",
+         "required": [
+          "name",
+          "picture"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32,
+           "description": "A name for this card, its own on the screen. A mark on a map that gives it as its picture lights the card when touched."
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 32,
+           "description": "What the picture shows: the name on its strip, up to four words."
+          },
+          "picture": {
+           "type": "object",
+           "required": [
+            "src"
+           ],
+           "additionalProperties": false,
+           "description": "The picture. Only an address the data holds; never one made up.",
+           "properties": {
+            "src": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 20000,
+             "description": "The picture's address, or a small picture as a data address."
+            },
+            "alt": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 80,
+             "description": "What the picture shows, for a reader who cannot see it. Left out, the name."
+            }
+           }
+          },
+          "value": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 14,
+           "description": "A figure on the strip of a card with room for it: how far, a time."
+          },
+          "credit": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 28,
+           "description": "Who the picture is by, as it is to be drawn."
+          },
+          "kind": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 16,
+           "description": "What kind of thing it is, on the large card's strip."
+          },
+          "about": {
+           "enum": [
+            "generate",
+            "load",
+            "mission",
+            "link",
+            "talk",
+            "tell",
+            "wait"
+           ],
+           "description": "What the card is about, where that is not what its frame is about."
+          },
+          "since": {
+           "type": "integer",
+           "minimum": 0,
+           "description": "When the card came on to the board, in milliseconds since 1970: its number is lit for a moment after. A program's to give, not a model's."
+          }
+         }
+        }
+       ]
+      }
+     },
+     "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What it says with no picture at all."
+     }
+    }
+   }
+  },
+  {
    "name": "picture-panel",
    "about": "One picture, as large as its place allows, with a thin outline round it and one line of words under it. For whatever is to be looked at and not read off: a scan, a camera's view, a chart somebody drew, a photo of a place. It knows no particular subject.",
    "told": "Use a picture panel only for a picture the data really has: give its\naddress as it stands there. Never make an address up. For a map with\nplaces on it use a map widget, for an object with named parts a callout\nplan, for a record with a small picture beside its lines a record sheet.\n\n- `picture`: `src` as the data has it; `alt`, what it shows.\n- `caption`: what it is or what is happening, up to eight words.\n- `state`: only where what it shows is in a state.\n- `note`: when, whose or which one, in a few words.\n- `whole`: true for a chart or a drawing.\n- `id`: only where a map on the same screen has this very thing as a mark,\n  which then gives this `id` as its `picture`. A short name of your own.\n\nExample:\n\n```json\n{\n  \"picture\": { \"src\": \"/api/camera/gate.jpg\", \"alt\": \"The gate, seen from the barn\" },\n  \"caption\": \"Gate left open\",\n  \"state\": \"warning\",\n  \"note\": \"7:40 this morning\"\n}\n```",
@@ -5144,6 +5451,318 @@
       "minLength": 1,
       "maxLength": 40,
       "description": "What a net with nothing in it says."
+     }
+    }
+   }
+  },
+  {
+   "name": "reading-panel",
+   "about": "One reading drawn large in a panel, with the lines that go with it and one or two small boxed figures beside it. For what one thing is like now: the air outside, a kiln, a tank room. It knows no particular subject.",
+   "told": "Use a reading panel for one thing's state now, where one reading matters\nmost and a few lines explain it: the air outside, a room, a machine. For\nthe reading alone use a big figure; for many readings of equal weight a\nwatch list.\n\n- `figure`: the one reading, as it is read, with its sign.\n- `lines`: two to five, the most telling first; `label` one word each.\n- `boxes`: at most two figures that belong to the reading: what it feels\n  like, what it is set to, an index on a scale as a `pill`.\n- `state` only where the reading or the line is in one.\n\nExample:\n\n```json\n{\n  \"figure\": { \"value\": \"74°\" },\n  \"lines\": [\n    { \"id\": \"sky\", \"label\": \"Now\", \"text\": \"Fair, a light wind off the water\" },\n    { \"id\": \"wind\", \"label\": \"Wind\", \"text\": \"8 mph from the west\" },\n    { \"id\": \"night\", \"label\": \"Tonight\", \"text\": \"Low 31°, frost by morning\", \"state\": \"concern\" }\n  ],\n  \"boxes\": [{ \"id\": \"feels\", \"label\": \"Feels\", \"value\": \"72°\" }]\n}\n```",
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Reading panel",
+    "description": "One reading drawn large in a panel, with the lines that go with it, each named on the frame's arm, and one or two small boxed figures beside it.",
+    "type": "object",
+    "required": [
+     "lines"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "state": {
+      "enum": [
+       "normal",
+       "active",
+       "concern",
+       "warning",
+       "serious",
+       "crisis",
+       "idle",
+       "await"
+      ]
+     }
+    },
+    "properties": {
+     "figure": {
+      "type": "object",
+      "required": [
+       "value"
+      ],
+      "additionalProperties": false,
+      "description": "The one reading drawn large.",
+      "properties": {
+       "value": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 6,
+        "description": "As it is read, with its sign: \"74°\", \"86 %\". Two to four characters read best."
+       },
+       "state": {
+        "$ref": "#/$defs/state",
+        "description": "The reading's state, where it is in one. idle while there is none yet."
+       }
+      }
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "The lines that go with the reading, the most telling first: a row of the frame each.",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "text"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 12,
+         "description": "What the line reads, on the arm: one word."
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 48,
+         "description": "The line as it is read, up to eight words."
+        },
+        "glyph": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2,
+         "description": "One picture character before it."
+        },
+        "pill": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 3,
+         "description": "A figure on a scale before the words, in a pill."
+        },
+        "pillState": {
+         "$ref": "#/$defs/state",
+         "description": "Where on its scale the pill's figure is."
+        },
+        "state": {
+         "$ref": "#/$defs/state",
+         "description": "The line's state, where what it says is in one."
+        }
+       }
+      }
+     },
+     "boxes": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2,
+      "description": "Up to two small boxed figures beside the large one: what it feels like, a set point, an index. They show where there are rows for them: the reading keeps two.",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "label"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 7,
+         "description": "What the figure is: one short word."
+        },
+        "value": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 6,
+         "description": "The figure, as it is read."
+        },
+        "pill": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 3,
+         "description": "A figure on a scale in place of `value`, in a pill."
+        },
+        "pillState": {
+         "$ref": "#/$defs/state",
+         "description": "Where on its scale the pill's figure is."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "readout-grid",
+   "about": "A grid of readings: a header for each column, a label on the frame's arm for each row, and one reading in each cell. For things of one kind read the same way side by side: the days of a forecast, the boats of a fleet, the kilns of a pottery. It knows no particular subject.",
+   "told": "Use a readout grid for the same few readings of several things, or of\nseveral days, side by side: a forecast, a fleet, a row of machines. For a\nlist of many things with a few figures each use a header table; for one\nthing's readings a watch list.\n\n- `columns`: two to five read best. `now: true` on the one that is today\n  or this hour.\n- `rows`: one kind of reading each, the most telling first; `rank` only\n  where another order should decide what stays.\n- A cell is `text`, or `figure` (with `glyph` and `minor`), or `pill` with\n  `pillState`. A long dash with `state: \"idle\"` for nothing to say.\n- `state` on a cell only where that reading is in one.\n\nExample:\n\n```json\n{\n  \"name\": \"Forecast\",\n  \"columns\": [\n    { \"id\": \"d0\", \"label\": \"Today\", \"now\": true },\n    { \"id\": \"d1\", \"label\": \"Sat\" }\n  ],\n  \"rows\": [\n    { \"id\": \"sky\", \"label\": \"Sky\", \"cells\": [{ \"text\": \"Fair\" }, { \"text\": \"Showers\" }] },\n    { \"id\": \"temp\", \"label\": \"Temp\", \"cells\": [{ \"figure\": \"74°\", \"minor\": \"51°\" }, { \"figure\": \"66°\", \"minor\": \"48°\" }] },\n    { \"id\": \"rain\", \"label\": \"Rain\", \"cells\": [{ \"text\": \"10 %\" }, { \"text\": \"70 %\", \"state\": \"concern\" }] },\n    { \"id\": \"uv\", \"label\": \"UV\", \"cells\": [{ \"pill\": \"4\", \"pillState\": \"concern\" }, { \"pill\": \"2\", \"pillState\": \"normal\" }] }\n  ]\n}\n```",
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Readout grid",
+    "description": "A grid of readings: a header a column, a label on the frame's arm a row, and in each cell a figure, a figure with a lesser one, a few words, or a figure on a scale in a pill.",
+    "type": "object",
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+     "state": {
+      "enum": [
+       "normal",
+       "active",
+       "concern",
+       "warning",
+       "serious",
+       "crisis",
+       "idle",
+       "await"
+      ]
+     },
+     "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One cell. Give `text`, or `figure` (with `minor` and `glyph` if wanted), or `pill`: one of the three.",
+      "properties": {
+       "glyph": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2,
+        "description": "One picture character before the figure: a weather sign, an arrow."
+       },
+       "figure": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 7,
+        "description": "The reading, set bright: \"74°\", \"9:40\"."
+       },
+       "minor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 6,
+        "description": "A lesser reading after the figure, small: a low after a high."
+       },
+       "minorState": {
+        "$ref": "#/$defs/state",
+        "description": "The lesser reading's state, where it is in one."
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16,
+        "description": "A few plain words in place of a figure. A long dash for nothing to say."
+       },
+       "pill": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3,
+        "description": "A figure on a scale, in a pill whose colour says where on the scale it is."
+       },
+       "pillState": {
+        "$ref": "#/$defs/state",
+        "description": "Where on its scale the pill's figure is. Give it with every pill."
+       },
+       "state": {
+        "$ref": "#/$defs/state",
+        "description": "The cell's state: its plain words take the state's colour. idle for nothing to say."
+       }
+      }
+     }
+    },
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12,
+      "description": "What the grid is, on the arm beside the headers: one word."
+     },
+     "columns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "The columns, left to right: days, hours, things of one kind.",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "label"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 10,
+         "description": "The header: one short word."
+        },
+        "now": {
+         "type": "boolean",
+         "description": "true on the one column that is now (today, this hour): its header is lit."
+        }
+       }
+      }
+     },
+     "rows": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "description": "The rows, top to bottom: one kind of reading each.",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "label",
+        "cells"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 12,
+         "description": "What the row reads, on the arm: one word."
+        },
+        "small": {
+         "type": "boolean",
+         "description": "true for a row of longer entries (two times, a range): it is set in small print."
+        },
+        "rank": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 20,
+         "description": "How much the row matters where there is not room for all: the lowest stay. Left out, its place in the list."
+        },
+        "cells": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 8,
+         "description": "One cell a column, in the columns' order.",
+         "items": {
+          "$ref": "#/$defs/cell"
+         }
+        }
+       }
+      }
      }
     }
    }

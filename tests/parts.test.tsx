@@ -7,6 +7,7 @@ import {
   Frame,
   GaugeBand,
   KeyBlock,
+  KeySeg,
   Lamp,
   LcarsScreen,
   LcarsStack,
@@ -18,6 +19,7 @@ import {
   Seg,
   StripLabel,
   StripName,
+  StripNumber,
   frameRows,
 } from "../src";
 
@@ -144,6 +146,22 @@ describe("a column of frames", () => {
 describe("a name on a strip", () => {
   it("is a header, about what its frame is about", () => {
     expect(classesOf(inFrame(<StripName key="x">Harbour</StripName>), "head")).toEqual(["lc-blk", "head", "grow", "s-mission"]);
+  });
+  it("that can light is a plate, lit while its thing is happening", () => {
+    const name = (lit: boolean) => classesOf(inFrame(<StripName key="x" lit={lit}>Harbour</StripName>), "plate");
+    expect(name(false)).toEqual(["lc-blk", "plate", "grow", "shade-0", "t-normal", "s-mission"]);
+    expect(name(true)).toEqual(["lc-blk", "plate", "grow", "shade-0", "t-normal", "lit", "s-mission"]);
+  });
+  it("has its number in a plate before it", () => {
+    expect(classesOf(inFrame(<StripNumber lit>4</StripNumber>), "num")).toEqual(["lc-blk", "plate", "num", "shade-0", "t-normal", "lit", "s-mission"]);
+  });
+});
+
+describe("a key in a bar", () => {
+  it("is about a touch, and in use while what it opens is open", () => {
+    const key = (on: boolean) => classesOf(inFrame(<KeySeg on={on} onPress={() => {}}>View</KeySeg>), "lc-key");
+    expect(key(false)).toEqual(["lc-seg", "lc-key", "s-talk", "t-normal"]);
+    expect(key(true)).toEqual(["lc-seg", "lc-key", "s-talk", "t-active"]);
   });
 });
 

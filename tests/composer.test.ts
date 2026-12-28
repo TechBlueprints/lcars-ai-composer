@@ -20,7 +20,7 @@ describe("the widgets a description may name", () => {
   // come, have none, and an answer that puts one in a frame goes back
   const kept = Object.keys({ ...FRAME_PARTS, ...FED_PARTS }).sort();
   test("every widget has a measured room, but the parts of a frame and what is fed its words", () => {
-    expect(kept).toEqual(["arm-stack", "band-frame", "facing-arms", "running-text"]);
+    expect(kept).toEqual(["arm-stack", "band-frame", "facing-arms", "reading-panel", "readout-grid", "running-text"]);
     expect(WIDGET_NAMES.filter((name) => !ROOM[name])).toEqual(kept);
     expect(Object.keys(ROOM).filter((name) => !WIDGET_NAMES.includes(name))).toEqual([]);
   });

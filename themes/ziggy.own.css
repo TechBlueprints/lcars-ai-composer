@@ -1,4 +1,4 @@
-/* The ziggy theme: what it draws of its own (the entries W1 and W2 in
+/* The ziggy theme: what it draws of its own (the entries W1 to W3 in
    themes/ziggy.rules.json, listed in rules/colour-ziggy.md). Written by
    hand. Load it after themes/ziggy.css, which gives every piece its colour;
    this file adds what a rule cannot give: the colour of a line round
@@ -17,3 +17,8 @@
 
 /* It is the grey look's, and here it said nothing */
 [data-lcars-theme="ziggy"] .lc-notch { display: none; }
+
+/* ---- W3. A touched mark on a map shines ---- */
+
+/* The halo of a lit piece, round a ring that is a line and no block */
+[data-lcars-theme="ziggy"] .lw-pin { --mark-glow: 0 0 2.2vh 0.5vh color-mix(in srgb, var(--about) 70%, transparent); }

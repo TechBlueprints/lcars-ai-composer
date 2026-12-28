@@ -127,7 +127,10 @@ is one arm broken once: `open="top"` on the upper frame and `open="foot"` on
 the lower. A block that names a whole part of a frame is the arm itself
 (`ArmBlock` with `slab`), a key that is the chosen one stays lit (`KeyBlock`
 with `on`), and a picture under a strip has the strip as its top edge
-(`MovingPicture`, and `StripLabel` for what is said beside its name).
+(`MovingPicture`, and `StripLabel` for what is said beside its name). Strips
+that are told apart by number begin with it (`StripNumber`), a name whose
+thing can be happening now lights (`StripName` with `lit`), and a segment
+of a bar that is pressed is a `KeySeg`, lit while what it opens is open.
 [rules/frames.md](rules/frames.md) has the rules and what each was counted
 on.
 
@@ -176,6 +179,12 @@ over a live map that you name: you hand it the map library (Leaflet, BSD
 come from, and the credit their maker asks for.
 [The track plot's page](guide/widgets/track-plot.md) shows how. Read the terms
 of the map you name: many ask for a key or forbid some uses.
+
+Four came from a travel display's own screens, and three of those are our
+own design with no film or show reference (their pages say so): a readout
+grid, a reading panel and a board of numbered pictures. The fourth,
+numbered marks, puts each picture's number on a map; a page with a live map
+of its own uses the same marks through `standMarks`.
 
 The Earth's land that the globe and the place map draw was made from Natural
 Earth, which is in the public domain (`tools/earth.mjs` says how).

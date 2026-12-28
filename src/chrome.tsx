@@ -23,25 +23,39 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { SHADES, STRIP, stateFor, type FrameShade, type MarkState, type State, type StateWord, type Subject } from "./colourRules";
+import {
+  SHADES,
+  STRIP,
+  stateFor,
+  type FrameShade,
+  type MarkState,
+  type State,
+  type StateWord,
+  type Subject,
+} from "./colourRules";
 
 /** A state, or another word for one (state-words.json). */
 export type StateName = State | StateWord;
 
-export const cls = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ");
+export const cls = (...names: (string | false | null | undefined)[]) =>
+  names.filter(Boolean).join(" ");
 
 /** The class that says a piece's state. */
 export const stateClass = (state: StateName) => `t-${stateFor(state)}`;
 
 const aboutClass = (about: Subject | undefined) => about && `s-${about}`;
-const shadeClass = (shade: number) => `shade-${((shade % SHADES) + SHADES) % SHADES}`;
+const shadeClass = (shade: number) =>
+  `shade-${((shade % SHADES) + SHADES) % SHADES}`;
 
 /** How strongly a piece is lit, 0 to 1, as a style. */
 const litStyle = (lit?: boolean | number): CSSProperties | undefined =>
-  typeof lit === "number" ? ({ "--lit": Math.max(0, Math.min(1, lit)).toFixed(2) } as CSSProperties) : undefined;
+  typeof lit === "number"
+    ? ({ "--lit": Math.max(0, Math.min(1, lit)).toFixed(2) } as CSSProperties)
+    : undefined;
 
 /** A reading as a strength: faint when it is just running, full at its most. */
-export const litLevel = (fraction: number) => 0.25 + 0.75 * Math.max(0, Math.min(1, fraction));
+export const litLevel = (fraction: number) =>
+  0.25 + 0.75 * Math.max(0, Math.min(1, fraction));
 
 /** What the frame around a piece is about: a piece with nothing of its own to
  *  say is about that. */
@@ -205,12 +219,24 @@ export function Frame({
     "--n": rows.n,
     "--k": rows.k,
     "--arm": armWidth,
-    ...(bands ? { "--band-r": bands === true ? BAND_LEAST : bands, "--band-bar": BAND_BAR } : null),
+    ...(bands
+      ? {
+          "--band-r": bands === true ? BAND_LEAST : bands,
+          "--band-bar": BAND_BAR,
+        }
+      : null),
     ...(side ? { "--side": side } : null),
   } as CSSProperties;
   return (
     <section
-      className={cls("lc-frame", `arm-${arm}`, `frame-${shade}`, aboutClass(about), open && `open-${open}`, Boolean(bands) && "bands")}
+      className={cls(
+        "lc-frame",
+        `arm-${arm}`,
+        `frame-${shade}`,
+        aboutClass(about),
+        open && `open-${open}`,
+        Boolean(bands) && "bands",
+      )}
       style={style}
       data-band-by={bandBy}
     >
@@ -221,16 +247,29 @@ export function Frame({
               <i className="lc-notch" />
               {bands && <Band2 />}
             </div>
-            <div className={open === "top" ? "lc-ends top" : "lc-bar top"}>{top}</div>
+            <div className={open === "top" ? "lc-ends top" : "lc-bar top"}>
+              {top}
+            </div>
             {bands && open !== "top" && <div className="lc-bar2 top" />}
             {children}
-            <div className="lc-elbow bottom" style={{ gridRow: `${rows.tail} / ${rows.tail + 2}` }}>
+            <div
+              className="lc-elbow bottom"
+              style={{ gridRow: `${rows.tail} / ${rows.tail + 2}` }}
+            >
               {bands && <Band2 />}
             </div>
-            <div className={open === "foot" ? "lc-ends bottom" : "lc-bar bottom"} style={{ gridRow: rows.tail + 1 }}>
+            <div
+              className={open === "foot" ? "lc-ends bottom" : "lc-bar bottom"}
+              style={{ gridRow: rows.tail + 1 }}
+            >
               {bottom}
             </div>
-            {bands && open !== "foot" && <div className="lc-bar2 bottom" style={{ gridRow: `${rows.tail} / ${rows.tail + 2}` }} />}
+            {bands && open !== "foot" && (
+              <div
+                className="lc-bar2 bottom"
+                style={{ gridRow: `${rows.tail} / ${rows.tail + 2}` }}
+              />
+            )}
           </TailContext.Provider>
         </BandContext.Provider>
       </AboutContext.Provider>
@@ -254,7 +293,10 @@ export function Seg({
   children?: ReactNode;
 }) {
   return (
-    <span className={cls("lc-seg", grow && "grow", fit && "fit")} style={width ? { flexBasis: width } : undefined}>
+    <span
+      className={cls("lc-seg", grow && "grow", fit && "fit")}
+      style={width ? { flexBasis: width } : undefined}
+    >
       {children}
     </span>
   );
@@ -290,7 +332,16 @@ export function Lamp({
   delivered?: Date | number | null;
   width?: string;
 }) {
-  return <span className={cls("lc-seg lamp", aboutClass(about), stateClass(useFresh(delivered)))} style={{ flexBasis: width }} />;
+  return (
+    <span
+      className={cls(
+        "lc-seg lamp",
+        aboutClass(about),
+        stateClass(useFresh(delivered)),
+      )}
+      style={{ flexBasis: width }}
+    />
+  );
 }
 
 /** What makes a piece count as lit: it is in use, or it says it is lit and no
@@ -317,7 +368,12 @@ export function KeyStrip() {
   useEffect(() => {
     const look = () => {
       const screen = ref.current?.closest(".lcars-screen");
-      if (screen) setLit(STRIP.filter((subject) => screen.querySelector(LIGHTS[subject])).join(" "));
+      if (screen)
+        setLit(
+          STRIP.filter((subject) => screen.querySelector(LIGHTS[subject])).join(
+            " ",
+          ),
+        );
     };
     look();
     const timer = window.setInterval(look, 1000);
@@ -327,7 +383,10 @@ export function KeyStrip() {
   return (
     <span className="lc-keys" ref={ref}>
       {STRIP.map((subject) => (
-        <i key={subject} className={`k-${subject} ${stateClass(on.includes(subject) ? "active" : "normal")}`} />
+        <i
+          key={subject}
+          className={`k-${subject} ${stateClass(on.includes(subject) ? "active" : "normal")}`}
+        />
       ))}
     </span>
   );
@@ -382,7 +441,16 @@ export function ArmBlock({
   children?: ReactNode;
 }) {
   const banded = useContext(BandContext);
-  const block = cls("lc-a lc-blk", kind, shadeClass(shade), stateClass(state), aboutClass(useAbout(about)), tall && "tall", slab && "slab", Boolean(lit) && "lit");
+  const block = cls(
+    "lc-a lc-blk",
+    kind,
+    shadeClass(shade),
+    stateClass(state),
+    aboutClass(useAbout(about)),
+    tall && "tall",
+    slab && "slab",
+    Boolean(lit) && "lit",
+  );
   const style = { gridRow: row, ...litStyle(lit) };
   return (
     <>
@@ -390,7 +458,9 @@ export function ArmBlock({
         {children}
       </span>
       {/* Its stretch of the inner band: the block again, without its words, drawn half way down */}
-      {banded && <i className={cls(block, "lc-a2")} style={style} aria-hidden />}
+      {banded && (
+        <i className={cls(block, "lc-a2")} style={style} aria-hidden />
+      )}
     </>
   );
 }
@@ -399,21 +469,50 @@ export function ArmBlock({
  *  from a corner: from grid row 2 (under the top corner, where it takes over
  *  the small square the solid arm ends with), or down to FrameRows.tail + 1
  *  (into the bottom corner). */
-export function ArmFill({ from, to, notch }: { from: number; to: number; notch?: boolean }) {
+export function ArmFill({
+  from,
+  to,
+  notch,
+}: {
+  from: number;
+  to: number;
+  notch?: boolean;
+}) {
   const banded = useContext(BandContext);
   const tail = useContext(TailContext);
   return (
     <>
-      <span className={cls("lc-a lc-armfill", from === 2 && "from-corner", to === tail + 1 && "to-corner")} style={{ gridRow: `${from} / ${to}` }}>
+      <span
+        className={cls(
+          "lc-a lc-armfill",
+          from === 2 && "from-corner",
+          to === tail + 1 && "to-corner",
+        )}
+        style={{ gridRow: `${from} / ${to}` }}
+      >
         {notch && !banded && <i className="lc-notch" />}
       </span>
-      {banded && <i className="lc-a lc-armfill lc-a2" style={{ gridRow: `${from} / ${to}` }} aria-hidden />}
+      {banded && (
+        <i
+          className="lc-a lc-armfill lc-a2"
+          style={{ gridRow: `${from} / ${to}` }}
+          aria-hidden
+        />
+      )}
     </>
   );
 }
 
 /** A line of status words, one for each row of the arm. */
-export function StatusLine({ state = "normal", style, children }: { state?: StateName; style?: CSSProperties; children: ReactNode }) {
+export function StatusLine({
+  state = "normal",
+  style,
+  children,
+}: {
+  state?: StateName;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
   return (
     <div className={cls("lc-line", stateClass(state))} style={style}>
       {children}
@@ -424,7 +523,9 @@ export function StatusLine({ state = "normal", style, children }: { state?: Stat
 /** Words too long for the piece they are in are drawn smaller until they fit,
  *  down to `min` of their size, and are not cut short. The size is settled
  *  before the piece is first painted. */
-export function useFit<E extends HTMLElement>(min: number): [ref: RefObject<E | null>, scale: number] {
+export function useFit<E extends HTMLElement>(
+  min: number,
+): [ref: RefObject<E | null>, scale: number] {
   const [scale, setScale] = useState(1);
   const ref = useRef<E>(null);
   // After every drawing, with no list, on purpose: the room is the box's, and whoever
@@ -442,9 +543,13 @@ export function useFit<E extends HTMLElement>(min: number): [ref: RefObject<E | 
     const box = el.getBoundingClientRect();
     const zoom = el.offsetWidth ? box.width / el.offsetWidth : 1;
     const style = getComputedStyle(el);
-    const room = box.width - (parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)) * zoom;
+    const room =
+      box.width -
+      (parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)) * zoom;
     if (need - room < 0.02) return;
-    setScale(Math.max(min, Math.min(scale - 0.01, (scale * (room - 1)) / need)));
+    setScale(
+      Math.max(min, Math.min(scale - 0.01, (scale * (room - 1)) / need)),
+    );
   });
   // Measured before the typeface arrived: measure again from the usual size
   useEffect(() => {
@@ -459,7 +564,9 @@ export function useFit<E extends HTMLElement>(min: number): [ref: RefObject<E | 
 }
 
 const fitStyle = (scale: number, style?: CSSProperties) =>
-  scale < 1 ? ({ ...style, "--fit": scale.toFixed(3) } as CSSProperties) : style;
+  scale < 1
+    ? ({ ...style, "--fit": scale.toFixed(3) } as CSSProperties)
+    : style;
 
 /** A status line for words that come from data, such as a name: too long for
  *  its row, it is drawn smaller. Give it the words as its key, so that new
@@ -477,7 +584,11 @@ export function FitLine({
 }) {
   const [ref, scale] = useFit<HTMLDivElement>(min);
   return (
-    <div ref={ref} className={cls("lc-line", stateClass(state))} style={fitStyle(scale, style)}>
+    <div
+      ref={ref}
+      className={cls("lc-line", stateClass(state))}
+      style={fitStyle(scale, style)}
+    >
       {children}
     </div>
   );
@@ -495,7 +606,10 @@ export function Panel({
   children?: ReactNode;
 }) {
   return (
-    <div className={cls("lc-b lc-panel", lines && "lc-rowgrid")} style={{ gridRow: row }}>
+    <div
+      className={cls("lc-b lc-panel", lines && "lc-rowgrid")}
+      style={{ gridRow: row }}
+    >
       {children}
     </div>
   );
@@ -503,16 +617,31 @@ export function Panel({
 
 /** A row of the body that is in no panel: a line of words, then its notes and
  *  its boxed figures. In a RowPair it is given no row of its own. */
-export function Row({ row, children }: { row?: number | string; children: ReactNode }) {
+export function Row({
+  row,
+  children,
+}: {
+  row?: number | string;
+  children: ReactNode;
+}) {
   return (
-    <div className={cls(row !== undefined && "lc-b", "lc-row")} style={row !== undefined ? { gridRow: row } : undefined}>
+    <div
+      className={cls(row !== undefined && "lc-b", "lc-row")}
+      style={row !== undefined ? { gridRow: row } : undefined}
+    >
       {children}
     </div>
   );
 }
 
 /** Two rows for one thing: its name over its notes. */
-export function RowPair({ row, children }: { row: string; children: ReactNode }) {
+export function RowPair({
+  row,
+  children,
+}: {
+  row: string;
+  children: ReactNode;
+}) {
   return (
     <div className="lc-b lc-next" style={{ gridRow: row }}>
       {children}
@@ -540,12 +669,26 @@ export function Notes({
 }
 
 /** A boxed figure on a row: a countdown, or what the row needs. */
-export function Readout({ state = "normal", children }: { state?: StateName; children: ReactNode }) {
-  return <span className={cls("lc-readout", stateClass(state))}>{children}</span>;
+export function Readout({
+  state = "normal",
+  children,
+}: {
+  state?: StateName;
+  children: ReactNode;
+}) {
+  return (
+    <span className={cls("lc-readout", stateClass(state))}>{children}</span>
+  );
 }
 
 /** A strip of blocks over a picture or a list. */
-export function Strip({ row, children }: { row: number | string; children: ReactNode }) {
+export function Strip({
+  row,
+  children,
+}: {
+  row: number | string;
+  children: ReactNode;
+}) {
   return (
     <div className="lc-b lc-strip" style={{ gridRow: row }}>
       {children}
@@ -556,10 +699,187 @@ export function Strip({ row, children }: { row: number | string; children: React
 /** The block that names what a strip is over. It has the room the others
  *  leave; a name too long for it is drawn smaller, down to `min` of its size.
  *  Give it the name as its key. */
-export function StripName({ about, min = 0.72, children }: { about?: Subject; min?: number; children: ReactNode }) {
+export function StripName({
+  about,
+  min = 0.72,
+  lit,
+  wrap,
+  onFull,
+  children,
+}: {
+  about?: Subject;
+  min?: number;
+  /** Given, for a name that can light: true while what it names is happening
+   *  now (a display a picture is sent to). The block is then a plate, the
+   *  solid block that lights, in place of a header, which has no states. */
+  lit?: boolean;
+  /** A name still too wide at its smallest goes on to two lines: for a narrow
+   *  strip, a card's. Give the name as the key then, so that each name starts
+   *  from the usual size. */
+  wrap?: boolean;
+  /** With `wrap`: called when the name is not whole even on closed-up lines
+   *  at its smallest, so that whoever draws the strip can give it more room
+   *  (leave a lesser block out). */
+  onFull?: () => void;
+  children: ReactNode;
+}) {
+  const kind =
+    lit === undefined
+      ? "head grow"
+      : cls("plate grow shade-0", stateClass("normal"), lit && "lit");
+  const block = cls("lc-blk", kind, aboutClass(useAbout(about)));
+  if (wrap)
+    return (
+      <WrappedName block={block} min={min} onFull={onFull}>
+        {children}
+      </WrappedName>
+    );
+  return (
+    <FittedName block={block} min={min}>
+      {children}
+    </FittedName>
+  );
+}
+
+function FittedName({
+  block,
+  min,
+  children,
+}: {
+  block: string;
+  min: number;
+  children: ReactNode;
+}) {
   const [ref, scale] = useFit<HTMLSpanElement>(min);
   return (
-    <span ref={ref} className={cls("lc-blk head grow", aboutClass(useAbout(about)))} style={fitStyle(scale)}>
+    <span ref={ref} className={block} style={fitStyle(scale)}>
+      {children}
+    </span>
+  );
+}
+
+/** The smallest the two lines of a wrapped name are drawn, as a share of
+ *  their own size. */
+const WRAP_MIN = 0.7;
+
+/** A name that is drawn smaller until it fits and then, still too wide, on
+ *  two lines, and is never cut off or shortened. The size is settled before
+ *  the block is first painted. */
+function WrappedName({
+  block,
+  min,
+  onFull,
+  children,
+}: {
+  block: string;
+  min: number;
+  onFull?: () => void;
+  children: ReactNode;
+}) {
+  const [scale, setScale] = useState(1);
+  const [wrapped, setWrapped] = useState(false);
+  const [wrapScale, setWrapScale] = useState(1);
+  const [tight, setTight] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  // After each drawing: still too wide, so smaller. The block's padding does
+  // not shrink with the words, hence a step and another look
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (wrapped) {
+      // Two lines are not enough either, or one word is wider than the
+      // block: smaller again until they are
+      const line = parseFloat(getComputedStyle(el).lineHeight);
+      const over = el.scrollHeight - el.clientHeight;
+      const wide = el.scrollWidth - el.clientWidth;
+      if (wrapScale > WRAP_MIN && (over > line / 2 || wide > 1))
+        setWrapScale(wrapScale - 0.05);
+      // As small as it gets and its last line still runs out at the foot (a
+      // third line does): the lines close up
+      else if (!tight && over > 2) setTight(true);
+      // Closed up and still not whole: whoever gave it the room is told
+      else if (over > 2 || wide > 1) onFull?.();
+      return;
+    }
+    if (el.scrollWidth <= el.clientWidth) return;
+    if (scale <= min) {
+      setWrapped(true);
+      return;
+    }
+    setScale(
+      Math.max(
+        min,
+        Math.min(scale - 0.01, (scale * el.clientWidth) / el.scrollWidth),
+      ),
+    );
+  });
+  // Measured before the typeface arrived: measure again from the usual size
+  useEffect(() => {
+    if (!document.fonts || document.fonts.status === "loaded") return;
+    let live = true;
+    document.fonts.ready.then(() => {
+      if (!live) return;
+      setWrapped(false);
+      setWrapScale(1);
+      setTight(false);
+      setScale(1);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return (
+    <span
+      ref={ref}
+      className={cls(block, wrapped && "wrapped", tight && "tight")}
+      style={
+        scale < 1
+          ? ({
+              "--fit": scale.toFixed(3),
+              "--wrap-scale": wrapScale.toFixed(2),
+            } as CSSProperties)
+          : undefined
+      }
+    >
+      {children}
+    </span>
+  );
+}
+
+/** A pill: a figure on a scale, in the colour of its state, set in a line of
+ *  words, a boxed figure or a cell. A value block, so every theme colours it. */
+export function Pill({ state = "normal", children }: { state?: StateName; children: ReactNode }) {
+  return <span className={cls("lc-blk value shade-2 lc-pill", stateClass(state))}>{children}</span>;
+}
+
+/** A picture character beside a figure or in a line: a symbol or an emoji,
+ *  drawn as it is and not in capitals. */
+export function Glyph({ children }: { children: ReactNode }) {
+  return <span className="lc-glyph">{children}</span>;
+}
+
+/** The number of one of several strips that are told apart by number: a
+ *  picture among pictures, a place its mark on a map carries too. A plate, one
+ *  block's height wide; `lit` while its thing is the one pointed at. */
+export function StripNumber({
+  about,
+  lit,
+  children,
+}: {
+  about?: Subject;
+  lit?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <span
+      className={cls(
+        "lc-blk plate num shade-0",
+        stateClass("normal"),
+        lit && "lit",
+        aboutClass(useAbout(about)),
+      )}
+    >
       {children}
     </span>
   );
@@ -569,13 +889,44 @@ export function StripName({ about, min = 0.72, children }: { about?: Subject; mi
  *  picture, what kind of place it is. It describes and cannot be pressed: a
  *  label at rest, so a theme that draws those down gives the strip a second
  *  tone. */
-export function StripLabel({ about, shade = 0, children }: { about?: Subject; shade?: number; children: ReactNode }) {
-  return <span className={cls("lc-blk label", shadeClass(shade), "t-normal", aboutClass(useAbout(about)))}>{children}</span>;
+export function StripLabel({
+  about,
+  shade = 0,
+  children,
+}: {
+  about?: Subject;
+  shade?: number;
+  children: ReactNode;
+}) {
+  return (
+    <span
+      className={cls(
+        "lc-blk label",
+        shadeClass(shade),
+        "t-normal",
+        aboutClass(useAbout(about)),
+      )}
+    >
+      {children}
+    </span>
+  );
 }
 
 /** A plain reading on a strip: opening hours, a distance. */
-export function StripValue({ state = "normal", shade = 2, children }: { state?: StateName; shade?: number; children: ReactNode }) {
-  return <span className={cls("lc-blk value", shadeClass(shade), stateClass(state))}>{children}</span>;
+export function StripValue({
+  state = "normal",
+  shade = 2,
+  children,
+}: {
+  state?: StateName;
+  shade?: number;
+  children: ReactNode;
+}) {
+  return (
+    <span className={cls("lc-blk value", shadeClass(shade), stateClass(state))}>
+      {children}
+    </span>
+  );
 }
 
 const within = (pct: number) => Math.max(0, Math.min(100, pct));
@@ -600,15 +951,31 @@ export function BarGauge({
   mark?: number | { at: number; state: MarkState };
 }) {
   const level = within(pct);
-  const from = typeof mark === "number" ? { at: mark, state: "warning" as MarkState } : mark;
+  const from =
+    typeof mark === "number"
+      ? { at: mark, state: "warning" as MarkState }
+      : mark;
   return (
     <div className="lc-b lc-hbar" style={{ gridRow: row }}>
       <span className="lc-hbar-scale">
         <span className="lc-hbar-track">
-          {level > 0 && <span className={cls("lc-level", stateClass(state))} style={{ width: `${level}%` }} />}
-          {from && <i className={cls("lc-mark", stateClass(from.state))} style={{ left: `${from.at}%` }} />}
+          {level > 0 && (
+            <span
+              className={cls("lc-level", stateClass(state))}
+              style={{ width: `${level}%` }}
+            />
+          )}
+          {from && (
+            <i
+              className={cls("lc-mark", stateClass(from.state))}
+              style={{ left: `${from.at}%` }}
+            />
+          )}
         </span>
-        <span className="lc-hbar-ticks" style={{ "--ticks": ticks } as CSSProperties} />
+        <span
+          className="lc-hbar-ticks"
+          style={{ "--ticks": ticks } as CSSProperties}
+        />
       </span>
       <span className="lc-hbar-end">{end}</span>
     </div>
@@ -617,7 +984,15 @@ export function BarGauge({
 
 /** One set of numbers for a cluster of bars that share a scale, under the
  *  last of them. */
-export function BarLabels({ row, marks, unit }: { row: number; marks: (string | number)[]; unit?: string }) {
+export function BarLabels({
+  row,
+  marks,
+  unit,
+}: {
+  row: number;
+  marks: (string | number)[];
+  unit?: string;
+}) {
   return (
     <div className="lc-b lc-hbar-labels" style={{ gridRow: row }}>
       <span>
@@ -657,12 +1032,21 @@ export function GaugeBand({
 }) {
   const shown = clusters.filter((cluster) => cluster.gauges.length > 0);
   const total = shown.reduce((sum, cluster) => sum + cluster.gauges.length, 0);
-  const withFoot = shown.some((cluster) => cluster.gauges.some((gauge) => gauge.foot));
+  const withFoot = shown.some((cluster) =>
+    cluster.gauges.some((gauge) => gauge.foot),
+  );
   let column = 1;
   return (
     <div
-      className={cls("lc-b lc-band", aboutClass(about), withFoot && "with-foot")}
-      style={{ gridRow: row, gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
+      className={cls(
+        "lc-b lc-band",
+        aboutClass(about),
+        withFoot && "with-foot",
+      )}
+      style={{
+        gridRow: row,
+        gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`,
+      }}
     >
       {shown.map((cluster) => {
         const first = column;
@@ -671,11 +1055,21 @@ export function GaugeBand({
           <span
             key={cluster.name}
             className={cls("lc-blk head", aboutClass(about))}
-            style={{ gridRow: 1, gridColumn: `${first} / span ${cluster.gauges.length}` }}
+            style={{
+              gridRow: 1,
+              gridColumn: `${first} / span ${cluster.gauges.length}`,
+            }}
           >
             {cluster.name}
           </span>,
-          ...cluster.gauges.map((gauge, i) => <ScaleGauge key={`${cluster.name}-${i}`} column={first + i} gauge={gauge} about={about} />),
+          ...cluster.gauges.map((gauge, i) => (
+            <ScaleGauge
+              key={`${cluster.name}-${i}`}
+              column={first + i}
+              gauge={gauge}
+              about={about}
+            />
+          )),
         ];
       })}
     </div>
@@ -693,15 +1087,29 @@ function GaugeValue({ children }: { children: string }) {
   );
 }
 
-function ScaleGauge({ column, gauge, about }: { column: number; gauge: GaugeSpec; about: Subject }) {
+function ScaleGauge({
+  column,
+  gauge,
+  about,
+}: {
+  column: number;
+  gauge: GaugeSpec;
+  about: Subject;
+}) {
   const level = within(gauge.pct);
   const state = stateClass(gauge.state ?? "normal");
   return (
     <>
-      <span className={cls("lc-blk gauge-head", state, aboutClass(about))} style={{ gridRow: 2, gridColumn: column }}>
+      <span
+        className={cls("lc-blk gauge-head", state, aboutClass(about))}
+        style={{ gridRow: 2, gridColumn: column }}
+      >
         {gauge.name}
       </span>
-      <span className={cls("lc-gauge-readout", state)} style={{ gridRow: 3, gridColumn: column }}>
+      <span
+        className={cls("lc-gauge-readout", state)}
+        style={{ gridRow: 3, gridColumn: column }}
+      >
         <i className={state} />
         <GaugeValue key={gauge.value}>{gauge.value}</GaugeValue>
       </span>
@@ -712,18 +1120,34 @@ function ScaleGauge({ column, gauge, about }: { column: number; gauge: GaugeSpec
           ))}
         </span>
         <span className="lc-scale-rule" />
-        <span className="lc-scale-track">{level > 0 && <span className={cls("lc-level", state)} style={{ height: `${level}%` }} />}</span>
+        <span className="lc-scale-track">
+          {level > 0 && (
+            <span
+              className={cls("lc-level", state)}
+              style={{ height: `${level}%` }}
+            />
+          )}
+        </span>
         <span className="lc-scale-range">
           {gauge.range && (
             <i
-              className={cls("lc-mark", stateClass(gauge.range.state ?? "crisis"))}
-              style={{ bottom: `${gauge.range.from}%`, height: `${gauge.range.to - gauge.range.from}%` }}
+              className={cls(
+                "lc-mark",
+                stateClass(gauge.range.state ?? "crisis"),
+              )}
+              style={{
+                bottom: `${gauge.range.from}%`,
+                height: `${gauge.range.to - gauge.range.from}%`,
+              }}
             />
           )}
         </span>
       </span>
       {gauge.foot && (
-        <span className="lc-gauge-foot" style={{ gridRow: 5, gridColumn: column }}>
+        <span
+          className="lc-gauge-foot"
+          style={{ gridRow: 5, gridColumn: column }}
+        >
           {gauge.foot}
         </span>
       )}

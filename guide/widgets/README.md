@@ -19,7 +19,7 @@ one of three levels:
 
 | Level | What it means | Widgets |
 |---|---|---|
-| **Procedural** | A program with the data in hand can fill it, and it comes out right every time. No model is needed. | 39 |
+| **Procedural** | A program with the data in hand can fill it, and it comes out right every time. No model is needed. | 43 |
 | **Inference recommended** | A program can fill it and it works, but it is clearly better when a model chooses, words or looks over what it shows. | 4 |
 | **Inference required** | It says nothing sensible without a judgement that no program has: a model's, or a person's in its place. | 2 |
 
@@ -83,10 +83,14 @@ This list is written by `npm run widgets:index` from the pages.
 | [Level plan](level-plan.md) | The levels of one building or vehicle, and the chosen one seen from above. | Use it when which room and which level matter. | Procedural |
 | [Notice](notice.md) | A message cut into whatever is behind it. | Use a notice for the one thing that matters more than what the frame shows now, for as long as it does. | Inference recommended |
 | [Numbered lines](numbered-lines.md) | A list read in order: a large numeral, a short slanted tick, then a line of words, one to a row. | Use numbered lines when order matters: steps to do in turn, the stops of a day in order, a ranking. | Procedural |
+| [Numbered marks](numbered-marks.md) | Places on a map, each marked by a ring with a number in it and its name beside it. | Use numbered marks beside a picture board or a list of the same places, in the same order, so that a number on the map is a number beside it. | Procedural |
+| [Picture board](picture-board.md) | Numbered picture cards on a lattice: one large, the others beside and under it. | Use a picture board for seven or thirteen pictures the data really has, each of a thing with a name. | Procedural |
 | [Picture panel](picture-panel.md) | One picture, as large as its place allows, with a thin outline round it and one line of words under it. | Use a picture panel only for a picture the data really has. | Procedural |
 | [Place map](place-map.md) | A flat map with places on it: a world, a country, or a stretch of ground or water with no land drawn at all. | Use a place map for *where things are and how each one is*. | Procedural |
 | [Progress run](progress-run.md) | One line a job: its name on a pill, a figure, a run of round lamps that fill from the left between two stop bars, and at the end what is left. | Use it for a thing that starts, moves one way and ends. | Procedural |
 | [Range net](range-net.md) | Things that reach. | Use a range net when *how far* matters: coverage, distance left on a charge, how near a storm will be. | Procedural |
+| [Reading panel](reading-panel.md) | One reading drawn large in a panel, with the lines that go with it and one or two small boxed figures beside it. | Use a reading panel for one thing's state now, where one reading matters most and a few lines explain it. | Procedural |
+| [Readout grid](readout-grid.md) | A grid of readings: a header for each column, a label on the frame's arm for each row, and one reading in each cell. | Use a readout grid for the same few readings of several things, or of several days, side by side. | Procedural |
 | [Record sheet](record-sheet.md) | One record on a sheet of its own, set out as the classic look sets out every record. | Use a record sheet when the whole pane is about one thing and what there is to say about it is a handful of named facts. | Inference recommended |
 | [Result list](result-list.md) | A large status word with a short list under it. | Use a result list when something was looked for and a handful of things came back, and the count or the verdict is the headline. | Procedural |
 | [Ring dial](ring-dial.md) | A reading on a ring: an arc of segments that fill clockwise as the value rises, the figure in the middle with its unit in the ring's opening, and short marks inside the ring for limits. | Use a ring dial for one reading that has a known least and most, where how near it is to a limit matters. | Procedural |

@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Numbered marks",
+  "description": "Places on a map, each a ring with its number in it and its name beside it; places too near to stand apart share one ring with a line out to each. The numbers are those of the things beside the map.",
+  "type": "object",
+  "required": [
+    "places"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "place": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      },
+      "description": "A position: [latitude, longitude], or [x, y] in the view's values where the view gives plain values."
+    }
+  },
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What the map shows. It is read out, not drawn: the frame's title says it."
+    },
+    "view": {
+      "description": "What the positions mean. Either the four edges in degrees, or plain values: x at the left and right edge, y at the top and bottom edge. Left out: the positions are latitude and longitude, and the map shows the places with room round them.",
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              },
+              "description": "The value at the left edge, then at the right."
+            },
+            "y": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              },
+              "description": "The value at the top edge, then at the bottom. For a height, the larger comes first."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "north",
+            "south",
+            "west",
+            "east"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "north": {
+              "type": "number",
+              "minimum": -85,
+              "maximum": 85
+            },
+            "south": {
+              "type": "number",
+              "minimum": -85,
+              "maximum": 85
+            },
+            "west": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "east": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            }
+          }
+        }
+      ]
+    },
+    "ground": {
+      "type": "object",
+      "required": [
+        "src"
+      ],
+      "additionalProperties": false,
+      "description": "A picture of the ground to lie over. The plot takes its shape.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The picture's address."
+        },
+        "dim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9,
+          "description": "How far it is darkened. Default 0.45."
+        }
+      }
+    },
+    "places": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 20,
+      "description": "The places, in the order of their numbers: the first is 1 and has a second ring. The same order as the cards or lines beside the map.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "The place's name, up to four words."
+          },
+          "line": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "Under the name, smaller: how far, a time, a reading."
+          },
+          "at": {
+            "$ref": "#/$defs/place"
+          },
+          "about": {
+            "enum": [
+              "generate",
+              "load",
+              "mission",
+              "link",
+              "talk",
+              "tell",
+              "wait"
+            ],
+            "description": "What the place is about, where that is not what its frame is about: the colour of its ring and line."
+          },
+          "picture": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "The id of the picture on the same screen that shows this place (a picture board's card, a picture panel). A touch on the mark lights it."
+          }
+        }
+      }
+    },
+    "home": {
+      "$ref": "#/$defs/place",
+      "description": "Where the reader is: a dot."
+    },
+    "empty": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28,
+      "description": "What it says with no places."
+    }
+  }
+}

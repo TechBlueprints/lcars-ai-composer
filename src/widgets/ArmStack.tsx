@@ -67,7 +67,7 @@ function Figure({ block, row }: { block: ArmStackBlock; row: number }) {
 /** A block's name, never cut. One too wide for its arm is drawn smaller,
  *  then stands on two or more lines: soon in a tall block, which has the
  *  height for them, and from 0.55 of its size in a block of one row. */
-function Label({ text, tall }: { text: string; tall: boolean }) {
+export function ArmLabel({ text, tall = false }: { text: string; tall?: boolean }) {
   const ref = useWords<HTMLSpanElement>(text, { min: tall ? 0.75 : 0.55, high: "parent" });
   return (
     <span ref={ref} className="lw-arm-label">
@@ -94,7 +94,7 @@ export function ArmStack({ rows, from = 0, to, data }: { rows: FrameRows; from?:
         return (
           <Fragment key={block.id}>
             <ArmBlock row={rows.span(first, first + span - 1)} kind="label" state={block.state} shade={i} tall={span > 1} about={block.about}>
-              <Label text={more ? `+${left + 1}` : block.label} tall={span > 1} />
+              <ArmLabel text={more ? `+${left + 1}` : block.label} tall={span > 1} />
             </ArmBlock>
             {block.figure && !more && <Figure block={block} row={rows.at(first)} />}
           </Fragment>
