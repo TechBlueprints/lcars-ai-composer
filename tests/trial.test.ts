@@ -257,7 +257,8 @@ describe("the trial, run against a stand-in model", () => {
     expect(summary[0]).toMatch(/^94 answers, right \d+ \(\d+ %\); form 94, data 94, clean 94, true 94, point \d+/);
     expect(summary.some((line) => line.includes("model: a thing in trouble is not marked"))).toBe(true);
     expect(summary.some((line) => line.startsWith("marks: false 0 on 0 screens"))).toBe(true);
-  });
+    // 94 screens are made and scored: more than the usual five seconds on a slow machine
+  }, 30_000);
   test("with a second look the model is shown its screen in words", async () => {
     const kinds: string[] = [];
     let shown = "";
