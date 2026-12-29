@@ -454,6 +454,9 @@ export function GlobePlot({ row, data }: { row: string; data: GlobePlotData }) {
     }),
   ];
   const taken: Taken[] = cards.length ? [{ x: cardX - 1 * vh, y: 0, w: w - cardX + 1 * vh, h }] : [];
+  // A name keeps out of the cards' column; one in trouble may stand in it,
+  // between the cards, but never on a card: its words are the widget's own
+  const plates: Taken[] = leads.map(({ top, high }) => ({ x: cardX - 0.6 * vh, y: top - 0.4 * vh, w: wide + 0.6 * vh, h: high + 0.8 * vh }));
   const soft: Place[] = [
     ...ways.flatMap(({ past, ahead }) => [...past.seen, ...(ahead?.seen ?? [])].flat()),
     ...leads.flatMap(({ end, level }): Place[] => (end ? [...Array.from({ length: 24 }, (_, i): Place => [end[0] + (i % 2 ? 0.7 : -0.7) * vh, end[1] + ((level - end[1]) * i) / 24]), ...Array.from({ length: 16 }, (_, i): Place => [end[0] + ((cardX - end[0]) * i) / 16, level])] : [])),
@@ -515,7 +518,7 @@ export function GlobePlot({ row, data }: { row: string; data: GlobePlotData }) {
             </span>
           ) : null,
         )}
-        <MapNames names={names} taken={taken} lines={soft} w={w} h={h} />
+        <MapNames names={names} taken={taken} words={plates} lines={soft} w={w} h={h} />
         {leads.map(({ card, name, state, hidden, rows, top }) => (
           <Card key={card.of} card={card} name={name} state={state} hidden={hidden} rows={rows} style={{ left: cardX, top, width: wide }} />
         ))}

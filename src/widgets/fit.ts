@@ -112,11 +112,16 @@ export function useFit<T extends HTMLElement>(text: string, min = 0.6, lines = f
 /** The least a hard-pressed text is drawn: it stays whole, and is too small
  *  to read; whoever gave it the room is told so (the "small" of src/composer/check.ts). */
 const LAST = 0.1;
+/** The least size words can be read at, in hundredths of the screen's
+ *  height (LEAST_TEXT in src/composer/dense.ts), and a little over: a size
+ *  is found to a hundredth of the full one. */
+export const READ = 1.2 * 1.04;
 
 /** How words are fitted (fitWords). */
 export interface Fitting {
   /** One line is drawn no smaller than this share of its size while there is
-   *  another way. 1: lines first. */
+   *  another way. 1: lines first. Whatever the share, one line is drawn no
+   *  smaller than can be read (READ) while lines would let it be larger. */
   min?: number;
   /** The height the words may fill, in the element's pixels, its own padding
    *  counted in. Default the element's own; "parent" is what is inside its
@@ -223,7 +228,11 @@ export function fitWords(boxes: HTMLElement[], { min = 0.6, high, lines = true, 
     draw(one, false);
     if (one === LAST) break;
   }
-  if (one >= min || !lines) return;
+  // A share of its size says nothing of what can be read: words of 1.8
+  // at half their size are under it. One line that small gives way to lines too
+  const full = px(getComputedStyle(all[0].words).fontSize) / one;
+  const read = full > 0 ? Math.min(1, (READ * window.innerHeight) / 100 / full) : 0;
+  if (one >= Math.max(min, read) || !lines) return;
 
   // ---- lines: the largest size at which none is higher or wider than its box ----
   const holds = (share: number) => {

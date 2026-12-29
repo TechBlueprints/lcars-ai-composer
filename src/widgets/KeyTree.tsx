@@ -12,7 +12,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { stateClass } from "../chrome";
 import type { Subject, State } from "../colourRules";
-import { useWords } from "./fit";
+import { linesWide, useFace } from "./face";
+import { READ, useWords } from "./fit";
 import { useRoom } from "./room";
 import "./KeyTree.css";
 
@@ -42,6 +43,27 @@ export interface KeyTreeData {
 
 const DEEP = 3; // tiers under a root
 const NARROW = 6.2; // the least a block is wide, in vh
+const WORDS = 2.1; // a block's words at their full size, in vh (KeyTree.css)
+const LEAST = READ; // the least size they can be read at, in vh
+/** What a block keeps free round its words, in vh: over and under them (an
+ *  outline's is thicker), and beside them. */
+const [FREE, FREE_OPEN, BESIDE] = [0.3, 1.1, 1.3];
+/** Whether a block is drawn as an outline: it can be switched, and is off. */
+const isOpen = (node: TreeNode) => node.on === false && node.state !== "idle";
+
+/** The least width at which a block's words can be read, in vh: its name
+ *  and its value on as many lines as its height holds at the least size,
+ *  the value on lines of its own. 0 where its height holds too few: no
+ *  width would help it. `wide` is a text's width in its own size. */
+function leastWide(node: TreeNode, high: number, wide: (text: string) => number): number {
+  // fit.css: lines stand 1.05 of their size apart; KeyTree.css: a tenth of it under them
+  const lines = Math.floor((high - (isOpen(node) ? FREE_OPEN : FREE) - 0.1 * LEAST) / (1.05 * LEAST));
+  const value = node.value ? 1 : 0;
+  if (lines < 1 + value) return 0;
+  let need = Infinity;
+  for (let name = 1; name <= lines - value; name++) need = Math.min(need, Math.max(linesWide(node.label, name, wide), value ? linesWide(node.value!, lines - name, wide) : 0));
+  return need * LEAST + BESIDE + (isOpen(node) ? 0.6 : 0);
+}
 
 interface Placed {
   node: TreeNode;
@@ -90,7 +112,8 @@ function prune(nodes: TreeNode[], room: number, d: number): { nodes: TreeNode[];
 
 function Block({ placed, press }: { placed: Placed; press?: () => void }) {
   const { node, live } = placed;
-  const ref = useWords<HTMLSpanElement>(`${node.label}|${node.value ?? ""}`, { min: 0.5, stacked: true, high: (el) => el.parentElement!.clientHeight - ((el.parentElement!.matches(".open") ? 1.1 : 0.3) * window.innerHeight) / 100 });
+  // On one line down to the least size that can be read, then on more lines
+  const ref = useWords<HTMLSpanElement>(`${node.label}|${node.value ?? ""}`, { min: LEAST / WORDS, stacked: true, high: (el) => el.parentElement!.clientHeight - ((el.parentElement!.matches(".open") ? FREE_OPEN : FREE) * window.innerHeight) / 100 });
   const can = node.on !== undefined && node.state !== "idle";
   // One that can be switched is a touch block, filled while on; one that is cut off from its source is off
   const trouble = node.state !== undefined && !["normal", "active", "idle"].includes(node.state);
@@ -124,21 +147,16 @@ function Block({ placed, press }: { placed: Placed; press?: () => void }) {
 /** A key tree in a frame's body, over the rows `row` spans. */
 export function KeyTree({ row, data, onSwitch }: { row: number | string; data: KeyTreeData; onSwitch?: (id: string, on: boolean) => void }) {
   const [box, { w, h, vh }] = useRoom<HTMLDivElement>();
+  const face = useFace(box);
   const roots = data.roots.slice(0, 4);
-  const blocks: Placed[] = [];
-  const lines: Line[] = [];
-  const gates: Gate[] = [];
+  let blocks: Placed[] = [];
+  let lines: Line[] = [];
+  let gates: Gate[] = [];
 
   if (w > 0 && h > 0 && roots.length > 0) {
     const gap = vh;
-    const ends = Math.max(roots.length, Math.floor((w + gap) / (NARROW * vh + gap)));
     // Each root has the ends it needs, and no more than its share when there are too many
     const wants = roots.map((r) => Math.max(prune(r.above ?? [], 99, 0).ends, prune(r.feeds ?? [], 99, 0).ends));
-    let shares = [...wants];
-    while (shares.reduce((a, b) => a + b, 0) > ends) shares[shares.indexOf(Math.max(...shares))] -= 1;
-    const total = shares.reduce((a, b) => a + b, 0);
-    const slot = Math.min((w + gap) / total, 26 * vh);
-    const left = (w + gap - slot * total) / 2;
 
     // Tiers: a root is half as high again as the rest; the lines between take what is left, within reason
     const up = Math.max(...roots.map((r) => depthOf(r.above)));
@@ -151,54 +169,88 @@ export function KeyTree({ row, data, onSwitch }: { row: number | string; data: K
     const top = (h - high) / 2;
     const mid = top + up * (tall + join);
 
-    const branch = (nodes: TreeNode[], from: number, slots: number, parent: Placed, d: number, dir: 1 | -1) => {
-      const cut = prune(nodes, slots, d);
-      const each = (slots / cut.ends) * slot;
-      const wide = Math.min(each, 26 * vh);
-      let at = from + (slots * slot - wide * cut.ends) / 2;
-      const y = dir === 1 ? parent.y + parent.h + join : parent.y - join - tall;
-      const near = dir === 1 ? parent.y + parent.h + 0.5 * vh : parent.y - 0.5 * vh;
-      const bus = near + dir * join * 0.26;
-      const far = dir === 1 ? y - 0.5 * vh : y + tall + 0.5 * vh;
-      const placed = cut.nodes.map((node) => {
-        const n = Math.max(1, node.feeds?.length ? prune(node.feeds, 99, d + 1).ends : 1);
-        const p: Placed = { node, x: at + (n * wide - gap) / 2, y, w: n * wide - gap, h: tall, live: parent.live && node.on !== false && node.state !== "idle", more: node.id.startsWith("more-") };
-        at += n * wide;
-        if (node.feeds?.length) branch(node.feeds, p.x - p.w / 2, n * (wide / slot), p, d + 1, dir);
-        return p;
-      });
-      // The bus under a parent, bright as far as the farthest live branch on each side
-      const reach = (some: Placed[], live: boolean, state?: State) => {
-        if (!some.length) return;
-        const xs = [parent.x, ...some.map((p) => p.x)];
-        lines.push({ d: `M${parent.x} ${near} V${bus} M${Math.min(...xs)} ${bus} H${Math.max(...xs)}`, live, state });
+    /** The tree with room for `ends` ends side by side. */
+    const lay = (ends: number) => {
+      const blocks: Placed[] = [];
+      const lines: Line[] = [];
+      const gates: Gate[] = [];
+      let shares = [...wants];
+      while (shares.reduce((a, b) => a + b, 0) > ends) shares[shares.indexOf(Math.max(...shares))] -= 1;
+      const total = shares.reduce((a, b) => a + b, 0);
+      const slot = Math.min((w + gap) / total, 26 * vh);
+      const left = (w + gap - slot * total) / 2;
+
+      const branch = (nodes: TreeNode[], from: number, slots: number, parent: Placed, d: number, dir: 1 | -1) => {
+        const cut = prune(nodes, slots, d);
+        const each = (slots / cut.ends) * slot;
+        const wide = Math.min(each, 26 * vh);
+        let at = from + (slots * slot - wide * cut.ends) / 2;
+        const y = dir === 1 ? parent.y + parent.h + join : parent.y - join - tall;
+        const near = dir === 1 ? parent.y + parent.h + 0.5 * vh : parent.y - 0.5 * vh;
+        const bus = near + dir * join * 0.26;
+        const far = dir === 1 ? y - 0.5 * vh : y + tall + 0.5 * vh;
+        const placed = cut.nodes.map((node) => {
+          const n = Math.max(1, node.feeds?.length ? prune(node.feeds, 99, d + 1).ends : 1);
+          const p: Placed = { node, x: at + (n * wide - gap) / 2, y, w: n * wide - gap, h: tall, live: parent.live && node.on !== false && node.state !== "idle", more: node.id.startsWith("more-") };
+          at += n * wide;
+          if (node.feeds?.length) branch(node.feeds, p.x - p.w / 2, n * (wide / slot), p, d + 1, dir);
+          return p;
+        });
+        // The bus under a parent, bright as far as the farthest live branch on each side
+        const reach = (some: Placed[], live: boolean, state?: State) => {
+          if (!some.length) return;
+          const xs = [parent.x, ...some.map((p) => p.x)];
+          lines.push({ d: `M${parent.x} ${near} V${bus} M${Math.min(...xs)} ${bus} H${Math.max(...xs)}`, live, state });
+        };
+        reach(placed, false);
+        reach(placed.filter((p) => p.live), true);
+        placed.forEach((p) => {
+          blocks.push(p);
+          const [a, b] = [bus, far];
+          const worry = p.node.state && !["normal", "active", "idle"].includes(p.node.state) ? p.node.state : undefined;
+          if (p.node.on === undefined) lines.push({ d: `M${p.x} ${a} V${b}`, live: p.live, state: worry });
+          else {
+            // The gate stands in the drop, joined above and below
+            const g = Math.min(Math.abs(b - a) * 0.62, 3.4 * vh);
+            const c = (a + b) / 2;
+            lines.push({ d: `M${p.x} ${a} V${c - (dir * g) / 2}`, live: parent.live, state: worry }, { d: `M${p.x} ${c + (dir * g) / 2} V${b}`, live: p.live, state: worry });
+            gates.push({ x: p.x, y: c, w: Math.min(g * 1.2, p.w), h: g, on: p.node.on, live: parent.live, up: dir === -1, state: worry });
+          }
+        });
       };
-      reach(placed, false);
-      reach(placed.filter((p) => p.live), true);
-      placed.forEach((p) => {
+
+      let at = left;
+      roots.forEach((root, i) => {
+        const wide = shares[i] * slot;
+        const p: Placed = { node: root, x: at + (wide - gap) / 2, y: mid, w: Math.min(wide - gap, 34 * vh), h: tall * 1.5, live: root.on !== false && root.state !== "idle" };
         blocks.push(p);
-        const [a, b] = [bus, far];
-        const worry = p.node.state && !["normal", "active", "idle"].includes(p.node.state) ? p.node.state : undefined;
-        if (p.node.on === undefined) lines.push({ d: `M${p.x} ${a} V${b}`, live: p.live, state: worry });
-        else {
-          // The gate stands in the drop, joined above and below
-          const g = Math.min(Math.abs(b - a) * 0.62, 3.4 * vh);
-          const c = (a + b) / 2;
-          lines.push({ d: `M${p.x} ${a} V${c - (dir * g) / 2}`, live: parent.live, state: worry }, { d: `M${p.x} ${c + (dir * g) / 2} V${b}`, live: p.live, state: worry });
-          gates.push({ x: p.x, y: c, w: Math.min(g * 1.2, p.w), h: g, on: p.node.on, live: parent.live, up: dir === -1, state: worry });
-        }
+        if (root.above?.length) branch(root.above, at, shares[i], p, 0, -1);
+        if (root.feeds?.length) branch(root.feeds, at, shares[i], p, 0, 1);
+        at += wide;
       });
+      return { blocks, lines, gates };
     };
 
-    let at = left;
-    roots.forEach((root, i) => {
-      const wide = shares[i] * slot;
-      const p: Placed = { node: root, x: at + (wide - gap) / 2, y: mid, w: Math.min(wide - gap, 34 * vh), h: tall * 1.5, live: root.on !== false && root.state !== "idle" };
-      blocks.push(p);
-      if (root.above?.length) branch(root.above, at, shares[i], p, 0, -1);
-      if (root.feeds?.length) branch(root.feeds, at, shares[i], p, 0, 1);
-      at += wide;
-    });
+    // As many ends as blocks of the least width allow. Where a name could
+    // not be read in a block that narrow, fewer: as many as leave every
+    // block the width its words need at the least size that can be read,
+    // and the ends left out are counted ("+4"). Where no number of ends
+    // does that (the room is too low for the lines, or narrower than one
+    // name), all that fit stay, and their words are as small as they must be
+    const most = Math.max(roots.length, Math.floor((w + gap) / (NARROW * vh + gap)));
+    const widths = new Map<string, number>();
+    const wide = (text: string) => widths.get(text) ?? (widths.set(text, face(text, 0.04)), widths.get(text)!);
+    const needs = new Map<TreeNode, number>();
+    // No block is wider than 26, or a root than 34: a name that needs more is drawn smaller at any number of ends
+    const read = (p: Placed) => p.more || p.w + 0.5 >= Math.min(needs.get(p.node) ?? (needs.set(p.node, leastWide(p.node, p.h / vh, wide)), needs.get(p.node)!), 25) * vh;
+    let laid = lay(most);
+    for (let ends = most; ends >= roots.length; ends--) {
+      const now = ends === most ? laid : lay(ends);
+      if (!now.blocks.every(read)) continue;
+      laid = now;
+      break;
+    }
+    ({ blocks, lines, gates } = laid);
   }
   // Bright lines lie over dim ones, and what is in trouble over both
   const order = (l: Line) => (l.state ? 2 : l.live ? 1 : 0);

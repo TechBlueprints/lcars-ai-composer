@@ -40,7 +40,7 @@ describe("the room a widget needs", () => {
       Array.isArray(v) ? v.flatMap(paths) : v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => (["count", "chars", "num", "most", "if"].includes(k) && typeof x === "string" ? x.split("|") : (k === "field" || k === "ends") && typeof x === "string" ? [x] : paths(x))) : [];
     for (const [widget, spec] of Object.entries(ROOM)) {
       const fields = Object.keys((schemas[widget] as { properties?: object }).properties ?? {});
-      for (const path of paths(spec)) if (!fields.includes(path.split(/[.:]/)[0])) wrong.push(`${widget}: ${path}`);
+      for (const path of paths(spec)) if (!fields.includes(path.split(/[.:=]/)[0])) wrong.push(`${widget}: ${path}`);
     }
     expect(wrong).toEqual([]);
   });
@@ -68,6 +68,26 @@ describe("the room a widget needs", () => {
     // More ends than one frame holds: it asks for the frame and leaves the rest out
     const most = { roots: Array.from({ length: 4 }, (_, r) => ({ id: `r${r}`, label: "Distribution", feeds: Array.from({ length: 8 }, (_, i) => ({ id: `r${r}k${i}`, label: "Greenhouse pumps" })) })) };
     expect(widthNeeded("key-tree", most, 4, 4.6).want).toBe(MOST_WIDE);
+  });
+
+  test("a tree's levels over a root count like those under it", () => {
+    const flat = { roots: [{ id: "a", label: "Bus", above: [{ id: "b", label: "Solar" }] }] };
+    const deep = { roots: [{ id: "a", label: "Bus", above: [{ id: "b", label: "Solar", feeds: [{ id: "c", label: "East", feeds: [{ id: "d", label: "Panel" }] }] }] }] };
+    const high = (data: unknown) => roomNeeded("key-tree", data, 4.6, 400).least;
+    expect(high(deep)).toBeGreaterThan(high(flat));
+  });
+
+  test("a term counts a word of the data, and only what is past its `over`", () => {
+    // Wings need a row more than a pad, and the width their page says
+    const board = (layout: string) => ({ layout, value: "" });
+    expect(roomNeeded("key-board", board("arch"), 4.6, 400).least).toBe(roomNeeded("key-board", board("pad"), 4.6, 400).least + 1);
+    expect(widthNeeded("key-board", board("arch"), 6, 4.6).least).toBe(84);
+    expect(widthNeeded("key-board", board("pad"), 6, 4.6).least).toBe(60);
+    // A figure of four characters fits the ring as it is; each one more needs a larger ring
+    const ring = (value: string) => ({ values: [1, 2, 3, 4, 5, 6, 7, 8], centre: { value } });
+    const high = (data: unknown) => roomNeeded("ring-plot", data, 4.6, 400).least;
+    expect(high(ring("12.4"))).toBe(high(ring("12")));
+    expect(high(ring("12.45 kW"))).toBeGreaterThan(high(ring("12.4")));
   });
 
   test("a fan needs more height for more keys, for a third ring and for keys at its foot", () => {

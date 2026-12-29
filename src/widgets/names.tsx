@@ -378,7 +378,7 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
               return true;
             }
             const grown = l.grown!;
-            if (Math.max(-grown.x, grown.x + grown.w - w, -grown.y, grown.y + grown.h - h) > 0.5 || cut(grown) || costOf(grown, put, 1) > 0 || labels.some((o) => o !== l && meet(o, grown))) continue;
+            if (Math.max(-grown.x, grown.x + grown.w - w, -grown.y, grown.y + grown.h - h) > 0.5 || cut(grown) || costOf(grown, [...put, ...words], 1) > 0 || labels.some((o) => o !== l && meet(o, grown))) continue;
             put.push(grown);
             said.set(l, 1);
             return true;
@@ -390,7 +390,8 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
           const [spot, box] = [at.get(p)!, mine.get(p)!];
           const shift = spot.side === "to-left" ? extra[p] : spot.side === "to-right" ? 0 : extra[p] / 2;
           const grown = { x: Math.max(0, Math.min(w - spot.w - extra[p], spot.x - shift)), y: box.y, w: spot.w + extra[p], h: box.h };
-          if (grown.w > w || costOf(grown, [...put.filter((o) => o !== box), ...labels.filter((l) => l.fixed || l.grave > 0)], 1) > 0) continue;
+          // No more than the name itself may it lie on what the widget wrote there (`words`)
+          if (grown.w > w || costOf(grown, [...put.filter((o) => o !== box), ...words, ...labels.filter((l) => l.fixed || l.grave > 0)], 1) > 0) continue;
           spot.x = grown.x;
           spot.w = grown.w;
           Object.assign(box, { x: grown.x - 3, w: grown.w + 6 });

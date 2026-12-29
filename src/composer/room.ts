@@ -17,7 +17,10 @@ interface Term {
   most?: string;
   /** A tree's ends: "roots:feeds|above". */
   ends?: string;
+  /** 1 where the path finds anything; "layout=arch": where it finds that word. */
   if?: string;
+  /** With count or chars: only what is past this many counts. */
+  over?: number;
   high?: boolean;
   m?: boolean;
   /** A matrix's rows: its cells over its columns and lines. */
@@ -82,12 +85,16 @@ function amount(size: Size | undefined, data: unknown, high: number, m = 0): num
   if (typeof size === "number") return size;
   return size.reduce((sum, t) => {
     let n = t.n;
-    if (t.count) n *= find(data, t.count).length;
-    if (t.chars) n *= longest(t.chars.split("|").flatMap((path) => find(data, path)));
+    const past = (some: number) => Math.max(0, some - (t.over ?? 0));
+    if (t.count) n *= past(find(data, t.count).length);
+    if (t.chars) n *= past(longest(t.chars.split("|").flatMap((path) => find(data, path))));
     if (t.num) n *= Number(find(data, t.num)[0]) || 0;
     if (t.ends) n *= ends(data, t.ends);
     if (t.most) n *= find(data, t.most).reduce<number>((m, v) => Math.max(m, Array.isArray(v) ? v.length : 0), 0);
-    if (t.if) n *= find(data, t.if).some((v) => v !== "" && v !== false) ? 1 : 0;
+    if (t.if) {
+      const [path, word] = t.if.split("=");
+      n *= find(data, path).some((v) => (word === undefined ? v !== "" && v !== false : String(v) === word)) ? 1 : 0;
+    }
     if (t.high) n *= high;
     if (t.m) n *= m;
     if (t.lines) {

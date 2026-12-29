@@ -13,11 +13,12 @@
   min-height: 0;
 }
 .lw-lamp-one {
-  flex: 0 1 calc(var(--m) * 1.15);
+  /* Square where its name allows; never narrower than its name needs to be read (LampKeys.tsx) */
+  flex: 0 1 max(calc(var(--m) * 1.15), var(--key, 0vh));
   display: grid;
   grid-template-rows: var(--m) minmax(0, 1fr);
   row-gap: var(--g);
-  min-width: 0;
+  min-width: var(--key, 0vh);
   padding: 0;
   border: 0;
   background: none;

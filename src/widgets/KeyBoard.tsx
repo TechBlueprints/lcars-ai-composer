@@ -15,7 +15,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { stateClass } from "../chrome";
 import type { State } from "../colourRules";
 import { useBlockColours } from "./blockColour";
-import { fitWords, useMeasured } from "./fit";
+import { READ, fitWords, useMeasured } from "./fit";
 import { onCircle, slice, useRoom } from "./room";
 import "./KeyBoard.css";
 
@@ -119,6 +119,22 @@ function Pad({ data, high, press }: { data: KeyBoardData; high: number; press?: 
   );
 }
 
+/** The least width of the window between an arch's wings, in vh, at which
+ *  what is keyed and its label can both be read: the label has half the
+ *  window, or 38 or 28 hundredths of it (Window), what is keyed the rest.
+ *  A letter is taken as half its height wide. */
+function windowNeeds(data: KeyBoardData): number {
+  const places = data.places ? Math.max(1, Math.min(12, Math.round(data.places))) : 0;
+  // A place is 0.8 of its size wide, and read at six tenths of 2.7; free
+  // text stands on two lines where one is too long
+  const keyed = places ? places * 0.8 * 1.62 : Math.min(24, Math.ceil((data.value ?? "").length / 2) + 3) * 0.5 * 1.62;
+  // A label stands on two lines too, and is no narrower than its longest word
+  const words = (data.label ?? "").trim().split(/\s+/).filter(Boolean);
+  const label = words.length ? Math.max(...words.map((word) => word.length), Math.ceil((data.label ?? "").length / 2) + 1) * 0.54 * READ : 0;
+  const inside = label ? Math.min(...[0.5, 0.38, 0.28].map((share) => Math.max(label / share, (keyed + 1.2) / (1 - share)))) : keyed;
+  return inside + 2.4 + 0.6;
+}
+
 const FROM = 0;
 const TO = 68;
 const DEEP = 0.15; // a row's depth, of the outer radius
@@ -131,8 +147,12 @@ function Arch({ data, press }: { data: KeyBoardData; press?: (key: BoardKey) => 
   const { w, h, vh } = room;
   const gap = 0.9 * vh;
   const line = 0.35 * vh;
-  // The wing is sin(68°) = 0.93 of its radius wide; from its top to its lowest corner it is 0.91 high
-  const R = Math.min(h / 0.91, (w - 2 * gap) / 2 / 0.93);
+  // The wing is sin(68°) = 0.93 of its radius wide; from its top to its lowest corner it is 0.91 high.
+  // The window stands between the wings, where they are 0.72 of their radius wide: in a
+  // room that is high and not wide the wings stay small enough to leave it the width its
+  // words need, down to the radius at which the words on the keys at the foot can be read
+  const need = Math.max(18, windowNeeds(data)) * vh;
+  const R = Math.min(h / 0.91, (w - 2 * gap) / 2 / 0.93, Math.max((w - need) / 2 / 0.72, 26 * vh));
   const foot = 1 - ROWS * DEEP;
   const wing = (side: "left" | "right"): ReactNode[] => {
     const left = side === "left";

@@ -49,8 +49,8 @@ sheets by one designer.
 | Data | What is drawn |
 |---|---|
 | More keys than fit | As many as fit less one, then a dim cell that counts the rest (`+7`). |
-| A long name | Drawn smaller to fit its key, never cut; the schema stops at five characters. |
-| A long `title` or `note` | Smaller, then on two lines. The bar keeps 9 hundredths of the height in width for each, so a narrow frame shows fewer keys. |
+| A long name | Its key is as wide as the name needs to be read (1.2 high), all keys alike, so five wide letters show fewer keys than two. Never cut; the schema stops at five characters. Before 2026-12-28 a key was as wide as the row is high whatever it said, and a name of five letters was drawn under the least size. |
+| A long `title` or `note` | Smaller, then on two lines. The bar keeps for each the width it needs to be read on two lines, 8 hundredths of the height at the least, so a narrow frame shows fewer keys. |
 | A key that cannot be used now (`idle`) | A dim key and a dim lamp; it takes no press. |
 | No keys | One dim cell that says so (`empty`, or NONE). |
 | No `title` or `note` | The bar's ends are plain. |
@@ -70,7 +70,7 @@ in hundredths of the screen's height: a key is 1.4 times as wide as a row
 is high, 5 at the least without a title. A title or a note takes 10 and
 1.85 for each letter. Eighteen keys with a title of twelve letters need
 124 in rows 3.6 high and 184 in rows 6.5 high, which no frame has: there
-the title is cut.
+it shows fewer keys and counts the rest, and the title stays whole.
 
 ## For the model
 

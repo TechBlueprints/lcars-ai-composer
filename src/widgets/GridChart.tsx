@@ -9,11 +9,11 @@
  * guide/widgets/grid-chart.md. Data: guide/widgets/grid-chart.schema.json.
  */
 
-import { useLayoutEffect, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import { stateClass } from "../chrome";
 import type { State } from "../colourRules";
+import { useFace } from "./face";
 import { GroundLayer, useBox, type Ground } from "./ground";
-import { useRemeasure } from "./remeasure";
 import { MapNames, grave, type MapName, type Taken } from "./names";
 import "./GridChart.css";
 
@@ -101,30 +101,6 @@ const tint = (state: State | undefined, shade = 0) => (state ? `stated ${stateCl
 
 /** The least size of any words on the chart, in hundredths of the screen's height. */
 const LEAST = 1.35;
-
-let canvas: HTMLCanvasElement | null = null;
-
-/** How wide a text is set in capitals, in its own font size, with its
- *  letters `gap` further apart: read from the typeface. */
-function useFace(ref: RefObject<HTMLElement | null>) {
-  const [font, setFont] = useState("");
-  const [, setAsked] = useState(0);
-  const read = () => {
-    if (!ref.current) return;
-    const style = getComputedStyle(ref.current);
-    setFont(`${style.fontWeight} 100px ${style.fontFamily}`);
-    setAsked((n) => n + 1);
-  };
-  useLayoutEffect(read, [ref]);
-  useRemeasure(read);
-  // Where there is no page to measure on, a letter is taken as half its height wide
-  const pen = typeof document === "undefined" ? null : (canvas ??= document.createElement("canvas")).getContext("2d");
-  return (text: string, gap: number) => {
-    if (!pen || !font) return text.length * 0.5;
-    pen.font = font;
-    return pen.measureText(text.toLocaleUpperCase()).width / 100 + text.length * gap;
-  };
-}
 
 const meets = (a: Taken, b: Taken) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 const clearOf = (box: Taken, others: Taken[]) => !others.some((o) => meets(box, o));

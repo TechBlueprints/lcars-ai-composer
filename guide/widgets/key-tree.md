@@ -48,7 +48,7 @@ that feed rows of smaller ones above and below. *Seen* on one sheet.
 
 | Data | What is drawn |
 |---|---|
-| More ends than fit | A dim end that counts the rest (`+4`), at each place where some are left out. |
+| More ends than fit | A dim end that counts the rest (`+4`), at each place where some are left out. An end fits where its block is wide enough for its name to be read (1.2 high) on the lines the block's height holds, so long names leave fewer ends than short ones in the same width. Before 2026-12-28 as many ends stayed as blocks 6.2 wide would hold, and a name of sixteen letters was drawn 0.6 high. |
 | Four roots | Side by side. More are left out. |
 | More than three levels under a root | The first three are drawn. |
 | A root alone | One block in the middle. |
@@ -65,13 +65,14 @@ No colour of its own.
 ## Room
 
 Measured by drawing it (`npm run room:sweep`), in hundredths of the
-screen's height. Each level needs 6.4 of height: what is over a root, the
-root, and each level under it; a root with a figure 2.5 more. Four levels
-stand in five rows. Each end, a thing with nothing under it, needs 7.2 of
+screen's height. Each level needs 6.4 of height: each level over a root
+(three at most), the root, and each level under it; a root with a figure
+2.5 more. Four levels stand in five rows. Each end, a thing with nothing under it, needs 7.2 of
 width, or 0.8 for each letter of the longest name where that is more:
 eighteen ends with names of eight letters fill 130. In less width it
-leaves ends out and says how many. A long name is drawn smaller instead,
-and four roots with eight under each, three deep, fit no screen.
+leaves ends out and says how many, until each name that stays can be
+read. Four roots with eight under each, three deep, fit no screen: there
+it draws what can be read and counts the rest.
 
 ## For the model
 

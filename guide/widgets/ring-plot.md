@@ -55,6 +55,7 @@ filled with anything that goes round.
 | Twelve names at one side | A column of twelve, in order. |
 | A small room | The reading's label in the middle goes first. The words round the rim are drawn smaller, so that no two touch. |
 | A long name, value or label | Smaller, then a name on two lines in its box, then as small as it must be. Never cut. |
+| Words on the scale at the left or right of the rim | The ring is drawn smaller until they are whole inside the widget. Before 2026-12-28 a word there could run over the edge. |
 | No values | The ring alone, and it says so. |
 
 ## Colour roles
@@ -69,7 +70,9 @@ No colour of its own.
 Measured by drawing it (`npm run room:sweep`), in hundredths of the
 screen's height. With a figure in the middle it needs 20 of height, with a
 scale 25, with names 28. It needs 26 of width with the figure and 33 with
-a scale. Names stand at both sides: with them it needs 26 and 3.3 for each
+a scale. A figure of more than four characters has to be read inside the
+ring, so each character past four adds 2.2 both ways, and about 0.9 more
+with a pointer. Names stand at both sides: with them it needs 26 and 3.3 for each
 letter of the longest, 52 for names of eight letters. In less the names
 take the circle's room and the figure in it is too small to read.
 

@@ -13,7 +13,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import { stateClass } from "../chrome";
 import type { Subject, State } from "../colourRules";
 import { useBlockPaint } from "./blockPaint";
-import { useWords } from "./fit";
+import { READ, useWords } from "./fit";
 import { onCircle, slice, useRoom } from "./room";
 import "./KeyFan.css";
 
@@ -209,6 +209,13 @@ export function KeyFan({ row, data, onPick, onFoot }: { row: number | string; da
       const [k0, k1, l1] = [HUB * R, (HUB + 0.17) * R, (HUB + 0.3) * R];
       const [x, y] = onCircle(cx, cy, (k0 + k1) / 2, mid);
       const wide = (((k0 + k1) / 2) * each * Math.PI) / 180 - gap;
+      // Its word stands level; one too long to be read across a key that
+      // narrow runs along the radius, as a piece's name does, and every
+      // one of them outward from the dial
+      const long = Math.max(2, k.label.length) * 0.5;
+      const level = Math.min(2 * vh, wide / long, (k1 - k0) * 0.6);
+      const turned = Math.min(2 * vh, ((k1 - k0) * 0.88) / long, wide * 0.85);
+      const along = level < READ * vh && turned > level;
       // The lamp: flat side to its key, the round side out
       const off = (deg: number, r: number) => onCircle(cx, cy, r, deg);
       const b = ((wide / 2 / (k1 + gap)) * 180) / Math.PI;
@@ -216,7 +223,7 @@ export function KeyFan({ row, data, onPick, onFoot }: { row: number | string; da
       drawn.push(
         <g key={`foot-${k.id}`} className={`lw-fan-slice ${onFoot ? "pick" : ""}`} aria-label={k.label} aria-pressed={k.on} {...act(onFoot && (() => onFoot(k.id, !k.on)))}>
           <path d={slice(cx, cy, k0, k1, mid - each / 2, mid + each / 2, gap)} fill={key.fill} />
-          <text x={x} y={y} fontSize={Math.min(2 * vh, wide / (Math.max(2, k.label.length) * 0.5), (k1 - k0) * 0.6)} fill={key.ink}>
+          <text x={x} y={y} fontSize={along ? turned : level} fill={key.ink} transform={along ? `rotate(${(mid - 90).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})` : undefined}>
             {k.label}
           </text>
           <path

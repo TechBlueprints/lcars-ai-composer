@@ -74,8 +74,10 @@ export function RingPlot({ row, data }: { row: number | string; data: RingPlotDa
   const longest = Math.max(0, ...marks.map((m) => m.label.length));
   const names = marks.length ? Math.min(w * 0.24, (longest * 0.95 + 2) * vh) : 0;
   const rim = scale.length ? 3 * vh : 0.4 * vh;
+  // A word of the scale at the side is as wide as it is long: half of it stands past its place
+  const side = scale.length ? Math.max(rim, (1.6 + (Math.max(...scale.map((word) => word.length)) * 0.54 * 1.9) / 2 + 0.3) * vh) : rim;
   const lead = marks.length ? 3.2 * vh : 0;
-  const R = Math.max(0, Math.min(h / 2 - rim - 0.3 * lead, w / 2 - rim - lead - names));
+  const R = Math.max(0, Math.min(h / 2 - rim - 0.3 * lead, w / 2 - Math.max(side, rim + lead + names)));
   const [cx, cy] = [w / 2, h / 2];
 
   // The space inside the inmost ring, and the pointer that stands at its edge

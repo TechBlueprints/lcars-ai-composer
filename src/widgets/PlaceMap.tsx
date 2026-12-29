@@ -201,7 +201,13 @@ function Title({ text }: { text: string }) {
 
 /** The names, each on its ruled lead. Every one is measured and put where
  *  it is clear, right of its place if it can be; the ones that matter go
- *  first. With no clear spot it loses its second line, then the name. */
+ *  first. With no clear spot it loses its second line, then the name.
+ *
+ *  A place or an area in trouble that has no spot for its name is combined
+ *  with the nearest name in trouble that has one, as on every other map
+ *  (names.tsx): that name says how many more it stands for ("+2"), and the
+ *  count in the corner then says only how many are unnamed. Its own mark
+ *  stays where it is, in its own colour. */
 function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: string; areas: Array<{ area: MapArea; cells: Place[] }>; w: number; h: number; vh: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const put = () => {
@@ -230,12 +236,35 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
     const layAll = (corner: Taken[]): number[] => {
       const lost: number[] = [];
       const said: Taken[] = [...head, ...corner];
+      // What a name said for others the last time is taken off before any is measured
+      for (const el of els) {
+        const says = el.querySelector<HTMLElement>(".lw-more");
+        if (says) says.textContent = "";
+      }
+      /** A name in trouble that has its place: where its thing is, the two
+       *  boxes it keeps others off, where its left end is at a width, and
+       *  how many more it stands for. */
+      interface Host {
+        x: number;
+        y: number;
+        el: HTMLElement;
+        own: Taken;
+        rule?: Taken;
+        left: (wide: number) => number;
+        top: number;
+        pad: number;
+        more: number;
+      }
+      const hosts: Host[] = [];
+      /** Those in trouble that found no spot: where, and how grave. */
+      const missed: Array<{ x: number; y: number; state: number }> = [];
       /** Never off the field or on a name; `cost` is how much of a mark it covers. */
       const over = (b: Taken) => ({ never: b.x < 0 || b.y < 0 || b.x + b.w > w || b.y + b.h > h || costOf(b, said, 1) > 0, cost: costOf(b, rings, 1) });
-      const off = (el: HTMLElement, state: number) => {
+      const off = (el: HTMLElement, state: number, x: number, y: number) => {
         el.dataset.off = "";
         el.style.transform = "none";
-        lost.push(state);
+        if (state) missed.push({ x, y, state });
+        else lost.push(0);
       };
       const lay = ({ m, el }: { m: Mark; el: HTMLElement }) => {
         delete el.dataset.off;
@@ -261,14 +290,18 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
             }
           if (!least.never && least.cost < 0.5) break;
         }
-        if (least.never || (least.cost >= 0.5 && !first)) return off(el, gravity(m));
+        if (least.never || (least.cost >= 0.5 && !first)) return off(el, gravity(m), m.x, m.y);
         if (least.short) el.dataset.short = "";
         el.classList.toggle("to-left", least.left);
         const wide = el.offsetWidth;
         el.style.setProperty("--lead", `${least.lead.toFixed(1)}px`);
         el.style.transform = `translate(${least.x.toFixed(1)}px, ${least.y.toFixed(1)}px)`;
-        said.push({ x: least.x - 0.4 * vh, y: least.y - 0.2 * vh, w: wide + 0.8 * vh, h: el.offsetHeight + 0.4 * vh });
-        said.push({ x: least.left ? least.x + wide : m.x + m.r, y: m.y - 0.4 * vh, w: least.lead, h: 0.8 * vh });
+        const own = { x: least.x - 0.4 * vh, y: least.y - 0.2 * vh, w: wide + 0.8 * vh, h: el.offsetHeight + 0.4 * vh };
+        const rule = { x: least.left ? least.x + wide : m.x + m.r, y: m.y - 0.4 * vh, w: least.lead, h: 0.8 * vh };
+        said.push(own, rule);
+        // To the left of its place it ends at its lead, and grows away from it
+        const end = least.x + wide;
+        if (gravity(m)) hosts.push({ x: m.x, y: m.y, el, own, rule, left: least.left ? (now) => end - now : () => least.x, top: least.y, pad: 0.4 * vh, more: 0 });
       };
       const name = ({ area, cells, el }: (typeof patches)[number]) => {
         delete el.dataset.off;
@@ -280,9 +313,38 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
           .map((s) => ({ ...s, ...over({ x: s.x, y: s.y, w: ew, h: eh }) }))
           .filter((s) => !s.never);
         const spot = spots.find((s) => s.cost < 0.5) ?? (grave(area.state) ? spots.sort((a, b) => a.cost - b.cost)[0] : undefined);
-        if (!spot) return off(el, grave(area.state));
+        if (!spot) return off(el, grave(area.state), middle[0], middle[1]);
         el.style.transform = `translate(${spot.x.toFixed(1)}px, ${spot.y.toFixed(1)}px)`;
-        said.push({ x: spot.x - 0.3 * vh, y: spot.y - 0.2 * vh, w: ew + 0.6 * vh, h: eh + 0.4 * vh });
+        const own = { x: spot.x - 0.3 * vh, y: spot.y - 0.2 * vh, w: ew + 0.6 * vh, h: eh + 0.4 * vh };
+        said.push(own);
+        // It stays over the middle of its spot
+        const mid = spot.x + ew / 2;
+        if (grave(area.state)) hosts.push({ x: mid, y: spot.y + eh / 2, el, own, left: (now) => mid - now / 2, top: spot.y, pad: 0.3 * vh, more: 0 });
+      };
+      /** One in trouble with no spot of its own: the nearest name in
+       *  trouble says it stands for one more, where it has the room to. */
+      const join = (x: number, y: number): boolean => {
+        for (const host of [...hosts].sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))) {
+          const says = host.el.querySelector<HTMLElement>(".lw-more");
+          if (!says) continue;
+          if (!host.more) {
+            // Measured once, with the widest it may say
+            says.textContent = "+9";
+            const wide = host.el.offsetWidth;
+            const at = host.left(wide);
+            const grown = { x: at - host.pad, y: host.own.y, w: wide + 2 * host.pad, h: host.own.h };
+            if (at < 0 || at + wide > w || costOf(grown, said.filter((t) => t !== host.own && t !== host.rule), 1) > 0) {
+              says.textContent = "";
+              continue;
+            }
+            Object.assign(host.own, grown);
+          }
+          host.more += 1;
+          says.textContent = `+${host.more}`;
+          host.el.style.transform = `translate(${host.left(host.el.offsetWidth).toFixed(1)}px, ${host.top.toFixed(1)}px)`;
+          return true;
+        }
+        return false;
       };
       // What is in trouble, then what is read and what happens, then the
       // areas, whose names have only their own cells, then the rest
@@ -291,6 +353,8 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
       order.filter(({ m }) => weight(m) === 4 || weight(m) === 5).forEach(lay);
       patches.filter(({ area }) => !grave(area.state)).forEach(name);
       order.filter(({ m }) => weight(m) > 5).forEach(lay);
+      // The gravest first: it is the one whose name's place is nearest
+      for (const { x, y, state } of missed.sort((a, b) => b.state - a.state)) lost.push(join(x, y) ? 0 : state);
       return lost;
     };
     count.dataset.off = "";
@@ -307,7 +371,10 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
     <div ref={ref} className="lw-names">
       {marks.map(({ place }) => (
         <span key={place.id} className={`lw-place-tag ${place.rank === "major" || place.id === chosen ? "major" : ""} ${place.state ? `stated ${stateClass(place.state)}` : ""}`} data-off={place.name ? undefined : ""}>
-          <b>{place.name}</b>
+          <b>
+            {place.name}
+            <i className="lw-more" />
+          </b>
           <i />
           {place.line && <small>{place.line}</small>}
         </span>
@@ -315,6 +382,7 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
       {areas.map(({ area }) => (
         <span key={area.id} className={`lw-place-area ${area.state ? `stated ${stateClass(area.state)}` : ""}`} data-off={area.name ? undefined : ""}>
           {area.name}
+          <i className="lw-more" />
         </span>
       ))}
       {/* How many names there was no place for: written by put() */}

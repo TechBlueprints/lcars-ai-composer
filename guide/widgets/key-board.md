@@ -54,6 +54,7 @@ designer.
 | A label or a value longer than the window | The label has at most half the window, on two lines if it must, and less while the value would be under 0.6 of its size. Then the value goes on two lines, then smaller. Never cut. |
 | `extra` | Up to four keys more, such as a point or a dash. |
 | Too low a room for all rows | More keys to a row, each narrower. |
+| Wings in a room higher than it is wide | The wings are no larger than leaves the window between them the width its label and its places need. Before 2026-12-28 they grew with the height and left the window 18 wide whatever it had to say. |
 
 ## Colour roles
 

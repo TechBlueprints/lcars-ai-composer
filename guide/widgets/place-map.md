@@ -89,8 +89,13 @@ business and said nothing that could be read.
   then the name, and the ring stays. What is in trouble goes first, the
   gravest first, and its name may lie on other marks; then the chosen
   place, one where something happens, the areas, the major ones, ones in
-  another state, and the rest. The map says how many names are missing,
-  and how many of those are in trouble.
+  another state, and the rest. A place or an area in trouble with no
+  spot for its name is combined with the nearest name in trouble, which
+  then says how many more it stands for ("+2"), as on the other maps; its
+  own mark stays in its colour. The map says how many names are missing,
+  and how many of those are in trouble with no name to stand for them.
+  Before 2026-12-28 it combined none, and a crowded map said "3 in
+  trouble" with no name for them.
 - **Rings going out** stand still. *Ours:* a screen is on all day.
 - **A link** is a straight line on the map, not the shortest way round
   the world. For that, use the globe plot.
@@ -137,7 +142,9 @@ is drawn differently.
 Measured by drawing it (`npm run room:sweep`), in hundredths of the
 screen's height. It keeps the shape of what it shows. At 70 wide and 24
 high it names every place in trouble among ten; forty places with ten in
-trouble leave some without a name in any room, and it says how many. To
+trouble leave some without a name of their own in any room: those are
+combined with the nearest name in trouble, and it says how many others
+are unnamed. To
 name every place it needs 34 of height and 2.2 more for each place and
 each area, and 1.8 times that in width: three places were whole in 62 by
 33, ten in 94 by 55, twenty in 110 by 66. A whole world wants twice its height in width. In a

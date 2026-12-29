@@ -85,7 +85,7 @@ its card take one state; a card's values take `--reading`.
 | Data | What is drawn |
 |---|---|
 | 24 places | All marks. A name with no clear place is left out, a minor one first. |
-| Names left out | The map says how many: "7 unnamed", and "2 in trouble" when some of them are. What is in trouble (a crisis, serious, a warning, a concern, in that order) is named before everything else. One in trouble with no place for its name is combined with the nearest name in trouble, which then says how many more it stands for ("+2"); an area's own name in trouble can be that name. |
+| Names left out | The map says how many: "7 unnamed", and "2 in trouble" when some of them are. What is in trouble (a crisis, serious, a warning, a concern, in that order) is named before everything else. One in trouble with no place for its name is combined with the nearest name in trouble, which then says how many more it stands for ("+2"); an area's own name in trouble can be that name. A name grows to say this only where it stays clear of the cards at the side and of the other words on the map (`names.tsx`, so on every map widget; before 2026-12-28 it could lie on a card). |
 | 3 cards of 5 rows | As many rows as the height allows, the first ones first; at 72 vh of frame 3 each. |
 | A card's long name or value | The name smaller, then on two lines. The value gives way before its label, then takes two lines, then is as small as it must be. Never cut. |
 | A card for something that is not there | The card without a line. |

@@ -107,6 +107,14 @@
 }
 .lw-place-tag.to-left > i { margin: 0 calc(-1 * var(--lead, 0px)) 0 0; }
 .lw-place-tag[data-short] > small { display: none; }
+/* How many more things in trouble a name stands for ("+2"): PlaceMap.tsx, Tags */
+.lw-place-tag > b > .lw-more,
+.lw-place-area > .lw-more {
+  margin-left: 0.45em;
+  font-style: normal;
+}
+.lw-place-tag > b > .lw-more:empty,
+.lw-place-area > .lw-more:empty { display: none; }
 .lw-place-tag[data-off],
 .lw-place-area[data-off] { visibility: hidden; }
 
