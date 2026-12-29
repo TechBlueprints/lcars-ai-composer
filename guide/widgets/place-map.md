@@ -85,8 +85,14 @@ business and said nothing that could be read.
 - **A place** is a ring with a dot. A minor one is the dot alone. Rings
   shrink where two places stand close, down to 1.5 vh across.
 - **A name** goes right of its place if it can, then left, on a lead as
-  short as will do. Where nothing is clear it loses its second line, and
-  then the name, and the ring stays. What is in trouble goes first, the
+  short as will do. Where nothing is clear it loses its second line. Then
+  it stands over or under its place, first with the second line and then
+  without: the lead goes straight up or down from the ring to the rule,
+  at the words' left end, at their right end or under their middle. *Ours:*
+  the chart has its names level with their rings only. Before 2026-12-28 so
+  had this map, and a major place between two events went unnamed on an
+  otherwise empty one. Only then does it lose the name, and the ring
+  stays. What is in trouble goes first, the
   gravest first, and its name may lie on other marks; then the chosen
   place, one where something happens, the areas, the major ones, ones in
   another state, and the rest. A place or an area in trouble with no

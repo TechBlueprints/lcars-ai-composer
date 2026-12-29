@@ -199,9 +199,14 @@ function Title({ text }: { text: string }) {
   );
 }
 
+/** How far words over or under their place stand beside their upright lead. */
+const BESIDE = 0.6;
+
 /** The names, each on its ruled lead. Every one is measured and put where
  *  it is clear, right of its place if it can be; the ones that matter go
- *  first. With no clear spot it loses its second line, then the name.
+ *  first. With no clear spot level with its place it loses its second line,
+ *  then it stands over or under its place, on an upright lead, with the
+ *  second line and without. Only then does it lose the name.
  *
  *  A place or an area in trouble that has no spot for its name is combined
  *  with the nearest name in trouble that has one, as on every other map
@@ -269,11 +274,23 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
       const lay = ({ m, el }: { m: Mark; el: HTMLElement }) => {
         delete el.dataset.off;
         delete el.dataset.short;
-        el.classList.remove("to-left");
+        el.classList.remove("to-left", "upright", "middle");
         // What is in trouble, and what is being read, may lie on marks
         const first = gravity(m) > 0 || m.place.id === chosen;
         const [name, , line] = el.children as unknown as [HTMLElement, HTMLElement, HTMLElement | undefined];
-        let least = { never: true, cost: Infinity, x: 0, y: 0, left: false, short: false, lead: 0 };
+        interface Spot {
+          never: boolean;
+          cost: number;
+          x: number;
+          y: number;
+          left: boolean;
+          short: boolean;
+          lead: number;
+          /** Over or under its place: where its upright lead stands across
+           *  the words, and from what to what it goes. */
+          pole?: { across: number; x: number; from: number; to: number };
+        }
+        let least: Spot = { never: true, cost: Infinity, x: 0, y: 0, left: false, short: false, lead: 0 };
         for (const short of line ? [false, true] : [false]) {
           const wide = Math.max(name.offsetWidth, short ? 0 : (line?.offsetWidth ?? 0));
           const [up, down] = [name.offsetHeight + 0.35 * vh, short || !line ? 0.3 * vh : line.offsetHeight + 0.35 * vh];
@@ -290,18 +307,49 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
             }
           if (!least.never && least.cost < 0.5) break;
         }
+        // Over or under its place: the words to the right of the lead, to
+        // the left of it, or across its end
+        const rules = name.offsetHeight + 0.43 * vh;
+        for (const short of line ? [false, true] : [false]) {
+          if (!least.never && least.cost < 0.5) break;
+          const wide = Math.max(name.offsetWidth, short ? 0 : (line?.offsetWidth ?? 0));
+          const high = rules + (short || !line ? 0.08 * vh : line.offsetHeight + 0.43 * vh);
+          for (const lead of [0.9 * vh, 2.4 * vh, 4.2 * vh])
+            for (const above of [true, false])
+              for (const across of [0, 1, 0.5]) {
+                const x = across === 0.5 ? m.x - wide / 2 : across ? m.x - BESIDE * vh - wide : m.x + BESIDE * vh;
+                const y = above ? m.y - m.clear - lead - high : m.y + m.clear + lead;
+                // At the words' side the lead goes on to the rule
+                const end = across !== 0.5 ? y + rules : above ? y + high : y;
+                const [from, to] = above ? [end, m.y - m.r] : [m.y + m.r, end];
+                const clear = above ? [end, m.y - m.clear - 0.3 * vh] : [m.y + m.clear + 0.3 * vh, end];
+                const [words, rule] = [
+                  { x: x - 0.3 * vh, y: y - 0.2 * vh, w: wide + 0.6 * vh, h: high + 0.4 * vh },
+                  { x: m.x - 0.3 * vh, y: clear[0], w: 0.6 * vh, h: clear[1] - clear[0] },
+                ].map(over);
+                const [never, cost] = [words.never || rule.never, words.cost + rule.cost];
+                if (never === least.never ? cost < least.cost - 0.5 : least.never) least = { never, cost, x, y, left: across === 1, short, lead: across === 0.5 ? 0 : BESIDE * vh, pole: { across, x: m.x, from, to } };
+              }
+        }
         if (least.never || (least.cost >= 0.5 && !first)) return off(el, gravity(m), m.x, m.y);
         if (least.short) el.dataset.short = "";
         el.classList.toggle("to-left", least.left);
+        const pole = least.pole;
+        if (pole) {
+          el.classList.add("upright");
+          el.classList.toggle("middle", pole.across === 0.5);
+          el.style.setProperty("--from", `${(pole.from - least.y - rules + 0.08 * vh).toFixed(1)}px`);
+          el.style.setProperty("--long", `${(pole.to - pole.from).toFixed(1)}px`);
+        }
         const wide = el.offsetWidth;
         el.style.setProperty("--lead", `${least.lead.toFixed(1)}px`);
         el.style.transform = `translate(${least.x.toFixed(1)}px, ${least.y.toFixed(1)}px)`;
         const own = { x: least.x - 0.4 * vh, y: least.y - 0.2 * vh, w: wide + 0.8 * vh, h: el.offsetHeight + 0.4 * vh };
-        const rule = { x: least.left ? least.x + wide : m.x + m.r, y: m.y - 0.4 * vh, w: least.lead, h: 0.8 * vh };
+        const rule = pole ? { x: pole.x - 0.4 * vh, y: pole.from, w: 0.8 * vh, h: pole.to - pole.from } : { x: least.left ? least.x + wide : m.x + m.r, y: m.y - 0.4 * vh, w: least.lead, h: 0.8 * vh };
         said.push(own, rule);
         // To the left of its place it ends at its lead, and grows away from it
         const end = least.x + wide;
-        if (gravity(m)) hosts.push({ x: m.x, y: m.y, el, own, rule, left: least.left ? (now) => end - now : () => least.x, top: least.y, pad: 0.4 * vh, more: 0 });
+        if (gravity(m)) hosts.push({ x: m.x, y: m.y, el, own, rule, left: pole?.across === 0.5 ? (now) => pole.x - now / 2 : least.left ? (now) => end - now : () => least.x, top: least.y, pad: 0.4 * vh, more: 0 });
       };
       const name = ({ area, cells, el }: (typeof patches)[number]) => {
         delete el.dataset.off;

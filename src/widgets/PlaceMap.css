@@ -107,6 +107,21 @@
 }
 .lw-place-tag.to-left > i { margin: 0 calc(-1 * var(--lead, 0px)) 0 0; }
 .lw-place-tag[data-short] > small { display: none; }
+/* Over or under its place: the lead stands upright, at the words' side or
+   at their middle, and joins the rule (PlaceMap.tsx, Tags) */
+.lw-place-tag.upright > i { position: relative; }
+.lw-place-tag.upright.middle { align-items: center; }
+.lw-place-tag.upright > i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--from);
+  width: 0.16vh;
+  height: var(--long);
+  background: inherit;
+}
+.lw-place-tag.upright.to-left > i::before { left: auto; right: 0; }
+.lw-place-tag.upright.middle > i::before { left: calc(50% - 0.08vh); }
 /* How many more things in trouble a name stands for ("+2"): PlaceMap.tsx, Tags */
 .lw-place-tag > b > .lw-more,
 .lw-place-area > .lw-more {
