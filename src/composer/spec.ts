@@ -116,6 +116,9 @@ export interface ScreenFrame {
   old?: Old[];
   /** Words in the bottom bar: what was left out. */
   note?: string;
+  /** The same said shorter and shorter, for a bar too short for all of it:
+   *  the last is only how many. Left out: `note` alone. */
+  noteShorter?: string[];
   noteState?: StateName;
 }
 

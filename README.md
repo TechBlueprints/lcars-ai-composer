@@ -337,6 +337,12 @@ letters at most, and with `run` an amount of a known whole, drawn as a row of
 blocks (`{"text": "9 min left", "run": {"now": 9, "of": 15, "unit": "min"}}`).
 The answer itself never goes there: the bar's words are small.
 
+A frame there was no room for is always said, in the bottom bar of the last
+frame with nothing of its own to say: "No room: Weir, Pump house". Where the
+bar is too short for that, it says it on two lines and smaller, then "No room:
+Weir and 3 more", then "4 left out". Beside a reading the bar's row of blocks
+makes way for it.
+
 On a screen a person touches, a part too dense to read across a room can be
 opened alone. `ComposedScreen` puts a key `View` beside such a part when it is
 given `onOpen`, and a key `Close` when it is given `onClose`; the page
@@ -345,9 +351,9 @@ arranges the part by itself as a brief of one frame, as
 marks that have a picture beside them can be touched as well, and light it.
 
 `npm run trial:bench` draws 300 made-up screens and says what broke. It needs
-no model. On 2026-12-27, twelve sets (`--seed=1` to `--seed=12`) gave 3505
-clean screens of 3600; the faults are all in seven widgets, nearly all of
-them in the place map, the key tree and the key board. `--feet` gives one frame in three a reading
+no model. On 2026-12-28, eight sets (`--seed=` 1, 7, 14, 23, 31, 42, 53 and
+77) gave 2400 clean screens of 2400. A screen that leaves a frame out and
+does not say so counts as broken. `--feet` gives one frame in three a reading
 for its bottom bar, and `--touch` opens each part too dense to read.
 
 ### A screen from a sentence

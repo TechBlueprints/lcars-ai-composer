@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { FED_PARTS, FRAME_PARTS, arrange, follow, problemsWith, readAnswer, sendBack, shapeProblems, sizeOf, WIDGET_NAMES, WIDGET_ROOM as ROOM, type Brief, type ScreenDoc, type WidgetSchemas } from "../src/composer";
+import { FED_PARTS, FRAME_PARTS, arrange, follow, problemsWith, readAnswer, saysLeftOut, sendBack, shapeProblems, sizeOf, WIDGET_NAMES, WIDGET_ROOM as ROOM, type Brief, type ScreenDoc, type WidgetSchemas } from "../src/composer";
+import { leftOut } from "../src/composer/leftOut";
 
 const root = join(__dirname, "..");
 const schemas = (JSON.parse(readFileSync(join(root, "guide", "widgets", "schemas.json"), "utf8")) as { widgets: WidgetSchemas }).widgets;
@@ -109,6 +110,43 @@ describe("the arranger", () => {
     expect(some.length).toBeLessThan(12);
     expect(some.map((frame) => frame.id)).toEqual(expect.arrayContaining(["a", "b", "c"]));
     expect(some.some((frame) => /No room: .*Frame l/.test(frame.note ?? ""))).toBe(true);
+  });
+  test("what was left out has shorter ways to be said, and each of them says all of it", () => {
+    const off = ["Pump", "Pump house", "Weir", "Hive"];
+    const ways = leftOut([], off);
+    expect(ways[0]).toBe("No room: Pump, Pump house, Weir, Hive");
+    expect(ways).toContain("No room: Pump and 3 more");
+    expect(ways[ways.length - 1]).toBe("4 left out");
+    ways.forEach((words, i) => {
+      if (i) expect(words.length).toBeLessThan(ways[i - 1].length);
+      expect(saysLeftOut([words], off), words).toBe(true);
+    });
+    expect(leftOut([], [])).toEqual([]);
+    expect(leftOut(["Tide times"], ["Weir"]).every((words) => saysLeftOut([words], ["Weir"]))).toBe(true);
+  });
+  test("a screen that is silent about a frame it left out, or names only some, does not say so", () => {
+    const off = ["Pump", "Pump house", "Weir"];
+    expect(saysLeftOut([], off)).toBe(false);
+    expect(saysLeftOut(["Weir"], off)).toBe(false);
+    // "Pump house" is one name, not two
+    expect(saysLeftOut(["No room: Pump house, Weir"], off)).toBe(false);
+    expect(saysLeftOut(["No room: Pump and 1 more"], off)).toBe(false);
+    expect(saysLeftOut(["2 left out"], off)).toBe(false);
+    expect(saysLeftOut([], [])).toBe(true);
+  });
+  test("the frame that says it has the shorter ways too, and only one frame does", () => {
+    const brief: Brief = { title: "Pool", frames: [figure("a", 1), figure("b", 2), figure("c", 2), ..."defghijkl".split("").map((id) => figure(id, 3))] };
+    const said = frames(brief).filter((frame) => frame.note);
+    expect(said).toHaveLength(1);
+    expect(said[0].noteShorter!.at(-1)).toMatch(/^\d+ left out$/);
+  });
+  test("a screen too small for anything names six frames and counts the rest", () => {
+    const many = arrange({ title: "Pool", frames: "abcdefghi".split("").map((id) => figure(id, 2)) }, sizeOf(4000, 50, 10)).screen.columns.flatMap((column) => column.frames);
+    const { lines } = many[0].bands[0].widgets[0].data as { lines: Array<{ text: string }> };
+    const words = lines.map((line) => line.text);
+    expect(words[0]).toBe("No room on this screen");
+    expect(words.at(-1)).toMatch(/and \d+ more$/);
+    expect(saysLeftOut(words, "abcdefghi".split("").map((id) => `Frame ${id}`))).toBe(true);
   });
   test("a crowded screen is drawn smaller before anything is left out, down to the letters of a 16:9 screen of its area", () => {
     const brief: Brief = { title: "Pool", frames: [figure("a", 1), figure("b", 2), figure("c", 2), figure("d", 3), figure("e", 3), figure("f", 3)] };

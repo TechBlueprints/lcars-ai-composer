@@ -14,7 +14,7 @@
 // Build first: npm run build && npm run demo:build.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { FOOT_SCHEMA, LEAST_ROW, TRIAL_THEMES, WIDGET_ROOM, checkSchema, rowsHeld } from "../../dist/index.js";
+import { FOOT_SCHEMA, LEAST_ROW, TRIAL_THEMES, WIDGET_ROOM, checkSchema, rowsHeld, saysLeftOut } from "../../dist/index.js";
 import { openBrowser } from "../screens/browser.mjs";
 import { BODY_WIDGETS as BUILT, SCHEMAS, makeData, name, seeded } from "../screens/made-up.mjs";
 import { arg, has } from "./shared.mjs";
@@ -120,8 +120,12 @@ const out = await b.each(jobs, async (page, job) => {
   for (const e of page.errors()) r.found.push({ rule: "console", what: e.slice(0, 160) });
   if (!still) r.found.push({ rule: "restless", what: "still moving after 4 s" });
   if (shots) await page.shot(join(shots, `${String(job.i).padStart(4, "0")}-${job.size.name}-${job.theme}.jpg`));
+  // Frames left out are said on the screen, as it can be read there: each by
+  // its name, or how many more there are
   const shown = new Set(drawn.columns.flatMap((c) => c.frames.map((f) => f.id)));
-  return { i: job.i, size: job.size.name, theme: job.theme, views, bars, ...r, left: job.doc.brief ? job.doc.brief.frames.filter((f) => !shown.has(f.id)).map((f) => ({ id: f.id, matters: f.matters })) : [], doc: job.doc, drawn };
+  const off = job.doc.brief ? job.doc.brief.frames.filter((f) => !shown.has(f.id)) : [];
+  if (off.length && !saysLeftOut(r.words.map((w) => w.text), off.map((f) => f.title))) r.found.push({ rule: "unsaid", what: `${off.length} frames left out and no bar says so: ${off.map((f) => f.title).join(", ")}` });
+  return { i: job.i, size: job.size.name, theme: job.theme, views, bars, ...r, left: off.map((f) => ({ id: f.id, matters: f.matters })), doc: job.doc, drawn };
 });
 await b.close();
 if (arg("out")) writeFileSync(arg("out"), JSON.stringify(out));

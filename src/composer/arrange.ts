@@ -14,6 +14,7 @@
 import { allocateRows } from "../allocate";
 import { ARM, FRAME_GAP, GAP, PAD, facingInset, rowHeight, rowsHeld, isFacing, type Size } from "./geometry";
 import { carries, ROW, need, roomOf, widthFor } from "./room";
+import { NONE, leftOut } from "./leftOut";
 import { cleanName } from "./names";
 import type { Band, Brief, BriefFrame, Screen, ScreenFrame, WidgetUse } from "./spec";
 
@@ -22,6 +23,8 @@ const weight = (f: BriefFrame) => WEIGHT[f.matters ?? 2] ?? 5;
 /** Between two widgets side by side. */
 const BETWEEN = 2;
 const MOST_IN_COLUMN = 4;
+/** A bottom bar's words, a letter and the two ends, near enough to choose a bar by. */
+const [NOTE_LETTER, NOTE_ENDS] = [1.42, 3.2];
 /** Rows a frame is kept large for so that its keys all show. */
 const MOST_KEYS = 8;
 
@@ -405,7 +408,7 @@ export function arrange(brief: Brief, size: Size): Arranged {
   // for a black screen reads as one that is broken
   if (!best) {
     const names = frames.map((f) => f.title).join(", ");
-    const data = { numbers: false, lines: [{ id: "none", text: "No room on this screen", state: "warning" }, ...frames.slice(0, 6).map((f, i) => ({ id: `f${i}`, text: f.title }))] };
+    const data = { numbers: false, lines: [{ id: "none", text: NONE, state: "warning" }, ...frames.slice(0, 6).map((f, i) => ({ id: `f${i}`, text: f.title })), ...(frames.length > 6 ? [{ id: "more", text: `and ${frames.length - 6} more` }] : [])] };
     return { screen: { title: brief.title, unmet: brief.unmet, columns: names ? [{ width: Number((size.w - 2 * PAD).toFixed(1)), frames: [{ id: "none", title: brief.title, about: "tell", bands: [{ rows: 8, widgets: [{ widget: "numbered-lines", label: "No room", data }] }] }] }] : [] }, larger: 1 };
   }
   const at = { w: size.w / best.larger, h: size.h / best.larger };
@@ -429,11 +432,17 @@ export function arrange(brief: Brief, size: Size): Arranged {
     c.frames[i + 1].open = "foot";
   }
   const off = best.left.map((f) => f.title);
-  // In the last frame's bar, or the last one whose bar has no reading of
-  // its own to say (spec.ts, Foot)
-  const drawn = screen.columns.flatMap((c) => c.frames);
-  const last = [...drawn].reverse().find((f) => !f.foot) ?? drawn[drawn.length - 1];
-  const words = [...(brief.unmet ?? []).map((u) => `Not shown: ${u}`), ...(off.length ? [`No room: ${off.join(", ")}`] : [])].join(" - ");
-  if (last && words) last.note = words;
+  // In the last frame's bar that has nothing of its own to say (a reading, an
+  // entry gone, old data); of several, the last that is long enough for all
+  // of it, else the longest. The bar says it shorter where it must
+  // (ComposedScreen.tsx, NoteWords)
+  const [words, ...shorter] = leftOut(brief.unmet ?? [], off);
+  if (words) {
+    const bars = screen.columns.flatMap((c) => c.frames.map((f) => ({ f, long: c.width - ARM }))).reverse();
+    const quiet = bars.filter(({ f }) => !f.foot && !f.gone?.length && !f.old?.length);
+    const some = quiet.length ? quiet : bars;
+    const at = some.find(({ long }) => words.length * NOTE_LETTER + NOTE_ENDS <= long) ?? some.reduce((a, b) => (b.long > a.long + 0.05 ? b : a), some[0]);
+    if (at) Object.assign(at.f, { note: words, ...(shorter.length ? { noteShorter: shorter } : {}) });
+  }
   return { screen, larger: best.larger };
 }

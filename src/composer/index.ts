@@ -34,6 +34,7 @@ export { checkDrawn, type CheckResult, type Finding } from "./check";
 export { ComposedScreen } from "./ComposedScreen";
 export { LEAST_TEXT, denseIn, type Dense } from "./dense";
 export { ARM as ARM_UNITS, LEAST_ROW, benchSize, bodyWidth, columnWidths, facingInset, frameHeights, frameRowCount, rowHeight, rowsHeld, sizeOf, type Size } from "./geometry";
+export { saysLeftOut } from "./leftOut";
 export { FED_PARTS, FRAME_PARTS, cleanName, widgetName } from "./names";
 export { byNumber as entryByNumber, inWords as pointerInWords, look as lookUp, namesOf as namingFields, type Lost } from "./path";
 export { MOST_WIDE, ROOM as WIDGET_ROOM, ROW as ROW_HEIGHTS, carries as rowsCarried, need as roomNeeded, widthFor as widthNeeded } from "./room";

@@ -6,9 +6,9 @@
  */
 
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { ArmBlock, Caption, Frame, Seg, cls, frameRows, stateClass, type FrameRows } from "../chrome";
+import { ArmBlock, Frame, Seg, cls, frameRows, stateClass, type FrameRows } from "../chrome";
 import { LcarsScreen, LcarsStack, RAIL_CAP, RAIL_LEAD, RailClock, RailTitle } from "../LcarsScreen";
-import { useFit } from "../widgets/fit";
+import { READ, fitWords, useFit, useMeasured } from "../widgets/fit";
 import { ARM, GAP, bodyWidth, columnWidths, facingInset, frameHeights, isFacing, rowHeight, share, type Size } from "./geometry";
 import { denseIn } from "./dense";
 import { cleanName } from "./names";
@@ -18,13 +18,12 @@ import { FacingArms } from "../widgets/FacingArms";
 import { DrawnWidget, type WidgetGuard } from "./widgets";
 import { says } from "./said";
 import type { ArmKey, Gone, Old, Screen, ScreenFrame } from "./spec";
+import "../widgets/BarWords.css";
 import "./composer.css";
 
 const SHADES = ["a", "b", "c"] as const;
 /** The kit's themes whose looks have a header over a body. */
 const PAIRED = ["amber", "ice"];
-/** Characters of a caption that fit a bar this many units wide. */
-const fitsBar = (text: string, units: number) => text.length * 1.42 + 3.2 <= units;
 
 /** What stands in the bar of a frame that means an entry the data has no
  *  more: the first way to say it that fits, so that it is always said. */
@@ -51,6 +50,31 @@ function oldWords(old: Old[], units: number): { text: string; fit: number } {
   const fitOf = (text: string) => Math.min(1, (units - 3.2) / (text.length * 1.42));
   const text = ways.find((w) => fitOf(w) >= 0.6) ?? ways[ways.length - 1];
   return { text, fit: Math.max(0.5, fitOf(text)) };
+}
+
+/** What was left out, in a frame's bottom bar, always said. The words stand
+ *  on one line, a little smaller where they must, then on two; where they
+ *  could not be read so, the next shorter way of saying it takes its turn,
+ *  down to how many there are. With not even room for that the box is marked
+ *  `data-short`, and the reading beside it gives way (FootBar). */
+function NoteWords({ ways }: { ways: string[] }) {
+  const ref = useMeasured<HTMLSpanElement>(ways.join("|"), (el) => {
+    const words = el.querySelector<HTMLElement>(":scope > .lw-fit")!;
+    const least = (READ * window.innerHeight) / 100;
+    let held = false;
+    for (const way of ways) {
+      words.textContent = way;
+      fitWords([el], { min: 0.75, high: "parent" });
+      held = parseFloat(getComputedStyle(words).fontSize) >= least * 0.99;
+      if (held) break;
+    }
+    el.toggleAttribute("data-short", !held);
+  });
+  return (
+    <span ref={ref} className="lc-cap lw-bar-words la-note">
+      <span className="lw-fit">{ways[0]}</span>
+    </span>
+  );
 }
 
 /** A band's name in its arm block: a long one is drawn smaller, not cut. */
@@ -222,6 +246,9 @@ interface FootLay {
   words: "full" | "small" | "two" | "tight" | "none";
   /** What the program has to say beside it: an entry gone, old data, what was left out. */
   rest: boolean;
+  /** The most of the bar the reading takes, so that its words turn to lines
+   *  and leave the rest to what stands beside it. */
+  share?: number;
 }
 
 /**
@@ -235,8 +262,9 @@ interface FootLay {
  * past where the block before it ends. No word is cut: with too little room
  * the unit stands on the last block alone, then the blocks stand for more
  * each, then go; then the words are small, then on two lines, then the least
- * size there is with the bar to themselves. A warning of the program's comes
- * before the reading; what was left out goes before the reading does.
+ * size there is with the bar to themselves. What was left out is always said
+ * (NoteWords): beside a reading the blocks go, then both have less room. A
+ * warning of the program's comes before the reading.
  */
 function FootBar({ frame, bar, arm }: { frame: ScreenFrame; bar: number; arm: "left" | "right" }) {
   const foot = frame.foot && typeof frame.foot.text === "string" && frame.foot.text.trim() ? frame.foot : undefined;
@@ -246,23 +274,28 @@ function FootBar({ frame, bar, arm }: { frame: ScreenFrame; bar: number; arm: "l
   // long where the bar has nothing else to say and the room for it
   const more = !!(frame.gone?.length || frame.old?.length || frame.note);
   const lead = arm === "right" ? parseFloat(RAIL_CAP) : bar > 70 && !more ? parseFloat(RAIL_LEAD) : 3;
-  const beside = foot ? bar - footUnits(foot.text) - lead - 1.2 : bar;
+  const note = frame.note ? [frame.note, ...(frame.noteShorter ?? [])] : null;
+  // Beside a warning what was left out has the room of its shortest way to say it
+  const beside = (foot ? bar - footUnits(foot.text) - lead - 1.2 : bar) - (note ? note[note.length - 1].length * 1.1 + 3.2 : 0);
   const warn = frame.gone?.length ? goneWords(frame.gone, beside) : frame.old?.length ? oldWords(frame.old, beside) : null;
-  const note = !warn && frame.note ? frame.note : "";
   const lays = useMemo<FootLay[]>(() => {
     if (!foot) return [{ step: 0, words: "none", rest: true }];
-    if (warn) return [{ step: 0, words: "full", rest: true }, { step: 0, words: "small", rest: true }, { step: 0, words: "none", rest: true }];
+    if (warn || note) {
+      const both: FootLay[] = [{ step: 0, words: "full", rest: true }, { step: 0, words: "small", rest: true }, ...[0.6, 0.5, 0.4].map((share): FootLay => ({ step: 0, words: "two", rest: true, share })), ...[0.6, 0.5].map((share): FootLay => ({ step: 0, words: "tight", rest: true, share }))];
+      return warn ? [...both, { step: 0, words: "none", rest: true }] : both;
+    }
     const plain: FootLay[] = [{ step: 0, words: "full", rest: false }, { step: 0, words: "small", rest: false }, { step: 0, words: "two", rest: false }, { step: 0, words: "tight", rest: false }];
-    if (note && fitsBar(note, beside)) return [{ step: 0, words: "full", rest: true }, ...plain];
     const steps = runs ? [...new Set([6, 5, 4, 3, 2].map((most) => stepOf(of, most)))] : [];
     return [...steps.flatMap((step) => [{ step, words: "full", rest: false }, ...(foot.run?.unit?.trim() ? [{ step, bare: true, words: "full", rest: false }] : [])] as FootLay[]), ...plain];
     // Listed by content, not by identity: the frame is built afresh on every
-    // drawing. `beside` follows from the text, the bar and the lead; `warn`
-    // only matters here as there or not
+    // drawing. `warn` and `note` only matter here as there or not
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [foot?.text, runs, of, !!foot?.run?.unit?.trim(), !!warn, note, bar.toFixed(1), lead]);
-  const asked = `${foot?.text} ${now} ${of} ${foot?.run?.unit} ${warn?.text} ${note} ${bar.toFixed(1)} ${arm}`;
+  }, [foot?.text, runs, of, !!foot?.run?.unit?.trim(), !!warn, !!note, bar.toFixed(1), lead]);
+  const asked = `${foot?.text} ${now} ${of} ${foot?.run?.unit} ${warn?.text} ${note?.join()} ${bar.toFixed(1)} ${arm}`;
   const [at, setAt] = useState(0);
+  // Counts the times it was asked to look again: a layout that is the first
+  // already would not be drawn again by being set to the first
+  const [, setAsked] = useState(0);
   const first = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => setAt(0), [asked]);
   // After every drawing, with no list, on purpose: whether a piece is cut is only
@@ -276,7 +309,7 @@ function FootBar({ frame, bar, arm }: { frame: ScreenFrame; bar: number; arm: "l
     if (box.height < 1) return;
     const cut = [...row.querySelectorAll<HTMLElement>(":scope > .lc-seg")].some((seg) => {
       const s = seg.getBoundingClientRect();
-      if (s.right > box.right + 0.5 || s.left < box.left - 0.5) return true;
+      if (s.right > box.right + 0.5 || s.left < box.left - 0.5 || seg.querySelector(":scope > .la-note[data-short]")) return true;
       return [...seg.querySelectorAll<HTMLElement>(".lc-cap")].some((cap) => {
         const c = cap.getBoundingClientRect();
         return c.width > s.width + 0.5 || c.height > s.height + 0.5;
@@ -287,7 +320,11 @@ function FootBar({ frame, bar, arm }: { frame: ScreenFrame; bar: number; arm: "l
   // The typeface or the theme's own widths came after the first look
   useEffect(() => {
     let live = true;
-    const again = () => live && setAt(0);
+    const again = () => {
+      if (!live) return;
+      setAt(0);
+      setAsked((n) => n + 1);
+    };
     if (document.fonts.status !== "loaded") document.fonts.ready.then(again);
     const theme = new MutationObserver(again);
     theme.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["data-lcars-theme"] });
@@ -297,7 +334,12 @@ function FootBar({ frame, bar, arm }: { frame: ScreenFrame; bar: number; arm: "l
     };
   }, []);
   const lay = lays[Math.min(at, lays.length - 1)];
-  const rest = lay.rest && (warn ? <span className="lc-cap la-gone" style={warn.fit < 1 ? { fontSize: `${(2.55 * warn.fit).toFixed(3)}vh` } : undefined}>{warn.text}</span> : note && fitsBar(note, foot ? beside : bar) && <Caption>{note}</Caption>);
+  const rest = lay.rest && (
+    <>
+      {warn && <span className="lc-cap la-gone" style={warn.fit < 1 ? { fontSize: `${(2.55 * warn.fit).toFixed(3)}vh` } : undefined}>{warn.text}</span>}
+      {note && <NoteWords ways={note} />}
+    </>
+  );
   if (!foot || lay.words === "none") return <Seg grow>{rest}</Seg>;
   const blocks = lay.step ? Math.ceil(of / lay.step - 1e-9) : 0;
   const unit = foot.run?.unit?.trim();
@@ -305,7 +347,7 @@ function FootBar({ frame, bar, arm }: { frame: ScreenFrame; bar: number; arm: "l
     <>
       {/* With the least room there is no lead, and the words are the bar's own piece at its corner end: a reading in another colour would meet the corner */}
       {lay.words !== "tight" && <span ref={first} className="lc-seg la-foot-lead" style={{ flexBasis: `${lead}vh` }} />}
-      <span ref={lay.words === "tight" ? first : undefined} className={cls("lc-seg", lay.words !== "tight" && "reading", "la-foot", lay.words)} data-foot={frame.id}>
+      <span ref={lay.words === "tight" ? first : undefined} className={cls("lc-seg", lay.words !== "tight" && "reading", "la-foot", lay.words)} style={lay.share ? { maxWidth: `${lay.share * 100}%` } : undefined} data-foot={frame.id}>
         <span className="lc-cap">{foot.text}</span>
       </span>
       {Array.from({ length: blocks }, (_, i) => (
