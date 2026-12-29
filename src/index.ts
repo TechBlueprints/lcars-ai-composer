@@ -24,6 +24,7 @@ export {
   Lamp,
   Notes,
   Panel,
+  PictureCard,
   Pill,
   Readout,
   Row,

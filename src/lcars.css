@@ -898,6 +898,52 @@
    in a frame's rows they would be a row's gap apart */
 .lc-strip + .lc-pic { border-top-width: 0; }
 .lc-b.lc-strip + .lc-pic { margin-top: calc(-1 * var(--g)); }
+
+/* ---- A picture under its strip, as one piece (PictureCard, chrome.tsx) ---- */
+
+/* Its two top corners are rounded as the inside of a frame's corner is (--ri):
+   the curve a frame's body has where its bar meets its arm. --strip is how
+   high the strip is: a row of the frame, unless whoever draws the card says. */
+.lc-card {
+  --strip: var(--m);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--ri) var(--ri) 0 0;
+  overflow: hidden;
+}
+.lc-card > .lc-strip {
+  flex: 0 0 var(--strip);
+  /* As high as that and no higher: a name that needs more is made smaller */
+  height: var(--strip);
+  min-height: 0;
+}
+.lc-card > .lc-pic {
+  flex: 1 1 0;
+  min-height: 0;
+}
+/* No gap of a frame's rows lies between the two here, so none is closed */
+.lc-card > .lc-b.lc-strip + .lc-pic { margin-top: 0; }
+/* A strip lower than the curve leaves the curve's end to the picture, and the
+   picture's outline goes round it: drawn over the card, from the strip's foot
+   to the curve's end and nowhere else. Under a strip as high as the curve or
+   higher there is no such part, and nothing is drawn. */
+.lc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0.3vh solid var(--pic-line, var(--grid));
+  border-bottom-width: 0;
+  border-radius: inherit;
+  clip-path: inset(var(--strip) 0 calc(100% - var(--ri)) 0);
+  pointer-events: none;
+}
+/* A name on two lines begins higher, where the curve reaches further in */
+.lc-card > .lc-strip > .lc-blk.grow.wrapped:last-child { padding-right: calc(0.64 * var(--ri)); }
+
 .lc-pic > img {
   position: absolute;
   left: 0;

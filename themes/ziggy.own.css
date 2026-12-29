@@ -11,7 +11,7 @@
 
 /* The colour of what the picture is about, drawn down a little so that the
    strip above it stays the brighter piece */
-[data-lcars-theme="ziggy"] .lc-pic { --pic-line: color-mix(in srgb, var(--about) 70%, var(--zg-void)); }
+[data-lcars-theme="ziggy"] :is(.lc-pic, .lc-card) { --pic-line: color-mix(in srgb, var(--about) 70%, var(--zg-void)); }
 
 /* ---- W2. No small square in a corner ---- */
 

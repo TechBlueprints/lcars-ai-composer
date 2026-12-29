@@ -84,22 +84,23 @@ export function LcarsPicture({
 const NOTHING = () => {};
 
 /** A picture that crosses its place, on a frame's rows, in the thin outline
- *  every picture has. Under a Strip it is joined to the strip. (The widget
- *  for one still picture with its caption is PicturePanel.) */
+ *  every picture has. Under a Strip it is joined to the strip, and the two
+ *  go in a PictureCard, where it needs no row. (The widget for one still
+ *  picture with its caption is PicturePanel.) */
 export function MovingPicture({
   row,
   src,
   seconds,
   onSwipe = NOTHING,
 }: {
-  row: number | string;
+  row?: number | string;
   src?: string;
   seconds?: number;
   /** The panel was swiped left (+1) or right (-1). */
   onSwipe?: (by: 1 | -1) => void;
 }) {
   return (
-    <div className="lc-b lc-pic" style={{ gridRow: row }} {...useSwipe(onSwipe)}>
+    <div className="lc-b lc-pic" style={row === undefined ? undefined : { gridRow: row }} {...useSwipe(onSwipe)}>
       <LcarsPicture src={src} seconds={seconds} />
     </div>
   );

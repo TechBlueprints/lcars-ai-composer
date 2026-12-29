@@ -126,8 +126,10 @@ that face each other holds one thing (`FacingArms`). A header over its body
 is one arm broken once: `open="top"` on the upper frame and `open="foot"` on
 the lower. A block that names a whole part of a frame is the arm itself
 (`ArmBlock` with `slab`), a key that is the chosen one stays lit (`KeyBlock`
-with `on`), and a picture under a strip has the strip as its top edge
-(`MovingPicture`, and `StripLabel` for what is said beside its name). Strips
+with `on`), and a picture under a strip has the strip as its top edge, the
+two as one piece whose top corners are rounded as the inside of a frame's
+corner is (`PictureCard` round a `Strip` and a `MovingPicture`, and
+`StripLabel` for what is said beside its name). Strips
 that are told apart by number begin with it (`StripNumber`), a name whose
 thing can be happening now lights (`StripName` with `lit`), and a segment
 of a bar that is pressed is a `KeySeg`, lit while what it opens is open.

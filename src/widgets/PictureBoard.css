@@ -19,21 +19,10 @@
   color: var(--note);
 }
 
-/* A card: a thin strip and the picture, joined (lcars.css, .lc-pic) */
+/* A card: a thin strip and the picture as one piece, its top corners rounded
+   as the inside of a frame's corner is (lcars.css, .lc-card) */
 .lw-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  min-width: 0;
-  min-height: 0;
-}
-.lw-card > .lc-strip {
-  flex: 0 0 auto;
-  height: 4vh;
-}
-.lw-card > .lc-pic {
-  flex: 1 1 0;
-  min-height: 0;
+  --strip: 4vh;
 }
 .lw-card > .lc-strip > .lc-blk { font-size: 2.2vh; }
 .lw-card > .lc-strip > .lc-blk.num { font-size: 2.4vh; }
@@ -50,6 +39,9 @@
 /* Who the picture is by: on a narrow card the name needs the room */
 .lw-card:is(.small, .tall) > .lc-strip > .lc-blk.label {
   padding-left: 0.9vh;
+}
+/* At the strip's end its words keep clear of the corner's curve */
+.lw-card:is(.small, .tall) > .lc-strip > .lc-blk.label:not(:last-child) {
   padding-right: 0.9vh;
 }
 

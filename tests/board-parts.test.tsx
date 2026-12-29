@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { Frame, NumberedMarks, PictureBoard, ReadingPanel, ReadoutGrid, Seg, boardLattice, drawMark, frameRows, keptRows, markInFront, viewRound, type ReadoutGridRow } from "../src";
+import { Frame, MovingPicture, NumberedMarks, PictureBoard, PictureCard, ReadingPanel, ReadoutGrid, Seg, Strip, StripName, boardLattice, drawMark, frameRows, keptRows, markInFront, viewRound, type ReadoutGridRow } from "../src";
 
 const rows = frameRows([5]);
 const inFrame = (node: ReactNode) =>
@@ -87,8 +87,25 @@ describe("a picture board", () => {
     const card = (name: string) => ({ name, picture: { src: "data:image/png;base64,none" } });
     const html = inFrame(<PictureBoard row={rows.span(0, 4)} data={{ cards: [card("One"), null, card("Three")] }} />);
     expect(count(html, "lw-card ")).toBe(2);
+    // Each is a card: a strip and its picture as one piece with rounded top corners
+    expect(count(html, "lc-card lw-card ")).toBe(2);
     expect(html).toMatch(/plate num[^>]*>3</);
     expect(inFrame(<PictureBoard row={rows.span(0, 4)} data={{ cards: [null], empty: "Nothing yet" }} />)).toContain("Nothing yet");
+  });
+});
+
+describe("a picture under its strip", () => {
+  it("is one piece that holds the two, neither with a row of its own", () => {
+    const html = inFrame(
+      <PictureCard row={rows.span(0, 4)} about="mission">
+        <Strip>
+          <StripName>Harbour</StripName>
+        </Strip>
+        <MovingPicture src="data:image/png;base64,none" />
+      </PictureCard>,
+    );
+    expect(html).toMatch(/class="lc-b lc-card s-mission" style="grid-row:[^"]*"><div class="lc-b lc-strip">/);
+    expect(html).toMatch(/<\/div><div class="lc-b lc-pic">/);
   });
 });
 

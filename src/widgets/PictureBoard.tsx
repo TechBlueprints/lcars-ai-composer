@@ -156,11 +156,14 @@ function Card({
   // first, then the figure, and who the picture is by last
   const [lean, setLean] = useState({ of: card.name, by: 0 });
   const by = lean.of === card.name ? lean.by : 0;
-  const makeRoom = () => setLean({ of: card.name, by: Math.min(3, by + 1) });
+  // Nothing more to leave out after the third: asked again, it changes nothing
+  const makeRoom = () => {
+    if (by < 3) setLean({ of: card.name, by: by + 1 });
+  };
   return (
     <article
       className={cls(
-        "lw-card",
+        "lc-card lw-card",
         slot.size,
         card.about && `s-${card.about}`,
         touched && "touched",

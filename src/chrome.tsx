@@ -681,16 +681,42 @@ export function Readout({
   );
 }
 
-/** A strip of blocks over a picture or a list. */
+/** A picture under its strip, as one piece in a frame's body: give it a
+ *  `Strip` and then the picture (a `MovingPicture`), neither with a row of
+ *  its own. Its two top corners are rounded as the inside of a frame's corner
+ *  is, and the strip is one row of the frame high. `about` is whose picture
+ *  it is, for a theme whose outline says so. */
+export function PictureCard({
+  row,
+  about,
+  children,
+}: {
+  /** The rows it takes: the strip's and the picture's together. */
+  row: number | string;
+  about?: Subject;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cls("lc-b lc-card", aboutClass(useAbout(about)))}
+      style={{ gridRow: row }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** A strip of blocks over a picture or a list. It has a row of the frame,
+ *  but in a `PictureCard` none. */
 export function Strip({
   row,
   children,
 }: {
-  row: number | string;
+  row?: number | string;
   children: ReactNode;
 }) {
   return (
-    <div className="lc-b lc-strip" style={{ gridRow: row }}>
+    <div className="lc-b lc-strip" style={row === undefined ? undefined : { gridRow: row }}>
       {children}
     </div>
   );

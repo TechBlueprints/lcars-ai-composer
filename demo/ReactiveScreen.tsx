@@ -20,6 +20,7 @@ import {
   Notes,
   Panel,
   MovingPicture,
+  PictureCard,
   RAIL_CAP,
   RailClock,
   RailTitle,
@@ -107,12 +108,14 @@ function Outlook() {
       <KeyBlock row={rows.span(9, 12)} onPress={() => step(1)}>
         Next
       </KeyBlock>
-      <Strip row={rows.at(0)}>
-        <StripName key={view.name}>{view.name}</StripName>
-        <StripValue>{view.distance}</StripValue>
-        <StripLabel>{view.kind}</StripLabel>
-      </Strip>
-      <MovingPicture row={rows.span(1, 12)} src={view.src} onSwipe={step} />
+      <PictureCard row={rows.span(0, 12)}>
+        <Strip>
+          <StripName key={view.name}>{view.name}</StripName>
+          <StripValue>{view.distance}</StripValue>
+          <StripLabel>{view.kind}</StripLabel>
+        </Strip>
+        <MovingPicture src={view.src} onSwipe={step} />
+      </PictureCard>
     </Frame>
   );
 }

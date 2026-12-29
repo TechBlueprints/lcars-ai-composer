@@ -222,6 +222,16 @@ picture on a console: "the border doesn't have padding on the inside, it
 surrounds the photo", and "it should be directly attached to the top bar
 if there is one, no padding".
 
+A picture under a strip is one piece with it, and the piece's two top
+corners are rounded as the inside of a frame's corner is, the curve where
+a frame's bar meets its arm: `PictureCard`, and every card of the
+`PictureBoard` widget. The foot stays square, and so does a picture with
+no strip. This is the kit's own and has no film or show reference.
+*Decided* by the owner, 2026-12-28: "the top corners should be rounded at
+the same angle as the arms", and, shown them with the corner's outside
+curve, that the curve "should match the inside of the elbow rather than
+the outside".
+
 The small square of the ground in a frame's top corner is the grey look's
 alone: no corner of the classic screens that can be read has it, nor any
 of the 2002 film or of the 2021 panels. Only the `slate` theme draws it.

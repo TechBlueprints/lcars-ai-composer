@@ -237,6 +237,13 @@ describe("the structure", () => {
     expect(css.match(/[\s:,(](white|black|gr[ae]y|red|green|blue|orange|yellow|cyan|pink|purple|currentcolor)\b(?![-(])/gi)).toBeNull();
   });
 
+  it("rounds a picture card's top corners as the inside of a frame's corner", () => {
+    const card = css.match(/\n\.lc-card \{([^}]*)\}/)![1];
+    expect(card).toMatch(/border-radius: var\(--ri\) var\(--ri\) 0 0;/);
+    // which is a quarter round that wide and that high
+    expect(css).toMatch(/width: var\(--ri\);\s*height: var\(--ri\);/);
+  });
+
   it("reads no colour of any theme's by name", () => {
     const palettes = themes.flatMap(({ rules }) => Object.keys(rules.colours));
     const read = [...css.matchAll(/var\((--[\w-]+)/g)].map((match) => match[1]);

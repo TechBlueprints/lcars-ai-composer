@@ -36,7 +36,8 @@ decision is).
    `large`, for a display with room, eight by five with thirteen. The
    first place is the large one and has about half the board.
 2. A card is a strip 4 units high and its picture under it, joined, with
-   the picture's outline round the picture.
+   the picture's outline round the picture. The card's two top corners are
+   rounded as the inside of a frame's corner is (`rules/frames.md`).
 3. On the strip, left to right: the card's number in a square block, its
    name in the block that has the room, a figure as a value block on a
    card with room for it, who the picture is by as a label, and on the
