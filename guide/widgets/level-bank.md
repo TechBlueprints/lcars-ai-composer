@@ -106,6 +106,7 @@ reading's state. Labels: the frame's own lettering colour.
 | Four sliders (the fewest) | They keep their size; the frame is short. |
 | 32 sliders (the most) in a narrow frame | The pitch shrinks to fit; nothing is cut. More than 32: the rest are left out. |
 | Sliders too close together, or a bar too low, for letters 1.25 vh high | All labels are given up; the bottom bar goes back to 0.13 S. |
+| A label | Its box is a little higher than its letters, 1.3 of them, so nothing of a figure is cut at the foot. |
 | A label longer than three characters | Its first three. |
 | `value` null | Stem and foot with no cap and no lamp. |
 | A value outside `min` to `max` | Drawn at the nearer end. |

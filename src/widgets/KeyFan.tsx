@@ -106,8 +106,11 @@ function lines(text: string): string[][] {
 }
 
 /** Words in a slice: level, on two lines, or along the radius, whichever
- *  lets them be largest. */
-function words(text: string, R: number, r0: number, r1: number, a0: number, a1: number, most: number) {
+ *  lets them be largest. Where all of these are under `read`, the least
+ *  size that can be read, they stand across the radius, along the ring: at
+ *  the dial's side a slice is as deep as level words are long, and a short
+ *  ring that is wide has its room the other way. */
+function words(text: string, R: number, r0: number, r1: number, a0: number, a1: number, most: number, read: number) {
   const r = (r0 + r1) / 2;
   const mid = (a0 + a1) / 2;
   const arc = (r * (a1 - a0) * Math.PI) / 180;
@@ -125,8 +128,24 @@ function words(text: string, R: number, r0: number, r1: number, a0: number, a1: 
   const best = level.reduce((a, b) => (b.size > a.size * 1.1 ? b : a));
   const radial = Math.min(top, (deep * 0.88) / (Math.max(1, text.length) * em), (arc * 0.72) / 0.8);
   const along = radial > best.size * 1.25;
-  const turn = !along ? 0 : (((mid % 360) + 360) % 360) < 180 ? mid - 90 : mid + 90;
-  return { r, mid, size: along ? radial : best.size, set: along ? [text] : best.set, turn };
+  const at = ((mid % 360) + 360) % 360;
+  const size = along ? radial : best.size;
+  if (size < read) {
+    // Straight words on a ring: their ends stand nearer its outer edge than
+    // their middle, by long squared over eight times the radius
+    const across = lines(text).map((set) => {
+      const long = Math.max(1, ...set.map((l) => l.length)) * em;
+      const high = 0.8 + (set.length - 1) * 1.15;
+      let size = Math.min(top, (arc * 0.8) / long, (deep * 0.88) / high);
+      while (size > 0.1 && size * high + (size * long) ** 2 / (8 * r) > deep * 0.88) size *= 0.96;
+      return { set, size };
+    });
+    const ring = across.reduce((a, b) => (b.size > a.size * 1.1 ? b : a));
+    // Never upside down: at the foot they are read from the other side
+    if (ring.size > size) return { r, mid, size: ring.size, set: ring.set, turn: at > 89.9 && at < 269.9 ? mid + 180 : mid };
+  }
+  const turn = !along ? 0 : at < 180 ? mid - 90 : mid + 90;
+  return { r, mid, size, set: along ? [text] : best.set, turn };
 }
 
 /** A key fan in a frame's body, over the rows `row` spans. It is as large
@@ -180,7 +199,7 @@ export function KeyFan({ row, data, onPick, onFoot }: { row: number | string; da
       // The one in use: a strip along its outer edge stands apart, as a lamp does
       const lit = s.key.state === "active" ? 1.1 * vh : 0;
       const edge = r1 - (r1 >= R - 0.01 ? 0 : gap / 2);
-      const t = words(s.key.label, R, r0, r1 - (lit ? 1.7 * vh : 0), s.a0, s.a1, 2.4 * vh);
+      const t = words(s.key.label, R, r0, r1 - (lit ? 1.7 * vh : 0), s.a0, s.a1, 2.4 * vh, READ * vh);
       const [x, y] = onCircle(cx, cy, t.r, t.mid);
       drawn.push(
         <g key={`${s.depth}-${s.key.id}`} className={`lw-fan-slice ${go ? "pick" : ""}`} aria-label={s.key.label} {...act(go)}>

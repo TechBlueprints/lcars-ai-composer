@@ -48,6 +48,7 @@ const LEAST = READ; // the least size they can be read at, in vh
 /** What a block keeps free round its words, in vh: over and under them (an
  *  outline's is thicker), and beside them. */
 const [FREE, FREE_OPEN, BESIDE] = [0.3, 1.1, 1.3];
+const JOIN = 2.4; // the least the lines between two tiers are high, in vh
 /** Whether a block is drawn as an outline: it can be switched, and is off. */
 const isOpen = (node: TreeNode) => node.on === false && node.state !== "idle";
 
@@ -64,6 +65,10 @@ function leastWide(node: TreeNode, high: number, wide: (text: string) => number)
   for (let name = 1; name <= lines - value; name++) need = Math.min(need, Math.max(linesWide(node.label, name, wide), value ? linesWide(node.value!, lines - name, wide) : 0));
   return need * LEAST + BESIDE + (isOpen(node) ? 0.6 : 0);
 }
+
+/** The least height at which a block's words can be read, in vh: a line for
+ *  its name and one for its value. */
+const leastHigh = (node: TreeNode) => (isOpen(node) ? FREE_OPEN : FREE) + (0.1 + 1.05 * (node.value ? 2 : 1)) * LEAST + 0.02;
 
 interface Placed {
   node: TreeNode;
@@ -163,7 +168,12 @@ export function KeyTree({ row, data, onSwitch }: { row: number | string; data: K
     const down = Math.max(...roots.map((r) => depthOf(r.feeds)));
     const joins = up + down;
     const two = [...roots, ...roots.flatMap((r) => [...(r.above ?? []), ...(r.feeds ?? [])])].some((n) => n.value);
-    const tall = Math.min((two ? 6.4 : 4.4) * vh, h / (1.5 + joins * 1.9));
+    const usual = Math.min((two ? 6.4 : 4.4) * vh, h / (1.5 + joins * 1.9));
+    // In a low room that leaves a block too low for its lines at the least
+    // size that can be read, the lines between give way to it, down to JOIN
+    const words = (nodes: TreeNode[] | undefined, d = 0): number => (d >= DEEP || !nodes?.length ? 0 : Math.max(...nodes.map((n) => Math.max(leastHigh(n), words(n.feeds, d + 1)))));
+    const need = Math.max(...roots.flatMap((r) => [leastHigh(r) / 1.5, words(r.above), words(r.feeds)])) * vh;
+    const tall = need > usual && need * (1.5 + joins) + joins * JOIN * vh <= h ? need : usual;
     const join = joins ? Math.min(8 * vh, (h - tall * (1.5 + joins)) / joins) : 0;
     const high = tall * (1.5 + joins) + join * joins;
     const top = (h - high) / 2;

@@ -56,6 +56,7 @@ the engineering console. *Seen* on two sheets.
 | A piece in trouble | The state's colour, also where it can be pressed. |
 | `share` left out | Every end the same width. |
 | A name too long for its piece | On two lines or along the radius, whichever lets it be largest, then smaller until it fits. |
+| A name that would be under the least size to read (1.25 vh) that way | Along the ring, reading from its lower end up, where it is larger. Before 2026-12-28 a name of nine letters in a narrow piece of the outer ring was drawn 1.13 high. |
 | A word too wide for its key at the foot | Along the radius, where it would be under the least size across the key and is larger that way. Seven keys at the foot leave three letters no room across. Before 2026-12-28 it was always across. |
 | A long value or label in the dial | Drawn smaller, the label on two lines first. Never cut. |
 | No groups | The dial alone, and it says so. |

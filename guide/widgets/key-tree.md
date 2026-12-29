@@ -49,6 +49,7 @@ that feed rows of smaller ones above and below. *Seen* on one sheet.
 | Data | What is drawn |
 |---|---|
 | More ends than fit | A dim end that counts the rest (`+4`), at each place where some are left out. An end fits where its block is wide enough for its name to be read (1.2 high) on the lines the block's height holds, so long names leave fewer ends than short ones in the same width. Before 2026-12-28 as many ends stayed as blocks 6.2 wide would hold, and a name of sixteen letters was drawn 0.6 high. |
+| A room too low for its rows | The lines between the rows grow shorter first, down to 2.4 high, and the blocks keep the height their words need. Before 2026-12-28 blocks and lines shrank alike, and names came out 1.17 high. |
 | Four roots | Side by side. More are left out. |
 | More than three levels under a root | The first three are drawn. |
 | A root alone | One block in the middle. |
