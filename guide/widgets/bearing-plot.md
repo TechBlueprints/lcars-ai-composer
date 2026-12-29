@@ -77,6 +77,7 @@ Zones, the course, the middle and things with a state take their states.
 | Data | What is drawn |
 |---|---|
 | 24 things, 9 rings, 6 zones, 12 rim labels | All of it; more are left out. A name with no clear place is left out and its point stays; what is in trouble is named first, then the thing in the middle. |
+| A name with no clear place as it is | It loses the lines under it. Then it stands on two lines, then in smaller letters: 1.7 vh for a major one, then 1.3 vh, the least that can be read, on one line or on two. Only then is it left out and counted. One in trouble is not drawn smaller: it may lie on marks, or is combined with another. Before 2026-12-28 a name was left out while it was still large and on one line. |
 | Names left out | The map says how many: "7 unnamed", and "2 in trouble" when some of them are. What is in trouble (a crisis, serious, a warning, a concern, in that order) is named before everything else. One in trouble with no place for its name is combined with the nearest name in trouble, which then says how many more it stands for ("+2"); a zone's own name in trouble can be that name. |
 | Ring labels too close together | Every second or third. |
 | Two zone names on one spot | The graver zone keeps it. The other goes farther out or nearer in, and is left out when neither is clear. |
@@ -105,7 +106,10 @@ is drawn differently.
 ## Room
 
 Least 6 rows of a frame. Round wants a square of 8 to 10 rows; tilted and
-ahead want about twice as much width as height.
+ahead want about twice as much width as height. Things that stand close
+round the middle crowd each other however wide the room is: of twenty-four
+with names of 24 letters eight can be left unnamed in 9 rows. More height
+helps, more width does not.
 
 ## For the model
 

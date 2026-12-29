@@ -15,7 +15,7 @@ import { stateClass } from "../chrome";
 import type { State } from "../colourRules";
 import { useFit } from "./fit";
 import { AWAY, Field, inView, atPoint, drawn, linesOf, roomIn, smoothLine, smoothRing, useField, type FieldLines, type Ground, type Place, type View } from "./ground";
-import { MapNames, type MapName, type Taken } from "./names";
+import { MapNames, grave, type MapName, type Taken } from "./names";
 import "./TrackPlot.css";
 
 export interface PlotTrack {
@@ -155,7 +155,8 @@ export function TrackPlot({ row, data, under }: { row: string; data: TrackPlotDa
 
   // A patch too small for its name has it beside it, as a mark does. So has
   // one whose name would lie on a boxed value of the point being read: the
-  // box never makes way, and the name would be left out
+  // box never makes way, and the name would be left out. And so has one
+  // whose name would lie on another patch's
   const boxed = (text: string, x: number, y: number): Taken => {
     const wide = Math.max(5, [...text].length * 0.95 + 2.6) * vh;
     return { x: x - wide / 2, y: y - 1.6 * vh, w: wide, h: 3.2 * vh };
@@ -167,12 +168,23 @@ export function TrackPlot({ row, data, under }: { row: string; data: TrackPlotDa
       ]
     : [];
   const fits = (name: string, room: { w: number }) => room.w * 0.88 >= [...name].length * 1.05 * vh;
-  const named = (name: string, room: { x: number; y: number; w: number }) => {
-    if (!fits(name, room)) return false;
+  const middle = (name: string, room: { x: number; y: number; w: number }): Taken => {
     const wide = Math.min(room.w * 0.88, [...name].length * 2.1 * vh) + 0.6 * vh;
-    const words = { x: room.x - wide / 2, y: room.y - 1.9 * vh, w: wide, h: 3.8 * vh };
-    return !boxes.some((b) => b.x < words.x + words.w && words.x < b.x + b.w && b.y < words.y + words.h && words.y < b.y + b.h);
+    return { x: room.x - wide / 2, y: room.y - 1.9 * vh, w: wide, h: 3.8 * vh };
   };
+  const on = (a: Taken, b: Taken) => b.x < a.x + a.w && a.x < b.x + b.w && b.y < a.y + a.h && a.y < b.y + b.h;
+  // Two patches that lie on each other have one middle: the first, or the one
+  // in trouble, has its name there, and the other's stands close by
+  const inMiddle = new Set<PlotPatch>();
+  const held: Taken[] = [];
+  for (const { patch, room } of [...patches].sort((a, b) => grave(b.patch.state) - grave(a.patch.state))) {
+    if (!patch.name || !fits(patch.name, room)) continue;
+    const words = middle(patch.name, room);
+    // One in trouble that finds no place there is counted by the other's name (names.tsx)
+    if (boxes.some((b) => on(words, b)) || (!grave(patch.state) && held.some((b) => on(words, b)))) continue;
+    inMiddle.add(patch);
+    held.push(words);
+  }
   const seen = (x: number, y: number) => x >= 0 && x <= w && y >= 0 && y <= h;
   const names: MapName[] = [
     // Ourselves first, then the others
@@ -182,8 +194,9 @@ export function TrackPlot({ row, data, under }: { row: string; data: TrackPlotDa
         : [],
     ),
     ...patches.flatMap(({ patch, room }) =>
-      // One with room for its name, but for the boxed value, has it close by its middle
-      patch.name && !named(patch.name, room) ? [{ id: `p-${patch.id}`, name: patch.name, x: room.x, y: room.y, clear: fits(patch.name, room) ? 1.2 * vh : Math.max(1.2 * vh, room.w * 0.5), state: patch.state }] : [],
+      // One with room for its name, but for what stands there, has it close by its middle:
+      // over or under the other patch's name, where that is what stands there
+      patch.name && !inMiddle.has(patch) ? [{ id: `p-${patch.id}`, name: patch.name, x: room.x, y: room.y, clear: fits(patch.name, room) ? (held.some((b) => on(middle(patch.name!, room), b)) ? 2.2 : 1.2) * vh : Math.max(1.2 * vh, room.w * 0.5), state: patch.state }] : [],
     ),
     ...marks.map(({ mark, x, y }) => ({
       id: `m-${mark.id}`,
@@ -278,7 +291,7 @@ export function TrackPlot({ row, data, under }: { row: string; data: TrackPlotDa
             ) : null,
           )}
         </svg>
-        {patches.map(({ patch, room }) => (patch.name && named(patch.name, room) ? <PatchName key={patch.id} name={patch.name} box={room} state={patch.state} /> : null))}
+        {patches.map(({ patch, room }) => (patch.name && inMiddle.has(patch) ? <PatchName key={patch.id} name={patch.name} box={room} state={patch.state} /> : null))}
         {levels.map(({ line, y }, i) => (line.label && i % levelEvery === 0 ? <Pill key={i} name={line.label} top={y} /> : null))}
         {uprights.map(({ line, x }, i) =>
           line.label && i % uprightEvery === 0 ? (

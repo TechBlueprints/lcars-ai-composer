@@ -144,3 +144,16 @@ describe("the bench a widget is measured on", () => {
     expect(rowHeight([frame], drawn.h)).toBeCloseTo(4.6);
   });
 });
+
+describe("a map with many long names", () => {
+  const names = (n: number, name: string) => Array.from({ length: n }, (_, i) => ({ id: `n${i}`, name, at: [i, i] }));
+  test("wants more width, and few points or short names do not", () => {
+    for (const [widget, list, usual, many] of [["range-net", "nodes", 85, 40], ["track-plot", "marks", 90, 16]] as const) {
+      const want = (n: number, name: string) => widthNeeded(widget, { [list]: names(n, name) }, 9, 4.6).want;
+      expect(want(4, "Harbour oven harbour mast so")).toBe(usual);
+      expect(want(many, "Harbour")).toBe(usual);
+      expect(want(many, "Harbour oven harbour mast so")).toBeGreaterThan(usual + 60);
+      expect(want(many, "Harbour oven harbour mast so")).toBeLessThanOrEqual(MOST_WIDE);
+    }
+  });
+});

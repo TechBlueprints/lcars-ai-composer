@@ -4,8 +4,10 @@
  * each other and off the edge. So each name is measured and put where it
  * is clear: to the right of its mark if it can be, as the designers' own
  * charts have it, then to the left, then above or below. With no clear
- * place a name first loses the lines under it, then is left out, and its
- * mark stays. One that comes first (in trouble, or the thing being read)
+ * place a name first loses the lines under it, then stands on two lines,
+ * then in smaller letters, down to the least that can be read, on one line
+ * and on two. Only then is it left out, and its mark stays. (One in trouble
+ * is not drawn smaller: it is combined with another, below.) One that comes first (in trouble, or the thing being read)
  * tries eight more places against its mark before that.
  *
  * What is in trouble is named first, the gravest first: a map that names
@@ -94,6 +96,28 @@ interface Label extends Taken {
   grown?: Taken;
   scale?: number;
 }
+
+/** How small a name is drawn before it is left out, in hundredths of the
+ *  screen's height: a major one in the others' size first. */
+const SMALLER = [1.7, 1.3];
+
+/** A name as it is drawn: the room it takes, and how it comes to it. */
+interface Drawn {
+  w: number;
+  h: number;
+  /** How high its first line is, or its two lines of name: that stands level with its mark. */
+  first: number;
+  /** Its letters, in hundredths of the screen's height, where they are not the usual. */
+  size?: number;
+  /** On two lines: how wide it may be, in pixels. */
+  two?: number;
+}
+const drawAs = (el: HTMLElement, as: Drawn | undefined) => {
+  el.toggleAttribute("data-small", as?.size !== undefined);
+  if (as?.size) el.style.setProperty("--small", `${as.size}vh`);
+  el.toggleAttribute("data-two", as?.two !== undefined);
+  if (as?.two) el.style.setProperty("--two", `${as.two.toFixed(1)}px`);
+};
 
 /** What a label says, as drawn, in the field's pixels. */
 function wordsOf(el: HTMLElement, from: DOMRect, k: number): Taken {
@@ -222,6 +246,7 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
       delete el.dataset.short;
       el.style.removeProperty("--fit");
       el.classList.remove("to-left", "over", "under");
+      drawAs(el, undefined);
     }
     // A name longer than the field has room for is drawn smaller
     const most = names.map((n) => Math.max(w - n.clear * 2, 1));
@@ -244,6 +269,35 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
     const whole = els.map((el) => ({ w: el.offsetWidth, h: el.offsetHeight, first: (el.firstElementChild as HTMLElement | null)?.offsetHeight ?? el.offsetHeight }));
     for (const el of els) el.dataset.short = "";
     const alone = els.map((el, i) => ({ w: el.offsetWidth, h: el.offsetHeight, first: whole[i].first }));
+    /** The name alone on two lines, then smaller on one and on two: each
+     *  measured once, when a name first has need of it. */
+    const tighter = els.map((): Drawn[] | null => null);
+    const tight = (i: number): Drawn[] => {
+      if (tighter[i]) return tighter[i];
+      const el = els[i];
+      const name = el.firstElementChild as HTMLElement;
+      const own = (parseFloat(getComputedStyle(el).fontSize) / window.innerHeight) * 100;
+      const out: Drawn[] = [];
+      const wraps = !names[i].wraps && /\S\s+\S/.test(names[i].name.trim());
+      for (const size of [undefined, ...SMALLER.filter((s) => s < own - 0.05)]) {
+        const now: Drawn = { w: 0, h: 0, first: 0, size };
+        drawAs(el, now);
+        Object.assign(now, { w: el.offsetWidth, h: el.offsetHeight, first: name.offsetHeight });
+        if (size) out.push(now);
+        if (!wraps) continue;
+        // As narrow as two lines can be: a word is never broken
+        for (const share of [0.52, 0.58, 0.65, 0.75, 0.85]) {
+          const two: Drawn = { ...now, two: now.w * share };
+          drawAs(el, two);
+          Object.assign(two, { w: el.offsetWidth, h: el.offsetHeight, first: name.offsetHeight });
+          if (two.h > now.h * 2.5 || name.scrollWidth > two.two! + 1) continue;
+          out.push(two);
+          break;
+        }
+      }
+      drawAs(el, undefined);
+      return (tighter[i] = out);
+    };
     // How much wider a name in trouble is when it also stands for others
     const mores = els.map((el) => el.querySelector<HTMLElement>(".lw-more"));
     const extra = els.map((el, i) => {
@@ -279,14 +333,65 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
       }
       const put: Taken[] = count ? [count] : [];
       const mine = new Map<number, Taken>();
-      const at = new Map<number, { x: number; y: number; w: number; h: number; side: Side; short: boolean }>();
+      const at = new Map<number, { x: number; y: number; w: number; h: number; side: Side; short: boolean; as?: Drawn }>();
+      // What is in trouble and found no place for its name is combined with
+      // the nearest name in trouble that has one: that name says how many
+      // more it stands for ("+2"), where it has the room to say so. The
+      // owner, 2026-12-26: "it should combine the targets that are in trouble"
+      const more = new Map<number, number>();
+      const said = new Map<Label, number>();
+      const join = (x: number, y: number) => {
+        // An area's own name in trouble can say so as well as a mark's name:
+        // one area in trouble may lie wholly inside a graver one, whose
+        // name covers its own
+        const hosts = [
+          ...[...at.keys()].filter((p) => grave(names[p].state)).map((p) => ({ p, l: null, far: Math.hypot(names[p].x - x, names[p].y - y) })),
+          ...labels.filter((l) => l.grown).map((l) => ({ p: -1, l, far: Math.hypot(l.x + l.w / 2 - x, l.y + l.h / 2 - y) })),
+        ].sort((a, b) => a.far - b.far);
+        for (const { p, l } of hosts) {
+          if (l) {
+            if (said.has(l)) {
+              said.set(l, said.get(l)! + 1);
+              return true;
+            }
+            const grown = l.grown!;
+            if (Math.max(-grown.x, grown.x + grown.w - w, -grown.y, grown.y + grown.h - h) > 0.5 || cut(grown) || costOf(grown, [...put, ...words], 1) > 0 || labels.some((o) => o !== l && meet(o, grown))) continue;
+            put.push(grown);
+            said.set(l, 1);
+            return true;
+          }
+          if (more.has(p)) {
+            more.set(p, more.get(p)! + 1);
+            return true;
+          }
+          const [spot, box] = [at.get(p)!, mine.get(p)!];
+          const shift = spot.side === "to-left" ? extra[p] : spot.side === "to-right" ? 0 : extra[p] / 2;
+          const grown = { x: Math.max(0, Math.min(w - spot.w - extra[p], spot.x - shift)), y: box.y, w: spot.w + extra[p], h: box.h };
+          // No more than the name itself may it lie on what the widget wrote there (`words`)
+          if (grown.w > w || costOf(grown, [...put.filter((o) => o !== box), ...words, ...labels.filter((l) => l.fixed || l.grave > 0)], 1) > 0) continue;
+          spot.x = grown.x;
+          spot.w = grown.w;
+          Object.assign(box, { x: grown.x - 3, w: grown.w + 6 });
+          more.set(p, 1);
+          return true;
+        }
+        return false;
+      };
+      // How grave each name in trouble is that no other could speak for.
+      // They are combined before the names of what is well are placed, which
+      // would else stand where a "+2" has to go
+      const lone = new Map<number, number>();
+      const combine = () => {
+        for (const i of order) if (grave(names[i].state) && !at.has(i) && !lone.has(i)) lone.set(i, join(names[i].x, names[i].y) ? 0 : grave(names[i].state));
+      };
       for (const i of order) {
         const n = names[i];
         const gravity = grave(n.state);
+        if (!gravity) combine();
         const first = Boolean(n.keep || gravity);
         // A label that does not make way for this name
         const firm = (l: Label) => l.fixed || (l.grave > 0 && l.grave >= gravity);
-        const find = ({ w: ew, h: eh, first: line }: (typeof whole)[number], more = false) => {
+        const find = ({ w: ew, h: eh, first: line }: Drawn, more = false) => {
           const c = n.clear;
           const level = n.y - line / 2;
           // The last places tried, for a name that comes first and has found
@@ -346,8 +451,18 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
           if (n.lines?.length) short = true;
           best = find(short ? alone[i] : whole[i], true);
         }
+        let as: Drawn | undefined;
+        if (!clear(best) && !gravity) {
+          // On two lines, then smaller, before no name
+          for (const now of tight(i)) {
+            const spot = [find(now), ...(first ? [find(now, true)] : [])].find(clear);
+            if (!spot) continue;
+            [best, as, short] = [spot, now, true];
+            break;
+          }
+        }
         if (!clear(best)) continue;
-        at.set(i, { x: best.x, y: best.y, w: best.w, h: best.h, side: best.side, short });
+        at.set(i, { x: best.x, y: best.y, w: best.w, h: best.h, side: best.side, short, as });
         const box = { x: best.x - 3, y: best.y - 2, w: best.w + 6, h: best.h + 4 };
         put.push(box);
         mine.set(i, box);
@@ -357,50 +472,8 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
             labels.splice(labels.indexOf(l), 1);
           }
       }
-      // What is in trouble and found no place for its name is combined with
-      // the nearest name in trouble that has one: that name says how many
-      // more it stands for ("+2"), where it has the room to say so. The
-      // owner, 2026-12-26: "it should combine the targets that are in trouble"
-      const more = new Map<number, number>();
-      const said = new Map<Label, number>();
-      const join = (x: number, y: number) => {
-        // An area's own name in trouble can say so as well as a mark's name:
-        // one area in trouble may lie wholly inside a graver one, whose
-        // name covers its own
-        const hosts = [
-          ...[...at.keys()].filter((p) => grave(names[p].state)).map((p) => ({ p, l: null, far: Math.hypot(names[p].x - x, names[p].y - y) })),
-          ...labels.filter((l) => l.grown).map((l) => ({ p: -1, l, far: Math.hypot(l.x + l.w / 2 - x, l.y + l.h / 2 - y) })),
-        ].sort((a, b) => a.far - b.far);
-        for (const { p, l } of hosts) {
-          if (l) {
-            if (said.has(l)) {
-              said.set(l, said.get(l)! + 1);
-              return true;
-            }
-            const grown = l.grown!;
-            if (Math.max(-grown.x, grown.x + grown.w - w, -grown.y, grown.y + grown.h - h) > 0.5 || cut(grown) || costOf(grown, [...put, ...words], 1) > 0 || labels.some((o) => o !== l && meet(o, grown))) continue;
-            put.push(grown);
-            said.set(l, 1);
-            return true;
-          }
-          if (more.has(p)) {
-            more.set(p, more.get(p)! + 1);
-            return true;
-          }
-          const [spot, box] = [at.get(p)!, mine.get(p)!];
-          const shift = spot.side === "to-left" ? extra[p] : spot.side === "to-right" ? 0 : extra[p] / 2;
-          const grown = { x: Math.max(0, Math.min(w - spot.w - extra[p], spot.x - shift)), y: box.y, w: spot.w + extra[p], h: box.h };
-          // No more than the name itself may it lie on what the widget wrote there (`words`)
-          if (grown.w > w || costOf(grown, [...put.filter((o) => o !== box), ...words, ...labels.filter((l) => l.fixed || l.grave > 0)], 1) > 0) continue;
-          spot.x = grown.x;
-          spot.w = grown.w;
-          Object.assign(box, { x: grown.x - 3, w: grown.w + 6 });
-          more.set(p, 1);
-          return true;
-        }
-        return false;
-      };
-      const missing = order.filter((i) => !at.has(i)).map((i) => (grave(names[i].state) && join(names[i].x, names[i].y) ? 0 : grave(names[i].state)));
+      combine();
+      const missing = order.filter((i) => !at.has(i)).map((i) => lone.get(i) ?? 0);
       const covered = [...hidden].filter((l) => l.thing).map((l) => (l.grave && join(l.x + l.w / 2, l.y + l.h / 2) ? 0 : l.grave));
       const lost = [...before.map(grave), ...missing, ...covered];
       const joined = [...more.values(), ...said.values()].reduce((sum, n) => sum + n, 0);
@@ -478,6 +551,7 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
       const spot = now.at.get(i);
       el.toggleAttribute("data-off", !spot);
       el.toggleAttribute("data-short", Boolean(spot?.short));
+      drawAs(el, spot?.as);
       if (mores[i]) mores[i].textContent = now.more.has(i) ? `+${now.more.get(i)}` : "";
       if (spot && spot.side !== "to-right") el.classList.add(spot.side);
       el.style.transform = spot ? `translate(${spot.x.toFixed(1)}px, ${spot.y.toFixed(1)}px)` : "none";

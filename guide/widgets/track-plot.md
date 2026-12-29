@@ -80,11 +80,13 @@ given (a crisis when none is), a patch a grey or its state over the panel.
 | Six tracks, sixteen marks, twelve lines each way, eight patches | All of it. More are left out. |
 | Labels closer together than they are long | Every second or third label. The lines all stay. |
 | Two names in the same place | The one that matters more stays beside its mark, the other moves; with no clear place it is left out and its dot stays. What is in trouble is named first, then the markers, ours before the others. A name in trouble, or a marker's, that finds none of the twelve usual places tries eight more against its mark (over or under it and slid to one side, or beside it a line higher or lower) before it is left out; this is `names.tsx`, so on every map widget. |
+| A name with no clear place as it is | It loses the lines under it. Then it stands on two lines, then in smaller letters: 1.7 vh for a major one, then 1.3 vh, the least that can be read, on one line or on two. Only then is it left out and counted. One in trouble is not drawn smaller: it may lie on marks, or is combined with another. Before 2026-12-28 a name was left out while it was still large and on one line. |
 | Names left out | The map says how many: "7 unnamed", and "2 in trouble" when some of them are. What is in trouble (a crisis, serious, a warning, a concern, in that order) is named before everything else. One in trouble with no place for its name is combined with the nearest name in trouble, which then says how many more it stands for ("+2"); a patch's own name in trouble can be that name. |
 | A name on a label of the plot's own | A patch's name, or a line's value, gives way to a marker's name or one in trouble; a patch in trouble does not. The cross's values never do. |
 | A mark, or a marker, off the view | Not drawn. A track is cut at the edge. |
 | A patch too small for its name | The name stands beside it, as a mark's does. |
 | A patch whose name would lie on a boxed value of the point being read | The name stands beside the box, close by the patch's middle, placed as a mark's name is. The box never makes way. |
+| Two patches that lie on each other, each with room for its name | They have one middle. The first, or the one in trouble, has its name there, set wide; the other's stands over or under it, in the smaller letters of a mark's name. Before 2026-12-28 both were set in the middle and one was left out. |
 | A patch in trouble wholly inside a graver one, with room for one name only | The graver one's name stays and says "+1" for the other, drawn a little smaller where its patch is no wider than the longer words. The count then says the other is unnamed, not that it is in trouble. Where the words would be too small to read (under 1.2 vh), or would lie on another name, the name says nothing more and the count says "1 in trouble". |
 | Nothing given lies in the view | "Nothing in view", so wrong positions are seen at once. |
 | A track of one point, a patch of two | Left out. |
@@ -107,7 +109,10 @@ is drawn differently.
 
 ## Room
 
-Least 5 rows of a frame and about 45 vh of width; wanted 8 to 10 rows.
+Least 5 rows of a frame and about 45 vh of width; wanted 8 to 10 rows and
+90 vh of width. Many marks with long names want more, up to a whole
+screen: sixteen of them with names of 28 letters, six tracks and eight
+patches still leave a few unnamed there.
 
 ## Over a live map
 

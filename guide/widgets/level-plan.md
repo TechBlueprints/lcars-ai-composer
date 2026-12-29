@@ -85,6 +85,7 @@ shows every state.
 | One level | No tabs: the plan alone. |
 | A long level name | Smaller, on its tab on two lines, then as small as it must be. Never cut. |
 | More names at the side than there is height for | Rooms with a state keep theirs. The head says how many are left out: "7 rooms unnamed". |
+| A point's name with no clear place as it is | It loses the lines under it. Then it stands on two lines, then in smaller letters: 1.7 vh for a major one, then 1.3 vh, the least that can be read, on one line or on two. Only then is it left out and counted. One in trouble is not drawn smaller: it may lie on marks, or is combined with another. Before 2026-12-28 a name was left out while it was still large and on one line. |
 | Names of points left out | The map says how many: "7 unnamed", and "2 in trouble" when some of them are. What is in trouble (a crisis, serious, a warning, a concern, in that order) is named before everything else. One in trouble with no place for its name is combined with the nearest name in trouble, a room's own included, which then says how many more it stands for ("+2"). |
 | A name and a note too long for one line of the head | The name smaller, to 0.7. Then the note, and how many rooms are unnamed, go on a line under it. Then all of them smaller (until 2026-12-26 the note was left out). |
 | Steps too small for the word | The steps without it. |
@@ -95,7 +96,9 @@ shows every state.
 ## Room
 
 As many rows as there are levels, and at least 5. The plan wants 60 vh of
-width or more; with the tabs about 100.
+width or more; with the tabs about 100. Twenty-four rooms and twelve
+points with names of twenty letters can leave a name or two out in 9 rows
+and 120 vh; in 12 rows they were all there.
 
 ## For the model
 

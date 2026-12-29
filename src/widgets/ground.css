@@ -184,6 +184,16 @@
 .lw-mapname.wraps.to-left { text-align: right; }
 .lw-mapname.wraps.over,
 .lw-mapname.wraps.under { text-align: center; }
+/* No clear place for it as it is (names.tsx): smaller, and on two lines */
+.lw-mapname[data-small] { font-size: var(--small); }
+.lw-mapname[data-two] {
+  max-width: var(--two);
+  white-space: normal;
+  text-wrap: balance;
+}
+.lw-mapname[data-two].to-left { text-align: right; }
+.lw-mapname[data-two].over,
+.lw-mapname[data-two].under { text-align: center; }
 /* No room for the lines under it, or for the name */
 .lw-mapname[data-short] > small { display: none; }
 /* How many more things in trouble the name stands for ("+2"): names.tsx */
