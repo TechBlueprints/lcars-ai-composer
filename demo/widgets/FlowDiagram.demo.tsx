@@ -121,6 +121,19 @@ const whole: FlowDiagramData = {
   })),
 };
 
+/** Names where the schema asks for a code: a program that feeds the widget
+ *  itself may send them, and none is cut. */
+const named: FlowDiagramData = {
+  about: "load",
+  stages: [
+    { parts: [{ id: "tank", kind: "tank", name: "Fresh water", note: "62 percent" }], link: { label: "Feed", state: "active" } },
+    { parts: [{ id: "valve", kind: "node", name: "Shutoff valve", note: "Open", state: "active" }, { id: "v2", kind: "node", name: "V2", note: "Shut", state: "idle" }], link: { label: "Cold" } },
+    { parts: [{ id: "taps", kind: "block", name: "Taps" }] },
+  ],
+  taps: [{ code: "F1" }, { code: "Drain", state: "warning" }, { code: "Low point drain" }],
+  tapsLabel: "Valves",
+};
+
 export const demos: Demo[] = [
   drawn(water, "Water, five stages: one part, then two, then three, joined by lines that turn; valves on the bus"),
   drawn(power, "Power, with a part in a crisis and one that is off", [78, 36]),
@@ -130,4 +143,6 @@ export const demos: Demo[] = [
   drawn(one, "One part: no lines", [40, 14]),
   drawn(none, "No parts", [40, 10]),
   drawn(whole, "Every word at its longest in a narrow frame", [62, 40]),
+  // No `data`: it is more than the schema lets a model send
+  { name: "A node and two taps named by more than a code: whole, in a longer box", element: <FlowDiagram data={named} />, size: [78, 36] },
 ];

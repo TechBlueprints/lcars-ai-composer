@@ -75,6 +75,12 @@ const STAGE = 3.6;
 const GAP = 1.6;
 const PITCH = 1.7;
 const LABEL = 2.4;
+/** The most a node's six-sided shape holds: a code. A longer name is never
+ *  cut (rules/frames.md, no words are cut): it has a different box. */
+const CODE = 4;
+/** How many places on the bus a tap takes: one for a code, two for a
+ *  longer name, three for one longer still. */
+const placesOf = (code: string) => { const n = [...code].length; return n <= CODE ? 1 : n <= 10 ? 2 : 3; };
 
 /** Where k parts stand in a stage, as fractions of its height. */
 const lanes = (k: number) => Array.from({ length: k }, (_, i) => (i + 0.5) / k);
@@ -102,7 +108,9 @@ function Ribs({ under }: { under?: boolean }) {
 
 function Part({ part, y, first, last, into, out }: { part: FlowPart; y: number; first: boolean; last: boolean; into: string; out: string }) {
   const state = stateClass(part.state ?? "normal");
-  const name = <Words className={`lc-blk value shade-2 lw-flow-shape ${part.kind} ${state}`} text={part.kind === "node" ? part.name.slice(0, 4) : part.name} />;
+  // A node whose name is more than a code is drawn as a block, with its name whole
+  const kind = part.kind === "node" && [...part.name].length > CODE ? "block" : part.kind;
+  const name = <Words className={`lc-blk value shade-2 lw-flow-shape ${kind} ${state}`} text={part.name} />;
   return (
     <>
       {/* the lines run on behind the part, so one narrower than its stage is still joined */}
@@ -162,7 +170,16 @@ export function FlowDiagram({ data }: { data: FlowDiagramData }) {
   // As many taps as the narrowest drawing has room for; the last then
   // counts the rest
   const room = Math.max(1, Math.floor((n * STAGE + (n - 1) * GAP - (data.tapsLabel ? LABEL : 0)) / PITCH));
-  const taps = all.length > room ? all.slice(0, room - 1) : all;
+  // A tap with a long name takes more places than one
+  const places = (some: typeof all) => some.reduce((sum, tap) => sum + placesOf(tap.code), 0);
+  let taps = all;
+  if (places(all) > room) {
+    taps = [];
+    for (const tap of all) {
+      if (places(taps) + placesOf(tap.code) > room - 1) break;
+      taps.push(tap);
+    }
+  }
   const more = all.length - taps.length;
   const style = { "--n": n, "--l": deep, "--t": all.length ? 1 : 0 } as CSSProperties;
   return (
@@ -192,9 +209,9 @@ export function FlowDiagram({ data }: { data: FlowDiagramData }) {
             {data.tapsLabel && <Words className="lw-flow-tapname" text={data.tapsLabel} />}
             <div className="lw-flow-bus">
               {taps.map((tap, i) => (
-                <span key={i} className="lw-flow-tap">
+                <span key={i} className="lw-flow-tap" style={{ "--places": placesOf(tap.code) } as CSSProperties}>
                   {/* Four wide letters are wider than the shape: fitted, as a part's name is */}
-                  <Words className={`lc-blk value shade-2 lw-flow-shape node ${stateClass(tap.state ?? "normal")}`} text={tap.code.slice(0, 4)} />
+                  <Words className={`lc-blk value shade-2 lw-flow-shape node ${stateClass(tap.state ?? "normal")}`} text={tap.code} />
                 </span>
               ))}
               {more > 0 && (

@@ -134,3 +134,25 @@ describe("the widgets", () => {
     });
   }
 });
+
+describe("a flow diagram fed more than a code", () => {
+  it("draws a node's name and a tap's code whole, each in a longer box", () => {
+    const html = renderToStaticMarkup(
+      <kit.FlowDiagram
+        data={{
+          stages: [{ parts: [{ id: "a", kind: "node", name: "Shutoff valve" }, { id: "b", kind: "node", name: "V2" }] }, { parts: [{ id: "c", kind: "block", name: "Taps" }] }],
+          taps: [{ code: "F1" }, { code: "Drain" }, { code: "Low point drain" }, { code: "F4" }],
+        }}
+      />,
+    );
+    // The long name stands whole in a block; the code keeps its six-sided shape
+    expect(html).toMatch(/lw-flow-shape block[^>]*>(<[^>]+>)*Shutoff valve/);
+    expect(html).toMatch(/lw-flow-shape node[^>]*>(<[^>]+>)*V2/);
+    expect(html).not.toMatch(/>Shut<|>Low <|>Drai</);
+    // Two stages hold five places, one of them for the count: F1 takes one, Drain two, and the count says the two that are left
+    expect(html).toContain("--places:2");
+    expect(html).toContain("Drain");
+    expect(html).not.toContain("Low point drain");
+    expect(html).toContain("+2");
+  });
+});
