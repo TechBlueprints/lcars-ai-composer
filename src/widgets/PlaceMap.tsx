@@ -237,9 +237,12 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
       return area.name && cells.length > 0;
     });
 
+    /** The names of those in trouble that nothing names, for the count to say (names.tsx, tally). */
+    let whose: string[] = [];
     /** All names in their places, clear of `corner`; how grave each one is that found none. */
     const layAll = (corner: Taken[]): number[] => {
       const lost: number[] = [];
+      whose = [];
       const said: Taken[] = [...head, ...corner];
       // What a name said for others the last time is taken off before any is measured
       for (const el of els) {
@@ -262,13 +265,13 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
       }
       const hosts: Host[] = [];
       /** Those in trouble that found no spot: where, and how grave. */
-      const missed: Array<{ x: number; y: number; state: number }> = [];
+      const missed: Array<{ x: number; y: number; state: number; name?: string }> = [];
       /** Never off the field or on a name; `cost` is how much of a mark it covers. */
       const over = (b: Taken) => ({ never: b.x < 0 || b.y < 0 || b.x + b.w > w || b.y + b.h > h || costOf(b, said, 1) > 0, cost: costOf(b, rings, 1) });
-      const off = (el: HTMLElement, state: number, x: number, y: number) => {
+      const off = (el: HTMLElement, state: number, x: number, y: number, name?: string) => {
         el.dataset.off = "";
         el.style.transform = "none";
-        if (state) missed.push({ x, y, state });
+        if (state) missed.push({ x, y, state, name });
         else lost.push(0);
       };
       const lay = ({ m, el }: { m: Mark; el: HTMLElement }) => {
@@ -331,7 +334,7 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
                 if (never === least.never ? cost < least.cost - 0.5 : least.never) least = { never, cost, x, y, left: across === 1, short, lead: across === 0.5 ? 0 : BESIDE * vh, pole: { across, x: m.x, from, to } };
               }
         }
-        if (least.never || (least.cost >= 0.5 && !first)) return off(el, gravity(m), m.x, m.y);
+        if (least.never || (least.cost >= 0.5 && !first)) return off(el, gravity(m), m.x, m.y, m.place.name);
         if (least.short) el.dataset.short = "";
         el.classList.toggle("to-left", least.left);
         const pole = least.pole;
@@ -361,7 +364,7 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
           .map((s) => ({ ...s, ...over({ x: s.x, y: s.y, w: ew, h: eh }) }))
           .filter((s) => !s.never);
         const spot = spots.find((s) => s.cost < 0.5) ?? (grave(area.state) ? spots.sort((a, b) => a.cost - b.cost)[0] : undefined);
-        if (!spot) return off(el, grave(area.state), middle[0], middle[1]);
+        if (!spot) return off(el, grave(area.state), middle[0], middle[1], area.name);
         el.style.transform = `translate(${spot.x.toFixed(1)}px, ${spot.y.toFixed(1)}px)`;
         const own = { x: spot.x - 0.3 * vh, y: spot.y - 0.2 * vh, w: ew + 0.6 * vh, h: eh + 0.4 * vh };
         said.push(own);
@@ -398,11 +401,18 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
       // areas, whose names have only their own cells, then the rest
       order.filter(({ m }) => weight(m) < 4).forEach(lay);
       patches.filter(({ area }) => grave(area.state)).sort((a, b) => grave(b.area.state) - grave(a.area.state)).forEach(name);
+      // All in trouble have been tried by now. Those with no spot join a
+      // name before the rest are laid: later, the room a name needs to say
+      // "+1" is taken by names that matter less. The gravest first: it is
+      // the one whose name's place is nearest
+      for (const { x, y, state, name } of missed.sort((a, b) => b.state - a.state)) {
+        const joined = join(x, y);
+        lost.push(joined ? 0 : state);
+        if (!joined && name) whose.push(name);
+      }
       order.filter(({ m }) => weight(m) === 4 || weight(m) === 5).forEach(lay);
       patches.filter(({ area }) => !grave(area.state)).forEach(name);
       order.filter(({ m }) => weight(m) > 5).forEach(lay);
-      // The gravest first: it is the one whose name's place is nearest
-      for (const { x, y, state } of missed.sort((a, b) => b.state - a.state)) lost.push(join(x, y) ? 0 : state);
       return lost;
     };
     count.dataset.off = "";
@@ -410,8 +420,11 @@ function Tags({ marks, chosen, areas, w, h, vh }: { marks: Mark[]; chosen?: stri
     const lost = layAll([]);
     if (lost.length === 0) return;
     const price = (box: Taken) => costOf(box, head, 1000) + marks.reduce((sum, m, i) => sum + costOf(box, [rings[i]], gravity(m) ? 200 : 20), 0);
-    const spot = tally(count, lost, w, h, price);
-    if (spot.cost < 1000) showTally(count, spot, tally(count, layAll([spot]), w, h, price).w, w);
+    const spot = tally(count, lost, w, h, price, whose);
+    if (spot.cost < 1000) {
+      const again = layAll([spot]);
+      showTally(count, spot, tally(count, again, w, h, price, whose).w, w);
+    }
   };
   useLayoutEffect(put);
   useRemeasure(put);

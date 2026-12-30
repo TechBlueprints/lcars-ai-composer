@@ -75,6 +75,9 @@ those a colour of their own, as the wall screen does.
   narrow place, where the other arm's bar and both caps keep their room.
   Then the words are drawn smaller, then on lines. Never cut.
 - Note: up to 18 letters, in the same way.
+- A bar with no room for its words at any size draws none of them: part
+  of a word is never drawn. That happens only where the widget is given
+  less than its least room.
 - `right` left out: the right arm is cut as the left one, without words.
 - One block fills its whole arm.
 - Nothing between the arms: the frame stands empty. Say why in a line.

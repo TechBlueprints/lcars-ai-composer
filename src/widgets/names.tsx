@@ -185,8 +185,15 @@ const ON_WORDS = 200;
 
 /** Writes how many names are missing, and how many of those are in
  *  trouble, and finds the corner where that costs least. `lost` holds how
- *  grave each missing one is, `price` says what a box would cover. */
-export function tally(count: HTMLElement, lost: number[], w: number, h: number, price: (box: Taken) => number): Taken & { cost: number } {
+ *  grave each missing one is, `price` says what a box would cover.
+ *
+ *  `whose` is the names of the missing ones in trouble. Up to three are
+ *  written out in place of their number, where the count then lies on no
+ *  words that stay: a thing in trouble that nothing names is the one fault
+ *  a full map must not have, and its count alone does not say which.
+ *  `beyond` is room of the widget's own outside the map, in the map's
+ *  measures: the count stands there when the names fit nowhere on the map. */
+export function tally(count: HTMLElement, lost: number[], w: number, h: number, price: (box: Taken) => number, whose: string[] = [], beyond?: Taken): Taken & { cost: number } {
   const inset = window.innerHeight / 100;
   const [some, wrong] = [document.createElement("span"), document.createElement("b")];
   const trouble = lost.filter(Boolean).length;
@@ -219,12 +226,26 @@ export function tally(count: HTMLElement, lost: number[], w: number, h: number, 
     const free = between.length ? cheapest(between.flatMap((y) => across.map((x): [number, number] => [x, y]))) : edge;
     return free.cost < ON_WORDS ? free : edge;
   };
-  delete count.dataset.stacked;
-  const spot = find();
-  if (spot.cost < 1000 || !trouble) return spot;
-  // In a narrow field its two parts stand over each other
-  count.dataset.stacked = "";
-  return find();
+  const lay = () => {
+    delete count.dataset.stacked;
+    const spot = find();
+    if (spot.cost < 1000 || !trouble) return spot;
+    // In a narrow field its two parts stand over each other
+    count.dataset.stacked = "";
+    return find();
+  };
+  if (trouble && trouble <= 3 && whose.length === trouble) {
+    wrong.textContent = `In trouble: ${whose.join(", ")}`;
+    const spot = lay();
+    if (spot.cost < ON_WORDS) return spot;
+    if (beyond) {
+      delete count.dataset.stacked;
+      const [cw, ch] = [count.offsetWidth, count.offsetHeight];
+      if (cw <= beyond.w && ch <= beyond.h) return { x: Math.min(Math.max(beyond.x, (w - cw) / 2), beyond.x + beyond.w - cw), y: beyond.y, w: cw, h: ch, cost: 0 };
+    }
+    wrong.textContent = `${trouble} in trouble`;
+  }
+  return lay();
 }
 /** Shows it there. Its number may have grown since: at the right it grows to the left. */
 export function showTally(count: HTMLElement, spot: Taken, wide: number, w: number) {
@@ -235,6 +256,8 @@ export function showTally(count: HTMLElement, spot: Taken, wide: number, w: numb
 /** A thing whose name the widget itself found no place for. One in trouble
  *  whose middle is given is combined with another name, as a mark's is. */
 export interface LostName {
+  /** Said by the count where it is in trouble and nothing else names it. */
+  name?: string;
   state?: State;
   x?: number;
   y?: number;
@@ -246,7 +269,7 @@ export interface LostName {
  *  `lost` is the things whose names the widget itself left out. `words` is what the widget has written there itself and placed
  *  already (a tag, a plate, a name it set beside its tag): no name lies on
  *  those, not even one in trouble, which may lie on what is in `taken`. */
-export function MapNames({ names: given, taken = [], words = [], over, lines = [], lost: before = [], w, h }: { names: MapName[]; taken?: Taken[]; words?: Taken[]; over?: Taken; lines?: Array<[number, number]>; lost?: LostName[]; w: number; h: number }) {
+export function MapNames({ names: given, taken = [], words = [], over, lines = [], lost: before = [], beyond, w, h }: { names: MapName[]; taken?: Taken[]; words?: Taken[]; over?: Taken; /** Room outside the map for its count (tally). */ beyond?: Taken; lines?: Array<[number, number]>; lost?: LostName[]; w: number; h: number }) {
   const ref = useRef<HTMLDivElement>(null);
   // A mark with a ring to touch is wider than it was, and names keep clear of the ring
   const keyed = useKeyed();
@@ -491,13 +514,18 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
           }
       }
       combine();
-      const missing = order.filter((i) => !at.has(i)).map((i) => lone.get(i) ?? 0);
-      const covered = [...hidden].filter((l) => l.thing).map((l) => (l.grave && join(l.x + l.w / 2, l.y + l.h / 2) ? 0 : l.grave));
+      const unplaced = order.filter((i) => !at.has(i));
+      const missing = unplaced.map((i) => lone.get(i) ?? 0);
+      const under = [...hidden].filter((l) => l.thing);
+      const covered = under.map((l) => (l.grave && join(l.x + l.w / 2, l.y + l.h / 2) ? 0 : l.grave));
       // What the widget itself left out, the gravest first: where a "+1" costs room, that one has it
-      const left = [...before].sort((a, b) => grave(b.state) - grave(a.state)).map(({ state, x, y }) => (grave(state) && x !== undefined && y !== undefined && join(x, y) ? 0 : grave(state)));
+      const own = [...before].sort((a, b) => grave(b.state) - grave(a.state));
+      const left = own.map(({ state, x, y }) => (grave(state) && x !== undefined && y !== undefined && join(x, y) ? 0 : grave(state)));
       const lost = [...left, ...missing, ...covered];
+      // The names of those in trouble that nothing names, for the count to say
+      const whose = [...own.flatMap((b, k) => (left[k] && b.name ? [b.name] : [])), ...unplaced.flatMap((i, k) => (missing[k] && names[i].name ? [names[i].name] : [])), ...under.flatMap((l, k) => (covered[k] && l.el.textContent?.trim() ? [l.el.textContent.trim()] : []))];
       const joined = [...more.values(), ...said.values()].reduce((sum, n) => sum + n, 0);
-      return { at, hidden, lost, more, said, joined, wrong: lost.filter(Boolean).length, worst: Math.max(0, ...lost) };
+      return { at, hidden, lost, whose, more, said, joined, wrong: lost.filter(Boolean).length, worst: Math.max(0, ...lost) };
     };
     type Laid = ReturnType<typeof layOut>;
     /** Fewer in trouble without a name, then fewer that share another's,
@@ -541,6 +569,8 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
             costOf(me, taken, 60) +
             costOf(me, words, 300) +
             all.reduce((sum, l) => sum + costOf(me, [l], l.fixed ? 1000 : l.grave ? 300 : 30), 0),
+          now.whose,
+          beyond,
         );
       let spot = say();
       if (spot.cost < 1000) {

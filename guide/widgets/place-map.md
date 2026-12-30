@@ -100,6 +100,11 @@ business and said nothing that could be read.
   then says how many more it stands for ("+2"), as on the other maps; its
   own mark stays in its colour. The map says how many names are missing,
   and how many of those are in trouble with no name to stand for them.
+  Such a name takes the room to say "+1" before the names that matter
+  less are placed; laid last, as before 2026-12-29, it found that room
+  taken on a full map. Up to three still left with no name at all are
+  named by the count in place of their number ("In trouble: Pump,
+  Filter"), where it then lies on no words.
   Before 2026-12-28 it combined none, and a crowded map said "3 in
   trouble" with no name for them.
 - **Rings going out** stand still. *Ours:* a screen is on all day.

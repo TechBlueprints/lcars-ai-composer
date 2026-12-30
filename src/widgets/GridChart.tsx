@@ -290,13 +290,20 @@ export function GridChart({ row, data, under }: { row: string; data: GridChartDa
   });
   // Whose names are not among those: the chart says how many
   const lost = [
-    ...places.filter(({ place }) => !beside.some((t) => t.place === place) && !names.some((n) => n.id === place.id)).map(({ place, x, y }) => ({ state: place.state, x: x * w, y: y * h })),
+    ...places.filter(({ place }) => !beside.some((t) => t.place === place) && !names.some((n) => n.id === place.id)).map(({ place, x, y }) => ({ name: place.name, state: place.state, x: x * w, y: y * h })),
     ...areas.filter(({ area, cells }) => area.name && cells.length > 0 && !titles.some((t) => t.area === area))
       .map(({ area, cells }) => {
         const middle = (at: number[]) => ((Math.min(...at) + Math.max(...at) + 1) / 2) * cw;
-        return { state: area.state, x: middle(cells.map(([c]) => c)), y: middle(cells.map(([, r]) => r)) };
+        return { name: area.name, state: area.state, x: middle(cells.map(([c]) => c)), y: middle(cells.map(([, r]) => r)) };
       }),
   ];
+  // Under the chart and its legend the panel may have room left: the chart
+  // is as large as its cells allow, and stands in the panel's middle. The
+  // count of unnamed things says there which are in trouble, when the chart
+  // itself has no clear place for their names (names.tsx, tally)
+  const spare = (room.h - (2.6 + 1.6 + (foot ? 3.4 : 0)) * vh - h) / 2 + 1.6 * vh;
+  const left = (room.w - 5 * vh - w) / 2 + 3.4 * vh;
+  const beyond = spare >= 3 * vh ? { x: vh - left, y: h + (foot ? 3.4 : 0) * vh + 0.5 * vh, w: room.w - 2 * vh, h: spare - vh } : undefined;
   // The legend may run past a narrow chart, as far as the panel goes; an
   // entry there is no room for is left out whole
   const ends = scale ? Math.max(scale.cells * cw, wide(scale.label, 0.05) * 1.5 * vh) + 1.6 * vh : 0;
@@ -384,7 +391,7 @@ export function GridChart({ row, data, under }: { row: string; data: GridChartDa
               {band.label}
             </span>
           ))}
-          <MapNames names={names} taken={keep} words={written} lines={along} lost={lost} w={w} h={h} />
+          <MapNames names={names} taken={keep} words={written} lines={along} lost={lost} beyond={beyond} w={w} h={h} />
           {chosen && (
             <span
               className={`lw-chart-chosen ${stateClass(data.chosen?.state ?? "active")}`}

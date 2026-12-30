@@ -11,3 +11,5 @@
   width: max-content;
   font-size: calc(1em * var(--fit, 1));
 }
+/* No room for it at any size: unseen, in its place (BarWords.tsx) */
+.lw-bar-words[data-off] { visibility: hidden; }

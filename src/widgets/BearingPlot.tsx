@@ -366,7 +366,7 @@ export function BearingPlot({ row, data, under }: { row: string; data: BearingPl
           taken={taken}
           over={look === "ahead" ? undefined : { x: cx - middleSize * 0.8, y: cy - middleSize * 0.8, w: middleSize * 1.6, h: middleSize * 1.6 }}
           lines={soft}
-          lost={zones.filter((z) => z.named && z.zone.name && !zoneNames.some((n) => n.zone === z.zone)).map(({ zone, spots }) => ({ state: zone.state, x: spots[0]?.[0], y: spots[0]?.[1] }))}
+          lost={zones.filter((z) => z.named && z.zone.name && !zoneNames.some((n) => n.zone === z.zone)).map(({ zone, spots }) => ({ name: zone.name, state: zone.state, x: spots[0]?.[0], y: spots[0]?.[1] }))}
           w={w}
           h={h}
         />

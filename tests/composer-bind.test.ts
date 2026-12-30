@@ -294,13 +294,13 @@ test("a name from the data that is longer than its place is shortened to whole w
   assert.equal(wrong.filter((e) => /rows\.0\.cells\.0|rows\.2/.test(e)).length, 0, wrong.join("; "));
   assert.ok(checkSchema(schema, resolve(data, there)).length > 0, "without the mark a long name is still held against the answer");
   const { shortened } = await import("../src/composer/bind");
-  assert.equal(shortened("Boma", 24), "Boma");
+  assert.equal(shortened("Quay", 24), "Quay");
   assert.equal(shortened("Harbour Light and Fog Signal Station", 18), "Harbour Light", "not left on a joining word");
   assert.equal(shortened("Quay House - North Landing Stage", 12), "Quay House", "not left on a dash");
   assert.equal(shortened("Northernmost", 8), "Northernmost", "a first word longer than the place stays whole");
   assert.equal(shortened("2026-12-25 09:30:00 +01:00", 12), "2026-12-25 09:30:00 +01:00", "a text with no letters is no name");
   for (const [text, most] of [["Northernmost Upper Terrace Reserve", 24], ["Harbour Light and Fog Signal Station", 18]] as const) assert.ok(text.startsWith(shortened(text, most)) && !shortened(text, most).endsWith(" "));
-  assert.equal(held("Boma", 24), "Boma");
+  assert.equal(held("Quay", 24), "Quay");
   assert.equal(held("Northernmost Upper Terrace Reserve", 24).length, 24);
   assert.equal(pin({ frames: [{ widgets: [{ widget: "header-table", data: { rows: [{ cells: ["{boats.2.pier|8}"] }] } }] }] }, feeds()).frames[0].widgets[0].data.rows[0].cells[0].endsWith("|8}"), true, "a kept answer keeps the limit");
 });
