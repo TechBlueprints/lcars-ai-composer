@@ -247,6 +247,19 @@ test("a text that may be left out and is written empty is left out, one that mus
   assert.deepEqual(checkSchema(schema, { name: "Air", unit: "degrees" }), ["data.unit: longer than 4"]);
 });
 
+test("a long name stays whole for a thing in trouble, and where two would read the same shortened", () => {
+  const row = (more = {}) => ({ items: [{ each: "stops", show: { name: "{.name|24}", note: "{.note|12}", ...more } }] });
+  const names = (made) => made.items.map((i) => i.name);
+  // Two of three share their first words: those two stay whole, the third is shortened
+  const there = { stops: [{ name: "Upper Lake Lodge at the North Landing", level: 2, note: "Open" }, { name: "Upper Lake Lodge at the South Landing", level: 9, note: "Open" }, { name: "Northernmost Upper Terrace Reserve", level: 9, note: "Shut" }] };
+  assert.deepEqual(names(resolve(row(), there)), ["Upper Lake Lodge at the North Landing", "Upper Lake Lodge at the South Landing", "Northernmost Upper"]);
+  // In trouble by its own state: whole, and so is what else is said of it
+  const troubled = resolve(row({ state: { feed: ".level", below: { 5: "warning" } } }), { stops: [there.stops[0], there.stops[2]] });
+  assert.deepEqual(names(troubled), ["Upper Lake Lodge at the North Landing", "Northernmost Upper"]);
+  assert.deepEqual(troubled.items.map((i) => i.state), ["warning", "normal"]);
+  assert.deepEqual(names(resolve({ items: [{ name: "{stops.2.name|24}", state: "crisis" }, { name: "{stops.2.name|24}", state: "idle" }] }, there)), ["Northernmost Upper Terrace Reserve", "Northernmost Upper"]);
+});
+
 test("the page's own id for an entry of a list is short, whatever the list is called", () => {
   const there = { school_calendar: { days_with_no_school_this_term: [{ title: "Winter break" }, { title: "Spring break" }] } };
   const made = resolve({ items: [{ each: "school_calendar.days_with_no_school_this_term", show: { label: "{.title}" } }] }, there);
@@ -255,7 +268,7 @@ test("the page's own id for an entry of a list is short, whatever the list is ca
   for (const i of made.items) assert.ok(i.id.length <= 32, i.id);
 });
 
-test("a name from the data that is longer than its place is drawn whole, and is not held against the answer", async () => {
+test("a name from the data that is longer than its place is shortened to whole words, and is not held against the answer", async () => {
   const { capTo, checkSchema } = await import("../src/composer/schema");
   const { held } = await import("../src/composer/bind");
   const { inWords } = await import("../src/composer/path");
@@ -266,11 +279,12 @@ test("a name from the data that is longer than its place is drawn whole, and is 
   assert.deepEqual(got.rows[0].show.cells, ["{.name|24}", "{.walk_min|20} min", "{.name} at {.opens}", "{.dist_km:1} km to {.name}", "A sentence of the model's own that is much too long"], "a text put together from several pointers still goes back");
   assert.equal(got.rows[1].cells[0].text, "{places.0.name|24}");
   const there = { u: "percent", places: [{ name: "Northernmost Upper Terrace Reserve", walk_min: 12, opens: "09:30", dist_km: 1.26 }, { name: "Quay", walk_min: 3, opens: "2026-12-25 09:30:00 local time", dist_km: 0.2 }] };
-  // What is drawn: every word of the name, and no mark of a cut
+  // What is drawn: the first whole words that fit, and no mark of a cut. A
+  // text put together from several pointers has no limit and stays as it is
   const drawn = resolve(got, there);
-  assert.deepEqual(drawn.rows[0].cells, ["Northernmost Upper Terrace Reserve", "12 min", "Northernmost Upper Terrace Reserve at 09:30", "1.3 km to Northernmost Upper Terrace Reserve", "A sentence of the model's own that is much too long"]);
+  assert.deepEqual(drawn.rows[0].cells, ["Northernmost Upper", "12 min", "Northernmost Upper Terrace Reserve at 09:30", "1.3 km to Northernmost Upper Terrace Reserve", "A sentence of the model's own that is much too long"]);
   assert.equal(drawn.rows[1].cells[0], "Quay");
-  assert.equal(drawn.rows[2].cells[0].text, "Northernmost Upper Terrace Reserve");
+  assert.equal(drawn.rows[2].cells[0].text, "Northernmost Upper");
   assert.ok(!JSON.stringify(drawn).includes("…"), "nothing drawn ends in an ellipsis");
   // What the answer's form is checked on: the long name is not its fault, the model's own long sentence is
   const form = resolve(got, there, undefined, 0, true);
@@ -279,6 +293,13 @@ test("a name from the data that is longer than its place is drawn whole, and is 
   const wrong = checkSchema(schema, form);
   assert.equal(wrong.filter((e) => /rows\.0\.cells\.0|rows\.2/.test(e)).length, 0, wrong.join("; "));
   assert.ok(checkSchema(schema, resolve(data, there)).length > 0, "without the mark a long name is still held against the answer");
+  const { shortened } = await import("../src/composer/bind");
+  assert.equal(shortened("Boma", 24), "Boma");
+  assert.equal(shortened("Harbour Light and Fog Signal Station", 18), "Harbour Light", "not left on a joining word");
+  assert.equal(shortened("Quay House - North Landing Stage", 12), "Quay House", "not left on a dash");
+  assert.equal(shortened("Northernmost", 8), "Northernmost", "a first word longer than the place stays whole");
+  assert.equal(shortened("2026-12-25 09:30:00 +01:00", 12), "2026-12-25 09:30:00 +01:00", "a text with no letters is no name");
+  for (const [text, most] of [["Northernmost Upper Terrace Reserve", 24], ["Harbour Light and Fog Signal Station", 18]] as const) assert.ok(text.startsWith(shortened(text, most)) && !shortened(text, most).endsWith(" "));
   assert.equal(held("Boma", 24), "Boma");
   assert.equal(held("Northernmost Upper Terrace Reserve", 24).length, 24);
   assert.equal(pin({ frames: [{ widgets: [{ widget: "header-table", data: { rows: [{ cells: ["{boats.2.pier|8}"] }] } }] }] }, feeds()).frames[0].widgets[0].data.rows[0].cells[0].endsWith("|8}"), true, "a kept answer keeps the limit");

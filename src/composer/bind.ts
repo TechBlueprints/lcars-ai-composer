@@ -51,26 +51,54 @@ const words = (value: unknown, places?: string): string => {
 };
 
 /** A text from the data that is longer than its place, as long as its
- *  place: for holding an answer's form to its schema, and never drawn. What
- *  is drawn is the whole text. The owner, 2026-12-26: words cut short or
- *  ending in "…" are a fault; "It either needs to shrink text, wrap lines,
- *  or put a different bar around it". Until 2026-12-28 this cut the text
- *  that was drawn and ended it in "…". */
+ *  place: for holding an answer's form to its schema, and never drawn.
+ *  What is drawn is `shortened`. */
 export function held(text: string, most: number): string {
   const letters = [...text];
   return most >= 1 && letters.length > most ? letters.slice(0, most).join("") : text;
 }
 
+/** Words a shortened name does not end on. */
+const LOOSE_END = /^(?:a|an|and|at|by|de|for|from|in|la|of|on|or|the|to|with|&|\+)$/i;
+
+/** A text from the data that is longer than its place, as its first whole
+ *  words that fit: this is what is drawn. Never part of a word and never an
+ *  ellipsis, and a text with no letters in it (a figure, a date, a time) is
+ *  left as it is: half a number reads as another number. A first word that
+ *  is longer than the place stays whole, and its widget draws it smaller.
+ *  The owner, 2026-12-26: words cut short or ending in "…" are a fault,
+ *  "shrinking text could be reducing words, abbreviation, or a smaller
+ *  font"; and 2026-12-28, of long names drawn whole: "I think they should
+ *  generally be shortened unless critical". */
+export function shortened(text: string, most: number): string {
+  if (!(most >= 1) || [...text].length <= most || !/\p{L}/u.test(text)) return text;
+  const all = text.trim().split(/\s+/);
+  const tidy = (words: string[]) => {
+    const kept = [...words];
+    // Not a joining word, a dash or a dot left hanging at the end
+    while (kept.length > 1 && (LOOSE_END.test(kept[kept.length - 1]) || !/[\p{L}\p{N}]/u.test(kept[kept.length - 1]))) kept.pop();
+    return kept.join(" ").replace(/[\s,;:(\/·-]+$/u, "");
+  };
+  for (let n = all.length - 1; n >= 1; n--) {
+    const short = tidy(all.slice(0, n));
+    if ([...short].length <= most) return short;
+  }
+  return tidy(all.slice(0, 1));
+}
+
+/** The states of a thing in trouble: its name is drawn whole. */
+const TROUBLE = ["concern", "warning", "serious", "crisis"];
+
 /** Words with every pointer in them filled in. A pointer that says how
- *  many letters its place has ("{.name|24}", by schema.ts capTo) gives its
- *  text whole all the same: its widget draws a long one smaller or on more
- *  lines, and the drawn screen is checked for words that are cut, too small
- *  or missing. `form`: for the check of the answer's form, where such a
- *  text counts as no longer than its place. */
-const fill = (data: string, feeds: Feeds, own?: unknown, form = false): string =>
+ *  many letters its place has ("{.name|24}", by schema.ts capTo) gives a
+ *  longer text shortened to its first whole words that fit; `whole`: in
+ *  full, for a thing in trouble, which its widget draws smaller or on more
+ *  lines. `form`: for the check of the answer's form, where such a text
+ *  counts as no longer than its place. */
+const fill = (data: string, feeds: Feeds, own?: unknown, form = false, whole = false): string =>
   data.replace(inWords(), (_, path: string, places?: string, most?: string) => {
     const text = words(look(path, feeds, own), places);
-    return most === undefined || !form ? text : held(text, Number(most));
+    return most === undefined ? text : form ? held(text, Number(most)) : whole ? text : shortened(text, Number(most));
   });
 
 type Rule = Record<string, unknown>;
@@ -208,18 +236,25 @@ export function dead(data: unknown, feeds: Feeds, own?: unknown, at = "data"): s
 /** A copy of `data` with every pointer in it replaced by what it points at.
  *  `form`: the copy an answer's form is checked on (see fill); the copy
  *  that is drawn is made without it. */
-export function resolve(data: unknown, feeds: Feeds, own?: unknown, place = 0, form = false): unknown {
+export function resolve(data: unknown, feeds: Feeds, own?: unknown, place = 0, form = false, whole = false): unknown {
   if (typeof data === "string") {
-    return data.includes("{") ? fill(data, feeds, own, form) : data;
+    return data.includes("{") ? fill(data, feeds, own, form, whole) : data;
   }
-  if (Array.isArray(data)) return data.flatMap((v, i) => (isEach(v) ? (resolve(v, feeds, own, i, form) as unknown[]) : [resolve(v, feeds, own, 0, form)]));
+  if (Array.isArray(data)) return data.flatMap((v, i) => (isEach(v) ? (resolve(v, feeds, own, i, form, whole) as unknown[]) : [resolve(v, feeds, own, 0, form, whole)]));
   if (data === null || typeof data !== "object") return data;
   const at = data as Record<string, unknown>;
   if (isEach(at)) {
     const list = look(at.each as string, feeds, own);
     const entries = entriesOf(list);
-    return pick(entries, at, feeds).map((entry) => {
-      const made = resolve(at.show, feeds, entry, 0, form);
+    const shown = pick(entries, at, feeds);
+    const short = shown.map((entry) => resolve(at.show, feeds, entry, 0, form, whole));
+    // Two names that are one name once shortened stay whole: the words that
+    // went are what tells them apart
+    const full = whole || form ? short : shown.map((entry) => resolve(at.show, feeds, entry, 0, form, true));
+    const alike = new Map<string, Set<string>>();
+    short.forEach((made, i) => leaves(made).forEach((text, at) => alike.set(`${at}\u0000${text}`, (alike.get(`${at}\u0000${text}`) ?? new Set()).add(leaves(full[i]).get(at) ?? ""))));
+    return shown.map((entry, i) => {
+      const made = [...leaves(short[i])].some(([at, text]) => (alike.get(`${at}\u0000${text}`)?.size ?? 0) > 1) ? full[i] : short[i];
       // The page's own id for an entry, kept short: a real feed's list has a
       // long name, and an id of more than 32 letters went back to the model
       // as its fault, which then wrote the list out by hand to mend it
@@ -245,7 +280,15 @@ export function resolve(data: unknown, feeds: Feeds, own?: unknown, place = 0, f
   }
   // A field left blank for this entry is left out of what is made from it
   const none = (v: unknown) => !!v && typeof v === "object" && Object.keys(v).length === 1 && typeof (v as { feed?: unknown }).feed === "string" && look((v as { feed: string }).feed, feeds, own) === "";
-  return Object.fromEntries(Object.entries(at).filter(([, v]) => !none(v)).map(([key, v]) => [key, resolve(v, feeds, own, 0, form)]));
+  // A thing in trouble keeps its whole name, and so does all that is said of it
+  const full = whole || ("state" in at && !none(at.state) && TROUBLE.includes(String(resolve(at.state, feeds, own, 0, form))));
+  return Object.fromEntries(Object.entries(at).filter(([, v]) => !none(v)).map(([key, v]) => [key, resolve(v, feeds, own, 0, form, full)]));
+}
+/** Every text in what was made of an entry, by its place. */
+function leaves(made: unknown, at = "", out = new Map<string, string>()): Map<string, string> {
+  if (typeof made === "string") out.set(at, made);
+  else if (made && typeof made === "object") for (const [k, v] of Object.entries(made)) leaves(v, `${at}/${k}`, out);
+  return out;
 }
 const isEach = (v: unknown): v is { each: string; show: unknown } => !!v && typeof v === "object" && typeof (v as { each?: unknown }).each === "string" && "show" in (v as object);
 

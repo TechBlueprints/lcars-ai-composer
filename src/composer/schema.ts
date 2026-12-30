@@ -91,8 +91,8 @@ function formFor(schema: Schema | undefined, value: unknown, root: Schema): Sche
  * A copy of a widget's data as a model wrote it, in which a text that points
  * at the data is told how many letters its place has: "{.name}" in a cell of
  * 24 becomes "{.name|24}". A longer name is then not held against the
- * answer (bind.ts, resolve with `form`), and it is drawn whole: its widget
- * draws it smaller or on more lines, and the drawn screen is checked.
+ * answer (bind.ts, resolve with `form`), and it is drawn as its first
+ * whole words that fit (bind.ts, shortened); whole for a thing in trouble.
  * The model cannot shorten what it only points at, so sending such an answer
  * back made it write the name out by hand or take another widget. Its own
  * words are left as they are: too many of those still go back. So does a

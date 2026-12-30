@@ -66,12 +66,13 @@ export interface First {
 }
 
 /** A request answered. `fixes`: how often an answer the program cannot use
- *  goes back (2). `whole`: a text from the data that is longer than its
- *  place is drawn whole by its widget, smaller or on more lines, and the
- *  answer does not go back for its length (true). */
-export async function firstAnswer({ guide, request, ask, pick = true, plan = false, fixes = 2, whole = true }: { guide: Guide; request: Request; ask: Ask; pick?: boolean; plan?: boolean; fixes?: number; whole?: boolean }): Promise<First> {
+ *  goes back (2). `shorten`: a text from the data that is longer than its
+ *  place is drawn as its first whole words that fit (bind.ts, shortened;
+ *  whole for a thing in trouble), and the answer does not go back for its
+ *  length (true). */
+export async function firstAnswer({ guide, request, ask, pick = true, plan = false, fixes = 2, shorten = true }: { guide: Guide; request: Request; ask: Ask; pick?: boolean; plan?: boolean; fixes?: number; shorten?: boolean }): Promise<First> {
   const schemas = schemasOf(guide);
-  const read = (text: string) => (whole ? capped(readAnswer(text), schemas) : readAnswer(text));
+  const read = (text: string) => (shorten ? capped(readAnswer(text), schemas) : readAnswer(text));
   let calls = 0;
   let chose: ReturnType<typeof picked> | null = null;
   if (pick || plan) {
@@ -128,11 +129,11 @@ export interface Looked {
 /** The model looks once at its screen as drawn, and may send it again.
  *  `first`: what firstAnswer gave. `draw(brief)`: yours; it arranges and
  *  draws the brief and reads the drawing. */
-export async function secondLook({ guide, request, first, ask, draw, fixes = 1, whole = true }: { guide: Guide; request: Request; first: Pick<First, "brief" | "text" | "only" | "parts" | "notes">; ask: Ask; draw: (brief: Brief) => Promise<Drawn>; fixes?: number; whole?: boolean }): Promise<Looked> {
+export async function secondLook({ guide, request, first, ask, draw, fixes = 1, shorten = true }: { guide: Guide; request: Request; first: Pick<First, "brief" | "text" | "only" | "parts" | "notes">; ask: Ask; draw: (brief: Brief) => Promise<Drawn>; fixes?: number; shorten?: boolean }): Promise<Looked> {
   const schemas = schemasOf(guide);
   const { feeds } = request;
   if (!first.brief) throw new Error("the first answer cannot be drawn");
-  const fit = (x: unknown) => (whole && x ? capped(x, schemas) : x) as Brief | null | undefined;
+  const fit = (x: unknown) => (shorten && x ? capped(x, schemas) : x) as Brief | null | undefined;
   const wrongWith = (a: unknown) => [...problemsWith(a, { schemas, feeds, live: false }), ...byHand(a, feeds)];
   const one = await draw(first.brief);
   const shown = drawnInWords(one.screen, one.words, first.brief.frames);

@@ -49,11 +49,11 @@ const faultsOf = (d: DrawnScreen) => [...d.check.found.map((f) => `${f.widget ??
 /**
  * Every request asked `runs` times, drawn and scored. `look`: the model also
  * looks once at its screen as drawn and may send it again. `pick`, `plan`,
- * `fixes`, `whole`: as firstAnswer has them. `known`: marks.json's requests,
+ * `fixes`, `shorten`: as firstAnswer has them. `known`: marks.json's requests,
  * for the marks beside the score. `parallel`: how many are asked at once.
  * `each` is told of every answer as it is scored.
  */
-export async function runTrial({ guide, requests, ask, draw, runs = 1, look = false, pick = true, plan = false, fixes = 2, whole = true, known = {}, parallel = 1, each }: { guide: Guide; requests: TrialRequest[]; ask: Ask; draw: Draw; runs?: number; look?: boolean; pick?: boolean; plan?: boolean; fixes?: number; whole?: boolean; known?: Record<string, Known>; parallel?: number; each?: (answered: Answered) => void }): Promise<Answered[]> {
+export async function runTrial({ guide, requests, ask, draw, runs = 1, look = false, pick = true, plan = false, fixes = 2, shorten = true, known = {}, parallel = 1, each }: { guide: Guide; requests: TrialRequest[]; ask: Ask; draw: Draw; runs?: number; look?: boolean; pick?: boolean; plan?: boolean; fixes?: number; shorten?: boolean; known?: Record<string, Known>; parallel?: number; each?: (answered: Answered) => void }): Promise<Answered[]> {
   const schemas = schemasOf(guide);
   const jobs = requests.flatMap((request, place) => Array.from({ length: runs }, (_, n) => ({ request, place, run: n + 1 })));
   const out: Answered[] = new Array(jobs.length);
@@ -64,7 +64,7 @@ export async function runTrial({ guide, requests, ask, draw, runs = 1, look = fa
       const { request, place, run } = jobs[at];
       const theme = themeFor(place);
       const started = Date.now();
-      const first = await firstAnswer({ guide, request, ask, pick, plan, fixes, whole });
+      const first = await firstAnswer({ guide, request, ask, pick, plan, fixes, shorten });
       let { brief, text, calls } = first;
       let took: Answered["took"] = "first";
       if (look && brief) {
@@ -72,7 +72,7 @@ export async function runTrial({ guide, requests, ask, draw, runs = 1, look = fa
           const d = await draw(b, request.feeds, theme);
           return { screen: d.screen, words: d.check.words, faults: faultsOf(d) };
         };
-        const second = await secondLook({ guide, request, first, ask, draw: seen, whole });
+        const second = await secondLook({ guide, request, first, ask, draw: seen, shorten });
         calls += second.calls;
         if (second.took === "second") {
           brief = second.brief;

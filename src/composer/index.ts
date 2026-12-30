@@ -29,7 +29,7 @@ export {
 } from "./answer";
 export { arrange } from "./arrange";
 export { crossed as crossedFigures } from "./against";
-export { held as heldText, dead as deadPointers, follow, lost as lostEntries, pathsIn as pointersIn, pin, resolve as resolvePointers, stale as staleParts, unclear as unclearPointers } from "./bind";
+export { held as heldText, shortened as shortenedText, dead as deadPointers, follow, lost as lostEntries, pathsIn as pointersIn, pin, resolve as resolvePointers, stale as staleParts, unclear as unclearPointers } from "./bind";
 export { checkDrawn, type CheckResult, type Finding } from "./check";
 export { ComposedScreen } from "./ComposedScreen";
 export { LEAST_TEXT, denseIn, type Dense } from "./dense";

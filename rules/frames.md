@@ -178,8 +178,16 @@ And two that hold for what stands in a frame:
   or put a different bar around it. shrinking text could be reducing
   words, abbreviation, or a smaller font." The practice here, which is
   ours: more lines first, then smaller letters down to the smallest that
-  can be read, then a wider box. Nothing abbreviates or drops words on
-  its own.
+  can be read, then a wider box. No widget abbreviates or drops words on
+  its own. One thing does shorten: where a model's answer points at a
+  name in the data and the name is longer than its place, the composer
+  draws the first whole words that fit, never part of a word and never
+  an ellipsis ("Northernmost Upper Terrace Reserve" in a place of 24
+  letters reads "Northernmost Upper"). The name stays whole for a thing
+  in trouble, and for two things whose shortened names would read the
+  same. *Decided* by the owner, 2026-12-28, of long names drawn whole:
+  "I think they should generally be shortened unless critical." That a
+  thing in trouble is what is critical is our reading.
 - **A map lies under its frame.** *Decided* by the owner, 2026-12-27:
   "the map should fill the area, and be wrapped under the column and
   bars". The bars, the arm and the corners are drawn over it, so it is

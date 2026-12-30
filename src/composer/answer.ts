@@ -40,8 +40,8 @@ const usesOf = (f: Loose): Loose[] => (f.widgets ?? (f.bands ?? []).flatMap((b: 
 
 /** An answer in which every text that points at the data knows how many
  *  letters its place has (schema.ts capTo), so that a long name from the
- *  data is drawn whole by its widget and the answer need not go back for
- *  its length. */
+ *  data is shortened to the words that fit (bind.ts, shortened) and the
+ *  answer need not go back for its length. */
 export function capped<T>(answer: T, schemas: WidgetSchemas, form: AnswerForm = "brief"): T {
   const a = answer as Loose;
   if (!a || typeof a !== "object") return answer;
