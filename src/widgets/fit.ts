@@ -170,16 +170,21 @@ function curved(el: HTMLElement, words: HTMLElement): number {
   return past([s.borderTopLeftRadius, s.borderBottomLeftRadius], s.paddingLeft) + past([s.borderTopRightRadius, s.borderBottomRightRadius], s.paddingRight);
 }
 
-/** Whether a line of words is wider than its room. The two widths are whole
- *  numbers of the element's own pixels, each rounded its own way, so on a
- *  screen drawn larger than it is laid out two of the display's pixels could
- *  hang over the box unseen. Words that lie level are measured as drawn, and
- *  one pixel of the display is not a word too long (on a screen drawn
- *  smaller, one of the element's own). */
+/** Whether a line of words is wider than its room. Measured as laid out and
+ *  as drawn, in parts of a pixel: `offsetWidth` and `clientWidth` are whole
+ *  numbers, each rounded its own way, and a line that is half a pixel too long
+ *  ends in "…" all the same where its box says so. A box that is as wide as
+ *  its words is exactly that, so nothing has to be let pass for it but the
+ *  sixty-fourths a browser lays out in. Words that do not lie level have no
+ *  such measure: for them a pixel is not a word too long. */
 function wider(el: HTMLElement, words: HTMLElement, room: number): boolean {
+  const s = getComputedStyle(el);
+  const round = px(s.paddingLeft) + px(s.paddingRight) + px(s.borderLeftWidth) + px(s.borderRightWidth);
+  const own = px(s.width) + (s.boxSizing === "border-box" ? 0 : round);
   const [box, drawn] = [el.getBoundingClientRect().width, words.getBoundingClientRect().width];
-  const k = el.offsetWidth > 0 ? box / el.offsetWidth : 0;
-  if (k > 0 && Math.abs(drawn / k - words.offsetWidth) <= 1) return drawn > room * k + Math.min(1, k);
+  // How much larger or smaller the screen is drawn than it is laid out
+  const k = own > 0 ? box / own : 0;
+  if (k > 0 && Math.abs(drawn / k - words.offsetWidth) <= 1) return drawn > (own - round + 1 / 32) * k;
   return words.offsetWidth > room + 1;
 }
 
