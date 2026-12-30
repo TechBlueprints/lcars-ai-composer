@@ -300,13 +300,69 @@ const { screen, larger } = arrange(follow(brief, feeds), size);
   everything the audit below finds.
 - A description may also be a **screen**: columns with widths, frames in
   them, and rows of the frame given to each widget. `ComposedScreen` draws it
-  as it says. `src/composer/spec.ts` has both forms. It turns the first of
+  as it says. `src/composer/spec.ts` has every form. It turns the first of
   several columns so that the frames stand back to back, and in the `amber`
   and `ice` themes it draws two frames that are a whole column as a header
   over its body (`paired` says so for a theme of your own). A description
   written by hand may give a frame `keys` for its arm, `facing` for a pair
   of brackets round one thing, and `over` to name the frame it heads; a
   model is not told of these.
+
+A frame of either kind of description may say `holds`: hand `arrange` the
+screen that is up as its third argument, and that frame keeps its column and
+its place in it while others come and go round it. It is for a frame that
+should not start again (a video), or that a hand is on.
+
+#### A screen you lay out yourself
+
+A **set screen** is one a person laid out and keeps: which columns there are,
+what stands in each, how wide it is. It has no rows, for those follow what the
+frames hold now, and `setOut` works them out whenever that changes. No model
+has a part in it.
+
+```ts
+import { ComposedScreen, follow, setOut, sizeOf, type SetScreen } from "lcars-ai-composer";
+
+const weir: SetScreen = {
+  title: "{here.name}",
+  clock: "tide",                                  // whose top bar has the clock
+  columns: [
+    { width: 3, frames: [view] },                 // shares of the width
+    { width: 2, row: { least: 3.8, most: 6 }, frames: [tide, rota] },
+  ],
+};
+const size = sizeOf(innerWidth, innerHeight);
+const screen = setOut(follow(weir, feeds), size);
+<ComposedScreen screen={screen} theme="slate" size={size} />
+```
+
+A frame is written as in a brief, and may also have a height of its own
+(`high`, a share of the display's), a number of `rows` that never changes, or
+one of the theme's `shade`s. A column may be so many `units` wide on every
+display, and no more than `atMost` of it. `setOut(set, size, { alone: id })`
+gives one frame its whole column for a while and leaves the other columns as
+they stood. `setProblems` says what is wrong with such a file.
+
+#### Parts of your own in a description
+
+`ownWidget` gives a part the kit has not a name, and a description may then
+name it beside the kit's: a thing in a frame (`draw`), or a whole `frame`,
+whose arm has labels or keys of its own.
+
+```tsx
+import { Frame, frameRows, ownWidget, type OwnFrameProps } from "lcars-ai-composer";
+
+function Rota({ data, rows, arm, shade, about, railLead, railEnd }: OwnFrameProps) {
+  return <Frame arm={arm} shade={shade} about={about} rows={frameRows([rows])} top={<>{railLead}...{railEnd}</>}>...</Frame>;
+}
+ownWidget("rota", { frame: Rota, room: { rows: { least: 4, want: 6, most: 12 }, width: { least: 40, want: 57 } } });
+```
+
+The composer gives a frame its place, its rows, the side its arm is on, and
+the screen's title and clock where they stand in its bar. `room` is in the
+terms of `room.json`; measure it, as the kit's are. A part whose rows follow
+what it holds now works them out itself (`rows`). `src/composer/own.ts` lists
+the rest. A model is not told of your parts: give it their pages yourself.
 
 Every widget that stands in a frame's body has its room measured, and a
 model is offered all 41. `npm run room:sweep -- --widgets=name` draws a

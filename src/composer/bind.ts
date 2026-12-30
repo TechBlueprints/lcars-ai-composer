@@ -38,7 +38,7 @@
 
 import { crossed, figure, lineOf, on, past, pathIn } from "./against";
 import { byNumber, callThem, entryOf, inWords, listed, look, lostOn, namesOf, pinned, type Lost } from "./path";
-import type { Brief, BriefFrame, Old, Screen, WidgetUse } from "./spec";
+import type { Brief, BriefFrame, Old, Screen, SetScreen, WidgetUse } from "./spec";
 
 type Feeds = Record<string, unknown>;
 
@@ -440,7 +440,7 @@ export function stale(feeds: Feeds): Old[] {
  *  band that says so, one band for all of a frame's: an empty dial would
  *  look like a reading of nothing.
  *  Where only a part of a widget is gone, its frame's bar says which. */
-export function follow<T extends Brief | Screen>(doc: T, feeds: Feeds): T {
+export function follow<T extends Brief | SetScreen | Screen>(doc: T, feeds: Feeds): T {
   const aged = stale(feeds);
   /** The one entry a widget is about, where that is gone. */
   const only = (w: WidgetUse): Lost | null => {
@@ -461,6 +461,6 @@ export function follow<T extends Brief | Screen>(doc: T, feeds: Feeds): T {
     const old = aged.filter((o) => parts.has(o.part));
     return { ...(old.length ? { old } : {}), ...(resolve(rest, feeds) as object), ...(widgets ? { widgets: widgets.filter((w, i) => { const l = only(w); return !l || widgets.findIndex((x) => only(x)?.who === l.who) === i; }).map(use) } : {}), ...(bands ? { bands: bands.map((b) => ({ ...b, widgets: (b.widgets ?? []).map(use) })) } : {}), ...(gone.length ? { gone } : {}) } as F;
   };
-  const { frames, columns, ...rest } = doc as { frames?: BriefFrame[]; columns?: Screen["columns"] };
+  const { frames, columns, ...rest } = doc as { frames?: BriefFrame[]; columns?: Array<{ frames: object[] }> };
   return { ...(resolve(rest, feeds) as object), ...(frames ? { frames: frames.map(frame) } : {}), ...(columns ? { columns: columns.map((c) => ({ ...c, frames: c.frames.map(frame) })) } : {}) } as T;
 }

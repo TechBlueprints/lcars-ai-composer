@@ -36,24 +36,32 @@ export const frameRowCount = (f: ScreenFrame) => f.bands.reduce((sum, b) => sum 
 /** What a frame takes of a column's height besides its rows themselves. */
 const fixed = (n: number, bands: number) => CHROME + (n + Math.max(0, bands - 1) - 1) * GAP + Math.max(0, bands - 1) * BREAK;
 
-/** The height one row gets in a column of these frames, in units. */
-export function rowHeight(frames: ScreenFrame[], h: number): number {
-  const rows = frames.reduce((sum, f) => sum + frameRowCount(f), 0);
-  const room = h - 2 * PAD - (frames.length - 1) * FRAME_GAP - frames.reduce((sum, f) => sum + fixed(frameRowCount(f), f.bands.length), 0);
-  return room / Math.max(1, rows);
+/** The bands a frame's breaks are counted by. */
+export const bandsOf = (f: ScreenFrame) => (f.breaks === undefined ? f.bands.length : f.breaks + 1);
+
+/** The height one row gets in a column of these frames, in units. `at`: of
+ *  the frame there, where frames have heights of their own (spec.ts, `high`)
+ *  and not every row of the column is as high as the next. */
+export function rowHeight(frames: ScreenFrame[], h: number, at = 0): number {
+  const own = frames[at]?.high;
+  const same = own === undefined ? frames.filter((f) => f.high === undefined) : [frames[at]];
+  const rows = same.reduce((sum, f) => sum + frameRowCount(f), 0);
+  const high = own ?? h - 2 * PAD - (frames.length - 1) * FRAME_GAP - frames.reduce((sum, f) => sum + (f.high ?? 0), 0);
+  return (high - same.reduce((sum, f) => sum + fixed(frameRowCount(f), bandsOf(f)), 0)) / Math.max(1, rows);
 }
 
-/** Each frame's height in units, such that every row of the column is as
- *  high as every other. */
+/** Each frame's height in units: its own where it has one, and the others
+ *  such that every row of theirs is as high as every other. */
 export function frameHeights(frames: ScreenFrame[], h: number): number[] {
-  const m = rowHeight(frames, h);
-  return frames.map((f) => fixed(frameRowCount(f), f.bands.length) + frameRowCount(f) * m);
+  return frames.map((f, i) => f.high ?? fixed(frameRowCount(f), bandsOf(f)) + frameRowCount(f) * rowHeight(frames, h, i));
 }
 
 /** How many rows at least `m` units high a column of frames with these
  *  numbers of bands holds. */
-export function rowsHeld(bands: number[], h: number, m: number): number {
-  const room = h - 2 * PAD - (bands.length - 1) * FRAME_GAP - bands.reduce((sum, b) => sum + CHROME + (b - 2) * GAP + (b - 1) * BREAK, 0);
+export const rowsHeld = (bands: number[], h: number, m: number): number => rowsIn(bands, h - 2 * PAD - (bands.length - 1) * FRAME_GAP, m);
+/** The same for frames that have `high` units between them. */
+export function rowsIn(bands: number[], high: number, m: number): number {
+  const room = high - bands.reduce((sum, b) => sum + CHROME + (b - 2) * GAP + (b - 1) * BREAK, 0);
   return Math.floor(room / (m + GAP) + 1e-6);
 }
 

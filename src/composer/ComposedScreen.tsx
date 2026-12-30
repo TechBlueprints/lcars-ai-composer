@@ -7,15 +7,17 @@
 
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ArmBlock, Frame, Seg, cls, frameRows, stateClass, type FrameRows } from "../chrome";
-import { LcarsScreen, LcarsStack, RAIL_CAP, RAIL_LEAD, RailClock, RailTitle } from "../LcarsScreen";
+import type { Clock } from "../clock";
+import { LcarsScreen, LcarsStack, RAIL_CAP, RAIL_END, RAIL_LEAD, RailClock, RailTitle } from "../LcarsScreen";
 import { READ, fitWords, useFit, useMeasured } from "../widgets/fit";
 import { ARM, GAP, bodyWidth, columnWidths, facingInset, frameHeights, isFacing, rowHeight, share, type Size } from "./geometry";
 import { denseIn } from "./dense";
 import { cleanName } from "./names";
+import { ownFrameOf } from "./own";
 import { drawnOver } from "./room";
 import { KeyBlock } from "../controls";
 import { FacingArms } from "../widgets/FacingArms";
-import { DrawnWidget, type WidgetGuard } from "./widgets";
+import { DrawnWidget, Guarded, type WidgetGuard } from "./widgets";
 import { says } from "./said";
 import type { ArmKey, Gone, Old, Screen, ScreenFrame } from "./spec";
 import "../widgets/BarWords.css";
@@ -362,6 +364,33 @@ function FootBar({ frame, bar, arm }: { frame: ScreenFrame; bar: number; arm: "l
   );
 }
 
+/** A frame that a part of one's own draws whole (own.ts). */
+function OwnFrame({ frame, arm, shade, first, last, title, m, guard, onOpen, onClose }: Parameters<typeof ComposedFrame>[0]) {
+  const { widget, data } = frame.bands[0].widgets[0];
+  const Drawn = ownFrameOf(frame.bands[0].widgets)!.frame!;
+  const rows = Math.max(1, Math.round(frame.bands[0].rows));
+  return (
+    <div ref={says(data)} className="la-cell la-alone" data-frame={frame.id} data-widget={cleanName(widget)} data-rows={rows} data-m={m.toFixed(2)}>
+      <Guarded name={cleanName(widget)} data={data ?? {}} guard={guard}>
+        <Drawn
+          data={data ?? {}}
+          rows={rows}
+          arm={arm}
+          shade={frame.shade ?? SHADES[shade % 3]}
+          title={frame.title}
+          about={frame.about}
+          frame={frame}
+          alone={!!frame.alone}
+          railLead={first ? <><Seg width={arm === "right" ? RAIL_CAP : RAIL_LEAD} /><RailTitle>{title}</RailTitle></> : undefined}
+          railEnd={last ? <><RailClock /><Seg width={arm === "right" ? RAIL_END : RAIL_CAP} /></> : undefined}
+          onOpen={onOpen && (() => onOpen(0))}
+          onClose={onClose}
+        />
+      </Guarded>
+    </div>
+  );
+}
+
 function ComposedFrame({ frame, arm, open, headed, alone, shade, first, last, title, width, m, guard, onOpen, onClose }: { /** A part too dense to read is touched: it is shown alone. */ onOpen?: (band: number) => void; /** The frame shows such a part alone: back to the screen it is from. */ onClose?: () => void; frame: ScreenFrame; open?: "top" | "foot"; /** The frame over it has the screen's title. */ headed: boolean; /** No frame has a bar for the screen's title, and this is the first. */ alone: boolean; arm: "left" | "right"; shade: number; first: boolean; last: boolean; title: string; width: number; m: number; guard?: WidgetGuard }) {
   const bands = frame.bands.map((b) => ({ ...b, rows: Math.max(1, Math.round(b.rows)) }));
   const rows = frameRows(bands.map((b) => b.rows));
@@ -450,7 +479,7 @@ function ComposedFrame({ frame, arm, open, headed, alone, shade, first, last, ti
   return (
     <Frame
       arm={arm}
-      shade={SHADES[shade % 3]}
+      shade={frame.shade ?? SHADES[shade % 3]}
       about={frame.about}
       rows={rows}
       armWidth={`${ARM}vh`}
@@ -478,9 +507,10 @@ function ComposedFrame({ frame, arm, open, headed, alone, shade, first, last, ti
  * `onOpen`: a part too dense to read was touched (dense.ts); left out where
  * the screen is not touched. `onClose`: the screen shows such a part alone
  * (arrange it by itself, as a brief of one frame), and its first frame has
- * the key back.
+ * the key back. A frame of a set screen that has its column to itself
+ * (setOut.ts, `alone`) has that key instead, wherever it stands.
  */
-export function ComposedScreen({ screen, theme, scale = 1, size, guard, onOpen, onClose, paired = PAIRED.includes(theme) }: { screen: Screen; theme: string; scale?: number; size: Size; guard?: WidgetGuard; onOpen?: (frame: ScreenFrame, band: number) => void; onClose?: () => void; /** Whether a header and its body are drawn as one arm broken once, open toward each other: two frames that share a column, or a pair the description names (a frame's `open`). Left out: in the kit's amber and ice themes only, the two looks that have it; every other theme closes each frame (rules/frames.md, rule 5). */ paired?: boolean }) {
+export function ComposedScreen({ screen, theme, scale = 1, size, clock, guard, onOpen, onClose, paired = PAIRED.includes(theme) }: { screen: Screen; /** What time it is, if not the machine's own. */ clock?: Clock; theme: string; scale?: number; size: Size; guard?: WidgetGuard; onOpen?: (frame: ScreenFrame, band: number) => void; onClose?: () => void; /** Whether a header and its body are drawn as one arm broken once, open toward each other: two frames that share a column, or a pair the description names (a frame's `open`). Left out: in the kit's amber and ice themes only, the two looks that have it; every other theme closes each frame (rules/frames.md, rule 5). */ paired?: boolean }) {
   const columns = screen.columns.filter((c) => c.frames.length > 0);
   const widths = columnWidths({ columns }, size.w);
   // One shown alone keeps its frame (ComposedFrame)
@@ -498,35 +528,43 @@ export function ComposedScreen({ screen, theme, scale = 1, size, guard, onOpen, 
   // last column that has one the clock
   const barred = columns.map((c) => c.frames.findIndex((f) => !sheet(f) && !isFacing(f)));
   const titled = barred.findIndex((f) => f >= 0);
-  const clocked = barred.length - 1 - [...barred].reverse().findIndex((f) => f >= 0);
+  const latest = barred.length - 1 - [...barred].reverse().findIndex((f) => f >= 0);
+  const named = columns.flatMap((c) => c.frames).find((f) => f.id === screen.clock && !sheet(f) && !isFacing(f))?.id;
+  const clocked = named ?? columns[latest]?.frames[barred[latest]]?.id;
+  const alone = columns.some((c) => c.frames.some((f) => f.alone));
   return (
-    <LcarsScreen theme={theme} scale={scale}>
-      <div className="la-row" style={{ gridTemplateColumns: widths.map((w) => `minmax(0, ${w.toFixed(3)}fr)`).join(" ") } as CSSProperties}>
+    <LcarsScreen theme={theme} scale={scale} clock={clock}>
+      <div className="la-row" style={{ gridTemplateColumns: widths.map((w, c) => columns[c].track ?? `minmax(0, ${w.toFixed(3)}fr)`).join(" ") } as CSSProperties}>
         {columns.map((column, c) => {
           // Unlike neighbours stand back to back, and one frame alone has its
           // arm at the left edge (rules/frames.md, rules 1 and 2)
           const arm = c === 0 && columns.length > 1 ? "right" : "left";
+          const drawn = column.frames.map((frame, f) => {
+            const Drawn = ownFrameOf(frame.bands.flatMap((b) => b.widgets)) ? OwnFrame : ComposedFrame;
+            return <Drawn
+              key={frame.id}
+              frame={frame}
+              arm={arm}
+              open={openOf(column.frames, f)}
+              alone={titled < 0 && c + f === 0}
+              headed={c === titled && f - 1 === barred[c]}
+              shade={f > 0 && openOf(column.frames, f - 1) === "top" ? c + f - 1 : c + f}
+              first={c === titled && f === barred[c]}
+              last={frame.id === clocked}
+              title={screen.title}
+              width={widths[c]}
+              m={rowHeight(column.frames, size.h, f)}
+              guard={guard}
+              onOpen={onOpen ? (band) => onOpen(frame, band) : undefined}
+              onClose={(alone ? frame.alone : c + f === 0) ? onClose : undefined}
+            />;
+          });
+          // On a set screen a frame that never shares its column is no stack: a
+          // theme may colour the frames of a stack by their size
+          if (column.track && column.frames.length === 1 && !column.frames[0].alone) return drawn;
           return (
             <LcarsStack key={c} heights={frameHeights(column.frames, size.h)}>
-              {column.frames.map((frame, f) => (
-                <ComposedFrame
-                  key={frame.id}
-                  frame={frame}
-                  arm={arm}
-                  open={openOf(column.frames, f)}
-                  alone={titled < 0 && c + f === 0}
-                  headed={c === titled && f - 1 === barred[c]}
-                  shade={f > 0 && openOf(column.frames, f - 1) === "top" ? c + f - 1 : c + f}
-                  first={c === titled && f === barred[c]}
-                  last={c === clocked && f === barred[c]}
-                  title={screen.title}
-                  width={widths[c]}
-                  m={rowHeight(column.frames, size.h)}
-                  guard={guard}
-                  onOpen={onOpen ? (band) => onOpen(frame, band) : undefined}
-                  onClose={c + f === 0 ? onClose : undefined}
-                />
-              ))}
+              {drawn}
             </LcarsStack>
           );
         })}

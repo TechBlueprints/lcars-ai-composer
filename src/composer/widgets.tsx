@@ -59,6 +59,7 @@ import { TiltDial } from "../widgets/TiltDial";
 import { TrackPlot } from "../widgets/TrackPlot";
 import { WatchList } from "../widgets/WatchList";
 import { ZoneScale } from "../widgets/ZoneScale";
+import { keepNames, ownOf } from "./own";
 
 type Part = ComponentType<Record<string, unknown>>;
 
@@ -117,6 +118,7 @@ const PARTS: Record<string, Part> = {
 };
 
 export const WIDGET_NAMES = Object.keys(PARTS).sort();
+keepNames(WIDGET_NAMES);
 
 /** Those that place each line on the frame's own rows. */
 const ON_FRAME_ROWS = new Set(["numbered-lines", "result-list", "arm-stack", "readout-grid", "reading-panel"]);
@@ -138,17 +140,23 @@ export function NotDrawn({ name, why }: { name: string; why: string }) {
 export type WidgetGuard = ComponentType<{ name: string; children: ReactNode }>;
 
 /** One widget in a cell that has `n` rows of its frame. */
-export function DrawnWidget({ name, n, data, guard: Guard }: { name: string; n: number; data: Record<string, unknown>; guard?: WidgetGuard }) {
+export function DrawnWidget({ name, n, data, guard }: { name: string; n: number; data: Record<string, unknown>; guard?: WidgetGuard }) {
+  const Own = ownOf(name)?.draw;
   const Drawn = PARTS[name];
-  if (!Drawn) return <NotDrawn name={name} why="no widget of that name" />;
+  if (!Drawn && !Own) return <NotDrawn name={name} why={ownOf(name) ? "it is a whole frame, and has one to itself" : "no widget of that name"} />;
   // The cell's own rows, counted from its first
   const rows: FrameRows = { template: "", n, k: 0, tail: n + 1, at: (i) => i + 1, span: (a, b) => `${a + 1} / ${b + 2}` };
-  const drawn = ON_FRAME_ROWS.has(name) ? <Drawn rows={rows} data={data} /> : <Drawn row={rows.span(0, n - 1)} rows={n} data={data} />;
-  if (!Guard) return drawn;
+  const drawn = Own ? <Own row={rows.span(0, n - 1)} rows={n} frameRows={rows} data={data} /> : ON_FRAME_ROWS.has(name) ? <Drawn rows={rows} data={data} /> : <Drawn row={rows.span(0, n - 1)} rows={n} data={data} />;
+  return <Guarded name={name} data={data} guard={guard}>{drawn}</Guarded>;
+}
+
+/** What a program puts round a widget, or nothing. */
+export function Guarded({ name, data, guard: Guard, children }: { name: string; data: Record<string, unknown>; guard?: WidgetGuard; children: ReactNode }) {
+  if (!Guard) return children;
   return (
     // A new shape of data starts the guard afresh
     <Guard key={`${name}-${JSON.stringify(data).length}`} name={name}>
-      {drawn}
+      {children}
     </Guard>
   );
 }

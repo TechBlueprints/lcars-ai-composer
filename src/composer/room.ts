@@ -6,6 +6,7 @@
 
 import table from "./room.json" with { type: "json" };
 import { GAP } from "./geometry";
+import { ownOf } from "./own";
 
 interface Term {
   n: number;
@@ -46,7 +47,7 @@ interface Spec {
 export const ROOM = table.widgets as unknown as Record<string, Spec>;
 export const ROW = table.row;
 const OTHER = table.other as unknown as Spec;
-export const roomOf = (widget: string): Spec => ROOM[widget] ?? OTHER;
+export const roomOf = (widget: string): Spec => ROOM[widget] ?? (ownOf(widget)?.room as Spec | undefined) ?? OTHER;
 
 /** Everything under a value, itself included, however deep. */
 function all(v: unknown): unknown[] {
@@ -123,6 +124,8 @@ export interface Need {
   /** How many columns it sets itself in at this width. */
   across: number;
   named: boolean;
+  /** A part of one's own says so itself (own.ts). */
+  urgent?: boolean;
 }
 
 /** The width a widget needs at `rows` rows `m` units high, for one of its
@@ -156,6 +159,8 @@ export const drawnOver = (widget: string, data: unknown, rows: number, m: number
 /** The rows a widget needs in a cell `w` units wide, rows `m` units high. */
 export function need(widget: string, data: unknown, m: number, w: number): Need {
   const spec = roomOf(widget);
+  const own = ownOf(widget)?.rows?.((data ?? {}) as Record<string, unknown>);
+  if (own) return { ...own, across: 1, named: !!spec.named };
   let least = Math.max(Math.round(amount(spec.rows.least, data, 0)), rowsFor(amount(spec.high?.least, data, 0), m), 1);
   let want = Math.max(Math.ceil(amount(spec.rows.want, data, 0) - 1e-6), rowsFor(amount(spec.high?.want, data, 0), m), least);
   let most = Math.max(Math.round(amount(spec.rows.most, data, 0)), want);

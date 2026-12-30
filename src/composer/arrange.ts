@@ -16,6 +16,7 @@ import { ARM, FRAME_GAP, GAP, PAD, facingInset, rowHeight, rowsHeld, isFacing, t
 import { carries, ROW, need, roomOf, widthFor } from "./room";
 import { NONE, leftOut } from "./leftOut";
 import { cleanName } from "./names";
+import { ownFrameOf } from "./own";
 import type { Band, Brief, BriefFrame, Screen, ScreenFrame, WidgetUse } from "./spec";
 
 const WEIGHT: Record<number, number> = { 1: 12, 2: 5, 3: 2 };
@@ -41,6 +42,10 @@ interface LaidFrame {
   least: number;
   want: number;
   most: number;
+  /** Breaks between its clusters of rows (chrome.tsx). */
+  breaks: number;
+  /** A part of one's own says it needs to be seen (own.ts). */
+  urgent: boolean;
   /** How well its widgets' wanted widths are met, 0 to 1. */
   roomy: number;
   /** How much of its width is only distance: 0 up to nearly twice what its
@@ -76,9 +81,11 @@ function lay(f: BriefFrame, column: number, arm: number, m: number, stacked = fa
   const bands: LaidBand[] = [];
   let met = 0;
   let loose = 0;
+  let urgent = false;
   for (const use of f.widgets) {
     const n = need(use.widget, use.data, m, w);
     const width = widthFor(use.widget, use.data, n.want, m);
+    urgent ||= !!n.urgent;
     met += Math.min(1, w / width.want);
     const last = bands[bands.length - 1];
     const taken = last ? last.widths.reduce((s, x) => s + x + BETWEEN, 0) : 0;
@@ -115,7 +122,7 @@ function lay(f: BriefFrame, column: number, arm: number, m: number, stacked = fa
     tallest.most = Math.max(tallest.most, rows);
   }
   const add = (k: "least" | "want" | "most") => bands.reduce((s, b) => s + b[k], 0);
-  return { frame: f, bands, least: add("least"), want: add("want"), most: add("most"), roomy: f.widgets.length ? met / f.widgets.length : 1, loose };
+  return { frame: f, bands, least: add("least"), want: add("want"), most: add("most"), breaks: ownFrameOf(f.widgets)?.breaks ?? bands.length - 1, urgent, roomy: f.widgets.length ? met / f.widgets.length : 1, loose };
 }
 
 /** A frame's rows shared among its bands. A row nobody can use goes to a
@@ -192,12 +199,31 @@ function bodyOf(f: BriefFrame, frames: BriefFrame[]): number {
   return frames.findIndex((x) => x.id === f.over && !x.over);
 }
 
+/** Where a frame that holds its place stood: its column, and which in it. */
+type Place = { frame: string; c: number; f: number };
+/** The frames of each column put so that those that hold their places have
+ *  them; false where this way to set them in columns cannot. */
+function holding(cols: number[][], frames: BriefFrame[], held: Place[]): boolean {
+  const at = (h: Place) => cols.findIndex((list) => list.some((i) => frames[i].id === h.frame));
+  const on = held.filter((h) => at(h) >= 0).sort((a, b) => a.f - b.f);
+  for (const h of on) {
+    // One column at the screen's edge has its arm on the other side when it
+    // is alone (rules/frames.md, rule 1): it would not be the same place
+    if (h.c >= cols.length || on.some((o) => (o.c === h.c) !== (at(o) === at(h)))) return false;
+    const list = cols[at(h)];
+    if (h.f >= list.length) return false;
+    const i = list.findIndex((k) => frames[k].id === h.frame);
+    list.splice(h.f, 0, ...list.splice(i, 1));
+  }
+  return on.every((h) => frames[cols[at(h)][h.f]].id === h.frame);
+}
+
 interface Try {
   score: number;
   columns: Array<{ width: number; frames: LaidFrame[]; rows: number[] }>;
 }
 
-function place(frames: BriefFrame[], size: Size): Try | null {
+function place(frames: BriefFrame[], size: Size, held: Place[]): Try | null {
   const all = frames.reduce((s, f) => s + weight(f), 0);
   const floors = frames.map((f) => leastWidth(f, ROW.want));
   const laid = new Map<string, LaidFrame>();
@@ -213,7 +239,7 @@ function place(frames: BriefFrame[], size: Size): Try | null {
     const n = Math.max(...way) + 1;
     const cols = Array.from({ length: n }, (_, c) => way.flatMap((at, i) => (at === c ? [i] : [])));
     if (cols.some((c) => c.length > MOST_IN_COLUMN)) continue;
-    if (!together(cols, frames)) continue;
+    if (!together(cols, frames) || (held.length && !holding(cols, frames, held))) continue;
     // Widths: every column its least, then toward what it wants, then the
     // rest by what is in it
     const room = size.w - 2 * PAD - (n - 1) * FRAME_GAP;
@@ -359,8 +385,13 @@ function finish(f: LaidFrame, rows: number, column: number, arm: number, m: numb
       return { ...use, width: Number(b.widths[k].toFixed(1)), data: across ? { ...use.data, [across.field]: need(use.widget, use.data, m, w).across } : use.data };
     }),
   }));
-  return { id: f.frame.id, title: f.frame.title, about: f.frame.about, bands, ...(f.frame.keys?.length ? { keys: f.frame.keys } : {}), ...(f.frame.facing ? { facing: true } : {}), ...(f.frame.foot ? { foot: f.frame.foot } : {}), ...(f.frame.gone ? { gone: f.frame.gone } : {}), ...(f.frame.old ? { old: f.frame.old } : {}) };
+  return { id: f.frame.id, title: f.frame.title, about: f.frame.about, bands, ...(f.frame.keys?.length ? { keys: f.frame.keys } : {}), ...(f.frame.facing ? { facing: true } : {}), ...(f.breaks === f.bands.length - 1 ? {} : { breaks: f.breaks }), ...(f.frame.foot ? { foot: f.frame.foot } : {}), ...(f.frame.gone ? { gone: f.frame.gone } : {}), ...(f.frame.old ? { old: f.frame.old } : {}) };
 }
+
+/** A frame of a set screen (setOut.ts): what it needs beside its arm, and,
+ *  once its rows are known, the frame as it is drawn. */
+export const layFrame = (f: BriefFrame, body: number, m: number): LaidFrame => lay({ ...f, widgets: f.widgets.map((w) => ({ ...w, widget: cleanName(w.widget), data: w.data ?? {} })) }, body, ARM, m);
+export const shareOut = (f: LaidFrame, rows: number, body: number, m: number): ScreenFrame => finish(f, rows, body, ARM, m);
 
 /** The scales a screen may be drawn at besides its own: larger ones, where
  *  there is little to show. */
@@ -381,19 +412,23 @@ export interface Arranged {
   larger: number;
 }
 
-export function arrange(brief: Brief, size: Size): Arranged {
+/** `was`: the screen that is up. A frame that holds its place (spec.ts,
+ *  `holds`) stands in the same column of it, as many frames down, wherever
+ *  the frames can be set so; the others go round it. */
+export function arrange(brief: Brief, size: Size, was?: Screen): Arranged {
   const frames = (brief.frames ?? [])
     .map((f, i) => ({ ...f, id: f.id ?? `frame-${i}`, matters: f.matters ?? 2, widgets: (f.widgets ?? []).map((w) => ({ ...w, widget: cleanName(w.widget), data: w.data ?? {} })) }))
     .filter((f) => f.widgets.length > 0)
     // The first of equals was named first
     .sort((a, b) => a.matters - b.matters) as BriefFrame[];
+  const held = (was?.columns ?? []).flatMap((column, c) => column.frames.flatMap((x, f) => (frames.some((y) => y.holds && y.id === x.id) ? [{ frame: x.id, c, f }] : [])));
   let best: (Try & { larger: number; left: BriefFrame[] }) | null = null;
   for (const larger of [...LARGER, ...smallerFor(size)]) {
     if (larger < 1 && best && !best.left.length) break;
     const at = { w: size.w / larger, h: size.h / larger };
     // With everything on; then without the last and least, and so on
     for (let n = Math.min(frames.length, 9); n > 0; n--) {
-      const t = place(frames.slice(0, n), at);
+      const t = (held.length && place(frames.slice(0, n), at, held)) || place(frames.slice(0, n), at, []);
       if (!t) continue;
       const all = frames.reduce((s, f) => s + weight(f), 0);
       // Larger reads better from farther, where nothing is lost by it: a
@@ -414,6 +449,8 @@ export function arrange(brief: Brief, size: Size): Arranged {
   const at = { w: size.w / best.larger, h: size.h / best.larger };
   // The column with what matters most comes first
   const columns = [...best.columns].sort((a, b) => Math.min(...a.frames.map((f) => f.frame.matters ?? 2)) - Math.min(...b.frames.map((f) => f.frame.matters ?? 2)));
+  const places = held.map((h) => ({ ...h, column: columns.find((c) => c.frames.some((f) => f.frame.id === h.frame)) })).sort((a, b) => a.c - b.c);
+  for (const h of places) if (h.column && h.c < columns.length) columns.splice(h.c, 0, ...columns.splice(columns.indexOf(h.column), 1));
   const arms = columns.map(() => ARM);
   const screen: Screen = {
     title: brief.title,
