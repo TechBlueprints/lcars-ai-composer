@@ -49,6 +49,8 @@
   --lc-shade-2: var(--alert-red);
   --lc-shade-3: var(--alert-red);
   --lc-shade-4: var(--alert-blush);
+  --leader: var(--alert-blush);
+  --edge: var(--alert-blush);
 
   /* For words that take the colour of what they stand in */
   color: var(--alert-cream);

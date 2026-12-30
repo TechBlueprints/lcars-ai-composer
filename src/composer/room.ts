@@ -38,6 +38,9 @@ interface Spec {
   /** From how many rows it can stand its words under itself, and the widths
    *  it then needs. */
   stands?: { rows: number; least: Size; want: Size };
+  /** It draws itself as large as both its width and its height let it: rows
+   *  it is not wide enough for do it no harm, and it stands in their middle. */
+  fits?: boolean;
 }
 
 export const ROOM = table.widgets as unknown as Record<string, Spec>;
@@ -144,6 +147,11 @@ export function carries(widget: string, data: unknown, rows: number, m: number, 
   // Where no height is narrow enough the width is not what is wrong with it
   return widthFor(widget, data, n, m).least > w + 0.5 ? rows : n;
 }
+
+/** The rows of its cell a widget is drawn over: those it carries, and every
+ *  one where it fits itself to the cell. */
+export const drawnOver = (widget: string, data: unknown, rows: number, m: number, w: number): number =>
+  roomOf(widget).fits ? rows : carries(widget, data, rows, m, w);
 
 /** The rows a widget needs in a cell `w` units wide, rows `m` units high. */
 export function need(widget: string, data: unknown, m: number, w: number): Need {

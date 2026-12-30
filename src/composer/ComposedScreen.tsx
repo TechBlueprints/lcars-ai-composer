@@ -12,7 +12,7 @@ import { READ, fitWords, useFit, useMeasured } from "../widgets/fit";
 import { ARM, GAP, bodyWidth, columnWidths, facingInset, frameHeights, isFacing, rowHeight, share, type Size } from "./geometry";
 import { denseIn } from "./dense";
 import { cleanName } from "./names";
-import { carries } from "./room";
+import { drawnOver } from "./room";
 import { KeyBlock } from "../controls";
 import { FacingArms } from "../widgets/FacingArms";
 import { DrawnWidget, type WidgetGuard } from "./widgets";
@@ -432,7 +432,7 @@ function ComposedFrame({ frame, arm, open, headed, alone, shade, first, last, ti
       >
         {band.widgets.map((use, k) => (
           <div key={k} ref={says(use.data)} className="la-cell" data-frame={frame.id} data-widget={cleanName(use.widget)} data-rows={band.rows} data-m={m.toFixed(2)}>
-            <DrawnWidget name={cleanName(use.widget)} n={carries(cleanName(use.widget), use.data ?? {}, band.rows, m, across(band, use))} data={use.data ?? {}} guard={guard} />
+            <DrawnWidget name={cleanName(use.widget)} n={drawnOver(cleanName(use.widget), use.data ?? {}, band.rows, m, across(band, use))} data={use.data ?? {}} guard={guard} />
           </div>
         ))}
       </div>
