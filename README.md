@@ -356,9 +356,11 @@ no model. On 2026-12-28, eight sets (`--seed=` 1, 7, 14, 23, 31, 42, 53 and
 does not say so counts as broken. `--feet` gives one frame in three a reading
 for its bottom bar, and `--touch` opens each part too dense to read.
 `--long` makes one name in three up to twice as long as its place allows, as
-a program's own feed may, and counts how each was drawn. On 2026-12-28 nine
-sets (7, 14, 503 to 505, 606, 707, 777 and 808) gave 2700 clean screens of
-2700 that way.
+a program's own feed may, and counts how each was drawn. On 2026-12-28 22
+sets (7, 14, 42, 203, 311, 504, 808, 812, 1001 to 1008 and 2001 to 2006) gave
+6597 clean screens of 6600 that way. The other three are names over their
+limit in the smallest place their widget has (a picture card, a keyboard's
+label, a chart of six columns); the check saw each one.
 
 ### A screen from a sentence
 
