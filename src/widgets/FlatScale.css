@@ -39,6 +39,11 @@
   white-space: nowrap;
   color: var(--text);
 }
+.lw-flat-name[data-lines] {
+  top: auto;
+  bottom: calc(100% - 2.35vh);
+  height: auto;
+}
 .lw-flat-draw {
   left: 0;
   right: calc(var(--side) + 2vh);

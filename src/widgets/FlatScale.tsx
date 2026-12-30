@@ -46,7 +46,8 @@ const LEAST_BARE = 4.4;
 function Lane({ scale, bare }: { scale: FlatScaleItem; bare: boolean }) {
   const { min, max, ranges, state } = readingOf({ ...scale, zones: scale.zones ?? [] });
   const reading = scale.value === null ? "--" : (scale.text ?? written(scale.value, scale.unit));
-  const name = useWords<HTMLSpanElement>(scale.name);
+  // Two lines that can be read are a little higher than its place, and reach out over it
+  const name = useWords<HTMLSpanElement>(scale.name, { high: () => (2.6 * window.innerHeight) / 100 });
   const read = useWords<HTMLSpanElement>(reading, { lines: false });
   const box = useRef<HTMLDivElement>(null);
   // How wide the scale is and how large its figures are

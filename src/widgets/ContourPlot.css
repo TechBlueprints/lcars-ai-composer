@@ -146,6 +146,7 @@
   color: var(--text);
 }
 .lw-contour-readout > ul {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.9vh;
@@ -172,7 +173,14 @@
   max-width: 100%;
   font-size: calc(1em * var(--fit, 1));
 }
-.lw-contour-readout li[data-off] { display: none; }
+/* A row there is no height for keeps its width, unseen: its words are fitted
+   to that, and with none they would come out another height each time it was
+   tried again, and the count of rows would never settle */
+.lw-contour-readout li[data-off] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
 /* How many rows there was no height for */
 .lw-contour-readout > p {
   margin: 1vh 0 0;

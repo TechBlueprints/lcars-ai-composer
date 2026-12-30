@@ -90,13 +90,15 @@ const at = (y: number, more?: CSSProperties) => ({ "--y": y, ...more }) as CSSPr
 /** How high a part's note may be, in its element's pixels. One line has 0.46
  *  of a part's height; one of several lines may fill what is empty under it:
  *  the space over the next lane, or under the last one where the drawing is
- *  lower than its room and no taps stand there. */
+ *  lower than its room (the taps then stand lower by as much). */
 function noteHigh(el: HTMLElement): number {
   const [p, all] = [el.parentElement!.clientHeight, el.closest<HTMLElement>(".lw-flow")!];
   const inside = all.querySelector<HTMLElement>(".lw-flow-in")!;
   const stage = el.closest<HTMLElement>(".lw-flow-stage")!;
   const last = el.parentElement!.offsetTop + p * 1.6 > stage.clientHeight;
-  const spare = !last ? p : inside.querySelector(".lw-flow-taps") ? 0 : Math.max(0, inside.clientHeight - stage.clientHeight);
+  // The taps' own height, not where they stand: that follows from the note's lines
+  const taps = inside.querySelector<HTMLElement>(".lw-flow-taps")?.offsetHeight ?? 0;
+  const spare = !last ? p : Math.max(0, inside.clientHeight - stage.clientHeight - taps);
   return p * 0.46 + Math.min(p * 0.4, spare);
 }
 
@@ -202,7 +204,7 @@ export function FlowDiagram({ data }: { data: FlowDiagramData }) {
     <div className={`lw-flow s-${data.about ?? "load"}`}>
       <div className="lw-flow-in" style={style}>
         {stages.length === 0 ? (
-          <p className="lw-flow-empty">{data.empty ?? "No parts"}</p>
+          <Words className="lw-flow-empty" text={data.empty ?? "No parts"} />
         ) : (
           <div className="lw-flow-stages">
             {stages.map((stage, i) => {
