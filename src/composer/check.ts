@@ -23,7 +23,7 @@
 
 import { auditLcars } from "../audit";
 import type { ThemeRules } from "../colourRules";
-import { LEAST_TEXT } from "./dense";
+import { drawnAt, LEAST_TEXT } from "./dense";
 import { allSaidBy, saidBy } from "./said";
 import { LEAST_ROW } from "./geometry";
 
@@ -61,7 +61,8 @@ export function checkDrawn(rules: ThemeRules, root: Element | null = document.qu
   const counted: CheckResult["counted"] = [];
   const cells: CheckResult["cells"] = [];
   if (!root) return { found: [{ rule: "crash", what: "no screen" }], counted, cells, words: [] };
-  const unit = root.getBoundingClientRect().height / parseFloat(getComputedStyle(root).height) * (window.innerHeight / 100);
+  const times = drawnAt(root);
+  const unit = times * (window.innerHeight / 100);
   // Less than the space between two letters is not a cut
   const SLACK = Math.max(1.5, unit * 0.22);
   const styles = new Map<Element, CSSStyleDeclaration>();
@@ -172,7 +173,7 @@ export function checkDrawn(rules: ThemeRules, root: Element | null = document.qu
     let px = parseFloat(s.fontSize);
     if (el instanceof SVGGraphicsElement) {
       const m = el.getScreenCTM();
-      if (m) px *= Math.hypot(m.b, m.d) / (root.getBoundingClientRect().height / parseFloat(getComputedStyle(root).height));
+      if (m) px *= Math.hypot(m.b, m.d) / times;
     }
     const units = px / (window.innerHeight / 100);
     const widget = widgetOf(el);
