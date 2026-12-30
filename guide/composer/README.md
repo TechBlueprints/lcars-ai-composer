@@ -8,6 +8,11 @@ it, arranges it and draws it (`src/composer/`).
 The pages are written to the model, not to you. This page is the only one
 for people, and no model is sent it.
 
+A screen that a person lays out and keeps (a *set screen*, `setOut`) is a
+third form of description. No model writes one or is told of it: it is on
+[the kit's own page](../../README.md#a-screen-you-lay-out-yourself), with
+the parts of your own that any description may name (`ownWidget`).
+
 ## Does it need a model?
 
 The three levels and the test that tells them apart are on [the widgets'
@@ -31,11 +36,6 @@ page](../../rules/frames.md#does-it-need-a-model).
 - *Live values* (`follow`). **Procedural.** Once a brief is written, its
   values, states and lists follow the data by their pointers, and no
   model is asked again.
-
-A screen that a person lays out and keeps (a *set screen*, `setOut`) is a
-third form of description. No model writes one or is told of it: it is on
-[the kit's own page](../../README.md#a-screen-you-lay-out-yourself), with
-the parts of your own that any description may name (`ownWidget`).
 
 ## The pages
 
