@@ -109,8 +109,8 @@ export function HeaderTable({ row, rows, data }: { row: number | string; rows: n
       const pad = parseFloat(type.paddingLeft) + parseFloat(type.paddingRight);
       const has = one.clientWidth - pad;
       const [h, b] = [need(head), need(body)];
-      // A header block has the height for two lines, where the header is more than one word
-      const wraps = !boxed && /[\s-]/.test(columns[c].label.trim());
+      // A header has the height for two lines, where it is more than one word
+      const wraps = /[\s-]/.test(columns[c].label.trim());
       return { needs: Math.max(b, h * (wraps ? 0.6 : 1)), pad, has: one.clientWidth, tight: b * least > has || h * MIN_FIT > has };
     });
     const sum = wants.reduce((n, w) => n + w.needs, 0);

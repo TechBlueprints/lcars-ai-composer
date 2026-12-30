@@ -60,7 +60,7 @@ that feed rows of smaller ones above and below. *Seen* on one sheet.
 
 No colour of its own.
 
-- A **block** takes what it is about; one that can be switched is the theme's key colour; in a state, the state's. One that is switched off is an outline; a key's word is then `--open-words`.
+- A **block** takes what it is about; one that can be switched is the theme's key colour; in a state, the state's. One that is switched off is an outline; a key's word is then `--open-words`. A block nobody can press that is off and cut off as well has its outline and words in `--state-words`, the colour of words about what is off: every theme draws such a block dark, and dark words cut out of it could not be read.
 - **Lines** are `--edge` live and `--grid` cut off, **gates** `--leader` and `--guide`; in a state `--state`.
 
 ## Room

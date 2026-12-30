@@ -47,6 +47,15 @@ function Live({ data, rows }: { data: KeyTreeData; rows: number }) {
   );
 }
 
+/** The same board only looked at: nothing can be pressed, so a branch that is off is a block with its middle cut out. */
+function Shown({ data, rows }: { data: KeyTreeData; rows: number }) {
+  return (
+    <DemoFrame title="Key tree" rows={rows} about="load">
+      {(r) => <KeyTree row={r.span(0, rows - 1)} data={data} />}
+    </DemoFrame>
+  );
+}
+
 /** Every string as long as the schema lets it be, in little room. */
 const whole: KeyTreeData = {
   roots: [
@@ -66,6 +75,7 @@ const whole: KeyTreeData = {
 
 export const demos: Demo[] = [
   { name: "a fuse board: press a key", element: <Live data={board} rows={8} />, size: [74, 56], data: board },
+  { name: "the same board, only looked at", element: <Shown data={board} rows={8} />, size: [74, 56], data: board },
   { name: "two sources in the middle, feeding both ways", element: <Live data={mirrored} rows={8} />, size: [84, 56], data: mirrored },
   { name: "who is told, nothing to switch", element: <Live data={told} rows={7} />, size: [62, 48], data: told },
   { name: "twenty-five ends where eight fit", element: <Live data={wide} rows={7} />, size: [74, 48], data: wide },

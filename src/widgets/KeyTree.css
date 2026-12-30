@@ -79,6 +79,17 @@ button.lw-tree-blk { cursor: pointer; }
   background: none;
   color: var(--open-words);
 }
+/* Off, and cut off from what feeds it as well: every theme draws such a
+   block dark, and dark words cut out of it cannot be read. Its outline and
+   its words are then those of words about what is off. */
+.lw-tree-blk.label.open.t-idle > i {
+  inset: 0;
+  box-shadow: inset 0 0 0 0.3vh var(--state-words);
+}
+.lw-tree-blk.label.open.t-idle > .lw-tree-words {
+  background: none;
+  color: var(--state-words);
+}
 .lw-tree-none {
   display: grid;
   place-items: center;
