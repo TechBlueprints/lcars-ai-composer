@@ -54,7 +54,7 @@ filled with anything that goes round.
 | `inner` shorter than `values` | The rest have none. |
 | Twelve names at one side | A column of twelve, in order. |
 | A small room | The reading's label in the middle goes first. The words round the rim are drawn smaller, so that no two touch. |
-| A long name, value or label | Smaller, then a name on two lines in its box, then as small as it must be. Never cut. |
+| A long name, value or label | Smaller, then a name on two lines in its box, and the label in the middle on as many as the circle has height for, then as small as it must be. Never cut. |
 | Words on the scale at the left or right of the rim | The ring is drawn smaller until they are whole inside the widget. Before 2026-12-28 a word there could run over the edge. |
 | No values | The ring alone, and it says so. |
 

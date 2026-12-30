@@ -8,7 +8,7 @@
  * guide/widgets/picture-board.md. Data: guide/widgets/picture-board.schema.json.
  */
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { StripLabel, StripName, StripNumber, StripValue, cls } from "../chrome";
 import type { Subject } from "../colourRules";
 import { LcarsPicture } from "../LcarsPicture";
@@ -154,21 +154,30 @@ function Card({
   // A name that is not whole even on closed-up lines is given room: the
   // lesser blocks beside it are left out one at a time, the kind of thing
   // first, then the figure, and who the picture is by last
-  const [lean, setLean] = useState({ of: card.name, by: 0 });
-  const by = lean.of === card.name ? lean.by : 0;
-  // Nothing more to leave out after the third: asked again, it changes nothing
+  const [lean, setLean] = useState({ of: card.name, by: 0, strip: 0 });
+  const { by, strip } = lean.of === card.name ? lean : { by: 0, strip: 0 };
+  const beside = [slot.size === "featured" && card.kind, roomy && card.value, card.credit];
+  const ref = useRef<HTMLElement>(null);
   const makeRoom = () => {
-    if (by < 3) setLean({ of: card.name, by: by + 1 });
+    const next = beside.findIndex((one, i) => i >= by && one);
+    if (next >= 0) return setLean({ of: card.name, by: next + 1, strip });
+    // Nothing more to leave out: the strip is as high as the lines are, and
+    // the picture gives up that height. Asked again, it changes nothing
+    const name = ref.current?.querySelector<HTMLElement>(".lc-strip > .grow");
+    const most = ref.current?.clientHeight ?? 0;
+    if (!name || strip >= most) return;
+    setLean({ of: card.name, by, strip: Math.min(most, Math.max(name.scrollHeight, strip) + 1) });
   };
   return (
     <article
+      ref={ref}
       className={cls(
         "lc-card lw-card",
         slot.size,
         card.about && `s-${card.about}`,
         touched && "touched",
       )}
-      style={placeOn(slot)}
+      style={{ ...placeOn(slot), ...(strip ? { "--strip": `${strip}px` } : {}) } as CSSProperties}
     >
       <div className="lc-strip">
         <StripNumber about={card.about} lit={lit}>

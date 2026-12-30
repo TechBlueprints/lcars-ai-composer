@@ -87,12 +87,12 @@ its card take one state; a card's values take `--reading`.
 | 24 places | All marks. A name with no clear place is left out, a minor one first. |
 | A name with no clear place as it is | It loses the lines under it. Then it stands on two lines, then in smaller letters: 1.7 vh for a major one, then 1.3 vh, the least that can be read, on one line or on two. Only then is it left out and counted. One in trouble is not drawn smaller: it may lie on marks, or is combined with another. Before 2026-12-28 a name was left out while it was still large and on one line. |
 | Names left out | The map says how many: "7 unnamed", and "2 in trouble" when some of them are. What is in trouble (a crisis, serious, a warning, a concern, in that order) is named before everything else. One in trouble with no place for its name is combined with the nearest name in trouble, which then says how many more it stands for ("+2"); an area's own name in trouble can be that name. A name grows to say this only where it stays clear of the cards at the side and of the other words on the map (`names.tsx`, so on every map widget; before 2026-12-28 it could lie on a card). |
-| 3 cards of 5 rows | As many rows as the height allows, the first ones first; at 72 vh of frame 3 each. |
-| A card's long name or value | The name smaller, then on two lines. The value gives way before its label, then takes two lines, then is as small as it must be. Never cut. |
+| 3 cards of 5 rows | As many rows as the height allows, the first ones first; at 72 vh of frame 3 each. Where long words take the height of a row that would have fitted, the card says how many it left out: "1 more". |
+| A card's long name or value | The name smaller, then on as many lines as it needs to be read. The value gives way before its label, then takes two lines, then stands under its label with the whole width of the card. Where the height for that is missing the cards are wider, up to 1.6 times and 0.45 of the width. Never cut. Before 2026-12-28 both were drawn as small as two lines beside each other made them. |
 | A card for something that is not there | The card without a line. |
 | `view` left out | The middle of what is read out, or of what is on it, no nearer a pole than 60 degrees. |
 | An outline larger than half the world | Read as the smaller side. |
-| Nothing on it | The world, and `empty`. |
+| Nothing on it | The world, and `empty`, on more than one line if it is long. |
 
 ## A mark with its picture
 

@@ -55,7 +55,9 @@ bracket's arms 0.17 of the table's width.
 - **A piece of a larger ground**: the ground round it stands back.
 - **The table** stands in corner brackets at the foot of its column. A
   value too long for its line goes under its label, and one too long
-  for that line as well is drawn smaller. Nothing is cut.
+  for that line as well stands on two lines or three, where it can be
+  read; so does a label. Nothing is cut. Before 2026-12-28 such a value
+  stayed on one line, down to 0.77 vh.
 
 ## Colour roles
 

@@ -14,7 +14,7 @@
 import { useMemo, useReducer, type ReactNode } from "react";
 import { stateClass } from "../chrome";
 import type { State } from "../colourRules";
-import { drawWords, useMeasured, useWords } from "./fit";
+import { READ, drawWords, fitWords, useMeasured, useWords, type Fitting } from "./fit";
 import { ScaleBar, drawn, leadLine, pathOf, useBox, type Place } from "./ground";
 import { useRemeasure } from "./remeasure";
 import { MapNames, grave } from "./names";
@@ -257,9 +257,11 @@ function Head({ name, note, missed, children }: { name: string; note?: string; m
       if (parts.reduce((sum, p) => sum + p.offsetWidth, 0) + (parts.length - 1) * parseFloat(getComputedStyle(el).columnGap) <= el.clientWidth + 1) return;
     }
     el.setAttribute("data-rows", "");
+    // Each of the others no smaller than can be read, while there is a way
+    const least = rest.map((one) => (READ * window.innerHeight) / 100 / parseFloat(getComputedStyle(one).fontSize));
     for (let share = 1; share > 0.08; share -= share > 0.3 ? 0.05 : 0.02) {
       drawWords(title, share);
-      drawWords(rest, Math.min(1, share * 1.3));
+      rest.forEach((one, i) => drawWords([one], Math.min(1, Math.max(share * 1.3, share > 0.4 ? least[i] : 0))));
       // The scale and the name, then no more than two lines of the others
       if (el.offsetHeight <= 0.085 * window.innerHeight && parts.every((p) => p.offsetWidth <= el.clientWidth + 1)) return;
     }
@@ -274,8 +276,12 @@ function Head({ name, note, missed, children }: { name: string; note?: string; m
   );
 }
 
+/** How a level's name is fitted on its tab, and how wide the tabs may be, in hundredths of the screen's height. */
+const ON_TAB: Fitting = { min: 0.55, high: "parent" };
+const TABS = [15, 17, 19, 21, 23];
+
 function Tab({ level, chosen, bounds, here, onPress }: { level: Level; chosen: boolean; bounds: { x: number; w: number }; here: boolean; onPress?: () => void }) {
-  const words = useWords<HTMLSpanElement>(level.name, { min: 0.55, high: "parent" });
+  const words = useWords<HTMLSpanElement>(level.name, ON_TAB);
   const worstOf = gravest(level);
   const state = stateClass(worstOf ?? (chosen ? "active" : "normal"));
   const inner = (
@@ -348,11 +354,22 @@ export function LevelPlan({ row, data, onLevel }: { row: string; data: LevelPlan
   const round = [100, 50, 20, 10, 5, 2, 1, 0.5].find((n) => laid && n * laid.scale < 14 * vh) ?? 0.5;
   const points = laid && level ? (level.points ?? []).slice(0, 12).map((p) => ({ p, spot: laid.put(p.at) })) : [];
   const alone = levels.length < 2;
+  // Low rows have no height for two lines of a long name: then all tabs are as wide as the longest needs
+  const stack = useMeasured<HTMLDivElement>(levels.map((l) => l.name).join("|"), (el) => {
+    const tabs = [...el.querySelectorAll<HTMLElement>(".lw-level-name")];
+    const small = () => tabs.some((tab) => parseFloat(getComputedStyle(tab.firstElementChild!).fontSize) < ((READ / 1.04) * window.innerHeight) / 100);
+    for (const wide of TABS) {
+      if (wide === TABS[0]) el.style.removeProperty("--tab");
+      else el.style.setProperty("--tab", `${wide}vh`);
+      for (const tab of tabs) fitWords([tab], ON_TAB);
+      if (!small()) break;
+    }
+  });
 
   return (
     <div className={`lc-b lw-levels ${alone ? "alone" : ""}`} style={{ gridRow: row }}>
       {!alone && (
-        <div className="lw-level-stack">
+        <div ref={stack} className="lw-level-stack">
           {levels.map((l) => (
             <Tab key={l.id} level={l} chosen={l === level} bounds={bounds} here={data.here?.level === l.id} onPress={onLevel ? () => onLevel(l.id) : undefined} />
           ))}

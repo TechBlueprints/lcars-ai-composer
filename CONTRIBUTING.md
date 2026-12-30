@@ -113,6 +113,11 @@ and the README's credit, and nowhere else. Two makers may share initials: the ad
   does not fit stands on more lines, then in smaller letters, then in a wider
   box. `useWords`, `fitWords` and `shareWords` in `src/widgets/fit.ts` do it for
   a block or a mark, and `BarWords` in a bar.
+- A box made wider or higher for its words is sized from the data, or from the
+  room round the whole widget, never from a measure that the box itself
+  changes. Two sizes that follow each other never come to rest: the widget
+  jumps between two layouts for as long as it is on the screen, and the check
+  may see only the good one. Draw a doubtful screen many times over.
 - A change to a part, or to how a theme draws one, is looked at on the demo's
   three screens, and its widgets, at 1920 by 1080 in every theme, and
   `lcarsAudit()` in the browser's console finds nothing.

@@ -87,8 +87,24 @@ const lanes = (k: number) => Array.from({ length: k }, (_, i) => (i + 0.5) / k);
 
 const at = (y: number, more?: CSSProperties) => ({ "--y": y, ...more }) as CSSProperties;
 
-function Words({ className, text, min = 0.5, y }: { className: string; text: string; min?: number; y?: number }) {
-  const ref = useWords<HTMLSpanElement>(text, { min });
+/** How high a part's note may be, in its element's pixels. One line has 0.46
+ *  of a part's height; one of several lines may fill what is empty under it:
+ *  the space over the next lane, or under the last one where the drawing is
+ *  lower than its room and no taps stand there. */
+function noteHigh(el: HTMLElement): number {
+  const [p, all] = [el.parentElement!.clientHeight, el.closest<HTMLElement>(".lw-flow")!];
+  const inside = all.querySelector<HTMLElement>(".lw-flow-in")!;
+  const stage = el.closest<HTMLElement>(".lw-flow-stage")!;
+  const last = el.parentElement!.offsetTop + p * 1.6 > stage.clientHeight;
+  const spare = !last ? p : inside.querySelector(".lw-flow-taps") ? 0 : Math.max(0, inside.clientHeight - stage.clientHeight);
+  return p * 0.46 + Math.min(p * 0.4, spare);
+}
+
+/** And a line's label over its line: up to the drawing's top edge. */
+const linkHigh = (el: HTMLElement) => (el.closest<HTMLElement>(".lw-flow-stages")!.querySelector<HTMLElement>(".lw-flow-part")?.clientHeight ?? 0) * 0.7;
+
+function Words({ className, text, min = 0.5, y, high }: { className: string; text: string; min?: number; y?: number; high?: (el: HTMLElement) => number }) {
+  const ref = useWords<HTMLSpanElement>(text, { min, high });
   return (
     <span ref={ref} className={className} style={y == null ? undefined : at(y)}>
       <span className="lw-fit">{text}</span>
@@ -126,7 +142,7 @@ function Part({ part, y, first, last, into, out }: { part: FlowPart; y: number; 
         ) : (
           name
         )}
-        {part.note && <Words className={`lw-flow-note ${state}`} text={part.note} />}
+        {part.note && <Words className={`lw-flow-note ${state}`} text={part.note} high={noteHigh} />}
       </div>
     </>
   );
@@ -157,7 +173,7 @@ function Gap({ a, b, link }: { a: number[]; b: number[]; link?: FlowLink }) {
   return (
     <div className="lw-flow-gap">
       {pieces}
-      {link?.label && <Words className={`lw-flow-link ${state}`} text={link.label} y={top} />}
+      {link?.label && <Words className={`lw-flow-link ${state}`} text={link.label} y={top} high={linkHigh} />}
     </div>
   );
 }

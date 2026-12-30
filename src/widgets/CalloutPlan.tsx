@@ -18,7 +18,8 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { stateClass } from "../chrome";
 import type { State } from "../colourRules";
-import { useFit } from "./fit";
+import { linesWide, useFace } from "./face";
+import { READ, useFit } from "./fit";
 import "./CalloutPlan.css";
 
 /** A plain shape, in the drawing's own units: a box [x, y, width, height]
@@ -93,6 +94,7 @@ const MAX_POINTS = 44; // four lists of eleven, as on the designer's screen
 
 // Sizes, in hundredths of the screen's height
 const PITCH = 2.3; // one label's row
+const PITCH_TWO = 2.9; // one label's row where a label stands on two lines
 const TURN = 0.9; // the round of a line's one turn
 const LEAD = 0.7; // between a label and its line
 const LINE = 0.5; // the outline's weight
@@ -151,6 +153,8 @@ interface Bracket {
 
 interface Arranged {
   scale: number;
+  /** One label's row, in hundredths of the screen's height, before `big`. */
+  pitch: number;
   /** How much larger than small print the labels are. */
   big: number;
   /** A label is wider than its column may be. */
@@ -291,7 +295,10 @@ function untangle(told: Placed[]) {
  *  of its size, a label its place or its whole width, or a stretch the room for its name: a plan with
  *  six names has room for larger ones than one with forty. */
 const SIZES = [1.6, 1.45, 1.3, 1.15];
-function arrange(views: View[], W: number, H: number, vh: number): Arranged {
+/** How wide a label is at the least size that can be read, in hundredths of the screen's height, on so many lines,
+ *  where the readings of its edge share a width of `reads` ems. */
+type LabelWide = (point: PlanPoint, lines: number, reads: number) => number;
+function arrange(views: View[], W: number, H: number, vh: number, long: LabelWide): Arranged {
   const usual = arrangeAt(views, W, H, vh, 1);
   const spans = (a: Arranged) => Math.min(Infinity, ...a.views.flatMap((v) => v.spans.map((s) => s.labelW)));
   const told = (a: Arranged) => a.views.reduce((n, v) => n + v.placed.filter((p) => p.row !== undefined).length, 0);
@@ -299,12 +306,25 @@ function arrange(views: View[], W: number, H: number, vh: number): Arranged {
     const larger = arrangeAt(views, W, H, vh, big);
     if (!larger.tight && larger.scale >= usual.scale * 0.95 && told(larger) === told(usual) && spans(larger) >= spans(usual) * 0.95) return larger;
   }
-  return usual;
+  // A label too long for its column at the least size that can be read:
+  // higher rows, with such a label on two lines, while every label keeps its
+  // place; then wider columns, whatever that costs the object; then both
+  const holds = (a: Arranged) =>
+    a.views.every((v) => v.placed.every((p) => p.row === undefined || long(p.point, a.pitch > PITCH ? 2 : 1, (p.left ? a.left : a.right).reads) * vh <= (p.left ? a.left : a.right).width));
+  if (holds(usual)) return usual;
+  const others = [
+    { pitch: PITCH_TWO },
+    { pitch: PITCH, need: (p: PlanPoint, reads: number) => long(p, 1, reads) * vh },
+    { pitch: PITCH_TWO, need: (p: PlanPoint, reads: number) => long(p, 2, reads) * vh },
+  ].map(({ pitch, need }) => arrangeAt(views, W, H, vh, 1, pitch, need));
+  return others.find((a) => holds(a) && told(a) === told(usual)) ?? others[1];
 }
 
-/** Where everything is, in a room of W by H pixels on a screen 100 `vh` high, with labels `big` times small print. */
-function arrangeAt(views: View[], W: number, H: number, vh: number, big: number): Arranged {
-  const pitch = PITCH * vh * big;
+/** Where everything is, in a room of W by H pixels on a screen 100 `vh` high, with labels `big` times small print
+ *  in rows `row` high. `need`: how wide a label must be, in pixels; its column is then that wide, up to the most a
+ *  column may have, whatever that costs the object. */
+function arrangeAt(views: View[], W: number, H: number, vh: number, big: number, row = PITCH, need?: (p: PlanPoint, reads: number) => number): Arranged {
+  const pitch = row * vh * big;
   const onLeft = (v: View, p: PlanPoint) => p.at[0] < v.dw / 2;
 
   // ---- the label columns at the two edges ----
@@ -319,7 +339,7 @@ function arrangeAt(views: View[], W: number, H: number, vh: number, big: number)
     const reads = Math.max(0, ...points.map((p) => p.reading?.length ?? 0)) * 0.5;
     const width = points.length ? (name * 0.45 + 0.6 + (reads ? reads + 0.7 : 0)) * 1.7 * vh * big : 0;
     if (width > W * 0.28) tight = true;
-    want.push(Math.min(W * 0.4, width * LABEL_LEAST));
+    want.push(Math.min(W * 0.4, need ? Math.max(0, ...points.map((p) => need(p, reads))) : width * LABEL_LEAST));
     return { reads, width: Math.min(W * 0.28, width) };
   };
   const left = column(true);
@@ -348,7 +368,7 @@ function arrangeAt(views: View[], W: number, H: number, vh: number, big: number)
   const now = Math.min((W - inset(left) - inset(right)) / wide, roomH / views.reduce((a, v) => a + v.dh, 0));
   const keep = Math.max(now * wide * (views.some((v) => v.spans.length) ? 1 : 0.86), ...views.map((v) => (v.name ? (v.name.length * 0.6 * 1.6 + 6) * vh : 0)));
   const more = [left, right].map((c, i) => Math.max(0, want[i] - c.width));
-  const spareW = within((W - inset(left) - inset(right) - keep) / Math.max(1, more[0] + more[1]), 0, 1);
+  const spareW = need ? 1 : within((W - inset(left) - inset(right) - keep) / Math.max(1, more[0] + more[1]), 0, 1);
   [left, right].forEach((c, i) => (c.width += more[i] * spareW));
   const roomW = Math.max(1, W - inset(left) - inset(right));
   const scale = Math.min(roomW / Math.max(...views.map((v) => v.dw)), roomH / views.reduce((a, v) => a + v.dh, 0));
@@ -359,6 +379,7 @@ function arrangeAt(views: View[], W: number, H: number, vh: number, big: number)
 
   return {
     scale,
+    pitch: row,
     big,
     tight,
     left,
@@ -536,12 +557,22 @@ function SpanName({ at, vh, wide }: { at: Bracket; vh: number; wide: number }) {
   );
 }
 
-function Label({ point, style, reads }: { point: PlanPoint; style: CSSProperties; reads: number }) {
-  const [ref, fit] = useFit<HTMLSpanElement>(`${point.label} ${point.reading ?? ""}`, 0.1); // never cut
+/** `two`: too long for its column on one line, and its row is high enough for two. */
+function Label({ point, style, reads, two }: { point: PlanPoint; style: CSSProperties; reads: number; two: boolean }) {
+  const [ref, fit] = useFit<HTMLSpanElement>(`${point.label} ${point.reading ?? ""}${two ? " (two lines)" : ""}`, 0.1); // never cut
+  const pair = two ? twoLines(point.label) : null;
   return (
-    <span ref={ref} className={`lw-cp-label ${style.right === 0 ? "at-right" : ""} ${point.box ? "boxed" : ""} ${point.state ? stateClass(point.state) : ""}`} style={{ ...style, ...fit }}>
+    <span ref={ref} className={`lw-cp-label ${two ? "two" : ""} ${style.right === 0 ? "at-right" : ""} ${point.box ? "boxed" : ""} ${point.state ? stateClass(point.state) : ""}`} style={{ ...style, ...fit }}>
       <span className="lw-fit">
-        {point.label}
+        {pair ? (
+          <span>
+            {pair[0]}
+            <br />
+            {pair[1]}
+          </span>
+        ) : (
+          point.label
+        )}
         {point.reading && <b style={{ minWidth: `${reads}em` }}>{point.reading}</b>}
       </span>
     </span>
@@ -571,7 +602,17 @@ export function CalloutPlan({ row, data }: { row: number | string; data: Callout
   const [W, H] = size;
   const vh = size[2] / 100;
   const views = useMemo(() => viewsOf(data), [data]);
-  const plan = useMemo(() => (W > 0 && H > 0 && views.length > 0 ? arrange(views, W, H, vh) : null), [views, W, H, vh]);
+  const face = useFace(box);
+  /** The box round a boxed label is 0.9 of its size wider, the space before a reading 0.7. */
+  const long: LabelWide = (p, lines, shared) => {
+    const run = (text: string) => face(text, 0.05);
+    const reads = p.reading ? Math.max(shared, run(p.reading)) + 0.75 : 0;
+    return ((lines > 1 ? linesWide(p.label, lines, run) : run(p.label)) + reads + (p.box ? 0.9 : 0)) * READ + 0.1;
+  };
+  // What the typeface gives changes when it arrives: the longest label's width says that it has
+  const longest = Math.max(0, ...views.flatMap((v) => v.points.map((p) => long(p, 1, 0))));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const plan = useMemo(() => (W > 0 && H > 0 && views.length > 0 ? arrange(views, W, H, vh, long) : null), [views, W, H, vh, longest]);
 
   let drawing: ReactNode = null;
   let labels: ReactNode = null;
@@ -625,9 +666,10 @@ export function CalloutPlan({ row, data }: { row: number | string; data: Callout
                 key={k}
                 point={p.point}
                 reads={p.left ? plan.left.reads : plan.right.reads}
+                two={plan.pitch > PITCH && long(p.point, 1, (p.left ? plan.left : plan.right).reads) * vh > (p.left ? plan.left : plan.right).width}
                 style={{
-                  top: p.row - (PITCH * vh * plan.big) / 2,
-                  height: PITCH * vh * plan.big,
+                  top: p.row - (plan.pitch * vh * plan.big) / 2,
+                  height: plan.pitch * vh * plan.big,
                   ["--big" as string]: plan.big,
                   ...(p.left ? { left: 0, width: plan.left.width, justifyContent: "flex-end" } : { right: 0, width: plan.right.width, justifyContent: "flex-start" }),
                 }}

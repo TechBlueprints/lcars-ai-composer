@@ -171,9 +171,11 @@ function freeRuns({ ring, edge }: Outline): Place[][] {
 }
 
 function Row({ label, value, state, off }: { label: string; value: string; state?: State; off?: boolean }) {
-  // Beside its label, or under it (the line wraps): each has the readout's whole width at the most
-  const name = useWords<HTMLSpanElement>(label, { lines: false });
-  const ref = useWords<HTMLElement>(value, { lines: false });
+  // Beside its label, or under it (the line wraps): each has the readout's whole width at the most,
+  // and one too long for that at a size that can be read stands on two lines of its own, or on three
+  const high = () => 4 * (window.innerHeight / 100);
+  const name = useWords<HTMLSpanElement>(label, { high });
+  const ref = useWords<HTMLElement>(value, { high });
   return (
     <li className={state ? `stated ${stateClass(state)}` : ""} data-off={off ? "" : undefined}>
       <span ref={name}>

@@ -13,7 +13,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { stateClass } from "../chrome";
 import type { State } from "../colourRules";
-import { useFit } from "./fit";
+import { linesWide, useFace } from "./face";
+import { READ, useFit, useWords } from "./fit";
 import { AWAY, Field, inView, atPoint, drawn, linesOf, roomIn, smoothLine, smoothRing, useField, type FieldLines, type Ground, type Place, type View } from "./ground";
 import { MapNames, grave, type MapName, type Taken } from "./names";
 import "./TrackPlot.css";
@@ -79,10 +80,16 @@ export interface TrackPlotData {
 /** Of a set of labels each `need` long, only every nth when they stand closer than that. */
 const everyNth = (gap: number, need: number) => Math.max(1, Math.ceil(need / Math.max(gap, 1)));
 
+/** How high a pill with two lines in it is, in hundredths of the screen's height. */
+const PILL_TWO = 4;
+/** With more labels than this, two lines in a pill cost more labels than a wider pill costs the field. */
+const MANY_LEVELS = 8;
+
 function Pill({ name, top }: { name: string; top: number }) {
-  const [ref, fit] = useFit<HTMLSpanElement>(name, 0.75);
+  // One line, or two in a higher pill
+  const ref = useWords<HTMLSpanElement>(name, { min: 0.75, high: () => (PILL_TWO * window.innerHeight) / 100 });
   return (
-    <span ref={ref} className="lw-track-level" data-label="1" style={{ top, ...fit }}>
+    <span ref={ref} className="lw-track-level" data-label="1" style={{ top }}>
       <span className="lw-fit">{name}</span>
     </span>
   );
@@ -105,6 +112,7 @@ function PatchName({ name, box, state }: { name: string; box: { x: number; y: nu
 export function TrackPlot({ row, data, under }: { row: string; data: TrackPlotData; under?: ReactNode }) {
   const field = useField(data, under);
   const { w, h, vh, at } = field;
+  const face = useFace(field.ref);
   const { levels, uprights, levelGap, uprightGap } = linesOf(field, data.lines);
   // Every size in the plot's own drawing is a share of this gap, as measured
   const gap = Math.min(Math.min(levelGap, uprightGap), 14 * vh);
@@ -121,12 +129,21 @@ export function TrackPlot({ row, data, under }: { row: string; data: TrackPlotDa
   };
   const top = levels.length ? Math.max(0, levels[0].y - 0.32 * gap) : 0;
   const foot = levels.length ? Math.min(h, levels[levels.length - 1].y + 0.32 * gap) : h;
-  const levelEvery = everyNth(levelGap, 3.2 * vh);
   const longest = Math.max(0, ...uprights.map(({ line }) => [...(line.label ?? "")].length));
   const uprightEvery = everyNth(uprightGap, (longest * 0.72 + 1.4) * vh);
   const sided = levels.some(({ line }) => line.label);
   // The pills at the side are as wide as the longest value at a size that can be read
-  const pill = Math.min(11.6, Math.max(7.6, Math.max(0, ...levels.map(({ line }) => [...(line.label ?? "")].length)) * 0.8 + 2));
+  const longPill = Math.min(11.6, Math.max(7.6, Math.max(0, ...levels.map(({ line }) => [...(line.label ?? "")].length)) * 0.8 + 2));
+  // (1.8 is a pill's padding.) A value too long for that at the least size that can be read stands on two lines, and
+  // only for one too long for two is the pill wider
+  const wideOn = (n: number) => Math.max(0, ...levels.map(({ line }) => (line.label ? linesWide(line.label, n, (run) => face(run, 0.055)) * READ + 1.8 : 0)));
+  const twoLines = Math.max(longPill, wideOn(2));
+  // Pills of two lines are higher, so they stand further apart. Many labels would lose every second one to that: for
+  // them the pill is wider instead, up to a third more, and its value stands on one line. Asked of the data alone:
+  // the levels' gap follows the field's width, which the pill takes from, so the two would chase each other
+  const many = levels.filter(({ line }) => line.label).length > MANY_LEVELS;
+  const pill = many && wideOn(1) <= longPill * 1.33 ? Math.max(twoLines, wideOn(1)) : twoLines;
+  const levelEvery = everyNth(levelGap, (wideOn(1) > pill ? PILL_TWO + 0.2 : 3.2) * vh);
   const footed = uprights.some(({ line }) => line.label);
 
   const patches = (data.patches ?? []).slice(0, 8).flatMap((patch) => {

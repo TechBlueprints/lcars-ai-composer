@@ -101,7 +101,7 @@ P is a tank's height (32 px on the frame measured).
 | One stage | Its parts, no lines. |
 | More than 5 stages, 3 parts or 10 taps | The first 5, 3 and 10. The schema refuses more. |
 | More taps than the narrowest drawing has room for | As many as fit, and in the last place a dim node that counts the rest (+6). Two stages hold 3 beside a label, three hold 6, four hold 9, five all 10. |
-| A long name, note or label | Smaller, then on lines where there is height, then as small as it must be. Never cut. |
+| A long name, note or label | Smaller, then on lines where there is height, then as small as it must be. A note on two lines uses the empty height under it, and the label of a line the height over it. Never cut. |
 | A node with a name over 4 characters | The whole name, in a block in place of the six-sided shape. The schema refuses more from a model; a program that feeds the widget itself may send one. |
 | A tap with a code over 4 characters | The whole code, in a six-sided shape two places long (three over 10 characters), so fewer taps fit before the count. |
 | A wide, low box | P follows the height; the stages stretch, so the lines and parts get longer and not thicker. |

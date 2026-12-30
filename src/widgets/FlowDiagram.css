@@ -109,6 +109,8 @@
   overflow: hidden;
   color: var(--reading);
 }
+/* On several lines it is as high as they are (noteHigh, FlowDiagram.tsx) */
+.lw-flow-note[data-lines] { height: auto; }
 .lw-flow-note:is(.t-concern, .t-warning, .t-serious, .t-crisis) { color: var(--state-words); }
 .lw-flow-note.t-idle { color: var(--state-words); }
 
@@ -178,6 +180,12 @@
   letter-spacing: 0.03em;
   overflow: hidden;
   color: var(--reading);
+}
+/* On several lines it stands on its line and is as high as they are */
+.lw-flow-link[data-lines] {
+  top: auto;
+  bottom: calc(100% - var(--y) * 100% + var(--w) / 2 + var(--p) * 0.03);
+  height: auto;
 }
 .lw-flow-link:is(.t-concern, .t-warning, .t-serious, .t-crisis) { color: var(--state-words); }
 .lw-flow-link.t-idle { color: var(--state-words); }

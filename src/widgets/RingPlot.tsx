@@ -63,7 +63,6 @@ export function RingPlot({ row, data }: { row: number | string; data: RingPlotDa
   const [box, { w, h, vh }] = useRoom<HTMLDivElement>();
   const [ref, probes] = useBlockColours<HTMLDivElement>({ cell: "lc-blk value shade-2 t-normal", second: "lc-blk series t-normal" });
   const figure = useWords<HTMLSpanElement>(data.centre?.value ?? "", { lines: false });
-  const named = useWords<HTMLSpanElement>(data.centre?.label ?? "", { lines: false });
   const values = data.values.slice(0, 96);
   const n = values.length;
   const marks = (data.marks ?? []).filter((m) => Number.isFinite(m.at)).slice(0, 12);
@@ -83,6 +82,9 @@ export function RingPlot({ row, data }: { row: number | string; data: RingPlotDa
   // The space inside the inmost ring, and the pointer that stands at its edge
   const core = Math.max(0, R * CORE - 1 * vh);
   const tip = Math.min(2 * vh, core * 0.28);
+  // The figure, and under it its label: on more lines where one would be too small to read, as many as the circle holds
+  const figureHigh = Math.min(4.2 * vh, core * 0.55);
+  const named = useWords<HTMLSpanElement>(data.centre?.label ?? "", { high: () => Math.max(1.8 * vh, 1.7 * (core - (data.pointer === undefined ? 0 : tip)) - 1.15 * figureHigh - 0.5 * vh) });
 
   const paths = { cell: "", over: "", second: "" };
   if (R > 0 && n > 0) {
@@ -197,7 +199,7 @@ export function RingPlot({ row, data }: { row: number | string; data: RingPlotDa
             )}
             {data.centre && (
               <div className={`lw-rp-centre ${centre}`} style={{ width: Math.max(0, core - (data.pointer === undefined ? 0 : tip)) * 1.6 }}>
-                <span ref={figure} className="lw-rp-value" style={{ fontSize: `calc(${Math.min(4.2 * vh, core * 0.55).toFixed(1)}px * var(--fit, 1))` }}>
+                <span ref={figure} className="lw-rp-value" style={{ fontSize: `calc(${figureHigh.toFixed(1)}px * var(--fit, 1))` }}>
                   <span className="lw-fit">{data.centre.value}</span>
                 </span>
                 {data.centre.label && core > (data.pointer === undefined ? 4 : 5.5) * vh && (

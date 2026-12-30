@@ -119,7 +119,8 @@ in its own share of the two edges.
 1. Its label goes to the left or right edge by which half of its drawing
    the point is in, and is stacked above or below by the drawing's upper
    or lower half (or as `list` says).
-2. An edge holds one label for every 2.3 vh of its height. When there
+2. An edge holds one label for every 2.3 vh of its height, or every 2.9
+   where a label must stand on two lines (see below). When there
    are more points than rows, those in trouble are named first, the
    worst first; then those with no word; then the rest in the order they
    were given. What is left over is a dot with no label.
@@ -156,13 +157,17 @@ allows, and clear of them, so a line always has room to turn.
 - No shapes in either view: it says so (`empty`).
 - More points than the edges hold: the later ones are dots without
   labels, but never one in trouble while one that is well is named.
-- A label wider than its column is drawn as small as it must be, on one
-  line, and never cut (the rule is quoted under the brackets, above). A
+- A label wider than its column is drawn smaller, on one line, and never
+  cut (the rule is quoted under the brackets, above). A
   column is at most 0.28 of the width; where its longest label would be
   drawn under 0.75 of its size there, it is wider, up to 0.4, by what the
   object can spare: a seventh of its own size, and nothing where it has
-  brackets, whose names need its length. Labels are not set on two lines:
-  the rows of a list are one line high, so that all the points are named.
+  brackets, whose names need its length.
+- A label that could not be read that way (under 1.25 vh) stands on two
+  lines, in rows 2.9 vh high, if every point that had a label keeps it.
+  Else the column is as wide as the label needs, up to 0.4 of the width,
+  whatever that costs the object; and last both. Before 2026-12-28 labels
+  were never set on two lines, and one of 45 letters was drawn 1.04 high.
 - A point outside the drawing's box is drawn at its edge.
 - More than 16 body shapes, 40 parts or 44 points in a view: the rest
   are left out.

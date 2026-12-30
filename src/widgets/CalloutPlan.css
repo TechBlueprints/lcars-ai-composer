@@ -126,6 +126,14 @@
   gap: 0.7em;
   white-space: nowrap;
 }
+/* On two lines, at the least size that can be read or a little over, in a
+   higher row */
+.lw-cp-label.two { font-size: calc(1.7vh * 0.76 * var(--fit, 1)); }
+.lw-cp-label.two > .lw-fit {
+  align-items: center;
+  line-height: 0.95;
+}
+.lw-cp-label.two:not(.at-right) > .lw-fit { text-align: right; }
 /* A reading stands at the label's end nearest the object, so the readings
    of one edge line up at one upright; it is the brightest words unless
    the point is in a state */

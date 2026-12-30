@@ -22,7 +22,8 @@
 }
 .lw-level {
   display: grid;
-  grid-template-columns: 15vh calc(var(--m) * 0.5) minmax(0, 1fr);
+  /* A tab is wider only where two lines on it would be too small to read (LevelPlan.tsx) */
+  grid-template-columns: var(--tab, 15vh) calc(var(--m) * 0.5) minmax(0, 1fr);
   gap: calc(var(--m) * 0.14);
   min-height: 0;
 }

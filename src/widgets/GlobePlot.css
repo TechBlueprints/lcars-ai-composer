@@ -189,15 +189,37 @@
   color: var(--reading);
 }
 .lw-globe-card li > b > .lw-fit { flex: 0 0 auto; }
+/* A value too long to stand beside its label stands under it, each on as many
+   lines as it needs */
+.lw-globe-card li.under {
+  align-self: center;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2vh;
+}
+.lw-globe-card li.under > span { display: flex; }
+.lw-globe-card li.under > b { flex: 0 0 auto; }
+/* How many rows there was no height for */
+.lw-globe-card > p {
+  margin: 0;
+  font-size: 1.5vh;
+  line-height: 2.2vh;
+  letter-spacing: 0.06em;
+  text-align: right;
+  color: var(--note);
+}
 
 .lw-globe-empty {
   position: absolute;
   top: 50%;
   transform: translate(-50%, 2vh);
+  /* Long words stand on more lines */
+  width: max-content;
+  text-align: center;
+  text-wrap: balance;
   font-size: 2.3vh;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: 0.06em;
-  white-space: nowrap;
   color: var(--aside);
   text-shadow: 0 0 0.35vh var(--panel-fill), 0 0 0.35vh var(--panel-fill), 0 0 0.6vh var(--panel-fill);
 }

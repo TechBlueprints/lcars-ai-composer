@@ -87,7 +87,7 @@ Zones, the course, the middle and things with a state take their states.
 | Something behind us, in the ahead look | Not drawn. |
 | No rings | One ring, at the farthest thing. |
 | A zone past the rim, or with nothing between its near and far | Cut at the rim, or left out. |
-| Nothing near | The empty net with `empty` under us. |
+| Nothing near | The empty net with `empty` under us, on more than one line if it is long. |
 
 ## A mark with its picture
 

@@ -15,7 +15,8 @@ import { useMemo } from "react";
 import { stateClass } from "../chrome";
 import type { State } from "../colourRules";
 import { EARTH } from "./earth";
-import { shareWords, useMeasured, useWords } from "./fit";
+import { linesWide, useFace } from "./face";
+import { READ, fitWords, shareWords, useMeasured, useWords } from "./fit";
 import { Field, leadLine, pathOf, useField, type Place } from "./ground";
 import { MapNames, type MapName, type Taken } from "./names";
 import "./GlobePlot.css";
@@ -218,11 +219,34 @@ const between = (ways: Way[]): Way => {
   return Math.hypot(...sum) < 0.05 ? ways[0] : unit(sum);
 };
 
+// A card, in hundredths of the screen's height
+const HEAD = 2.2; // its name on one line
+const RIM = 2.5; // over its name and under its last row, its edges too
+const ROW = 2.7;
+const LINE = 1.4; // one of several lines, at the least size that can be read or a little over
+const MORE = 2.2; // the line that says how many rows are missing
+/** The least a row's label is drawn, of its size. */
+const LABEL_LEAST = READ / 1.6;
+
+/** A value on a card, and how high its row is. `under`: too long to stand
+ *  beside its label at a size that can be read, so it stands under it, each
+ *  on this many lines. */
+interface CardRow {
+  label: string;
+  value: string;
+  high: number;
+  under?: [label: number, value: number];
+}
+
 /** One value on a card, drawn smaller when it is too long. */
-function Row({ label, value }: { label: string; value: string }) {
-  const ref = useMeasured<HTMLLIElement>(`${label}|${value}`, (el) => shareWords(el.querySelector<HTMLElement>(":scope > b")!, [el.querySelector<HTMLElement>(":scope > span")!], { high: () => 0.025 * window.innerHeight }));
+function Row({ label, value, under }: CardRow) {
+  const ref = useMeasured<HTMLLIElement>(`${label}|${value}|${under}`, (el) => {
+    const [name, figure] = [el.querySelector<HTMLElement>(":scope > span")!, el.querySelector<HTMLElement>(":scope > b")!];
+    if (!under) return shareWords(figure, [name], { high: () => 0.0266 * window.innerHeight }, READ / 2, LABEL_LEAST);
+    [name, figure].forEach((one, i) => fitWords([one], { high: () => (under[i] * LINE * window.innerHeight) / 100 }));
+  });
   return (
-    <li ref={ref}>
+    <li ref={ref} className={under ? "under" : undefined}>
       <span>
         <span className="lw-fit">{label}</span>
       </span>
@@ -233,18 +257,19 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Card({ card, name, state, hidden, rows, style }: { card: GlobeCard; name: string; state: State | undefined; hidden: boolean; rows: number; style: { left: number; top: number; width: number } }) {
+function Card({ name, state, head, rows, more, style }: { name: string; state: State | undefined; head: number; rows: CardRow[]; more: number; style: { left: number; top: number; width: number } }) {
   const ref = useWords<HTMLHeadingElement>(name);
   return (
     <div className={`lw-globe-card ${state ? `stated ${stateClass(state)}` : ""}`} style={style}>
-      <h4 ref={ref}>
+      <h4 ref={ref} style={head > HEAD ? { height: `${head}vh` } : undefined}>
         <span className="lw-fit">{name}</span>
       </h4>
-      <ul>
-        {[...(hidden ? [{ label: "Now", value: "Far side" }] : []), ...(card.rows ?? [])].slice(0, rows).map((r, i) => (
+      <ul style={rows.some((r) => r.under) ? { gridTemplateRows: rows.map((r) => `${r.high.toFixed(2)}vh`).join(" ") } : undefined}>
+        {rows.map((r, i) => (
           <Row key={i} {...r} />
         ))}
       </ul>
+      {more > 0 && <p>{more} more</p>}
     </div>
   );
 }
@@ -281,7 +306,20 @@ export function GlobePlot({ row, data }: { row: string; data: GlobePlotData }) {
   const high = Math.min(1, Math.max(0, ...places.map((p) => p.up ?? 0), ...tracks.map((t) => t.up ?? 0)));
   const out = Math.max(OFF, 1 + high);
   const beside = (data.degrees ? 4.4 : 0.8) * vh;
-  const wide = cards.length ? Math.max(20 * vh, Math.min(31 * vh, w * 0.3)) : 0;
+  const slot = h / Math.max(1, cards.length);
+  const face = useFace(field.ref);
+  /** How many lines a text needs on a card `across` wide, each at the least size that can be read; a word is never broken. */
+  const rowsOf = (text: string, across: number) => [1, 2, 3, 4].find((n) => linesWide(text, n, (run) => face(run, 0.055)) * READ <= across) ?? 4;
+  const inner = (wide: number) => wide / vh - 3.3;
+  const nameOf = (card: GlobeCard) => card.name ?? places.find((p) => p.id === card.of)?.name ?? tracks.find((t) => t.id === card.of)?.name ?? areas.find((a) => a.id === card.of)?.name ?? card.of;
+  const headOf = (card: GlobeCard, wide: number) => {
+    const n = rowsOf(nameOf(card), inner(wide));
+    return n > 1 ? n * LINE : HEAD;
+  };
+  // As wide as is usual; wider only where a long name would else stand on
+  // more lines than its card has the height for
+  const usual = cards.length ? Math.max(20 * vh, Math.min(31 * vh, w * 0.3)) : 0;
+  const wide = [1, 1.2, 1.4, 1.6].map((n) => Math.max(usual, Math.min(usual * n, w * 0.45))).find((wide) => cards.every((card) => (RIM + headOf(card, wide) + 0.3) * vh <= slot)) ?? usual;
   const least = cards.length ? 5 * vh : 0;
   const R = Math.max(1, Math.min(h / 2 - (data.degrees ? 3 : 0.6) * vh, (w - wide - least) / 2 - beside) / out);
   const ball = 2 * (R * out + beside);
@@ -396,7 +434,6 @@ export function GlobePlot({ row, data }: { row: string; data: GlobePlotData }) {
 
   // --- The cards, and the line from each to what it reads out ---
   const cardX = w - from - wide;
-  const slot = h / Math.max(1, cards.length);
   const most = Math.max(0, Math.min(5, Math.floor((slot - 1.6 * vh - 5 * vh) / (2.7 * vh))));
   const read = cards.map((card) => {
     const dotted = dots.find((d) => d.place.id === card.of);
@@ -408,8 +445,22 @@ export function GlobePlot({ row, data }: { row: string; data: GlobePlotData }) {
     // What is behind the world is marked at the edge nearest to it
     const at = !v ? null : hidden ? to(flat < 0.01 ? [1, 0] : [v[0] / flat, v[1] / flat], OFF) : patched && !dotted && !tracked ? patched.spot : to(v, s);
     const thing = dotted?.place ?? tracked?.track ?? patched?.area;
-    const n = Math.min(most, (card.rows ?? []).length + (hidden ? 1 : 0));
-    return { card, at, hidden, name: card.name ?? thing?.name ?? card.of, state: card.state ?? thing?.state, rows: n, high: 4.7 * vh + n * 2.7 * vh };
+    // Each row beside its label where both can be read there, else under it
+    const across = inner(wide);
+    const all = [...(hidden ? [{ label: "Now", value: "Far side" }] : []), ...(card.rows ?? [])].map(({ label, value }): CardRow => {
+      const run = (text: string) => face(text, 0.055) * READ;
+      if (run(label) + 1.2 + linesWide(value, 2, run) <= across) return { label, value, high: ROW };
+      const under: [number, number] = [rowsOf(label, across), rowsOf(value, across)];
+      return { label, value, high: (under[0] + under[1]) * LINE + 0.8, under };
+    });
+    const head = headOf(card, wide);
+    const room = slot / vh - 1.6 - 0.3 - RIM - head;
+    const sum = (list: CardRow[]) => list.reduce((n, r) => n + r.high, 0);
+    let rows = all.slice(0, most);
+    // Higher rows leave room for fewer: then the card says how many are missing
+    if (head > HEAD || rows.some((r) => r.under)) while (rows.length && sum(rows) + (rows.length < all.length ? MORE : 0) > room) rows = rows.slice(0, -1);
+    const more = rows.length < Math.min(most, all.length) && (rows.length || room >= MORE) ? all.length - rows.length : 0;
+    return { card, at, hidden, name: nameOf(card), state: card.state ?? thing?.state, head, rows, more, high: (RIM + head + sum(rows) + (more ? MORE : 0)) * vh };
   });
   // In the order that keeps the lines apart, clear of the places, and
   // then the shortest; all a little higher or lower where that helps
@@ -519,11 +570,11 @@ export function GlobePlot({ row, data }: { row: string; data: GlobePlotData }) {
           ) : null,
         )}
         <MapNames names={names} taken={taken} words={plates} lines={soft} w={w} h={h} />
-        {leads.map(({ card, name, state, hidden, rows, top }) => (
-          <Card key={card.of} card={card} name={name} state={state} hidden={hidden} rows={rows} style={{ left: cardX, top, width: wide }} />
+        {leads.map(({ card, name, state, head, rows, more, top }) => (
+          <Card key={card.of} name={name} state={state} head={head} rows={rows} more={more} style={{ left: cardX, top, width: wide }} />
         ))}
         {nothing && (
-          <span className="lw-globe-empty" data-label="fixed" style={{ left: cx }}>
+          <span className="lw-globe-empty" data-label="fixed" style={{ left: cx, maxWidth: 2 * Math.min(cx, w - cx) }}>
             {data.empty ?? `Nothing on ${data.name}`}
           </span>
         )}

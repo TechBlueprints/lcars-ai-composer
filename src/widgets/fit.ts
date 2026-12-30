@@ -283,8 +283,8 @@ export function fitWords(boxes: HTMLElement[], { min = 0.6, high, lines = true, 
  *  way with it, a step at a time. Where even that does not do, the step at
  *  which the smallest of them is largest. Each one's font-size is multiplied
  *  by var(--fit, 1); the line starts at its left, so that what runs out of it
- *  can be measured. */
-export function shareWords(main: HTMLElement, others: HTMLElement[], how: Fitting = {}, floor = 0.45) {
+ *  can be measured. The others are drawn no smaller than `least` of theirs. */
+export function shareWords(main: HTMLElement, others: HTMLElement[], how: Fitting = {}, floor = 0.45, least = 0) {
   const line = main.parentElement!;
   /** How large the main text is with the others at a share; 0: it does not fit. */
   const at = (share: number) => {
@@ -295,7 +295,7 @@ export function shareWords(main: HTMLElement, others: HTMLElement[], how: Fittin
     return px(main.style.getPropertyValue("--fit")) || 1;
   };
   let best = { share: 1, least: -1 };
-  for (const share of [1, 0.85, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]) {
+  for (const share of [...[1, 0.85, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1].filter((s) => s > least), ...(least > 0 ? [least] : [])]) {
     const size = at(share);
     if (size >= Math.min(floor, share) - 0.01) return;
     if (Math.min(size, share) >= best.least) best = { share, least: Math.min(size, share) };

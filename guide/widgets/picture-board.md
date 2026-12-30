@@ -58,7 +58,7 @@ label at rest. The lit edge is `--about`, else `--bright`.
 | Data | What is drawn |
 |---|---|
 | A name too long for its block | Drawn smaller, then on two lines, then the lines closed up. |
-| Still not whole | The lesser blocks beside it are left out, one at a time: the kind of thing, the figure, and last who the picture is by. Never cut. |
+| Still not whole | The lesser blocks beside it are left out, one at a time: the kind of thing, the figure, and last who the picture is by. Then the strip is as high as the name's lines are, and the picture gives up that height. Never cut. Before 2026-12-28 the strip kept its height, and a name of 40 letters on a small card lost its last lines. |
 | A place with no card (`null`) | Left empty. |
 | More cards than places | The first ones. |
 | A picture that cannot be had | The card's strip over an empty outline. |
