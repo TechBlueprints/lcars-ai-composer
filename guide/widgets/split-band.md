@@ -113,9 +113,13 @@ sheet they may be decoration.
   outer strip and the inner edge, or under the callout where that lies
   over its part; and where the part has no room for it at all, the part
   shows a number and the name stands after that number in a **key** on
-  the ground under the bands, in letters of 1.4 vh. The bands are then
-  lower by the key's height. The number, the key and its place are ours:
-  the designer's sheet names no part that is too short for its name.
+  the ground under the bands. Each number in the key stands on a small
+  block of its part's colour. The key's letters are 2.2 vh; where the key
+  would then take more than 0.36 of the widget's height they are 1.9,
+  1.65 or at the least 1.4 vh. The bands are lower by the key's height.
+  The number, the key, its place and its look are ours: the designer's
+  sheet names no part that is too short for its name. The larger letters
+  and the blocks were decided by the owner, 2026-12-28.
 - A part is a value block alone in its own cell, so every theme gives
   it the same colour at rest and each state's colour.
 - A tab is a piece of the part it lies on and takes that part's colour.

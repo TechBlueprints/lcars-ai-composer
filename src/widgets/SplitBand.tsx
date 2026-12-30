@@ -66,6 +66,12 @@ const MIN = 0.6;
 const STEPS = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4];
 /** The least size of any letters, in hundredths of the screen's height. */
 const LEAST = 1.25;
+/** The sizes tried for the key's letters, largest first, in hundredths of
+ *  the screen's height; and the most of the widget's height the key may
+ *  take before a smaller size is tried. The smallest is drawn whatever it
+ *  takes: no name is left out. */
+const KEY_SIZES = [2.2, 1.9, 1.65, 1.4];
+const KEY_SHARE = 0.36;
 
 interface Lay {
   /** Each part's name, or its number: its scale (0: the part has no name);
@@ -376,8 +382,9 @@ function Band({ band, edge, from, onKeyed }: { band: SplitBandRow; edge: "top" |
 /** The band, or the pair, as a grid item of a frame's body. `row` is a
  *  span of rows: two for one band, three or four for a pair. Every size
  *  follows the height it is given. The names that have no room in their
- *  parts stand in a key under the bands, each after its part's number; the
- *  bands are then as much lower as the key is high. */
+ *  parts stand in a key under the bands, each after its part's number on a
+ *  block of that part's colour; the bands are then as much lower as the
+ *  key is high. */
 export function SplitBand({ row, data }: { row: number | string; data: SplitBandData }) {
   const bands = data.bands.slice(0, 2);
   const [keyed, setKeyed] = useState<number[][]>([]);
@@ -394,18 +401,38 @@ export function SplitBand({ row, data }: { row: number | string; data: SplitBand
   const shown = (b: SplitBandRow) => b.parts.filter((p) => p.size > 0).slice(0, 8);
   const entries = bands.flatMap((b, n) => (keyed[n] ?? []).map((i) => shown(b)[i]).filter((p): p is SplitBandPart => !!p?.name));
   const any = entries.length > 0;
+  const said = JSON.stringify(entries.map((p) => p.name));
+  const again = useRef<() => void>(() => {});
+  useRemeasure(() => again.current());
   useLayoutEffect(() => {
     const el = keyRef.current;
-    if (!el) {
+    const whole = el?.closest<HTMLElement>(".lw-split");
+    if (!el || !whole) {
+      again.current = () => {};
       setKeyHigh(0);
       return;
     }
-    const read = () => setKeyHigh((was) => (was === el.offsetHeight ? was : el.offsetHeight));
+    // The largest letters at which the key leaves the bands their height.
+    // It goes by the widget's own height, never by the bands', which
+    // follow the key's
+    const read = () => {
+      for (const size of KEY_SIZES) {
+        el.style.setProperty("--letters", `${size}vh`);
+        if (el.offsetHeight <= whole.clientHeight * KEY_SHARE) break;
+      }
+      const high = el.offsetHeight;
+      setKeyHigh((was) => (was === high ? was : high));
+    };
+    again.current = read;
     read();
     const seen = new ResizeObserver(read);
     seen.observe(el);
-    return () => seen.disconnect();
-  }, [any]);
+    seen.observe(whole);
+    return () => {
+      again.current = () => {};
+      seen.disconnect();
+    };
+  }, [any, said]);
   return (
     <div className={`lc-b lw-split ${data.about ? `s-${data.about}` : ""}`} style={{ gridRow: row }}>
       <div className="lw-split-in" style={{ "--n": bands.length, ...(any ? { "--key": `${keyHigh}px` } : {}) } as CSSProperties}>
@@ -416,7 +443,7 @@ export function SplitBand({ row, data }: { row: number | string; data: SplitBand
           <div ref={keyRef} className="lw-split-key">
             {entries.map((p, n) => (
               <span key={n} data-key={n + 1} className={`lw-split-keyed ${p.state && p.state !== "normal" ? `stated ${stateClass(p.state)}` : ""}`}>
-                <b>{n + 1}</b>
+                <b className={`lc-blk value shade-0 lw-split-no ${stateClass(p.state ?? "normal")}`}>{n + 1}</b>
                 <span>{p.name}</span>
               </span>
             ))}

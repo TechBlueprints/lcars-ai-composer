@@ -111,29 +111,40 @@
 .lc-blk.lw-split-part.keyed::before { content: none !important; }
 .lw-split-name.num { font-size: calc(max(1.25vh, var(--h) * 0.26) * var(--fit, 1)); }
 
-/* The key: under the bands, on the ground, each name after its number.
-   Its letters are one size whatever the band's height, so that the band's
-   height can follow the key's and not the other way round */
+/* The key: under the bands, on the ground, each name after its number,
+   which stands on a block of its part's colour. The size of its letters
+   (SplitBand.tsx) goes by the widget's height and not by the band's, so
+   that the band's height can follow the key's */
 .lw-split-key {
   flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35vh 1.6vh;
-  font-size: 1.4vh;
+  gap: 0.3em 1em;
+  font-size: var(--letters, 1.4vh);
   line-height: 1.15;
   letter-spacing: 0.04em;
   color: var(--text);
 }
 .lw-split-keyed {
   display: flex;
-  gap: 0.6vh;
+  align-items: flex-start;
+  gap: 0.35em;
   min-width: 0;
 }
-.lw-split-keyed > b {
+.lc-blk.lw-split-no {
   flex: 0 0 auto;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 1.25em;
+  height: 1.2em;
+  padding: 0 0.25em 0.08em;
+  border-radius: 0.18em;
+  font-size: inherit;
   font-weight: inherit;
-  color: var(--note);
 }
+/* What a theme draws at a block's start has no room here, as in a part
+   that shows a number */
+.lc-blk.lw-split-no::before { content: none !important; }
 .lw-split-keyed > span { overflow-wrap: anywhere; }
 .lw-split-keyed.stated > span { color: var(--state-words); }
 
