@@ -337,8 +337,9 @@ const screen = setOut(follow(weir, feeds), size);
 ```
 
 A frame is written as in a brief, and may also have a height of its own
-(`high`, a share of the display's), a number of `rows` that never changes, or
-one of the theme's `shade`s. A column may be so many `units` wide on every
+(`high`, a share of the display's), a number of `rows` that never changes, the
+`breaks` it keeps room for so that its edge meets a neighbour's, or one of the
+theme's `shade`s. A column may be so many `units` wide on every
 display, and no more than `atMost` of it. `setOut(set, size, { alone: id })`
 gives one frame its whole column for a while and leaves the other columns as
 they stood. `setProblems` says what is wrong with such a file.

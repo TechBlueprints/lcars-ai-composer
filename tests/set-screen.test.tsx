@@ -85,6 +85,18 @@ describe("a set screen", () => {
     for (const set of [weir(), tall]) for (const c of setOut(set, HD).columns) expect(frameHeights(c.frames, HD.h).reduce((s, h) => s + h, 0) + 2.2 * (c.frames.length - 1)).toBeCloseTo(HD.h - 2.4, 6);
     expect(frameHeights(setOut(tall, HD).columns[1].frames, HD.h)[1]).toBeCloseTo(38, 6);
   });
+  test("frames with the same rows and breaks beside each other have their edges on one line", () => {
+    registered();
+    const edges = (breaks?: number) => {
+      const set = weir();
+      set.columns[0].frames[0] = { ...set.columns[0].frames[0], rows: 7, breaks };
+      set.columns[0].frames.push({ id: "low", title: "Low", about: "load", rows: 6, breaks: 1, widgets: [use("view")] });
+      set.columns[1].frames = [{ ...set.columns[1].frames[1], rows: 7, breaks: 2 }, { ...set.columns[1].frames[0], rows: 6, breaks: 1 }];
+      return setOut(set, HD).columns.map((c) => frameHeights(c.frames, HD.h)[0]);
+    };
+    expect(edges(2)[0]).toBeCloseTo(edges(2)[1], 9);
+    expect(edges()[0]).not.toBeCloseTo(edges()[1], 1);
+  });
   test("a column of so many units has them on every display, but no more than its share", () => {
     registered();
     const set = weir();
@@ -140,8 +152,9 @@ describe("a set screen", () => {
     bad.columns[1].row = { least: 5, most: 4 };
     bad.columns[1].frames.forEach((f) => Object.assign(f, { id: "same", high: 0.5 }));
     bad.columns[1].frames[0].widgets = [use("sundial")];
+    bad.columns[1].frames[0].breaks = -1;
     const said = setProblems(bad, all).join("\n");
-    for (const words of ['no widget "sundial"', "an id of its own", '"sun" is not on the screen', "column 1: a share (width) or units", "column 2: a row's least", "column 2: its frames' heights", "column 2: one frame has the height that is left"]) expect(said).toContain(words);
+    for (const words of ['no widget "sundial"', "an id of its own", '"sun" is not on the screen', "column 1: a share (width) or units", "column 2: a row's least", "column 2: its frames' heights", "column 2: one frame has the height that is left", "breaks are 0 or more"]) expect(said).toContain(words);
   });
 });
 

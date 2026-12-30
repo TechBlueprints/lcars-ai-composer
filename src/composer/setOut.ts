@@ -30,7 +30,10 @@ function setColumn(column: SetColumn, frames: SetFrame[], width: number, size: S
   const least = column.row?.least ?? ROW.want;
   const most = Math.max(least, column.row?.most ?? ROW.most);
   const body = bodyWidth(width);
-  const laid = frames.map((f) => layFrame(f, body, least));
+  const laid = frames.map((f) => {
+    const l = layFrame(f, body, least);
+    return f.breaks === undefined ? l : { ...l, breaks: f.breaks };
+  });
   const demands = laid.map((l, i): RowDemand => {
     const rows = frames[i].rows;
     return rows ? { min: rows, want: rows, max: rows } : { min: l.least, want: l.want, max: l.most, urgent: frames[i].matters === 1 || l.urgent };
@@ -98,6 +101,7 @@ export function setProblems(set: SetScreen, schemas: WidgetSchemas): string[] {
     if (c.frames.reduce((s, f) => s + (f.high ?? 0), 0) >= 1) bad.push(`${name}: its frames' heights are more than the screen's`);
     if (c.frames.length > 1 && c.frames.every((f) => f.high !== undefined)) bad.push(`${name}: one frame has the height that is left, and says none`);
   }
+  if (frames.some((f) => f.breaks !== undefined && !(f.breaks >= 0))) bad.push("a frame's breaks are 0 or more");
   if (set.columns.every((c) => c.units !== undefined)) bad.push("one column has the width that is left, and says a share");
   return bad;
 }

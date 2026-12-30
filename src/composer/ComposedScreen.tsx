@@ -381,7 +381,7 @@ function OwnFrame({ frame, arm, shade, first, last, title, m, guard, onOpen, onC
           about={frame.about}
           frame={frame}
           alone={!!frame.alone}
-          railLead={first ? <><Seg width={arm === "right" ? RAIL_CAP : RAIL_LEAD} /><RailTitle>{title}</RailTitle></> : undefined}
+          railLead={first ? <><Seg width={arm === "right" ? RAIL_CAP : RAIL_LEAD} /><RailTitle fit>{title}</RailTitle></> : undefined}
           railEnd={last ? <><RailClock /><Seg width={arm === "right" ? RAIL_END : RAIL_CAP} /></> : undefined}
           onOpen={onOpen && (() => onOpen(0))}
           onClose={onClose}

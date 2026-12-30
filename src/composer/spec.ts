@@ -110,6 +110,10 @@ export interface SetFrame extends BriefFrame {
    *  nothing to do with those of the frames over and under it. Left out: it
    *  shares the column's rows, all as high. */
   high?: number;
+  /** Breaks between clusters of rows it keeps room for, where that is not
+   *  one between each two of its bands: as many as the frame beside it in
+   *  the next column has, so that their edges meet. */
+  breaks?: number;
   /** Which of a theme's frame colours it has, where it has several. */
   shade?: FrameShade;
 }
