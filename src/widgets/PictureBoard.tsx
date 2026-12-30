@@ -166,6 +166,9 @@ function Card({
     const name = ref.current?.querySelector<HTMLElement>(".lc-strip > .grow");
     const most = ref.current?.clientHeight ?? 0;
     if (!name || strip >= most) return;
+    // One word wider than the card: no height makes it whole, and asking for
+    // a little more each time would never end
+    if (name.scrollHeight - name.clientHeight <= 2) return;
     setLean({ of: card.name, by, strip: Math.min(most, Math.max(name.scrollHeight, strip) + 1) });
   };
   return (
