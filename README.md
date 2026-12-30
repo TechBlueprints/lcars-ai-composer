@@ -355,6 +355,11 @@ no model. On 2026-12-28, eight sets (`--seed=` 1, 7, 14, 23, 31, 42, 53 and
 77) gave 2400 clean screens of 2400. A screen that leaves a frame out and
 does not say so counts as broken. `--feet` gives one frame in three a reading
 for its bottom bar, and `--touch` opens each part too dense to read.
+`--long` makes one name in three up to twice as long as its place allows, as
+a program's own feed may, and counts how each was drawn. On 2026-12-28 set 7
+gave 280 clean screens of 300 that way: seven widgets (contour plot, globe
+plot, track plot, key fan, picture board, callout plan, ring plot) drew such
+a name too small or cut it, and the check saw each one.
 
 ### A screen from a sentence
 

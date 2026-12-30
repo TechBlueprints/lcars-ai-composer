@@ -3,7 +3,15 @@
 // for at best.
 //
 //   npm run trial:bench -- [--n=300] [--seed=1] [--parallel=4] [--shots=dir] [--out=file.json]
-//                          [--placed] [--mode=typical] [--touch] [--feet]
+//                          [--placed] [--mode=typical] [--touch] [--feet] [--long]
+//
+// --long: names as a real feed has them. A text in a place of twelve letters
+// or more is, one time in three, up to twice as long as its place allows.
+// The count at the end says of each whether its widget drew it whole, left
+// it out, or began it and did not finish it; the last is a fault, and "with
+// nothing said by the check" must be none. This is a widget fed by a
+// program: a name a model's answer points at is shortened before it is
+// drawn (src/composer/bind.ts, shortened).
 //
 // The screens are briefs of made-up data, which the arranger places. With
 // --placed the columns, frames, rows and widths are random too (every row at
@@ -26,13 +34,54 @@ const SIZES = [{ name: "display", w: 1920, h: 1080, scale: 1 }, { name: "second"
 const ABOUT = ["generate", "load", "mission", "link", "talk", "tell", "wait"];
 const MODES = ["typical", "typical", "typical", "mixed", "longest", "least"];
 
+const long = has("long");
+let longer = null;
+// What names another part of the data, or is no words at all, stays as it is
+const KEPT = /^(id|src|alt|from|to|chosen|here|level|of|ref|key|cells|fringe|stops|code)$/;
+const at = (ref, root) => ref.replace(/^#\//, "").split("/").reduce((o, k) => o?.[k], root);
+/** A copy of made-up data with some of its texts longer than their places. `made` takes each. */
+function lengthen(s, v, rnd, root, made, key = "", twice = new Set()) {
+  if (!s) return v;
+  if (s.$ref) return lengthen(at(s.$ref, root), v, rnd, root, made, key, twice);
+  const alt = s.anyOf ?? s.oneOf;
+  if (alt) {
+    const kind = Array.isArray(v) ? "array" : typeof v;
+    const one = alt.map((x) => (x.$ref ? at(x.$ref, root) : x)).find((x) => x?.type === kind);
+    return one ? lengthen(one, v, rnd, root, made, key, twice) : v;
+  }
+  if (typeof v === "string") {
+    if (s.enum || !(s.maxLength >= 12) || KEPT.test(key) || twice.has(v) || !/\p{L}/u.test(v) || /^(data:|https?:|\/)/.test(v) || rnd() > 1 / 3) return v;
+    // Its first and its last word are its own ("Kx7 ... Zy7"), so that a
+    // name that is begun and not finished can be told from one left out
+    const want = Math.round(s.maxLength * (1.15 + rnd() * 0.85)), n = made.length + 1;
+    let text = `Kx${n}`;
+    while ([...text].length < want - 5) text += ` ${name(rnd, 12)}`;
+    text = `${[...text].slice(0, Math.max(4, want - 2 - String(n).length - 1)).join("").trim()} Zy${n}`;
+    made.push(text);
+    return text;
+  }
+  if (Array.isArray(v)) return v.map((x) => lengthen(s.items, x, rnd, root, made, key, twice));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, lengthen(s.properties?.[k], x, rnd, root, made, k, twice)]));
+  return v;
+}
+/** The texts that stand more than once in a widget's data: one names the other. */
+function twiceIn(data) {
+  const seen = new Map();
+  const walk = (v) => { if (typeof v === "string") seen.set(v, (seen.get(v) ?? 0) + 1); else if (v && typeof v === "object") Object.values(v).forEach(walk); };
+  walk(data);
+  return new Set([...seen].filter(([, n]) => n > 1).map(([t]) => t));
+}
 function use(rnd) {
   const widget = rnd.pick(BODY_WIDGETS);
   const mode = arg("mode") ?? rnd.pick(MODES);
   const data = makeData(widget, rnd, mode);
   const bad = checkSchema(SCHEMAS[widget], data);
   if (bad.length) console.log("the made-up data is not right:", widget, bad.slice(0, 2).join("; "));
-  return { widget, label: name(rnd), data, mode };
+  if (!long) return { widget, label: name(rnd), data, mode };
+  // The longer names come from a draw of their own (longer, set for each
+  // screen), so the screens are the ones the same seed gives without them
+  const made = [];
+  return { widget, label: name(rnd), data: lengthen(SCHEMAS[widget], data, longer, SCHEMAS[widget], made, "", twiceIn(data)), mode, long: made };
 }
 const title = (rnd) => name(rnd, 20);
 function screen(rnd, size) {
@@ -73,6 +122,7 @@ const withFeet = has("feet");
 
 const jobs = Array.from({ length: N }, (_, i) => {
   const rnd = seeded(seed0 * 100000 + i);
+  longer = seeded(seed0 * 100000 + i + 70000);
   const size = SIZES[i % 3], theme = TRIAL_THEMES[Math.floor(i / 3) % TRIAL_THEMES.length];
   const doc = { theme, scale: size.scale, ...(placed ? { screen: screen(rnd, size) } : { brief: brief(rnd) }) };
   return { i, size, theme, doc: withFeet ? feet(doc, seeded(seed0 * 100000 + i + 50000)) : doc };
@@ -140,6 +190,32 @@ if (withFeet) {
   const bars = good.flatMap((r) => r.bars), asked = good.flatMap((r) => r.drawn.columns.flatMap((c) => c.frames)).filter((f) => f.foot);
   const n = (k) => bars.filter((x) => x.words === k).length;
   console.log(`readings in a bottom bar: ${bars.length} of ${asked.length} asked on drawn frames; words full size ${n("full")}, small ${n("small")}, on two lines ${n("two")}, least size ${n("tight")}; an amount asked ${asked.filter((f) => f.foot.run).length}, drawn as blocks ${bars.filter((x) => x.blocks.length).length}`);
+}
+if (long) {
+  // Each lengthened name among the words its widget drew: all of it, its first word without its last, or none of it
+  const plain = (t) => t.replace(/\s+/g, " ").trim().toLowerCase();
+  const byWidget = {};
+  const sum = { n: 0, whole: 0, out: 0, cut: 0, unseen: 0 };
+  for (const r of good) {
+    const uses = r.drawn.columns.flatMap((c) => c.frames).flatMap((f) => f.bands.flatMap((b) => b.widgets));
+    const asked = (r.doc.brief ? r.doc.brief.frames.flatMap((f) => f.widgets) : r.doc.screen.columns.flatMap((c) => c.frames).flatMap((f) => f.bands.flatMap((b) => b.widgets))).filter((u) => u.long?.length);
+    for (const u of asked) {
+      const cell = uses.findIndex((d) => d.widget === u.widget && JSON.stringify(d.data) === JSON.stringify(u.data));
+      if (cell < 0) continue;
+      const drawn = ` ${plain(r.words.filter((w) => w.cell === cell).map((w) => w.text).join(" "))} `;
+      const said = r.found.some((f) => f.widget === u.widget);
+      for (const text of u.long) {
+        const t = (byWidget[u.widget] ??= { n: 0, whole: 0, out: 0, cut: 0, unseen: [] });
+        const [head, tail] = [plain(text).split(" ")[0], plain(text).split(" ").pop()];
+        t.n++; sum.n++;
+        if (drawn.includes(plain(text)) || (drawn.includes(` ${head} `) && drawn.includes(` ${tail} `))) { t.whole++; sum.whole++; }
+        else if (!drawn.includes(` ${head} `)) { t.out++; sum.out++; }
+        else { t.cut++; sum.cut++; if (!said) { sum.unseen++; t.unseen.push(`${r.i} ${r.size} ${r.theme}: ${text.slice(0, 44)}`); } }
+      }
+    }
+  }
+  console.log(`names longer than their places: ${sum.n} on drawn widgets; drawn whole ${sum.whole}, left out ${sum.out}, begun and not finished ${sum.cut}, of those with nothing said by the check ${sum.unseen}`);
+  for (const [k, t] of Object.entries(byWidget).sort()) console.log(`  long ${k}: ${t.n}, whole ${t.whole}, left out ${t.out}, begun and not finished ${t.cut}${t.unseen.length ? `, unseen ${t.unseen.length}  e.g. ${t.unseen.slice(0, 3).join(" | ")}` : ""}`);
 }
 if (touch) console.log(`touched screens: ${good.filter((r) => r.doc.touch).length}, with a part to open: ${good.filter((r) => r.views).length}, parts opened: ${good.reduce((n, r) => n + (r.views ?? 0), 0)}`);
 for (const s of SIZES) { const g = good.filter((r) => r.size === s.name); console.log(`  ${s.name}: ${pc(g.filter((r) => !r.found.length).length, g.length)}`); }
