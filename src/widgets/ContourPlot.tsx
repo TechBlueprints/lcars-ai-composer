@@ -358,7 +358,7 @@ export function ContourPlot({ row, data, under }: { row: string; data: ContourPl
               </span>
             ) : null,
           )}
-          <MapNames names={away ? [] : names} lost={away || readings.length <= 24 ? [] : readings.flatMap(({ r }) => (r.name && on(r.at) ? [undefined] : []))} w={w} h={h} />
+          <MapNames names={away ? [] : names} lost={away || readings.length <= 24 ? [] : readings.flatMap(({ r }) => (r.name && on(r.at) ? [{}] : []))} w={w} h={h} />
           {data.ruler && teeth.length > 0 && !away && (
             <span className="lw-contour-ruler" data-label="2" style={{ left: x1 - 1.6 * vh, top: y1 - 2 * vh }}>
               {data.ruler.label} a tooth

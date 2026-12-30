@@ -209,8 +209,11 @@ export function BearingPlot({ row, data, under }: { row: string; data: BearingPl
   // in, one in trouble also a line or two higher or lower, and is left out
   // when none is clear.
   const nothing = contacts.length === 0 ? (data.empty ?? "Nothing near") : "";
-  const said = [...nothing].length * 1.2 * vh;
-  const held: Taken[] = nothing ? [{ x: (w - said) / 2, y: h / 2 + 3.9 * vh, w: said, h: 2.5 * vh }] : [];
+  // Long words that say so stand on more lines, each about as long as the others
+  const inOne = [...nothing].length * 1.2 * vh;
+  const lines = Math.max(1, Math.ceil(inOne / Math.max(w, 1)));
+  const said = lines > 1 ? Math.min(w, (inOne / lines) * 1.1) : inOne;
+  const held: Taken[] = nothing ? [{ x: (w - said) / 2, y: h / 2 + 3.9 * vh, w: said, h: (0.1 + 2.4 * lines) * vh }] : [];
   const zoneNames: Array<{ key: string; zone: BearingZone; x: number; y: number; box: Taken }> = [];
   for (const { zone, key, spots } of zones.filter((z) => z.named && z.zone.name).sort((p, q) => grave(q.zone.state) - grave(p.zone.state))) {
     const wideName = [...(zone.name ?? "")].length * 1.24 * vh;
@@ -363,7 +366,7 @@ export function BearingPlot({ row, data, under }: { row: string; data: BearingPl
           taken={taken}
           over={look === "ahead" ? undefined : { x: cx - middleSize * 0.8, y: cy - middleSize * 0.8, w: middleSize * 1.6, h: middleSize * 1.6 }}
           lines={soft}
-          lost={[...new Set(zones.filter((z) => z.named && z.zone.name).map((z) => z.zone))].filter((zone) => !zoneNames.some((n) => n.zone === zone)).map((zone) => zone.state)}
+          lost={zones.filter((z) => z.named && z.zone.name && !zoneNames.some((n) => n.zone === z.zone)).map(({ zone, spots }) => ({ state: zone.state, x: spots[0]?.[0], y: spots[0]?.[1] }))}
           w={w}
           h={h}
         />

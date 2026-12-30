@@ -81,6 +81,9 @@
   color: var(--note);
 }
 
+/* With no caption beside it the whole line is the note's */
+.lw-picture-note:only-child { max-width: 100%; }
+
 /* Lit for a moment: the place on a map that this is the picture of was
    touched (link.ts). Inside the outline stands an edge that is a pressed
    key, so every look draws it in its own colour of a touch, the same that

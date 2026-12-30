@@ -180,6 +180,9 @@ export const costOf = (box: Taken, list: Taken[], each: number) => {
   return cost;
 };
 
+/** What it costs the count to lie on words that do not make way, at the least (`price` below). */
+const ON_WORDS = 200;
+
 /** Writes how many names are missing, and how many of those are in
  *  trouble, and finds the corner where that costs least. `lost` holds how
  *  grave each missing one is, `price` says what a box would cover. */
@@ -194,19 +197,27 @@ export function tally(count: HTMLElement, lost: number[], w: number, h: number, 
   const find = () => {
     const [cw, ch] = [count.offsetWidth, count.offsetHeight];
     const [right, foot] = [w - inset - cw, h - inset - ch];
-    return [
+    const cheapest = (places: Array<[number, number]>) =>
+      places
+        .map(([x, y]) => {
+          const me = { x, y, w: cw, h: ch };
+          return { ...me, cost: (x < 0 || y < 0 || x + cw > w || y + ch > h ? 1000 : 0) + price(me) };
+        })
+        .sort((a, b) => a.cost - b.cost)[0];
+    const across = [inset, right, (w - cw) / 2];
+    const edge = cheapest([
       [inset, foot],
       [right, foot],
       [right, inset],
       [inset, inset],
       [(w - cw) / 2, foot],
       [(w - cw) / 2, inset],
-    ]
-      .map(([x, y]) => {
-        const me = { x, y, w: cw, h: ch };
-        return { ...me, cost: (x < 0 || y < 0 || x + cw > w || y + ch > h ? 1000 : 0) + price(me) };
-      })
-      .sort((a, b) => a.cost - b.cost)[0];
+    ]);
+    // Each of those lies on words: then anywhere between them, where it lies on none
+    if (edge.cost < ON_WORDS || edge.cost >= 1000 || ch <= 0) return edge;
+    const between = Array.from({ length: Math.max(0, Math.floor(((foot - inset) / ch) * 2) - 1) }, (_, i) => inset + ((i + 1) * ch) / 2);
+    const free = between.length ? cheapest(between.flatMap((y) => across.map((x): [number, number] => [x, y]))) : edge;
+    return free.cost < ON_WORDS ? free : edge;
   };
   delete count.dataset.stacked;
   const spot = find();
@@ -221,14 +232,21 @@ export function showTally(count: HTMLElement, spot: Taken, wide: number, w: numb
   count.style.transform = `translate(${(spot.x > w / 2 ? spot.x + spot.w - wide : spot.x).toFixed(1)}px, ${spot.y.toFixed(1)}px)`;
 }
 
+/** A thing whose name the widget itself found no place for. One in trouble
+ *  whose middle is given is combined with another name, as a mark's is. */
+export interface LostName {
+  state?: State;
+  x?: number;
+  y?: number;
+}
+
 /** `taken` is what else the widget has drawn there, from its top left
  *  corner; a value of the map's own under `over` is left out, since that is
  *  drawn over it; `lines` are points along lines worth keeping clear of;
- *  `lost` is the states of the things whose names the widget itself left
- *  out. `words` is what the widget has written there itself and placed
+ *  `lost` is the things whose names the widget itself left out. `words` is what the widget has written there itself and placed
  *  already (a tag, a plate, a name it set beside its tag): no name lies on
  *  those, not even one in trouble, which may lie on what is in `taken`. */
-export function MapNames({ names: given, taken = [], words = [], over, lines = [], lost: before = [], w, h }: { names: MapName[]; taken?: Taken[]; words?: Taken[]; over?: Taken; lines?: Array<[number, number]>; lost?: Array<State | undefined>; w: number; h: number }) {
+export function MapNames({ names: given, taken = [], words = [], over, lines = [], lost: before = [], w, h }: { names: MapName[]; taken?: Taken[]; words?: Taken[]; over?: Taken; lines?: Array<[number, number]>; lost?: LostName[]; w: number; h: number }) {
   const ref = useRef<HTMLDivElement>(null);
   // A mark with a ring to touch is wider than it was, and names keep clear of the ring
   const keyed = useKeyed();
@@ -475,7 +493,9 @@ export function MapNames({ names: given, taken = [], words = [], over, lines = [
       combine();
       const missing = order.filter((i) => !at.has(i)).map((i) => lone.get(i) ?? 0);
       const covered = [...hidden].filter((l) => l.thing).map((l) => (l.grave && join(l.x + l.w / 2, l.y + l.h / 2) ? 0 : l.grave));
-      const lost = [...before.map(grave), ...missing, ...covered];
+      // What the widget itself left out, the gravest first: where a "+1" costs room, that one has it
+      const left = [...before].sort((a, b) => grave(b.state) - grave(a.state)).map(({ state, x, y }) => (grave(state) && x !== undefined && y !== undefined && join(x, y) ? 0 : grave(state)));
+      const lost = [...left, ...missing, ...covered];
       const joined = [...more.values(), ...said.values()].reduce((sum, n) => sum + n, 0);
       return { at, hidden, lost, more, said, joined, wrong: lost.filter(Boolean).length, worst: Math.max(0, ...lost) };
     };

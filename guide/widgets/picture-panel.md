@@ -66,6 +66,7 @@ kit. The caption is `--text`, or its state. The note is `--note`.
 | A picture of another shape than its place | Up to a fifth cropped, then the panel narrows. With `whole`, never cropped. |
 | A picture that cannot be had | The outline round the whole place, "No picture" in it, and the words. |
 | A caption too long for its line | The note goes first; then the caption is drawn smaller, then on two small lines. Never cut. |
+| A long note and no caption | The whole line is the note's. Before 2026-12-28 it had two fifths of it, and stood there on three lines 1.12 vh high. |
 | No words | The picture has their room too. |
 
 ## Lit from a map

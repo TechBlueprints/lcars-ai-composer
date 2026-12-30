@@ -83,7 +83,7 @@ Zones, the course, the middle and things with a state take their states.
 | Two zone names on one spot | The graver zone keeps it. The other goes farther out or nearer in, and is left out when neither is clear. |
 | Two of the plot's own names on one spot | A zone's name stays before a rim name, a rim name before a ring's. |
 | A ring's label under the thing in the middle | It is left out. |
-| A zone's name under the words that say nothing is near | It stands higher, lower, farther out or nearer in; one in trouble has more places to try. |
+| A zone's name under the words that say nothing is near | It stands higher, lower, farther out or nearer in; one in trouble has more places to try. Where those words stand on more than one line, it keeps off all of them and no more than them. |
 | Something behind us, in the ahead look | Not drawn. |
 | No rings | One ring, at the farthest thing. |
 | A zone past the rim, or with nothing between its near and far | Cut at the rim, or left out. |

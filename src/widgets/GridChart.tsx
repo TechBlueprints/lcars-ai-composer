@@ -290,8 +290,12 @@ export function GridChart({ row, data, under }: { row: string; data: GridChartDa
   });
   // Whose names are not among those: the chart says how many
   const lost = [
-    ...places.filter(({ place }) => !beside.some((t) => t.place === place) && !names.some((n) => n.id === place.id)).map(({ place }) => place.state),
-    ...areas.filter(({ area, cells }) => area.name && cells.length > 0 && !titles.some((t) => t.area === area)).map(({ area }) => area.state),
+    ...places.filter(({ place }) => !beside.some((t) => t.place === place) && !names.some((n) => n.id === place.id)).map(({ place, x, y }) => ({ state: place.state, x: x * w, y: y * h })),
+    ...areas.filter(({ area, cells }) => area.name && cells.length > 0 && !titles.some((t) => t.area === area))
+      .map(({ area, cells }) => {
+        const middle = (at: number[]) => ((Math.min(...at) + Math.max(...at) + 1) / 2) * cw;
+        return { state: area.state, x: middle(cells.map(([c]) => c)), y: middle(cells.map(([, r]) => r)) };
+      }),
   ];
   // The legend may run past a narrow chart, as far as the panel goes; an
   // entry there is no room for is left out whole
